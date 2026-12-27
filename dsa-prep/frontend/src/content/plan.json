@@ -1,0 +1,2569 @@
+{
+ "days": {
+  "1": {
+   "k": "study",
+   "p": "hash",
+   "t": "Restart: Java, Big-O and the hash set",
+   "why": "Big-O counts how work grows with input size, so it tells you which ideas can pass before you write any code. A hash set trades memory for time: hashing turns a value into a bucket address, so asking 'have I seen this?' takes O(1) on average instead of a scan.",
+   "spot": "The brute force compares every pair only to find a duplicate or a match. As a guide, n around 10^5 needs O(n log n) or better, n around 5,000 allows O(n²), and n up to about 20 hints at 2^n.",
+   "java": "Refresh ArrayList, HashMap, HashSet, ArrayDeque, StringBuilder and enhanced for loops. Compare Strings and boxed Integers with equals(), never ==.",
+   "check": "Why is HashMap lookup O(1) on average but not guaranteed, and what must hold between equals() and hashCode()?",
+   "pr": [
+    1929,
+    217,
+    242
+   ],
+   "st": []
+  },
+  "2": {
+   "k": "study",
+   "p": "hash",
+   "t": "Hash maps: look up the partner",
+   "why": "Fix one element and the element you need is fully determined, so the inner loop becomes a lookup. For grouping, build a key that is identical for all members of a group, and the map does the grouping for you.",
+   "spot": "You need a pair with a given relation, or items that are 'the same' under some rule such as anagrams.",
+   "java": "getOrDefault, computeIfAbsent(key, k -> new ArrayList<>()) and merge(key, 1, Integer::sum) remove most boilerplate. An int[26] beats a map for lowercase letters.",
+   "check": "In Two Sum, why do you check for the complement before inserting the current number?",
+   "pr": [
+    1,
+    383,
+    49
+   ],
+   "st": []
+  },
+  "3": {
+   "k": "study",
+   "p": "hash",
+   "t": "Counting, bucket sort and sequence starts",
+   "why": "A count can never exceed n, so counts can index an array, which sorts by frequency in O(n). For consecutive runs, only start counting at a number with no predecessor in the set, so each number is visited at most twice in total.",
+   "spot": "You see 'top k frequent', or a request for O(n) where sorting looks necessary.",
+   "java": "A bucket array is List<Integer>[] b = new List[n + 1]. Iterate the set, not the array, in Longest Consecutive Sequence, or duplicates can bring back O(n²).",
+   "check": "Longest Consecutive has a loop inside a loop. Prove that it is still O(n).",
+   "pr": [
+    347,
+    128
+   ],
+   "st": [
+    451
+   ]
+  },
+  "4": {
+   "k": "study",
+   "p": "prefix",
+   "t": "Prefix sums: any range in O(1)",
+   "why": "Store the running total before each index. Then the sum of i..j is P[j+1] - P[i], because everything before i cancels. Turned around: a range sums to k exactly when an earlier prefix equals P - k, which is a hash lookup.",
+   "spot": "You see many range sum queries, or 'number of subarrays with sum k', especially with negative numbers where a sliding window fails.",
+   "java": "Size the prefix array n + 1 with P[0] = 0. Seed the map with map.put(0, 1). Use long if sums can exceed about 2.1 billion.",
+   "check": "Why does a sliding window break on Subarray Sum Equals K once values can be negative?",
+   "pr": [
+    303,
+    560,
+    238
+   ],
+   "st": []
+  },
+  "5": {
+   "k": "study",
+   "p": "prefix",
+   "t": "Prefix remainders and difference arrays",
+   "why": "Two prefixes with the same remainder mod k differ by a multiple of k, so equal states mark a valid subarray. A difference array is the inverse of a prefix sum: add at the start, subtract after the end, and one running sum applies every range update.",
+   "spot": "You see 'divisible by k', 'equal number of 0s and 1s' (treat 0 as -1), or many range updates followed by one read.",
+   "java": "Java's % keeps the sign, so normalise with ((x % k) + k) % k. For longest length, store the first index only, using putIfAbsent.",
+   "check": "Why store the first index for 'longest' but a count for 'how many'?",
+   "pr": [
+    525,
+    974
+   ],
+   "st": [
+    1109
+   ]
+  },
+  "6": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "7": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Review and first timed set",
+   "min": 60,
+   "pr": [
+    36,
+    454
+   ],
+   "tags": [
+    "hash",
+    "hash"
+   ],
+   "focus": "The goal is habit, not speed: talk out loud for the whole hour, even alone.",
+   "st": [],
+   "ap": {
+    "36": "Keep a set for each row, column and box. The box number is r / 3 * 3 + c / 3. Fail when a digit is already in one of its three sets.",
+    "454": "Count all sums of the first two arrays in a map. For each sum of the other two, add the count of its negative. O(n²)."
+   }
+  },
+  "8": {
+   "k": "study",
+   "p": "twoptr",
+   "t": "Two pointers from both ends",
+   "why": "On sorted data, one comparison rules out a whole set of pairs. If the sum is too small, the left value cannot work with anything still in range, so drop it. Each step discards one element, giving O(n).",
+   "spot": "The input is sorted, or symmetric like a palindrome, and you want a pair. Also when moving one side can provably never help.",
+   "java": "Use while (l < r). Character.isLetterOrDigit and Character.toLowerCase handle palindrome cleaning without building a new string.",
+   "check": "In Container With Most Water, prove that moving the taller side can never improve the answer.",
+   "pr": [
+    125,
+    167,
+    11
+   ],
+   "st": []
+  },
+  "9": {
+   "k": "study",
+   "p": "twoptr",
+   "t": "3Sum: fix one, then two pointers",
+   "why": "Sorting costs O(n log n) and unlocks two pointers for the remaining pair, so three nested loops fall to O(n²). Sorting also puts equal values together, which makes skipping duplicates easy.",
+   "spot": "You need triplets or quadruplets with a target sum, and the original indices do not matter.",
+   "java": "Skip duplicates with if (i > 0 && a[i] == a[i-1]) continue. Arrays.asList(a, b, c) builds a result row quickly.",
+   "check": "Where exactly do you skip duplicates in 3Sum, and why does skipping before using a value lose answers?",
+   "pr": [
+    15,
+    16
+   ],
+   "st": [
+    18
+   ]
+  },
+  "10": {
+   "k": "study",
+   "p": "twoptr",
+   "t": "Partitioning and Trapping Rain Water",
+   "why": "In the Dutch flag method, regions keep an invariant: everything left of low is 0, everything right of high is 2. For trapped water, the lower side's max decides the level, so that side can be settled without knowing the other side exactly.",
+   "spot": "You must rearrange in place with O(1) memory, or the answer at each position depends on the best to its left and right.",
+   "java": "Write a small swap helper. After swapping with high, do not advance mid, because the value that arrived has not been checked.",
+   "check": "State the loop invariant for Sort Colors out loud, then show each branch keeps it true.",
+   "pr": [
+    42
+   ],
+   "st": [
+    75,
+    283
+   ]
+  },
+  "11": {
+   "k": "study",
+   "p": "window",
+   "t": "Fixed-size sliding window",
+   "why": "Neighbouring windows share all but two elements. Add the one entering and remove the one leaving, and each move costs O(1) instead of O(k).",
+   "spot": "You see 'every subarray of length k', or a permutation or anagram of a pattern inside a longer string.",
+   "java": "Two int[26] arrays and Arrays.equals are enough at first. Then try keeping a single count of matched letters.",
+   "check": "How do you keep Permutation in String at O(1) per slide without comparing 26 counts?",
+   "pr": [
+    643,
+    1456,
+    567
+   ],
+   "st": []
+  },
+  "12": {
+   "k": "study",
+   "p": "window",
+   "t": "Growing window: longest valid",
+   "why": "If a window is valid, every window inside it is too. So when the right side breaks the rule, moving the left side forward is enough, and it never has to go back. Each pointer moves at most n times.",
+   "spot": "You see 'longest substring or subarray such that', and removing elements can only help validity.",
+   "java": "int[128] works as an ASCII frequency map. Update the answer after the shrinking loop, when the window is valid again.",
+   "check": "In Character Replacement, why is it safe not to decrease maxFreq when the window shrinks?",
+   "pr": [
+    3,
+    424
+   ],
+   "st": [
+    904
+   ]
+  },
+  "13": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "14": {
+   "k": "rest",
+   "t": "Rest day",
+   "pr": [],
+   "st": []
+  },
+  "15": {
+   "k": "study",
+   "p": "window",
+   "t": "Shrinking window: shortest valid",
+   "why": "Here the logic flips: once a window is valid, larger ones are valid too, so shrink from the left while it stays valid and record the best each time. A counter of satisfied requirements makes the validity test O(1).",
+   "spot": "You see 'minimum length subarray' or 'smallest substring containing'. Sums need non-negative numbers for this to hold.",
+   "java": "Store the best start and length and call substring once at the end. When comparing Integer map values, use equals() or intValue().",
+   "check": "Compare templates: where is the answer updated for 'longest' and where for 'shortest', and why?",
+   "pr": [
+    209,
+    76
+   ],
+   "st": []
+  },
+  "16": {
+   "k": "study",
+   "p": "window",
+   "t": "Counting windows: exactly k",
+   "why": "'Exactly k' is not monotonic, but 'at most k' is. So exactly(k) = atMost(k) - atMost(k - 1). For each right end, the number of valid subarrays ending there is right - left + 1.",
+   "spot": "You must count subarrays with exactly k of something: odd numbers, distinct values, ones.",
+   "java": "Write one atMost(int[] a, int k) helper and call it twice. Return 0 for negative k.",
+   "check": "Why does right - left + 1 count every valid subarray exactly once?",
+   "pr": [
+    1248,
+    930
+   ],
+   "st": [
+    992
+   ]
+  },
+  "17": {
+   "k": "study",
+   "p": "stack",
+   "t": "Stacks: the most recent open item",
+   "why": "A stack fits when the latest unfinished thing must be finished first. Nesting has exactly this shape. Storing extra state with each entry, such as the minimum so far, lets you answer questions about the whole stack in O(1).",
+   "spot": "You see matching brackets, nested structure, undo, or evaluating expressions.",
+   "java": "Use Deque<Integer> st = new ArrayDeque<>() with push, pop and peek, not the old Stack class. ArrayDeque does not accept null.",
+   "check": "In Min Stack, why does saving the minimum at push time stay correct after any number of pops?",
+   "pr": [
+    20,
+    155,
+    150
+   ],
+   "st": [
+    71
+   ]
+  },
+  "18": {
+   "k": "study",
+   "p": "stack",
+   "t": "Monotonic stack: next greater element",
+   "why": "Keep indices still waiting for an answer, with values in decreasing order. A larger value answers everything smaller on top at once, and those can be dropped for good. Each index is pushed and popped once, so it is O(n).",
+   "spot": "You see 'next greater', 'next warmer', 'days until', or the first element to the left or right that beats this one.",
+   "java": "Store indices, not values, so distances are easy. For circular arrays, loop to 2n and use i % n.",
+   "check": "What does the stack contain at any moment, stated as an invariant?",
+   "pr": [
+    496,
+    739,
+    503
+   ],
+   "st": []
+  },
+  "19": {
+   "k": "study",
+   "p": "stack",
+   "t": "Monotonic stack: spans and histogram",
+   "why": "For each bar, the best rectangle using its full height runs to the first shorter bar on each side. When a bar is popped, both limits are known: the current index is the right limit and the new top is the left.",
+   "spot": "You need the widest range in which an element is the minimum or maximum.",
+   "java": "Add a sentinel height of 0 at the end to flush the stack. The width is i - st.peek() - 1, or i when the stack is empty.",
+   "check": "Draw the stack for heights 2,1,5,6,2,3 and explain the width formula at each pop.",
+   "pr": [
+    84
+   ],
+   "st": [
+    901
+   ]
+  },
+  "20": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "21": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Review and timed set",
+   "min": 55,
+   "pr": [
+    1004,
+    394
+   ],
+   "tags": [
+    "window",
+    "stack"
+   ],
+   "focus": "Say your plan and its complexity before you type anything.",
+   "st": [],
+   "ap": {
+    "394": "Use a stack. At [ push the text so far and the number, and at ] pop them and append the inner text that many times.",
+    "1004": "This is the longest window with at most k zeros. Count zeros and shrink while there are more than k."
+   }
+  },
+  "22": {
+   "k": "study",
+   "p": "stack",
+   "t": "Monotonic deque and collision stacks",
+   "why": "For a sliding maximum, an older and smaller value can never win again, so remove it. The deque stays decreasing and its front is always the maximum. The front leaves only when it falls out of the window.",
+   "spot": "You need the max or min of every window, or items that cancel each other as they meet.",
+   "java": "Use ArrayDeque with pollFirst, pollLast, peekFirst and offerLast, storing indices so you can test expiry.",
+   "check": "Why is the deque O(n) overall when one step may remove many elements?",
+   "pr": [
+    239
+   ],
+   "st": [
+    735
+   ]
+  },
+  "23": {
+   "k": "study",
+   "p": "bsearch",
+   "t": "Binary search: get the boundaries right",
+   "why": "Binary search finds the point where a condition flips from false to true. Keep the invariant that the answer lies inside [lo, hi], and make sure each step shrinks that range. Most bugs are a broken invariant.",
+   "spot": "The data is sorted, or any yes/no test over positions flips only once.",
+   "java": "Write mid = lo + (hi - lo) / 2 to avoid overflow. Learn one lower-bound template: while (lo < hi), with hi = mid or lo = mid + 1.",
+   "check": "With hi = mid and lo = mid + 1, why must mid round down?",
+   "pr": [
+    704,
+    35,
+    34
+   ],
+   "st": []
+  },
+  "24": {
+   "k": "study",
+   "p": "bsearch",
+   "t": "Rotated arrays",
+   "why": "Cut a rotated sorted array anywhere and at least one half is properly sorted. Check that half's ends to see if the target lies inside, then keep or discard it whole.",
+   "spot": "The array was sorted, then rotated or otherwise shifted, and O(log n) is expected.",
+   "java": "Compare with a[hi] when looking for the minimum. It avoids a special case when the array is not rotated at all.",
+   "check": "What goes wrong with duplicates, and what is the worst case then?",
+   "pr": [
+    33,
+    153
+   ],
+   "st": [
+    162
+   ]
+  },
+  "25": {
+   "k": "study",
+   "p": "bsearch",
+   "t": "Binary search on the answer",
+   "why": "If speed x works, every faster speed works too. That one-way flip means you can binary search the answer itself, using a simple O(n) check at each guess.",
+   "spot": "You see 'minimum speed, capacity or days such that', or 'maximise the minimum'. Checking a guess is easy and finding it directly is hard.",
+   "java": "Write boolean feasible(int x) separately. Round up with (a + b - 1) / b, and use long for totals.",
+   "check": "How do you pick lo and hi so the answer is always inside the range?",
+   "pr": [
+    875,
+    1011
+   ],
+   "st": []
+  },
+  "26": {
+   "k": "study",
+   "p": "bsearch",
+   "t": "Harder answer search, and search in design",
+   "why": "Split Array is the same flip in disguise: a larger allowed sum never needs more parts. A greedy pass counts the parts for a guess, and that greedy is optimal because cutting later never hurts.",
+   "spot": "You see 'minimise the largest', or values recorded in time order that you must query later.",
+   "java": "TreeMap.floorEntry(key) does a sorted 'latest at or before' lookup. Know it, then write the binary search by hand as well.",
+   "check": "Prove that the greedy check in Split Array uses the fewest parts for a given limit.",
+   "pr": [
+    410
+   ],
+   "st": [
+    981,
+    4
+   ]
+  },
+  "27": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "28": {
+   "k": "rest",
+   "t": "Rest day",
+   "pr": [],
+   "st": []
+  },
+  "29": {
+   "k": "study",
+   "p": "list",
+   "t": "Linked lists: reversal, slow and fast",
+   "why": "Reversal re-points one arrow at a time, holding the next node before you overwrite the link. With slow and fast pointers, the gap changes by one each step, so inside a cycle they must meet, and without one fast ends when slow is at the middle.",
+   "spot": "You must work in place on a list, find the middle, or detect a cycle with O(1) memory.",
+   "java": "Order for reversal: next = cur.next; cur.next = prev; prev = cur; cur = next. Guard with fast != null && fast.next != null.",
+   "check": "Reorder List uses three ideas from today. Name them and the order.",
+   "pr": [
+    206,
+    876,
+    141,
+    143
+   ],
+   "st": []
+  },
+  "30": {
+   "k": "study",
+   "p": "list",
+   "t": "Dummy heads and precise relinking",
+   "why": "A dummy node before the head means the head is no longer a special case. Keeping a fixed gap of n between two pointers puts the second one exactly where you need it when the first reaches the end.",
+   "spot": "The head might change, or you need the nth node from the end, or you reverse only part of a list.",
+   "java": "ListNode dummy = new ListNode(0, head), then return dummy.next. Draw the pointers before writing any code.",
+   "check": "Why does the gap in Remove Nth Node need to be n + 1 when you start from the dummy?",
+   "pr": [
+    21,
+    19,
+    92
+   ],
+   "st": []
+  },
+  "31": {
+   "k": "study",
+   "p": "list",
+   "t": "Composed structures: LRU cache",
+   "why": "No single structure gives O(1) lookup and O(1) reordering. A map finds the node and a doubly linked list moves it, so together they do both. This 'combine two structures' idea appears in many design questions.",
+   "spot": "You need O(1) get and put along with an order, such as recency.",
+   "java": "Build the list by hand with sentinel head and tail. Mention LinkedHashMap with accessOrder and removeEldestEntry as the library answer.",
+   "check": "Why must each list node store its key as well as its value?",
+   "pr": [
+    146,
+    138
+   ],
+   "st": [
+    25
+   ]
+  },
+  "32": {
+   "k": "study",
+   "p": "sort",
+   "t": "Merge sort and divide and conquer",
+   "why": "Split in half, solve each, and combine in O(n). There are log n levels with O(n) work each, giving O(n log n). Merging works because the smallest remaining item is always at one of the two fronts.",
+   "spot": "You must sort a list without random access, or count relations between a left part and a right part.",
+   "java": "Reuse one temp array instead of allocating in each call. Arrays.sort uses dual-pivot quicksort for primitives and a stable merge-based sort for objects.",
+   "check": "When does stability matter, and which Java sorts are stable?",
+   "pr": [
+    912,
+    148
+   ],
+   "st": []
+  },
+  "33": {
+   "k": "study",
+   "p": "sort",
+   "t": "Quickselect: the kth element",
+   "why": "Partitioning puts the pivot in its final position. Only one side can contain the kth item, so you recurse into one side. With random pivots the expected work is n + n/2 + n/4 and so on, which is O(n).",
+   "spot": "You need the kth largest or the k closest, and full order is not required.",
+   "java": "Pick the pivot with ThreadLocalRandom. Use three-way partitioning, since many equal values can otherwise cause O(n²).",
+   "check": "Compare sorting, a heap of size k, and quickselect. When would you pick each?",
+   "pr": [
+    215,
+    973
+   ],
+   "st": [
+    179
+   ]
+  },
+  "34": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "35": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Review and timed set",
+   "min": 50,
+   "pr": [
+    74,
+    2
+   ],
+   "tags": [
+    "bsearch",
+    "list"
+   ],
+   "focus": "Write code in a plain editor with no autocomplete, then trace one example by hand.",
+   "st": [],
+   "ap": {
+    "2": "Walk both lists together with a carry and add to a tail behind a dummy node. Do not forget a final carry.",
+    "74": "Treat the matrix as one sorted list of m × n items. Index i is row i / n and column i % n. Then use binary search."
+   }
+  },
+  "36": {
+   "k": "study",
+   "p": "tree",
+   "t": "Tree DFS: trust the recursion",
+   "why": "A tree is a root plus two smaller trees, so solve the children and combine. Decide what a call returns for its subtree, and the code follows. For diameter, what you return (height) differs from what you record (longest path).",
+   "spot": "The answer for a node depends only on answers from its subtrees.",
+   "java": "Base case first: if (root == null) return 0. A one-element int[] or a field can carry a running best. Recursion depth equals tree height.",
+   "check": "What is the space cost of DFS on a balanced tree and on a chain-shaped tree?",
+   "pr": [
+    104,
+    226,
+    100,
+    543
+   ],
+   "st": [
+    110
+   ]
+  },
+  "37": {
+   "k": "study",
+   "p": "tree",
+   "t": "Level-order traversal",
+   "why": "A queue processes nodes in order of distance from the root. Reading the queue's size before each round marks exactly one level, so you can answer level questions.",
+   "spot": "You see 'level by level', 'right side view', 'minimum depth', or nearest anything in a tree.",
+   "java": "Queue<TreeNode> q = new ArrayDeque<>(); int n = q.size(); then a for loop of n polls. Do not call q.size() inside the loop condition.",
+   "check": "How would you get the right side view with DFS instead?",
+   "pr": [
+    102,
+    199
+   ],
+   "st": [
+    103
+   ]
+  },
+  "38": {
+   "k": "study",
+   "p": "tree",
+   "t": "Paths and information flowing up",
+   "why": "A path can bend at only one node. At each node, record the best path that bends there, but return only the best single branch, because a parent can extend only one side. LCA uses the same upward flow: the first node that hears from both sides is the answer.",
+   "spot": "You see 'any path in the tree', or a question about how two nodes relate.",
+   "java": "Clip negative branches with Math.max(0, dfs(child)). Start the best at Integer.MIN_VALUE, because all values may be negative.",
+   "check": "In Maximum Path Sum, what do you return and what do you record? Why are they different?",
+   "pr": [
+    236,
+    124
+   ],
+   "st": [
+    437
+   ]
+  },
+  "39": {
+   "k": "study",
+   "p": "tree",
+   "t": "Binary search trees",
+   "why": "Everything in the left subtree is smaller and everything in the right is larger, so in-order traversal is sorted. Validity is about ranges passed down from ancestors, not just comparing a node with its children.",
+   "spot": "You are given a BST and asked for order, a kth value, or validation.",
+   "java": "Pass Long.MIN_VALUE and Long.MAX_VALUE, or null, as limits to avoid clashes at the int extremes. Practise iterative in-order with a stack.",
+   "check": "Give a tree where every node passes the child check but the tree is not a BST.",
+   "pr": [
+    98,
+    230
+   ],
+   "st": [
+    235
+   ]
+  },
+  "40": {
+   "k": "study",
+   "p": "tree",
+   "t": "Build and serialise trees",
+   "why": "Preorder gives the root first, and in-order tells you which values sit on its left. Together they fix the tree. When serialising, writing the nulls makes a single preorder enough, because the shape is then explicit.",
+   "spot": "You must rebuild a structure from traversals, or save it and load it.",
+   "java": "Map each value to its in-order index for O(1) splits. Use StringBuilder to write and a shared index or Deque<String> to read.",
+   "check": "Why are preorder and postorder together not enough for a unique tree?",
+   "pr": [
+    297
+   ],
+   "st": [
+    105
+   ]
+  },
+  "41": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "42": {
+   "k": "rest",
+   "t": "Rest day",
+   "pr": [],
+   "st": []
+  },
+  "43": {
+   "k": "study",
+   "p": "trie",
+   "t": "Tries: share the prefixes",
+   "why": "Words with the same start share the same path, so a lookup costs the length of the word, not the size of the dictionary. A wildcard means trying every child at that position, which is a small DFS.",
+   "spot": "You see 'starts with', autocomplete, a dictionary of words, or many words searched in a grid.",
+   "java": "class Node { Node[] next = new Node[26]; boolean end; }. Use a HashMap for children if the alphabet is large.",
+   "check": "When is a trie better than a HashSet of words, and when is it a waste?",
+   "pr": [
+    208,
+    211
+   ],
+   "st": [
+    212
+   ]
+  },
+  "44": {
+   "k": "study",
+   "p": "heap",
+   "t": "Heaps: keep the best k",
+   "why": "A heap keeps only the extreme item in place, which is cheaper than full order: O(log n) to add or remove. For the k largest, a min-heap of size k works because its root is the weakest one kept, the one to replace.",
+   "spot": "You see 'kth largest', 'always take the biggest next', or data that keeps arriving.",
+   "java": "PriorityQueue is a min-heap. Use Collections.reverseOrder() or a comparator with Integer.compare. Do not subtract in comparators, because it can overflow.",
+   "check": "Why does finding the k largest use a min-heap and not a max-heap?",
+   "pr": [
+    703,
+    1046,
+    621
+   ],
+   "st": []
+  },
+  "45": {
+   "k": "study",
+   "p": "heap",
+   "t": "K-way merge",
+   "why": "With k sorted sources, the next smallest item must be at one of the k fronts. A heap of those fronts finds it in O(log k), so merging N items costs O(N log k).",
+   "spot": "You have several sorted lists or a matrix with sorted rows, and need the combined order or the first k.",
+   "java": "new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val)). For pairs, store int[] {i, j}. Check for null before offering.",
+   "check": "In K Pairs with Smallest Sums, how do you avoid adding the same pair twice?",
+   "pr": [
+    23
+   ],
+   "st": [
+    373,
+    378
+   ]
+  },
+  "46": {
+   "k": "study",
+   "p": "heap",
+   "t": "Two heaps and greedy with a heap",
+   "why": "Keep the lower half in a max-heap and the upper half in a min-heap. Their roots are the middle values, so the median is always ready. Balance keeps their sizes within one of each other.",
+   "spot": "You need a running median, or must repeatedly take the most frequent item under a spacing rule.",
+   "java": "Add to one heap, move its root to the other, then rebalance. Average with (a + b) / 2.0 and beware int overflow in the sum.",
+   "check": "Why move every new number through the first heap instead of placing it directly?",
+   "pr": [
+    295
+   ],
+   "st": [
+    767
+   ]
+  },
+  "47": {
+   "k": "study",
+   "p": "interval",
+   "t": "Intervals: sort by start",
+   "why": "After sorting by start, only the last merged interval can overlap the next one, because everything earlier ended before it. One comparison per interval is enough.",
+   "spot": "The input is a set of ranges or meetings and you need to merge, insert or detect overlap.",
+   "java": "Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0])). Turn a List<int[]> into an array with toArray(new int[0][]).",
+   "check": "Write the overlap test for two intervals in one line, and say if touching ends count.",
+   "pr": [
+    56,
+    57
+   ],
+   "st": [
+    986
+   ]
+  },
+  "48": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "49": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Halfway mock interview",
+   "min": 50,
+   "pr": [
+    662,
+    692
+   ],
+   "tags": [
+    "tree",
+    "heap"
+   ],
+   "focus": "This is the halfway check. Look at your weak patterns afterwards and decide what the next Sunday must fix.",
+   "st": [],
+   "ap": {
+    "662": "Level-order traversal with heap numbering: the children of i are 2i and 2i + 1. Subtract the first number of each level to avoid overflow. Width = last - first + 1.",
+    "692": "Count words and keep a heap of size k with the weakest on top. Compare by count, then by reverse alphabetical order for ties."
+   }
+  },
+  "50": {
+   "k": "study",
+   "p": "interval",
+   "t": "Intervals: sort by end, and sweep",
+   "why": "To keep the most intervals, always take the one that ends first, since it leaves the most room and can replace any other first choice. To find the peak overlap, treat starts as +1 and ends as -1 and track the running total.",
+   "spot": "You see 'remove the fewest', 'most non-overlapping', or 'how many rooms or groups'.",
+   "java": "For groups, a min-heap of end times works. Two sorted arrays of starts and ends work as well. In a sweep, decide which comes first on ties.",
+   "check": "Give the exchange argument for choosing the earliest end.",
+   "pr": [
+    435,
+    2406
+   ],
+   "st": [
+    452
+   ]
+  },
+  "51": {
+   "k": "study",
+   "p": "greedy",
+   "t": "Greedy: furthest reach",
+   "why": "You need not know which jump to take, only how far you can get. Reach never shrinks, so one number sums up all earlier choices. For fewest jumps, each jump covers a whole range, like a BFS level.",
+   "spot": "You see 'can you reach', or 'fewest steps', where a single running best holds everything that matters.",
+   "java": "In Jump Game II, stop the loop at n - 2 so that you do not count an extra jump at the end.",
+   "check": "Explain Jump Game II as a BFS. What are the levels?",
+   "pr": [
+    55,
+    45
+   ],
+   "st": []
+  },
+  "52": {
+   "k": "study",
+   "p": "greedy",
+   "t": "Greedy: prove it with exchange",
+   "why": "In Gas Station, if you start at s and fail at i, no station between s and i works either, because you reached each of them with zero or more fuel. So you can skip them all. Every greedy needs an argument like this.",
+   "spot": "A local choice looks right. First hunt for a counterexample, then try to prove it. If a counterexample exists, think DP.",
+   "java": "In Partition Labels, an int[26] of last positions is all the state you need.",
+   "check": "Pick one of today's problems and prove the greedy in three sentences.",
+   "pr": [
+    134,
+    763
+   ],
+   "st": [
+    678
+   ]
+  },
+  "53": {
+   "k": "study",
+   "p": "backtrack",
+   "t": "Backtracking: include or skip",
+   "why": "Every subset is a set of yes/no choices, so the search tree has 2^n leaves. One shared path is changed on the way down and restored on the way up, so memory stays O(n).",
+   "spot": "You see 'return all', and n is small, about 20 or less.",
+   "java": "Copy the path when saving it: res.add(new ArrayList<>(path)). Undo with path.remove(path.size() - 1).",
+   "check": "In Subsets II, why is the duplicate test i > start and not i > 0?",
+   "pr": [
+    78,
+    90
+   ],
+   "st": []
+  },
+  "54": {
+   "k": "study",
+   "p": "backtrack",
+   "t": "Permutations and combinations",
+   "why": "The start index controls order. If order does not matter, only move forward from start, so each combination appears once. If it does matter, try every unused item. Reuse is allowed by passing i instead of i + 1.",
+   "spot": "You must list arrangements, or combinations that hit a target.",
+   "java": "boolean[] used for permutations. Sort candidates first, and break as soon as one exceeds what is left.",
+   "check": "State the running time for permutations, including the cost of copying results.",
+   "pr": [
+    46,
+    39
+   ],
+   "st": [
+    40
+   ]
+  },
+  "55": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "56": {
+   "k": "rest",
+   "t": "Rest day",
+   "pr": [],
+   "st": []
+  },
+  "57": {
+   "k": "study",
+   "p": "backtrack",
+   "t": "Backtracking under constraints",
+   "why": "Speed comes from cutting branches early. In N-Queens, a queen's row, column and two diagonals each have a fixed id, so checking a square takes O(1). In a grid, mark a cell while it is on the path and restore it after.",
+   "spot": "You place items under rules, or trace a word through a grid.",
+   "java": "Diagonal ids are r - c + n and r + c, kept in boolean arrays. Mark a grid cell with '#' and put the letter back after the recursion.",
+   "check": "Why must Word Search restore the cell, when Number of Islands need not?",
+   "pr": [
+    79,
+    131
+   ],
+   "st": [
+    51
+   ]
+  },
+  "58": {
+   "k": "study",
+   "p": "graph",
+   "t": "Grids are graphs: flood fill",
+   "why": "Each cell is a node with up to four neighbours. Starting a search at every unvisited land cell visits each component once, so the number of starts is the number of islands. Total work is O(rows × cols).",
+   "spot": "You see a grid with regions, islands, or areas to fill or count.",
+   "java": "int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}}. Deep recursion on a large grid can cause StackOverflowError, so know the iterative version.",
+   "check": "When do you mark a cell as visited in BFS: when adding or when removing? What breaks otherwise?",
+   "pr": [
+    200,
+    695
+   ],
+   "st": [
+    733
+   ]
+  },
+  "59": {
+   "k": "study",
+   "p": "graph",
+   "t": "Multi-source BFS",
+   "why": "BFS reaches nodes in order of distance when every edge costs the same. Put all sources in the queue at distance 0 and it is as if one extra node links to them all, so each cell gets the distance to its nearest source in one pass.",
+   "spot": "You see 'nearest', 'minutes until everything is', or a spread from many places at once.",
+   "java": "Encode a cell as r * cols + c, or use int[]. Count what remains, so you can return -1 when some cells are never reached.",
+   "check": "In 01 Matrix, why start from the zeros and not from the ones?",
+   "pr": [
+    994,
+    542
+   ],
+   "st": []
+  },
+  "60": {
+   "k": "study",
+   "p": "graph",
+   "t": "Cloning, and searching backwards",
+   "why": "A map from original to copy is both the visited set and the way to handle cycles. Pacific Atlantic is easier in reverse: rather than ask where each cell drains, climb from each ocean and intersect the two results.",
+   "spot": "The graph has cycles, or many starts share a few goals, so reversing the search saves work.",
+   "java": "Map<Node, Node> seen. Put the copy into the map before visiting neighbours, or a cycle will recurse forever.",
+   "check": "Compare the cost of searching from every cell with searching from the two oceans.",
+   "pr": [
+    133,
+    417
+   ],
+   "st": []
+  },
+  "61": {
+   "k": "study",
+   "p": "graph",
+   "t": "Topological order",
+   "why": "A node with no unmet requirements can safely go first. Remove it and others become free. If you run out of free nodes too early, the rest contain a cycle, so the same method detects cycles.",
+   "spot": "You see prerequisites, build order, or 'can all tasks be finished'.",
+   "java": "List<List<Integer>> adj plus int[] indegree, with an ArrayDeque for Kahn's algorithm. Also learn the DFS version with three states.",
+   "check": "Why does a plain visited set fail to detect cycles in a directed graph?",
+   "pr": [
+    207,
+    210
+   ],
+   "st": [
+    2115
+   ]
+  },
+  "62": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "63": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Review and timed set",
+   "min": 50,
+   "pr": [
+    130,
+    17
+   ],
+   "tags": [
+    "graph",
+    "backtrack"
+   ],
+   "focus": "Ask yourself two clarifying questions per problem before you start.",
+   "st": [],
+   "ap": {
+    "17": "Backtracking: one digit per level, one branch per letter. Return an empty list for empty input.",
+    "130": "Start from every O on the border and mark what is connected to it. All other Os are enclosed, so flip them."
+   }
+  },
+  "64": {
+   "k": "study",
+   "p": "uf",
+   "t": "Union-find: are these connected?",
+   "why": "Each group has one representative. Path compression flattens the tree on each find, and joining the smaller to the larger keeps it shallow, so operations are almost constant. An edge that joins two nodes already in one group closes a cycle.",
+   "spot": "Connections arrive one at a time, or you only need to know who is grouped with whom, not the path.",
+   "java": "Write a small UnionFind class with int[] parent and int[] size. Have union return false when the roots are already the same.",
+   "check": "When is union-find better than DFS, and what can it not do?",
+   "pr": [
+    547,
+    684
+   ],
+   "st": []
+  },
+  "65": {
+   "k": "study",
+   "p": "uf",
+   "t": "Union-find on real entities",
+   "why": "The items need not be numbers: map emails or variables to ids, then join. For equations, process all the equalities first so the groups are complete, then test each inequality against them.",
+   "spot": "You must merge records that share something, or check that a set of equal and not-equal facts is consistent.",
+   "java": "Map<String, Integer> for ids. Use TreeSet or Collections.sort when the output must be sorted.",
+   "check": "What is the total cost of Accounts Merge, including sorting?",
+   "pr": [
+    990,
+    721
+   ],
+   "st": [
+    1319
+   ]
+  },
+  "66": {
+   "k": "study",
+   "p": "path",
+   "t": "Dijkstra: weighted shortest path",
+   "why": "The closest unsettled node is final, because any other route to it would pass through something already farther away. This needs non-negative weights. The 'cost' can also be the largest step on the path, as long as it never decreases.",
+   "spot": "You see travel times, weighted edges, or 'minimise the maximum effort'.",
+   "java": "PriorityQueue of int[] {dist, node}. Java has no decrease-key, so add again and skip stale entries with if (d > dist[u]) continue.",
+   "check": "Show a small graph with one negative edge where Dijkstra gives a wrong answer.",
+   "pr": [
+    743,
+    1631
+   ],
+   "st": [
+    778
+   ]
+  },
+  "67": {
+   "k": "study",
+   "p": "path",
+   "t": "Limited steps and spanning trees",
+   "why": "Bellman-Ford after i rounds knows the best cost using at most i edges, which is just what a stop limit asks for. A minimum spanning tree grows by its cheapest outgoing edge, because the cheapest edge across any cut is always safe.",
+   "spot": "You see 'at most k stops', or 'connect all points at minimum cost'.",
+   "java": "Copy the dist array each round: int[] next = dist.clone(). Without the copy, one round could use several edges.",
+   "check": "Why does plain Dijkstra with a single best distance per node fail when stops are limited?",
+   "pr": [
+    787,
+    1584
+   ],
+   "st": []
+  },
+  "68": {
+   "k": "study",
+   "p": "path",
+   "t": "BFS over states",
+   "why": "A node can be anything: a word, a lock position, a board. If each move costs one, BFS over states finds the fewest moves. The work is mostly defining the state and its neighbours well.",
+   "spot": "You see 'minimum number of moves' to change one configuration into another.",
+   "java": "Build neighbours with toCharArray and new String(chars). Mark a state as seen when you add it to the queue.",
+   "check": "How does searching from both ends cut the work in Word Ladder?",
+   "pr": [
+    127
+   ],
+   "st": [
+    752
+   ]
+  },
+  "69": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "70": {
+   "k": "rest",
+   "t": "Rest day",
+   "pr": [],
+   "st": []
+  },
+  "71": {
+   "k": "study",
+   "p": "dp1",
+   "t": "DP starts here: recursion plus memory",
+   "why": "DP is recursion where the same subproblem comes up again, so you store it. Work in four steps: say in words what dp[i] means, write the recurrence, set the base cases, choose the order. Then reduce memory if only a few earlier values are used.",
+   "spot": "You count ways or find a best value through a chain of choices, and the brute force repeats itself.",
+   "java": "Start top-down with Integer[] memo, where null means not computed. Convert to a loop once it is right.",
+   "check": "For House Robber, say what dp[i] means in one exact sentence.",
+   "pr": [
+    198,
+    213
+   ],
+   "st": [
+    70
+   ]
+  },
+  "72": {
+   "k": "study",
+   "p": "dp1",
+   "t": "Unbounded choices: coins and words",
+   "why": "Look at the last step. The final coin is one of the options, and what remains is a smaller version of the same problem. Try every last step and keep the best. Greedy fails here, since the largest coin may block a better mix.",
+   "spot": "You see 'fewest items to make a total', or 'can this be split into allowed pieces'.",
+   "java": "Fill with amount + 1 instead of Integer.MAX_VALUE, so that adding 1 cannot overflow. Put the dictionary in a HashSet.",
+   "check": "Give a coin set where greedy fails for Coin Change.",
+   "pr": [
+    322,
+    139
+   ],
+   "st": [
+    279
+   ]
+  },
+  "73": {
+   "k": "study",
+   "p": "dp1",
+   "t": "Subsequences: LIS and max product",
+   "why": "Define dp[i] as the best answer that ends exactly at i, so the next item knows what it extends. LIS drops to O(n log n) by keeping the smallest possible tail for each length. For products, track the minimum too, as a negative can turn it into the maximum.",
+   "spot": "You see 'longest increasing', or 'best subarray ending here'.",
+   "java": "Arrays.binarySearch returns -(insertion point) - 1 when the value is missing. Code O(n²) first, then the tails version.",
+   "check": "The tails array is not itself a valid LIS. Why is its length still right?",
+   "pr": [
+    300,
+    152
+   ],
+   "st": [
+    53
+   ]
+  },
+  "74": {
+   "k": "study",
+   "p": "dp2",
+   "t": "Grid DP",
+   "why": "Moving only right and down means each cell depends on two cells already computed. Row order is therefore a valid order, and one row of memory is enough.",
+   "spot": "You see a grid with restricted moves, asking for the number of paths or the cheapest path.",
+   "java": "One int[] row, updated left to right: before the write, row[c] holds the value from above and row[c-1] the value from the left.",
+   "check": "If all four directions were allowed, why would this DP fail, and what would you use?",
+   "pr": [
+    62,
+    64
+   ],
+   "st": [
+    221
+   ]
+  },
+  "75": {
+   "k": "study",
+   "p": "dp2",
+   "t": "Two-string DP",
+   "why": "Let dp[i][j] cover the first i characters of one string and the first j of the other. The last characters either match, or you drop one of them. Those few cases cover everything, so the table of size m × n solves it.",
+   "spot": "You compare or transform two strings or sequences.",
+   "java": "Size the table (m + 1) × (n + 1), so that the empty string is row 0 and column 0. Compare s.charAt(i - 1) with t.charAt(j - 1).",
+   "check": "In Edit Distance, which neighbouring cell is insert, which is delete, and which is replace?",
+   "pr": [
+    1143,
+    72
+   ],
+   "st": [
+    115
+   ]
+  },
+  "76": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "77": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Review and timed set",
+   "min": 45,
+   "pr": [
+    91,
+    1091
+   ],
+   "tags": [
+    "dp1",
+    "path"
+   ],
+   "focus": "From here on, use real interview time: 45 minutes for two medium problems.",
+   "st": [],
+   "ap": {
+    "91": "ways(i) adds ways(i - 1) if the last digit is not 0, and ways(i - 2) if the last two digits are from 10 to 26.",
+    "1091": "BFS from the top left with eight directions, counting cells. Check that the start and the end are open."
+   }
+  },
+  "78": {
+   "k": "study",
+   "p": "dp2",
+   "t": "Knapsack: take it or leave it",
+   "why": "Each item is either in or out, so the state is the item index and the capacity left. With one row, going downwards uses each item once and going upwards allows reuse. That loop direction is the whole difference.",
+   "spot": "You see 'can a subset reach this sum', 'count ways to reach a target', or a limited budget.",
+   "java": "boolean[] dp with for (int s = target; s >= x; s--). Target Sum becomes a subset sum of (total + target) / 2; check parity and range first.",
+   "check": "For Coin Change II, why must coins be the outer loop?",
+   "pr": [
+    416,
+    494
+   ],
+   "st": [
+    518
+   ]
+  },
+  "79": {
+   "k": "study",
+   "p": "dp2",
+   "t": "State machines: the stock family",
+   "why": "On any day you are in one of a few states: holding, not holding, or cooling down. Write each state's best value from yesterday's states. Once you draw the arrows, the code is a few lines.",
+   "spot": "What you may do today depends on a mode, such as holding a share or being in cooldown.",
+   "java": "Three int variables are enough. Start hold at -prices[0], and calculate today's values before overwriting yesterday's.",
+   "check": "Draw the states and arrows for the cooldown problem from memory.",
+   "pr": [
+    121,
+    309
+   ],
+   "st": [
+    122,
+    714
+   ]
+  },
+  "80": {
+   "k": "study",
+   "p": "dp2",
+   "t": "Interval DP and palindromes",
+   "why": "The answer for i..j is built from shorter ranges inside it, so fill the table by length. In Burst Balloons, choose the last balloon to burst, not the first, so that the two sides stay independent.",
+   "spot": "You pick a split point or a last action inside a range, or you deal with palindromic substrings.",
+   "java": "Loop over len, then i, with j = i + len. For palindromes, expanding around 2n - 1 centres is shorter to write and uses O(1) memory.",
+   "check": "Why does picking the first balloon to burst fail to give independent subproblems?",
+   "pr": [
+    5,
+    647
+   ],
+   "st": [
+    312
+   ]
+  },
+  "81": {
+   "k": "study",
+   "p": "dp2",
+   "t": "DP on trees and bitmasks",
+   "why": "On trees, return a small set of answers per node, such as best with it and best without it. When a state is 'which items are used' and n is about 20 or less, one int can store the set, with one bit per item.",
+   "spot": "You make choices on a tree where neighbours conflict, or assign a small number of items to groups.",
+   "java": "Return int[] {skip, rob}. Test a bit with (mask >> i & 1) == 1 and set it with mask | (1 << i).",
+   "check": "How many states does the bitmask solution have, and how much work is done per state?",
+   "pr": [
+    337,
+    698
+   ],
+   "st": []
+  },
+  "82": {
+   "k": "study",
+   "p": "bits",
+   "t": "Bit manipulation",
+   "why": "XOR cancels equal values and ignores order, so only the unpaired one is left. n & (n - 1) clears the lowest set bit, so counting bits takes one step per set bit. The count for i builds on the count for i >> 1.",
+   "spot": "You see 'every element appears twice except one', powers of two, or a demand for O(1) memory.",
+   "java": ">> keeps the sign and >>> fills with zeros. Use >>> on negative numbers. Bracket the bit operators, as == binds tighter than &.",
+   "check": "Why does the common binary prefix of two numbers give the AND of the whole range?",
+   "pr": [
+    136,
+    338,
+    201
+   ],
+   "st": [
+    191
+   ]
+  },
+  "83": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  },
+  "84": {
+   "k": "rest",
+   "t": "Rest day",
+   "pr": [],
+   "st": []
+  },
+  "85": {
+   "k": "study",
+   "p": "matrix",
+   "t": "Matrix handling, and a final template pass",
+   "why": "Rotating by 90 degrees is a transpose followed by reversing each row, which turns an awkward index puzzle into two easy steps. Spiral order is four shrinking borders, and the care is all in stopping at the right time.",
+   "spot": "The task is mostly about careful indexing, not a clever idea. Interviewers use these to test clean code.",
+   "java": "After a spiral's top and right passes, check that rows and columns remain before going back. Say the edge cases before you code.",
+   "check": "Write from memory: lower-bound search, sliding window, BFS, topological sort, union-find. Which one was slow?",
+   "pr": [
+    48,
+    54
+   ],
+   "st": [
+    307
+   ]
+  },
+  "86": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Full mock interview 1",
+   "min": 45,
+   "pr": [
+    1249,
+    863
+   ],
+   "tags": [
+    "stack",
+    "graph"
+   ],
+   "focus": "Do it with a friend or a mock platform if you can. Otherwise record yourself and listen back.",
+   "st": [],
+   "ap": {
+    "863": "Store each node's parent in a map, then run BFS from the target to left, right and parent for k levels.",
+    "1249": "Keep a stack of indices of unmatched opening brackets. Mark unmatched closing ones as well, then build the string without the marked positions."
+   }
+  },
+  "87": {
+   "k": "weak",
+   "p": "mock",
+   "t": "Fix your weakest patterns",
+   "pr": [],
+   "st": []
+  },
+  "88": {
+   "k": "mock",
+   "p": "mock",
+   "t": "Full mock interview 2",
+   "min": 60,
+   "pr": [
+    227,
+    329
+   ],
+   "tags": [
+    "stack",
+    "graph"
+   ],
+   "focus": "One medium and one hard. If the hard one stalls, still state a brute force and improve it out loud.",
+   "st": [],
+   "ap": {
+    "227": "Keep a stack of terms. For + and - push the number with its sign, and for * and / combine it with the top. Add up the stack at the end.",
+    "329": "DFS with memo: the longest path from a cell is 1 plus the best among larger neighbours. No visited set is needed, since the values strictly increase."
+   }
+  },
+  "89": {
+   "k": "light",
+   "p": "twoptr",
+   "t": "Light day: stories and templates",
+   "pr": [
+    680
+   ],
+   "st": [],
+   "ap": {
+    "680": "Two pointers from the ends. At the first mismatch, check if skipping the left or the right letter leaves a palindrome."
+   }
+  },
+  "90": {
+   "k": "sd",
+   "t": "System design",
+   "pr": [],
+   "st": []
+  }
+ },
+ "problems": {
+  "1": [
+   "Two Sum",
+   "two-sum",
+   "E"
+  ],
+  "2": [
+   "Add Two Numbers",
+   "add-two-numbers",
+   "M"
+  ],
+  "3": [
+   "Longest Substring Without Repeating Characters",
+   "longest-substring-without-repeating-characters",
+   "M"
+  ],
+  "4": [
+   "Median of Two Sorted Arrays",
+   "median-of-two-sorted-arrays",
+   "H"
+  ],
+  "5": [
+   "Longest Palindromic Substring",
+   "longest-palindromic-substring",
+   "M"
+  ],
+  "11": [
+   "Container With Most Water",
+   "container-with-most-water",
+   "M"
+  ],
+  "15": [
+   "3Sum",
+   "3sum",
+   "M"
+  ],
+  "16": [
+   "3Sum Closest",
+   "3sum-closest",
+   "M"
+  ],
+  "17": [
+   "Letter Combinations of a Phone Number",
+   "letter-combinations-of-a-phone-number",
+   "M"
+  ],
+  "18": [
+   "4Sum",
+   "4sum",
+   "M"
+  ],
+  "19": [
+   "Remove Nth Node From End of List",
+   "remove-nth-node-from-end-of-list",
+   "M"
+  ],
+  "20": [
+   "Valid Parentheses",
+   "valid-parentheses",
+   "E"
+  ],
+  "21": [
+   "Merge Two Sorted Lists",
+   "merge-two-sorted-lists",
+   "E"
+  ],
+  "23": [
+   "Merge k Sorted Lists",
+   "merge-k-sorted-lists",
+   "H"
+  ],
+  "25": [
+   "Reverse Nodes in k-Group",
+   "reverse-nodes-in-k-group",
+   "H"
+  ],
+  "33": [
+   "Search in Rotated Sorted Array",
+   "search-in-rotated-sorted-array",
+   "M"
+  ],
+  "34": [
+   "Find First and Last Position of Element in Sorted Array",
+   "find-first-and-last-position-of-element-in-sorted-array",
+   "M"
+  ],
+  "35": [
+   "Search Insert Position",
+   "search-insert-position",
+   "E"
+  ],
+  "36": [
+   "Valid Sudoku",
+   "valid-sudoku",
+   "M"
+  ],
+  "39": [
+   "Combination Sum",
+   "combination-sum",
+   "M"
+  ],
+  "40": [
+   "Combination Sum II",
+   "combination-sum-ii",
+   "M"
+  ],
+  "42": [
+   "Trapping Rain Water",
+   "trapping-rain-water",
+   "H"
+  ],
+  "45": [
+   "Jump Game II",
+   "jump-game-ii",
+   "M"
+  ],
+  "46": [
+   "Permutations",
+   "permutations",
+   "M"
+  ],
+  "48": [
+   "Rotate Image",
+   "rotate-image",
+   "M"
+  ],
+  "49": [
+   "Group Anagrams",
+   "group-anagrams",
+   "M"
+  ],
+  "51": [
+   "N-Queens",
+   "n-queens",
+   "H"
+  ],
+  "53": [
+   "Maximum Subarray",
+   "maximum-subarray",
+   "M"
+  ],
+  "54": [
+   "Spiral Matrix",
+   "spiral-matrix",
+   "M"
+  ],
+  "55": [
+   "Jump Game",
+   "jump-game",
+   "M"
+  ],
+  "56": [
+   "Merge Intervals",
+   "merge-intervals",
+   "M"
+  ],
+  "57": [
+   "Insert Interval",
+   "insert-interval",
+   "M"
+  ],
+  "62": [
+   "Unique Paths",
+   "unique-paths",
+   "M"
+  ],
+  "64": [
+   "Minimum Path Sum",
+   "minimum-path-sum",
+   "M"
+  ],
+  "70": [
+   "Climbing Stairs",
+   "climbing-stairs",
+   "E"
+  ],
+  "71": [
+   "Simplify Path",
+   "simplify-path",
+   "M"
+  ],
+  "72": [
+   "Edit Distance",
+   "edit-distance",
+   "M"
+  ],
+  "74": [
+   "Search a 2D Matrix",
+   "search-a-2d-matrix",
+   "M"
+  ],
+  "75": [
+   "Sort Colors",
+   "sort-colors",
+   "M"
+  ],
+  "76": [
+   "Minimum Window Substring",
+   "minimum-window-substring",
+   "H"
+  ],
+  "78": [
+   "Subsets",
+   "subsets",
+   "M"
+  ],
+  "79": [
+   "Word Search",
+   "word-search",
+   "M"
+  ],
+  "84": [
+   "Largest Rectangle in Histogram",
+   "largest-rectangle-in-histogram",
+   "H"
+  ],
+  "90": [
+   "Subsets II",
+   "subsets-ii",
+   "M"
+  ],
+  "91": [
+   "Decode Ways",
+   "decode-ways",
+   "M"
+  ],
+  "92": [
+   "Reverse Linked List II",
+   "reverse-linked-list-ii",
+   "M"
+  ],
+  "98": [
+   "Validate Binary Search Tree",
+   "validate-binary-search-tree",
+   "M"
+  ],
+  "100": [
+   "Same Tree",
+   "same-tree",
+   "E"
+  ],
+  "102": [
+   "Binary Tree Level Order Traversal",
+   "binary-tree-level-order-traversal",
+   "M"
+  ],
+  "103": [
+   "Binary Tree Zigzag Level Order Traversal",
+   "binary-tree-zigzag-level-order-traversal",
+   "M"
+  ],
+  "104": [
+   "Maximum Depth of Binary Tree",
+   "maximum-depth-of-binary-tree",
+   "E"
+  ],
+  "105": [
+   "Construct Binary Tree from Preorder and Inorder Traversal",
+   "construct-binary-tree-from-preorder-and-inorder-traversal",
+   "M"
+  ],
+  "110": [
+   "Balanced Binary Tree",
+   "balanced-binary-tree",
+   "E"
+  ],
+  "115": [
+   "Distinct Subsequences",
+   "distinct-subsequences",
+   "H"
+  ],
+  "121": [
+   "Best Time to Buy and Sell Stock",
+   "best-time-to-buy-and-sell-stock",
+   "E"
+  ],
+  "122": [
+   "Best Time to Buy and Sell Stock II",
+   "best-time-to-buy-and-sell-stock-ii",
+   "M"
+  ],
+  "124": [
+   "Binary Tree Maximum Path Sum",
+   "binary-tree-maximum-path-sum",
+   "H"
+  ],
+  "125": [
+   "Valid Palindrome",
+   "valid-palindrome",
+   "E"
+  ],
+  "127": [
+   "Word Ladder",
+   "word-ladder",
+   "H"
+  ],
+  "128": [
+   "Longest Consecutive Sequence",
+   "longest-consecutive-sequence",
+   "M"
+  ],
+  "130": [
+   "Surrounded Regions",
+   "surrounded-regions",
+   "M"
+  ],
+  "131": [
+   "Palindrome Partitioning",
+   "palindrome-partitioning",
+   "M"
+  ],
+  "133": [
+   "Clone Graph",
+   "clone-graph",
+   "M"
+  ],
+  "134": [
+   "Gas Station",
+   "gas-station",
+   "M"
+  ],
+  "136": [
+   "Single Number",
+   "single-number",
+   "E"
+  ],
+  "138": [
+   "Copy List with Random Pointer",
+   "copy-list-with-random-pointer",
+   "M"
+  ],
+  "139": [
+   "Word Break",
+   "word-break",
+   "M"
+  ],
+  "141": [
+   "Linked List Cycle",
+   "linked-list-cycle",
+   "E"
+  ],
+  "143": [
+   "Reorder List",
+   "reorder-list",
+   "M"
+  ],
+  "146": [
+   "LRU Cache",
+   "lru-cache",
+   "M"
+  ],
+  "148": [
+   "Sort List",
+   "sort-list",
+   "M"
+  ],
+  "150": [
+   "Evaluate Reverse Polish Notation",
+   "evaluate-reverse-polish-notation",
+   "M"
+  ],
+  "152": [
+   "Maximum Product Subarray",
+   "maximum-product-subarray",
+   "M"
+  ],
+  "153": [
+   "Find Minimum in Rotated Sorted Array",
+   "find-minimum-in-rotated-sorted-array",
+   "M"
+  ],
+  "155": [
+   "Min Stack",
+   "min-stack",
+   "M"
+  ],
+  "162": [
+   "Find Peak Element",
+   "find-peak-element",
+   "M"
+  ],
+  "167": [
+   "Two Sum II - Input Array Is Sorted",
+   "two-sum-ii-input-array-is-sorted",
+   "M"
+  ],
+  "179": [
+   "Largest Number",
+   "largest-number",
+   "M"
+  ],
+  "191": [
+   "Number of 1 Bits",
+   "number-of-1-bits",
+   "E"
+  ],
+  "198": [
+   "House Robber",
+   "house-robber",
+   "M"
+  ],
+  "199": [
+   "Binary Tree Right Side View",
+   "binary-tree-right-side-view",
+   "M"
+  ],
+  "200": [
+   "Number of Islands",
+   "number-of-islands",
+   "M"
+  ],
+  "201": [
+   "Bitwise AND of Numbers Range",
+   "bitwise-and-of-numbers-range",
+   "M"
+  ],
+  "206": [
+   "Reverse Linked List",
+   "reverse-linked-list",
+   "E"
+  ],
+  "207": [
+   "Course Schedule",
+   "course-schedule",
+   "M"
+  ],
+  "208": [
+   "Implement Trie (Prefix Tree)",
+   "implement-trie-prefix-tree",
+   "M"
+  ],
+  "209": [
+   "Minimum Size Subarray Sum",
+   "minimum-size-subarray-sum",
+   "M"
+  ],
+  "210": [
+   "Course Schedule II",
+   "course-schedule-ii",
+   "M"
+  ],
+  "211": [
+   "Design Add and Search Words Data Structure",
+   "design-add-and-search-words-data-structure",
+   "M"
+  ],
+  "212": [
+   "Word Search II",
+   "word-search-ii",
+   "H"
+  ],
+  "213": [
+   "House Robber II",
+   "house-robber-ii",
+   "M"
+  ],
+  "215": [
+   "Kth Largest Element in an Array",
+   "kth-largest-element-in-an-array",
+   "M"
+  ],
+  "217": [
+   "Contains Duplicate",
+   "contains-duplicate",
+   "E"
+  ],
+  "221": [
+   "Maximal Square",
+   "maximal-square",
+   "M"
+  ],
+  "226": [
+   "Invert Binary Tree",
+   "invert-binary-tree",
+   "E"
+  ],
+  "227": [
+   "Basic Calculator II",
+   "basic-calculator-ii",
+   "M"
+  ],
+  "230": [
+   "Kth Smallest Element in a BST",
+   "kth-smallest-element-in-a-bst",
+   "M"
+  ],
+  "235": [
+   "Lowest Common Ancestor of a Binary Search Tree",
+   "lowest-common-ancestor-of-a-binary-search-tree",
+   "M"
+  ],
+  "236": [
+   "Lowest Common Ancestor of a Binary Tree",
+   "lowest-common-ancestor-of-a-binary-tree",
+   "M"
+  ],
+  "238": [
+   "Product of Array Except Self",
+   "product-of-array-except-self",
+   "M"
+  ],
+  "239": [
+   "Sliding Window Maximum",
+   "sliding-window-maximum",
+   "H"
+  ],
+  "242": [
+   "Valid Anagram",
+   "valid-anagram",
+   "E"
+  ],
+  "279": [
+   "Perfect Squares",
+   "perfect-squares",
+   "M"
+  ],
+  "283": [
+   "Move Zeroes",
+   "move-zeroes",
+   "E"
+  ],
+  "295": [
+   "Find Median from Data Stream",
+   "find-median-from-data-stream",
+   "H"
+  ],
+  "297": [
+   "Serialize and Deserialize Binary Tree",
+   "serialize-and-deserialize-binary-tree",
+   "H"
+  ],
+  "300": [
+   "Longest Increasing Subsequence",
+   "longest-increasing-subsequence",
+   "M"
+  ],
+  "303": [
+   "Range Sum Query - Immutable",
+   "range-sum-query-immutable",
+   "E"
+  ],
+  "307": [
+   "Range Sum Query - Mutable",
+   "range-sum-query-mutable",
+   "M"
+  ],
+  "309": [
+   "Best Time to Buy and Sell Stock with Cooldown",
+   "best-time-to-buy-and-sell-stock-with-cooldown",
+   "M"
+  ],
+  "312": [
+   "Burst Balloons",
+   "burst-balloons",
+   "H"
+  ],
+  "322": [
+   "Coin Change",
+   "coin-change",
+   "M"
+  ],
+  "329": [
+   "Longest Increasing Path in a Matrix",
+   "longest-increasing-path-in-a-matrix",
+   "H"
+  ],
+  "337": [
+   "House Robber III",
+   "house-robber-iii",
+   "M"
+  ],
+  "338": [
+   "Counting Bits",
+   "counting-bits",
+   "E"
+  ],
+  "347": [
+   "Top K Frequent Elements",
+   "top-k-frequent-elements",
+   "M"
+  ],
+  "373": [
+   "Find K Pairs with Smallest Sums",
+   "find-k-pairs-with-smallest-sums",
+   "M"
+  ],
+  "378": [
+   "Kth Smallest Element in a Sorted Matrix",
+   "kth-smallest-element-in-a-sorted-matrix",
+   "M"
+  ],
+  "383": [
+   "Ransom Note",
+   "ransom-note",
+   "E"
+  ],
+  "394": [
+   "Decode String",
+   "decode-string",
+   "M"
+  ],
+  "410": [
+   "Split Array Largest Sum",
+   "split-array-largest-sum",
+   "H"
+  ],
+  "416": [
+   "Partition Equal Subset Sum",
+   "partition-equal-subset-sum",
+   "M"
+  ],
+  "417": [
+   "Pacific Atlantic Water Flow",
+   "pacific-atlantic-water-flow",
+   "M"
+  ],
+  "424": [
+   "Longest Repeating Character Replacement",
+   "longest-repeating-character-replacement",
+   "M"
+  ],
+  "435": [
+   "Non-overlapping Intervals",
+   "non-overlapping-intervals",
+   "M"
+  ],
+  "437": [
+   "Path Sum III",
+   "path-sum-iii",
+   "M"
+  ],
+  "451": [
+   "Sort Characters by Frequency",
+   "sort-characters-by-frequency",
+   "M"
+  ],
+  "452": [
+   "Minimum Number of Arrows to Burst Balloons",
+   "minimum-number-of-arrows-to-burst-balloons",
+   "M"
+  ],
+  "454": [
+   "4Sum II",
+   "4sum-ii",
+   "M"
+  ],
+  "494": [
+   "Target Sum",
+   "target-sum",
+   "M"
+  ],
+  "496": [
+   "Next Greater Element I",
+   "next-greater-element-i",
+   "E"
+  ],
+  "503": [
+   "Next Greater Element II",
+   "next-greater-element-ii",
+   "M"
+  ],
+  "518": [
+   "Coin Change II",
+   "coin-change-ii",
+   "M"
+  ],
+  "525": [
+   "Contiguous Array",
+   "contiguous-array",
+   "M"
+  ],
+  "542": [
+   "01 Matrix",
+   "01-matrix",
+   "M"
+  ],
+  "543": [
+   "Diameter of Binary Tree",
+   "diameter-of-binary-tree",
+   "E"
+  ],
+  "547": [
+   "Number of Provinces",
+   "number-of-provinces",
+   "M"
+  ],
+  "560": [
+   "Subarray Sum Equals K",
+   "subarray-sum-equals-k",
+   "M"
+  ],
+  "567": [
+   "Permutation in String",
+   "permutation-in-string",
+   "M"
+  ],
+  "621": [
+   "Task Scheduler",
+   "task-scheduler",
+   "M"
+  ],
+  "643": [
+   "Maximum Average Subarray I",
+   "maximum-average-subarray-i",
+   "E"
+  ],
+  "647": [
+   "Palindromic Substrings",
+   "palindromic-substrings",
+   "M"
+  ],
+  "662": [
+   "Maximum Width of Binary Tree",
+   "maximum-width-of-binary-tree",
+   "M"
+  ],
+  "678": [
+   "Valid Parenthesis String",
+   "valid-parenthesis-string",
+   "M"
+  ],
+  "680": [
+   "Valid Palindrome II",
+   "valid-palindrome-ii",
+   "E"
+  ],
+  "684": [
+   "Redundant Connection",
+   "redundant-connection",
+   "M"
+  ],
+  "692": [
+   "Top K Frequent Words",
+   "top-k-frequent-words",
+   "M"
+  ],
+  "695": [
+   "Max Area of Island",
+   "max-area-of-island",
+   "M"
+  ],
+  "698": [
+   "Partition to K Equal Sum Subsets",
+   "partition-to-k-equal-sum-subsets",
+   "M"
+  ],
+  "703": [
+   "Kth Largest Element in a Stream",
+   "kth-largest-element-in-a-stream",
+   "E"
+  ],
+  "704": [
+   "Binary Search",
+   "binary-search",
+   "E"
+  ],
+  "714": [
+   "Best Time to Buy and Sell Stock with Transaction Fee",
+   "best-time-to-buy-and-sell-stock-with-transaction-fee",
+   "M"
+  ],
+  "721": [
+   "Accounts Merge",
+   "accounts-merge",
+   "M"
+  ],
+  "733": [
+   "Flood Fill",
+   "flood-fill",
+   "E"
+  ],
+  "735": [
+   "Asteroid Collision",
+   "asteroid-collision",
+   "M"
+  ],
+  "739": [
+   "Daily Temperatures",
+   "daily-temperatures",
+   "M"
+  ],
+  "743": [
+   "Network Delay Time",
+   "network-delay-time",
+   "M"
+  ],
+  "752": [
+   "Open the Lock",
+   "open-the-lock",
+   "M"
+  ],
+  "763": [
+   "Partition Labels",
+   "partition-labels",
+   "M"
+  ],
+  "767": [
+   "Reorganize String",
+   "reorganize-string",
+   "M"
+  ],
+  "778": [
+   "Swim in Rising Water",
+   "swim-in-rising-water",
+   "H"
+  ],
+  "787": [
+   "Cheapest Flights Within K Stops",
+   "cheapest-flights-within-k-stops",
+   "M"
+  ],
+  "863": [
+   "All Nodes Distance K in Binary Tree",
+   "all-nodes-distance-k-in-binary-tree",
+   "M"
+  ],
+  "875": [
+   "Koko Eating Bananas",
+   "koko-eating-bananas",
+   "M"
+  ],
+  "876": [
+   "Middle of the Linked List",
+   "middle-of-the-linked-list",
+   "E"
+  ],
+  "901": [
+   "Online Stock Span",
+   "online-stock-span",
+   "M"
+  ],
+  "904": [
+   "Fruit Into Baskets",
+   "fruit-into-baskets",
+   "M"
+  ],
+  "912": [
+   "Sort an Array",
+   "sort-an-array",
+   "M"
+  ],
+  "930": [
+   "Binary Subarrays With Sum",
+   "binary-subarrays-with-sum",
+   "M"
+  ],
+  "973": [
+   "K Closest Points to Origin",
+   "k-closest-points-to-origin",
+   "M"
+  ],
+  "974": [
+   "Subarray Sums Divisible by K",
+   "subarray-sums-divisible-by-k",
+   "M"
+  ],
+  "981": [
+   "Time Based Key-Value Store",
+   "time-based-key-value-store",
+   "M"
+  ],
+  "986": [
+   "Interval List Intersections",
+   "interval-list-intersections",
+   "M"
+  ],
+  "990": [
+   "Satisfiability of Equality Equations",
+   "satisfiability-of-equality-equations",
+   "M"
+  ],
+  "992": [
+   "Subarrays with K Different Integers",
+   "subarrays-with-k-different-integers",
+   "H"
+  ],
+  "994": [
+   "Rotting Oranges",
+   "rotting-oranges",
+   "M"
+  ],
+  "1004": [
+   "Max Consecutive Ones III",
+   "max-consecutive-ones-iii",
+   "M"
+  ],
+  "1011": [
+   "Capacity To Ship Packages Within D Days",
+   "capacity-to-ship-packages-within-d-days",
+   "M"
+  ],
+  "1046": [
+   "Last Stone Weight",
+   "last-stone-weight",
+   "E"
+  ],
+  "1091": [
+   "Shortest Path in Binary Matrix",
+   "shortest-path-in-binary-matrix",
+   "M"
+  ],
+  "1109": [
+   "Corporate Flight Bookings",
+   "corporate-flight-bookings",
+   "M"
+  ],
+  "1143": [
+   "Longest Common Subsequence",
+   "longest-common-subsequence",
+   "M"
+  ],
+  "1248": [
+   "Count Number of Nice Subarrays",
+   "count-number-of-nice-subarrays",
+   "M"
+  ],
+  "1249": [
+   "Minimum Remove to Make Valid Parentheses",
+   "minimum-remove-to-make-valid-parentheses",
+   "M"
+  ],
+  "1319": [
+   "Number of Operations to Make Network Connected",
+   "number-of-operations-to-make-network-connected",
+   "M"
+  ],
+  "1456": [
+   "Maximum Number of Vowels in a Substring of Given Length",
+   "maximum-number-of-vowels-in-a-substring-of-given-length",
+   "M"
+  ],
+  "1584": [
+   "Min Cost to Connect All Points",
+   "min-cost-to-connect-all-points",
+   "M"
+  ],
+  "1631": [
+   "Path With Minimum Effort",
+   "path-with-minimum-effort",
+   "M"
+  ],
+  "1929": [
+   "Concatenation of Array",
+   "concatenation-of-array",
+   "E"
+  ],
+  "2115": [
+   "Find All Possible Recipes from Given Supplies",
+   "find-all-possible-recipes-from-given-supplies",
+   "M"
+  ],
+  "2406": [
+   "Divide Intervals Into Minimum Number of Groups",
+   "divide-intervals-into-minimum-number-of-groups",
+   "M"
+  ]
+ },
+ "questions": {
+  "1": {
+   "ask": 2,
+   "t": "First Full Toolbox",
+   "d": "E",
+   "m": 15
+  },
+  "2": {
+   "ask": 3,
+   "t": "Mixed Colour Pairs",
+   "d": "M",
+   "m": 20
+  },
+  "3": {
+   "ask": 4,
+   "t": "Double Session Streak",
+   "d": "M",
+   "m": 20
+  },
+  "4": {
+   "ask": 5,
+   "t": "Fair Trading Stretches",
+   "d": "M",
+   "m": 20
+  },
+  "5": {
+   "ask": 8,
+   "t": "Even Coats",
+   "d": "M",
+   "m": 25
+  },
+  "8": {
+   "ask": 9,
+   "t": "Tables for One or Two",
+   "d": "M",
+   "m": 20
+  },
+  "9": {
+   "ask": 10,
+   "t": "Welded Rods",
+   "d": "M",
+   "m": 25
+  },
+  "10": {
+   "ask": 11,
+   "t": "Rain with a Drain",
+   "d": "M",
+   "m": 25
+  },
+  "11": {
+   "ask": 12,
+   "t": "Every Second Night Half Price",
+   "d": "M",
+   "m": 20
+  },
+  "12": {
+   "ask": 15,
+   "t": "One Favourite Artist",
+   "d": "M",
+   "m": 20
+  },
+  "15": {
+   "ask": 16,
+   "t": "Enough Matching Pairs",
+   "d": "M",
+   "m": 25
+  },
+  "16": {
+   "ask": 17,
+   "t": "Exactly k Dips",
+   "d": "M",
+   "m": 25
+  },
+  "17": {
+   "ask": 18,
+   "t": "Ledger with Drafts",
+   "d": "M",
+   "m": 25
+  },
+  "18": {
+   "ask": 19,
+   "t": "Rooftop Relay",
+   "d": "M",
+   "m": 25
+  },
+  "19": {
+   "ask": 22,
+   "t": "Banner Space",
+   "d": "H",
+   "m": 30
+  },
+  "22": {
+   "ask": 23,
+   "t": "Ripe, Then Rotten",
+   "d": "M",
+   "m": 25
+  },
+  "23": {
+   "ask": 24,
+   "t": "Counting the Big Batches",
+   "d": "M",
+   "m": 25
+  },
+  "24": {
+   "ask": 25,
+   "t": "Close to Target Temperature",
+   "d": "M",
+   "m": 25
+  },
+  "25": {
+   "ask": 26,
+   "t": "Marathon Edits",
+   "d": "M",
+   "m": 25
+  },
+  "26": {
+   "ask": 29,
+   "t": "Moving Day Trucks",
+   "d": "M",
+   "m": 25
+  },
+  "29": {
+   "ask": 30,
+   "t": "There and Back",
+   "d": "M",
+   "m": 20
+  },
+  "30": {
+   "ask": 31,
+   "t": "Encore First",
+   "d": "M",
+   "m": 20
+  },
+  "31": {
+   "ask": 32,
+   "t": "Pinned Tabs",
+   "d": "M",
+   "m": 30
+  },
+  "32": {
+   "ask": 33,
+   "t": "Regret Score",
+   "d": "H",
+   "m": 35
+  },
+  "33": {
+   "ask": 36,
+   "t": "Levelling the Pay Scale",
+   "d": "M",
+   "m": 30
+  },
+  "36": {
+   "ask": 37,
+   "t": "Tilted Mobiles",
+   "d": "E",
+   "m": 20
+  },
+  "37": {
+   "ask": 38,
+   "t": "Awkward Neighbours",
+   "d": "M",
+   "m": 20
+  },
+  "38": {
+   "ask": 39,
+   "t": "Alternating Trail",
+   "d": "M",
+   "m": 25
+  },
+  "39": {
+   "ask": 40,
+   "t": "First Free Seat Numbers",
+   "d": "M",
+   "m": 25
+  },
+  "40": {
+   "ask": 43,
+   "t": "Blueprint Recovery",
+   "d": "M",
+   "m": 30
+  },
+  "43": {
+   "ask": 44,
+   "t": "Most Specific Rule",
+   "d": "M",
+   "m": 30
+  },
+  "44": {
+   "ask": 45,
+   "t": "Fading Tips",
+   "d": "M",
+   "m": 30
+  },
+  "45": {
+   "ask": 46,
+   "t": "Quorum",
+   "d": "M",
+   "m": 25
+  },
+  "46": {
+   "ask": 47,
+   "t": "Fair Share Meter",
+   "d": "H",
+   "m": 30
+  },
+  "47": {
+   "ask": 50,
+   "t": "Room for a Workshop",
+   "d": "M",
+   "m": 25
+  },
+  "50": {
+   "ask": 51,
+   "t": "Rush Hour Length",
+   "d": "M",
+   "m": 25
+  },
+  "51": {
+   "ask": 52,
+   "t": "One Super Jump",
+   "d": "M",
+   "m": 25
+  },
+  "52": {
+   "ask": 53,
+   "t": "Speakers' Corner",
+   "d": "M",
+   "m": 30
+  },
+  "53": {
+   "ask": 54,
+   "t": "Lunchbox Choices",
+   "d": "M",
+   "m": 30
+  },
+  "54": {
+   "ask": 57,
+   "t": "Peaceful Photo",
+   "d": "M",
+   "m": 25
+  },
+  "57": {
+   "ask": 58,
+   "t": "Lamp in Every Row",
+   "d": "M",
+   "m": 30
+  },
+  "58": {
+   "ask": 59,
+   "t": "Bridge Candidates",
+   "d": "M",
+   "m": 30
+  },
+  "59": {
+   "ask": 60,
+   "t": "Where They Meet",
+   "d": "M",
+   "m": 30
+  },
+  "60": {
+   "ask": 61,
+   "t": "Two Exits",
+   "d": "M",
+   "m": 25
+  },
+  "61": {
+   "ask": 64,
+   "t": "No Room for Delay",
+   "d": "H",
+   "m": 35
+  },
+  "64": {
+   "ask": 65,
+   "t": "Half the Village",
+   "d": "M",
+   "m": 25
+  },
+  "65": {
+   "ask": 66,
+   "t": "One Shopper, Many Cards",
+   "d": "M",
+   "m": 30
+  },
+  "66": {
+   "ask": 67,
+   "t": "Ferry Timetable",
+   "d": "M",
+   "m": 30
+  },
+  "67": {
+   "ask": 68,
+   "t": "Toll Passes",
+   "d": "H",
+   "m": 35
+  },
+  "68": {
+   "ask": 71,
+   "t": "Broken Calculator Keys",
+   "d": "M",
+   "m": 30
+  },
+  "71": {
+   "ask": 72,
+   "t": "Training Blocks",
+   "d": "M",
+   "m": 30
+  },
+  "72": {
+   "ask": 73,
+   "t": "No Two Alike Tiles",
+   "d": "M",
+   "m": 30
+  },
+  "73": {
+   "ask": 74,
+   "t": "Steady Climb",
+   "d": "M",
+   "m": 25
+  },
+  "74": {
+   "ask": 75,
+   "t": "One Free Gate",
+   "d": "M",
+   "m": 25
+  },
+  "75": {
+   "ask": 78,
+   "t": "Smudged Handwriting",
+   "d": "M",
+   "m": 30
+  },
+  "78": {
+   "ask": 79,
+   "t": "Birthday Voucher",
+   "d": "M",
+   "m": 30
+  },
+  "79": {
+   "ask": 80,
+   "t": "Food Truck Between Two Towns",
+   "d": "M",
+   "m": 25
+  },
+  "80": {
+   "ask": 81,
+   "t": "Zipping Beads",
+   "d": "H",
+   "m": 35
+  },
+  "81": {
+   "ask": 82,
+   "t": "Hiking Partners",
+   "d": "H",
+   "m": 35
+  },
+  "82": {
+   "ask": 85,
+   "t": "Matching Light Panels",
+   "d": "M",
+   "m": 20
+  },
+  "85": {
+   "ask": 86,
+   "t": "Alternating Spiral Tickets",
+   "d": "H",
+   "m": 35
+  }
+ }
+}

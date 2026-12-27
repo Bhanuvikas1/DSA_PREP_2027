@@ -1,0 +1,20 @@
+package prep.dsa;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+/** Everything the site has saved. */
+public record Progress(LocalDate startDate,
+                       Map<Integer, Day> days,
+                       Map<String, Problem> problems,
+                       Map<Integer, Design> design) {
+
+    public record Day(boolean done, Long doneAt, String note) {}
+
+    /** status is solved, hint or stuck, or null when only the confidence was set. */
+    public record Problem(String status, Integer confidence, long ratedAt, int reps) {}
+
+    /** checks holds the positions of the ticked checklist lines, counted from 0. */
+    public record Design(String status, Integer score, List<Integer> checks, String note) {}
+}

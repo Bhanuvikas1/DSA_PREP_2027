@@ -1,0 +1,221 @@
+{
+ "guide": {
+  "expect": "Prepare to lead the conversation and go deep in about two places. That is how Hello Interview, a prep site, [describes the senior bar](https://www.hellointerview.com/blog/the-system-design-interview-what-is-expected-at-each-level).\n\n|  | Mid-level | Senior (your target) |\n| --- | --- | --- |\n| Breadth and depth | About 80% breadth, 20% depth | About 60% breadth, 40% depth |\n| Fundamentals | You are asked what each component does | Assumed, and probed only if you show a gap |\n| Who leads | You lead early, the interviewer leads later | You find the hard parts yourself |\n| Trade-offs | You can answer when asked | You raise alternatives and defend a choice |\n\nThe percentages come from its [news feed write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed), which labels these levels E4 and E5.\n\nCompanies differ:\n\n- **Amazon:** its [SDE II prep page](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-ii) lists four 55-minute interviews and says to expect at least one systems design question.\n- **Google:** a [third-party guide](https://www.aced.io/blog/google-system-design-interview) says L5 gets a separate 45 to 60 minute round. At L4, design usually comes up inside a coding round.\n- **Meta:** a [third-party guide](https://www.aced.io/blog/meta-system-design-interview) describes a 45-minute round that gets harder with level.\n\nAsk your recruiter which level and rounds apply before you rely on any of this.",
+  "framework": "Use the same six steps for every question, so that your attention goes to the problem. The steps are adapted from Hello Interview’s [delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery), with timings adjusted to fill 45 minutes.\n\n| Minutes | Step | What to produce | What to say |\n| --- | --- | --- | --- |\n| 0–5 | Requirements | Top 3 features and 3 to 5 measurable qualities, such as latency | “I’ll focus on these three. Does that match what you want?” |\n| 5–8 | Entities and scale | Core nouns, plus only the numbers that affect the design | “Reads outnumber writes 100 to 1, so I’ll design for reads.” |\n| 8–12 | API | One endpoint per feature | “The user comes from the auth token, not the request body.” |\n| 12–27 | High-level design | A diagram that serves each endpoint, with key data fields | “This is the simple version. I’ll come back to the hot spot here.” |\n| 27–41 | Two deep dives | About 7 minutes on each of the two hardest parts | “The biggest risk is double booking. I see two options.” |\n| 41–45 | Wrap-up | Failure cases, monitoring, and what you would do next | “If this cache fails, the database sees this much load.” |",
+  "tradeoffs": "Use four sentences each time:\n\n1. The requirement that forces a choice.\n2. Two realistic options.\n3. Your pick, and what it costs.\n4. What would make you change your mind.\n\nExample: “Redirects must take under 100 ms. I could read from the database or add a cache. I’d add a cache and accept that an edited link may be stale for a minute. If links had to change instantly, I’d invalidate the cache on every write.”",
+  "scoring": "Give 0, 1 or 2 points for each line, out of 10. This rubric is my own, not a company’s.\n\n| Area | 2 points means |\n| --- | --- |\n| Requirements | Three features and measurable qualities agreed within 5 minutes |\n| Working design | Every feature can be traced through the diagram |\n| Data | Storage choice, keys and indexes match the main queries |\n| Depth | Two deep dives, each reaching a specific mechanism |\n| Trade-offs | At least three choices explained with their cost |\n\nAim for 5 by Session 6, 7 by Session 10, and 8 in the mocks. Mark any session below its target as Redo. You can repeat its question in place of a later session you feel ready to skip.",
+  "missed": "If you miss a Saturday, do that session the next Saturday and drop Session 9. Its upload topic is already covered in Session 2."
+ },
+ "sessions": [
+  {
+   "n": 1,
+   "topic": "Estimation and the interview framework",
+   "design": "URL shortener",
+   "goal": "Turn a vague prompt into requirements and rough numbers, and finish one full design.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–20 | Read the [delivery framework](https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery) and compare it with the 45-minute framework below |\n| 20–30 | Learn the orders of magnitude in [latency numbers](https://gist.github.com/jboner/2841832): memory, SSD, same datacentre, cross-continent. Many values date from about 2012, so use them as rough guides |\n| 30–45 | Do the three estimation drills below without a calculator |\n| 45–90 | Design the practice question using the 45-minute framework |\n| 90–115 | Compare with the [Bitly write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly) and score yourself |\n| 115–120 | Write down your weakest area |",
+   "drills": "(a) 1 million requests a day is about 12 per second. What is 500 million a day? (b) How much storage do 1 billion records of 500 bytes need? (c) If peak is 5 times average, what peak does (a) give?",
+   "question": "Design a URL shortener for 1 billion links and 100 million daily users.",
+   "tradeoff": "hashing the URL or using a counter to generate short codes.",
+   "checks": [
+    "I agreed on features and a latency target before drawing anything",
+    "My numbers changed a decision, or I skipped them",
+    "I explained how two links never get the same code",
+    "I compared 301 and 302 redirects",
+    "I explained what happens to redirects when the cache is down"
+   ],
+   "drillAnswers": "about 5,800 per second, 500 GB, about 29,000 per second."
+  },
+  {
+   "n": 2,
+   "topic": "Storage, data models and indexes",
+   "design": "File storage (Dropbox)",
+   "goal": "Choose a database from the access patterns, and explain which index serves each query.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–20 | Read [data modeling](https://www.hellointerview.com/learn/system-design/core-concepts/data-modeling) |\n| 20–30 | Read [multi-column indexes](https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys) and explain why column order matters |\n| 30–45 | Read the multipart and presigned URL sections of this [AWS post on large uploads](https://aws.amazon.com/blogs/compute/uploading-large-objects-to-amazon-s3-using-multipart-upload-and-transfer-acceleration) |\n| 45–90 | Design the practice question using the 45-minute framework |\n| 90–115 | Compare with the [Dropbox write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/dropbox) and score yourself |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a file storage and sync service that supports files up to 50 GB.",
+   "tradeoff": "sending uploads through your servers or straight to object storage.",
+   "checks": [
+    "File contents and file metadata are stored separately, and I said why",
+    "I named the key and index for “list files shared with me”",
+    "A failed upload resumes without starting again",
+    "I explained how a second device learns about a change",
+    "I justified my database with an access pattern, not a brand name"
+   ]
+  },
+  {
+   "n": 3,
+   "topic": "Caching",
+   "design": "Rate limiter",
+   "goal": "Place a cache deliberately, and explain staleness, eviction and failure.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–20 | Read [caching](https://www.hellointerview.com/learn/system-design/core-concepts/caching) |\n| 20–40 | Read the [Redis guide](https://www.hellointerview.com/learn/system-design/deep-dives/redis), focusing on rate limiting and hot keys |\n| 40–45 | From memory, compare cache-aside, write-through and write-behind |\n| 45–90 | Design the practice question using the 45-minute framework |\n| 90–115 | Compare with the [rate limiter write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter) and score yourself |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a rate limiter that handles 1 million requests per second and adds less than 10 ms.",
+   "tradeoff": "letting traffic through or blocking it when the limiter’s store is down.",
+   "checks": [
+    "I compared two algorithms, such as token bucket and sliding window",
+    "My counter update is atomic, so two servers cannot both pass the limit",
+    "I explained how the counters are split across nodes",
+    "I handled one client sending far more traffic than the rest",
+    "I chose between failing open and failing closed, and gave a reason"
+   ]
+  },
+  {
+   "n": 4,
+   "topic": "Partitioning",
+   "design": "Key-value store",
+   "goal": "Choose a partition key, and explain hot spots and adding nodes.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–20 | Read [sharding](https://www.hellointerview.com/learn/system-design/core-concepts/sharding) |\n| 20–35 | Read [consistent hashing](https://www.hellointerview.com/learn/system-design/core-concepts/consistent-hashing) and draw the ring with virtual nodes |\n| 35–45 | Pick a partition key for chat messages, orders and posts, and name the query each one makes slow |\n| 45–90 | Design the practice question using the 45-minute framework |\n| 90–115 | Compare with sections 4.1 to 4.3 and 4.9 of Amazon’s [Dynamo paper](https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html) and score yourself |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a distributed key-value store that holds 10 TB and can grow without downtime.",
+   "tradeoff": "partitioning by key range or by hash of the key.",
+   "checks": [
+    "I estimated the node count, including replicas",
+    "I explained how a request finds the right node",
+    "Adding a node moves only a small share of the keys",
+    "I had a plan for one very hot key",
+    "I named a query this design handles badly"
+   ]
+  },
+  {
+   "n": 5,
+   "topic": "Replication and consistency",
+   "design": "Ticket booking (Ticketmaster)",
+   "goal": "Decide, feature by feature, where stale data is acceptable and where it is not.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–10 | Read the [CAP theorem guide](https://www.hellointerview.com/learn/system-design/core-concepts/cap-theorem) |\n| 10–25 | Read the consistency and availability patterns, then replication, in the [System Design Primer](https://github.com/donnemartin/system-design-primer#consistency-patterns) |\n| 25–35 | Read section 4.5 of the [Dynamo paper](https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html). Work out what (N, R, W) = (3, 2, 2) guarantees |\n| 35–45 | Read the row locks and deadlocks parts of [PostgreSQL’s locking page](https://www.postgresql.org/docs/current/explicit-locking.html) |\n| 45–90 | Design the practice question using the 45-minute framework |\n| 90–115 | Compare with the [Ticketmaster write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster) and score yourself |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a ticket booking site where 10 million people want seats for one event.",
+   "tradeoff": "holding a seat with a database status and expiry time, or with a Redis lock.",
+   "checks": [
+    "Browsing favours availability and booking favours consistency",
+    "Two people can never buy the same seat, even if a lock expires early",
+    "A held seat is released if payment never arrives",
+    "I explained what a user sees when a replica lags",
+    "I protected the system from the opening rush"
+   ]
+  },
+  {
+   "n": 6,
+   "topic": "Queues and failure handling",
+   "design": "Web crawler",
+   "goal": "Use a queue for a clear reason, and make retries safe.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–25 | Read the [Kafka guide](https://www.hellointerview.com/learn/system-design/deep-dives/kafka), focusing on partitions, consumer failure and retries |\n| 25–40 | Read Amazon’s article on [safe retries with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) |\n| 40–45 | From memory, explain at-least-once delivery and one way to handle duplicates |\n| 45–90 | Design the practice question using the 45-minute framework |\n| 90–115 | Compare with the [web crawler write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/web-crawler) and score yourself |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a crawler that fetches 10 billion pages in 5 days. That is about 23,000 pages per second.",
+   "tradeoff": "one large worker, or separate fetch and parse stages with a queue between them.",
+   "checks": [
+    "I said what the queue buys and what it costs",
+    "A worker crash loses no work",
+    "Handling the same page twice does no harm",
+    "Pages that keep failing go to a dead-letter queue",
+    "I limited requests per domain and respected robots.txt"
+   ]
+  },
+  {
+   "n": 7,
+   "topic": "Classic: fan-out",
+   "design": "News feed",
+   "goal": "Compare doing work when a post is written with doing it when a feed is read.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–15 | From memory, recap Sessions 3 and 4: cache patterns, hot keys and partition keys |\n| 15–25 | Estimate the feed writes caused by one post from someone with 1,000 followers, then 50 million followers |\n| 25–70 | Design the practice question using the 45-minute framework |\n| 70–95 | Compare with the [news feed write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed) and score yourself |\n| 95–115 | Redo your weaker deep dive out loud, with the write-up closed |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a news feed for 2 billion users, where posts may appear up to a minute late.",
+   "tradeoff": "fan-out on write, fan-out on read, or a mix.",
+   "checks": [
+    "I showed the cost of both fan-out options with numbers",
+    "Accounts with millions of followers are handled differently",
+    "Paging stays stable while new posts arrive",
+    "I handled one viral post being read by everyone",
+    "I led both deep dives without a prompt"
+   ]
+  },
+  {
+   "n": 8,
+   "topic": "Classic: real-time messaging",
+   "design": "Chat (WhatsApp)",
+   "goal": "Design long-lived connections and reliable delivery to offline users.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–15 | Read the [real-time protocol guide](https://websocket.org/comparisons/decision-guide/) and compare WebSocket, server-sent events and long polling |\n| 15–25 | Sketch how a message reaches a user connected to a different server |\n| 25–70 | Design the practice question using the 45-minute framework |\n| 70–95 | Compare with the [WhatsApp write-up](https://hellointerview.com/learn/system-design/problem-breakdowns/whatsapp) and score yourself |\n| 95–115 | Redo your weaker deep dive out loud, with the write-up closed |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a chat app with groups of up to 100 people and delivery within 500 ms.",
+   "tradeoff": "partitioning message channels by user or by chat.",
+   "checks": [
+    "Messages are stored before they are acknowledged",
+    "An offline user receives everything after reconnecting",
+    "I explained message order and what happens to duplicates",
+    "A dead connection is detected without waiting for a TCP timeout",
+    "One user on two devices works"
+   ]
+  },
+  {
+   "n": 9,
+   "topic": "Classic: media delivery",
+   "design": "Video platform (YouTube)",
+   "goal": "Design a slow processing pipeline and fast global delivery.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–10 | Read Cloudflare’s explanation of [HTTP live streaming](https://cloudflare.com/learning/video/what-is-http-live-streaming/), focusing on segments and quality levels |\n| 10–25 | Sketch the steps from raw upload to playable video, and mark which can run in parallel |\n| 25–70 | Design the practice question using the 45-minute framework |\n| 70–95 | Compare with the [YouTube write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/youtube) and score yourself |\n| 95–115 | Redo your weaker deep dive out loud, with the write-up closed |\n| 115–120 | Write down your weakest area |",
+   "question": "Design a video platform with 1 million uploads and 100 million views a day.",
+   "tradeoff": "creating every video quality at upload, or creating rare ones on demand.",
+   "checks": [
+    "Upload, processing and playback are separate paths",
+    "A failed processing step retries without restarting the whole video",
+    "Playback adapts to a slow connection",
+    "I explained what the CDN stores and what it costs",
+    "The user can see whether a video is processing or ready"
+   ]
+  },
+  {
+   "n": 10,
+   "topic": "Classic: location and matching",
+   "design": "Ride hailing (Uber)",
+   "goal": "Handle fast-changing location data and match each driver to one rider at a time.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–15 | Read Uber’s post on [H3, its hexagonal grid](https://www.uber.com/us/en/blog/h3/) |\n| 15–25 | Reread the proximity search and distributed lock sections of the [Redis guide](https://www.hellointerview.com/learn/system-design/deep-dives/redis) |\n| 25–70 | Design the practice question using the 45-minute framework |\n| 70–95 | Compare with the [Uber write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber) and score yourself |\n| 95–115 | Redo your weaker deep dive out loud, with the write-up closed |\n| 115–120 | Write down your weakest area |",
+   "question": "Design ride matching that finds a driver within 1 minute, even with 100,000 requests from one area.",
+   "tradeoff": "more frequent location updates or lower load on the system.",
+   "checks": [
+    "I estimated location writes per second",
+    "Nearby search does not scan every driver",
+    "A driver never has two active offers",
+    "A driver who does not answer is skipped automatically",
+    "I explained what happens to rides if the location store restarts"
+   ]
+  },
+  {
+   "n": 11,
+   "topic": "Timed mock 1",
+   "design": "Coding judge (LeetCode)",
+   "goal": "Finish all six framework steps on time.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–10 | Reread the framework and your “weakest area” notes, then set up a timer and recording |\n| 10–55 | Mock interview on the practice question |\n| 55–60 | Break |\n| 60–80 | Skim the recording, note when each step started, and score yourself |\n| 80–100 | Compare with the [LeetCode write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/leetcode) |\n| 100–115 | Redo the weakest 10 minutes out loud |\n| 115–120 | Write one thing to change in the next mock |",
+   "question": "Design an online coding judge that returns results within 5 seconds and runs contests for 100,000 people.",
+   "tradeoff": "running untrusted code in containers, virtual machines or serverless functions.",
+   "checks": [
+    "I reached the deep dives by minute 27",
+    "User code has no network and has CPU, memory and time limits",
+    "A burst of submissions waits in a queue and does not overload workers",
+    "The leaderboard does not rescan every submission",
+    "I raised a weakness in my own design"
+   ]
+  },
+  {
+   "n": 12,
+   "topic": "Timed mock 2",
+   "design": "Ad click aggregator",
+   "goal": "Stay structured on a hard, data-heavy problem.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–10 | Review your note from Mock 1 and set up a timer and recording |\n| 10–55 | Mock interview on the practice question |\n| 55–60 | Break |\n| 60–80 | Skim the recording, note when each step started, and score yourself |\n| 80–100 | Compare with the [ad click aggregator write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ad-click-aggregator) |\n| 100–115 | Redo the weakest 10 minutes out loud |\n| 115–120 | Write one thing to change in the next mock |",
+   "question": "Design a system that counts ad clicks at a peak of 10,000 per second and shows advertisers per-minute totals.",
+   "tradeoff": "counting in a stream as clicks arrive, or in batches afterwards.",
+   "checks": [
+    "A click is counted once, even if it is sent twice",
+    "No clicks are lost if the counting service stops for 10 minutes",
+    "One very popular ad does not overload a single partition",
+    "Queries read pre-computed totals, not raw clicks",
+    "I explained how to find and correct wrong totals"
+   ]
+  },
+  {
+   "n": 13,
+   "topic": "Timed mock 3",
+   "design": "Local delivery inventory",
+   "goal": "Give a calm, complete interview, and leave with a one-page revision sheet.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–5 | Set up a timer and recording |\n| 5–50 | Mock interview on the practice question |\n| 50–55 | Break |\n| 55–70 | Skim the recording and score yourself |\n| 70–90 | Compare with the [local delivery write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff) |\n| 90–115 | Write one page: the framework, your five best trade-offs and your three most common mistakes |\n| 115–120 | Compare your 13 scores and choose what to practise next |",
+   "question": "Design a service that shows which items can be delivered within an hour, and takes 10 million orders a day.",
+   "tradeoff": "fast, slightly stale stock counts for browsing against exact counts for ordering.",
+   "checks": [
+    "The last item cannot be sold twice",
+    "An order with several items succeeds or fails as a whole",
+    "Availability lookups meet a 100 ms target",
+    "I estimated reads per second and used the result",
+    "I scored 8 or more"
+   ]
+  }
+ ]
+}

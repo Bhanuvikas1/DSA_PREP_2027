@@ -1,0 +1,69 @@
+# 90-day interview prep
+
+A local website with your whole plan: 90 days of DSA lessons in Java, 61 new questions, LeetCode problems with approaches, and 13 system design sessions. Your progress is saved in MySQL on your computer.
+
+## Start it
+
+You need Java 17 or newer and a running MySQL 8. Check with `java -version` and `mysql --version`.
+
+1. Copy `application.properties.example` to `application.properties` in this folder, and enter your MySQL username and password there. Git skips that file, so your password stays on your computer. Do not put it in any other file.
+2. Build the site. Open a terminal in `backend` and run `mvnw.cmd package` on Windows, or `./mvnw package` elsewhere. In PowerShell, type `.\mvnw.cmd package`.
+3. Copy `backend/target/dsa-prep.jar` into this folder.
+4. Open a terminal in this folder and run `java -jar dsa-prep.jar`.
+5. Open <http://localhost:8090>.
+
+The first start creates a database named `dsa_prep` and its tables. Later starts keep your data. Press Ctrl+C in the terminal to stop the site.
+
+Only your own computer can open the site, because it has no login. The LeetCode problems and the system design readings are links, so they need internet.
+
+## Use a separate MySQL user
+
+On Linux, MySQL often refuses a password login for `root`. Run `sudo mysql` and paste this with a password of your own:
+
+```sql
+CREATE USER 'prep'@'localhost' IDENTIFIED BY 'choose-a-password';
+GRANT ALL ON dsa_prep.* TO 'prep'@'localhost';
+```
+
+Then use `prep` and that password in `application.properties`.
+
+## If it does not start
+
+| Message | What to do |
+| --- | --- |
+| `Access denied for user` | Correct the username and password in `application.properties`, and start the site from this folder so that it finds the file |
+| `Communications link failure` | Start MySQL |
+| `Port 8090 was already in use` | Add `server.port=8091` to `application.properties` and open that port instead |
+| `UnsupportedClassVersionError` | Install Java 17 or newer |
+
+## Back up your progress
+
+```
+mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
+```
+
+## Change the code
+
+- `backend/` is the Java server (Spring Boot). `schema.sql` in `src/main/resources` has the four tables, and `application.yaml` there has the default settings.
+- `frontend/` is the React site (Vite). The lessons, plan and system design sessions are JSON files in `src/content`.
+
+To work on the React code, keep the Java server running and start Vite in a second terminal. It needs Node 20.19 or newer (22.12 or newer on Node 22).
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Vite prints the address to open, and passes API calls on to the Java server.
+
+To build a new jar, build React first, because the jar contains the built site:
+
+```
+cd frontend
+npm run build
+cd ../backend
+./mvnw package
+```
+
+On Windows, run `mvnw.cmd package` instead of `./mvnw package`. The new jar is `backend/target/dsa-prep.jar`. Copy it over `dsa-prep.jar` in this folder.

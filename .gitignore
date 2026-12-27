@@ -1,0 +1,3 @@
+# Holds the MySQL password of the site in dsa-prep/, so never upload it from any folder
+application.properties
+dsa-prep.jar

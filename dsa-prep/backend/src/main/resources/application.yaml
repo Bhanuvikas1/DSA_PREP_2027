@@ -1,0 +1,32 @@
+# Defaults that are safe to publish. Never put a password in this file, because Git uploads it.
+# Put your own MySQL login in an application.properties file next to dsa-prep.jar. It overrides these,
+# and Git skips every file with that name.
+spring:
+  application:
+    name: dsa-prep
+  main:
+    banner-mode: "off"
+  datasource:
+    url: jdbc:mysql://localhost:3306/dsa_prep?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true
+    username: root
+    password: ""
+    hikari:
+      maximum-pool-size: 4
+      connection-timeout: 5000
+  # Creates the tables on first start. Existing data is never touched.
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+# Only this computer can open the site, because it has no login.
+server:
+  address: 127.0.0.1
+  port: 8090
+
+logging:
+  level:
+    root: warn
+    prep.dsa: info
+    # The short message from DatabaseFailureAnalyzer says the same thing
+    org.springframework.boot.web.server.servlet.context: error

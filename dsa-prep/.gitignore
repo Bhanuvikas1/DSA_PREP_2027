@@ -1,0 +1,6 @@
+node_modules/
+target/
+*.jar
+
+# Holds your MySQL password
+application.properties

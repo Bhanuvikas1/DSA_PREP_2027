@@ -1,0 +1,31 @@
+-- All times are milliseconds since 1970 (UTC). To read one: FROM_UNIXTIME(rated_at / 1000)
+
+CREATE TABLE IF NOT EXISTS plan_settings (
+    id         TINYINT PRIMARY KEY,
+    start_date DATE NOT NULL
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS study_days (
+    day     TINYINT PRIMARY KEY,
+    done    BOOLEAN NOT NULL,
+    done_at BIGINT NULL,
+    note    TEXT NULL
+) CHARACTER SET utf8mb4;
+
+-- problem_id is the LeetCode number, or n<day> for the new question written on that day's topic
+CREATE TABLE IF NOT EXISTS problem_results (
+    problem_id VARCHAR(8) PRIMARY KEY,
+    status     VARCHAR(10) NULL,
+    confidence TINYINT NULL,
+    rated_at   BIGINT NOT NULL,
+    reps       INT NOT NULL
+) CHARACTER SET utf8mb4;
+
+-- checks is a comma-separated list of ticked checklist lines, counted from 0
+CREATE TABLE IF NOT EXISTS design_sessions (
+    session_no TINYINT PRIMARY KEY,
+    status     VARCHAR(12) NOT NULL,
+    score      TINYINT NULL,
+    checks     VARCHAR(40) NOT NULL,
+    note       TEXT NULL
+) CHARACTER SET utf8mb4;

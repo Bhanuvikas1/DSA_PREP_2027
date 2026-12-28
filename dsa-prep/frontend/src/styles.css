@@ -592,3 +592,15 @@ sup { font-size: .72em; line-height: 0; }
 .people span { font-size: 14px; color: var(--soft); }
 @media (min-width: 900px) { .people li { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); align-items: center; } }
 .charthd input { width: min(100%, 280px); min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+
+/* The guided tour. The shadow of the light darkens everything around it. */
+.tour { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: inherit; }
+.tour::backdrop { background: none; }
+.tour.dark { background: #060c1ab3; }
+.tour .light { position: absolute; border-radius: 14px; outline: 3px solid var(--amber); box-shadow: 0 0 0 200vmax #060c1ab3; transition: all .25s; }
+.tour .card { position: absolute; display: grid; gap: 18px; width: min(400px, calc(100% - 32px)); padding: 22px; box-shadow: 0 12px 40px #0006; transition: left .25s, top .25s; }
+.tour .card h2 { margin-block: 4px 8px; }
+.offers { margin-top: 12px; }
+.offers .card { display: grid; gap: 8px; align-content: start; }
+.offers h3 { display: flex; align-items: center; gap: 10px; }
+.offers .icon { color: var(--main); }

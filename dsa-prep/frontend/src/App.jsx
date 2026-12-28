@@ -7,6 +7,7 @@ import ContestsPage from './pages/ContestsPage.jsx';
 import DayPage from './pages/DayPage.jsx';
 import DesignPage from './pages/DesignPage.jsx';
 import FeedbackPage from './pages/FeedbackPage.jsx';
+import GuidePage from './pages/GuidePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import MessagesPage from './pages/MessagesPage.jsx';
 import PlanPage from './pages/PlanPage.jsx';
@@ -14,6 +15,7 @@ import PrivacyPage from './pages/PrivacyPage.jsx';
 import RevisionPage from './pages/RevisionPage.jsx';
 import Sidebar from './components/Sidebar.jsx';
 import StartPage from './pages/StartPage.jsx';
+import Tour from './components/Tour.jsx';
 import WelcomePage from './pages/WelcomePage.jsx';
 import { CONTESTS } from './domain/contests.js';
 import { LAST_DAY, idAt, slotOf, todayOf } from './domain/plan.js';
@@ -53,7 +55,7 @@ function Site({ path }) {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
@@ -61,6 +63,7 @@ function Site({ path }) {
     <div className="app">
       <Sidebar page={contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first} path={path} />
       <div className="page"><Suspense fallback={<main className="band"><p className="in">Loading…</p></main>}>{page}</Suspense></div>
+      <Tour path={path} />
     </div>
   );
 }

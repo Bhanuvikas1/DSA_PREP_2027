@@ -1,7 +1,7 @@
 /** The top of a page: a title, a line above it, a side slot and an optional row of tabs. */
 export default function Banner({ title, kicker, side, tabs, tabsLabel, children }) {
   return (
-    <div className={tabs ? 'banner tabbed' : 'banner'}>
+    <div className={tabs ? 'banner tabbed' : 'banner'} data-tour="banner">
       <div className="in">
         <div className="bannerhd">
           <div>

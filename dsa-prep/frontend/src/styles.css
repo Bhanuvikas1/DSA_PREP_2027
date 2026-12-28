@@ -21,7 +21,27 @@
 :root, [data-colour=ocean] { --main: light-dark(#2456e6, #93b2ff); --onmain: light-dark(#fff, #0b1a40); --hover: light-dark(#1b45c2, #b3c9ff); --tint: light-dark(#e6edff, #1d2c55); --deep: light-dark(#122a5c, #14264f); --hill: #1d3d7d; --hill2: #27509c; --hill3: #3465bd; --hill4: #5a8ae0; }
 [data-colour=forest] { --main: light-dark(#0b7452, #74dcb0); --onmain: light-dark(#fff, #06281c); --hover: light-dark(#085a40, #9cebca); --tint: light-dark(#def4e9, #143a2e); --deep: light-dark(#0f4537, #10392e); --hill: #165a48; --hill2: #1d6f59; --hill3: #26876c; --hill4: #45ad8f; }
 [data-colour=plum] { --main: light-dark(#8b2f90, #eaa9ef); --onmain: light-dark(#fff, #38103b); --hover: light-dark(#6e2272, #f4c8f7); --tint: light-dark(#f8e6f9, #42224a); --deep: light-dark(#451f4c, #3a1a40); --hill: #5b2d64; --hill2: #733b7e; --hill3: #8d4b9a; --hill4: #b272bf; }
+/* The months, each made from two hues and one strength. The scientist of the month gives the drawing. */
+[data-colour^=m] {
+  --main: light-dark(oklch(.49 var(--c) var(--h)), oklch(.82 calc(var(--c) * .65) var(--h))); --onmain: light-dark(#fff, oklch(.22 .05 var(--h)));
+  --hover: light-dark(oklch(.41 var(--c) var(--h)), oklch(.89 calc(var(--c) * .45) var(--h))); --tint: light-dark(oklch(.94 .035 var(--h)), oklch(.32 .06 var(--h)));
+  --deep: light-dark(oklch(.29 calc(var(--c) * .6) var(--h2)), oklch(.26 calc(var(--c) * .55) var(--h2)));
+  --hill: oklch(.36 calc(var(--c) * .65) var(--h2)); --hill2: oklch(.44 calc(var(--c) * .75) var(--h)); --hill3: oklch(.52 calc(var(--c) * .85) var(--h)); --hill4: oklch(.66 calc(var(--c) * .9) var(--h));
+}
+[data-colour=m1] { --h: 250; --h2: 265; --c: 0.15; }
+[data-colour=m2] { --h: 8; --h2: 350; --c: 0.17; }
+[data-colour=m3] { --h: 152; --h2: 170; --c: 0.12; }
+[data-colour=m4] { --h: 185; --h2: 215; --c: 0.1; }
+[data-colour=m5] { --h: 48; --h2: 25; --c: 0.14; }
+[data-colour=m6] { --h: 130; --h2: 150; --c: 0.13; }
+[data-colour=m7] { --h: 232; --h2: 215; --c: 0.13; }
+[data-colour=m8] { --h: 80; --h2: 60; --c: 0.12; }
+[data-colour=m9] { --h: 30; --h2: 8; --c: 0.14; }
+[data-colour=m10] { --h: 305; --h2: 285; --c: 0.16; }
+[data-colour=m11] { --h: 340; --h2: 320; --c: 0.16; }
+[data-colour=m12] { --h: 284; --h2: 300; --c: 0.17; }
 :root[data-mode=light] { color-scheme: light; }
+:root[data-colour^=m]:not([data-mode=sepia]) { --bg: light-dark(oklch(.975 .009 var(--h)), oklch(.19 .022 var(--h2))); --card: light-dark(#fff, oklch(.235 .028 var(--h2))); --line: light-dark(oklch(.905 .018 var(--h)), oklch(.34 .035 var(--h2))); --pane: light-dark(oklch(.95 .016 var(--h)), oklch(.29 .035 var(--h2))); }
 :root[data-mode=dark] { color-scheme: dark; }
 :root[data-mode=sepia] { color-scheme: light; --bg: #f3ead8; --card: #fdf8ec; --ink: #33291b; --soft: #6a5b43; --line: #e0d3b8; --pane: #efe4cc; }
 :root[data-size=small] { --size: 16px; }
@@ -160,7 +180,7 @@ select, .banner input, .filters input, .start input, .mistake input { min-height
 .start input { color-scheme: light; background: #fff; color: #14203a; }
 .start p { flex-basis: 100%; }
 .start p:empty { display: none; }
-.trail { display: block; width: 100%; height: auto; align-self: end; overflow: visible; }
+.trail { position: relative; display: block; width: 100%; height: auto; align-self: end; overflow: visible; }
 .sun { fill: #ffd98a; }
 .far { fill: var(--hill); }
 .near { fill: var(--hill2); }
@@ -181,7 +201,7 @@ select, .banner input, .filters input, .start input, .mistake input { min-height
 .here { stroke: #fff; stroke-width: 4; }
 .tag { fill: #fff; }
 .trail text { font-size: 15px; font-weight: 700; fill: #14203a; }
-.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; max-width: 1180px; margin: 0 auto 16px; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 16px; max-width: 1180px; margin: 0 auto 16px; }
 .numbers .wide { grid-column: span 2; }
 @media (max-width: 759px) { .numbers .wide { grid-column: auto; } }
 .numbers h2 { font-size: 17px; }
@@ -200,6 +220,65 @@ select, .banner input, .filters input, .start input, .mistake input { min-height
 .after h3 { display: flex; gap: 9px; align-items: center; font-size: 17px; margin-bottom: 6px; }
 .after .icon { color: var(--main); }
 .catchup { display: grid; gap: 8px; justify-items: start; border-color: var(--amber); background: var(--amberpane); }
+/* The scientist of the month */
+.motif { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+.hero .motif { mask-image: linear-gradient(90deg, #0004, #0005 35%, #000 60%); }
+@media (max-width: 1159px) { .hero .motif { opacity: .22; mask-image: none; } }
+:root:not([data-colour^=m]) .hero .motif, :root:not([data-colour^=m]) .monthly { display: none; }
+.mline { fill: none; stroke: var(--hill2); stroke-width: 2; }
+.mline.thick { stroke: var(--hill3); stroke-width: 4; }
+.mdot { fill: var(--hill3); }
+.mcell { fill: var(--hill); stroke: var(--hill2); stroke-width: 2; }
+.mhole { fill: var(--deep); }
+.mtext { fill: var(--hill4); font: 600 20px var(--mono); }
+.mline.hot { stroke: var(--amber); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.mdot.hot, .mtext.hot { fill: var(--amber); }
+.mcell.hot { stroke: var(--amber); }
+.portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: var(--hill); }
+.monocard .motif { opacity: .9; }
+.medal { fill: var(--deep); stroke: var(--amber); stroke-width: 14; }
+.monogram { fill: #fff; font: 700 200px var(--head); }
+.trail .medal { stroke-width: 0; }
+.trail .monogram { fill: #fff; font: 700 54px var(--head); }
+.scientist { position: relative; overflow: clip; padding: 0; border: 0; background: var(--deep); color: #fff; }
+.scientist .face { position: relative; height: 300px; }
+.scientist .face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, var(--deep)); }
+.scientist .about { position: relative; display: grid; gap: 8px; margin-top: -76px; padding: 0 clamp(18px, 2.4vw, 28px) 22px; }
+.scientist .about > p:first-child { justify-self: start; padding: 3px 12px; border-radius: 20px; background: var(--amber); color: #2b1c00; font-size: 14px; font-weight: 700; }
+.scientist h2 { font-size: 30px; line-height: 1.1; }
+.scientist .btn { justify-self: start; margin-top: 6px; background: #fff; border-color: #fff; color: #14203a; }
+.scientist .btn:hover { background: #ffffffd9; }
+.scientist :focus-visible { outline-color: var(--amber); }
+.scientist small { color: #ffffffc9; }
+.credit { font-size: 13px; }
+.credit a { color: inherit; }
+.ofmonth { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--soft); font-size: 13px; line-height: 1.3; text-decoration: none; }
+.ofmonth .portrait { flex: none; width: 40px; height: 40px; border-radius: 50%; }
+.ofmonth b { display: block; color: var(--ink); font-size: 14px; }
+.ofmonth:hover b { color: var(--main); text-decoration: underline; }
+.months { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+.month { position: relative; display: flex; flex-direction: column; justify-content: end; aspect-ratio: 4 / 5; overflow: clip; border-radius: 18px; background: var(--deep); color: #fff; text-decoration: none; }
+.month .portrait { position: absolute; inset: 0; transition: scale .4s; }
+.month:hover .portrait { scale: 1.05; }
+.month > div { position: relative; padding: 90px 18px 16px; background: linear-gradient(transparent, var(--deep) 62%); }
+.month b { display: block; font: 700 22px/1.15 var(--head); }
+.month p { font-size: 14px; }
+.month p:first-child { color: var(--amber); font-weight: 700; }
+.month.now { outline: 4px solid var(--amber); outline-offset: 3px; }
+.life { position: relative; overflow: clip; background: var(--deep); color: #fff; padding: clamp(24px, 4vw, 56px) clamp(16px, 3.4vw, 48px); }
+.life .in { position: relative; display: grid; gap: 28px 48px; align-items: center; }
+.life .face { overflow: clip; aspect-ratio: 4 / 5; width: min(100%, 340px); border-radius: 22px; border: 5px solid var(--amber); }
+.life .in > div:last-child { display: grid; gap: 12px; justify-items: start; }
+.life h2 { font-size: clamp(38px, 6vw, 68px); line-height: 1; text-wrap: balance; }
+.life .knownfor { font: 600 clamp(20px, 2.4vw, 28px)/1.25 var(--head); color: var(--amber); }
+.life a { color: #fff; }
+.life :focus-visible { outline-color: var(--amber); }
+@media (min-width: 800px) { .life .in { grid-template-columns: 340px minmax(0, 1fr); } }
+.biography { display: grid; gap: 18px; max-width: 760px; font-size: var(--size); line-height: 1.65; }
+.biography h3 { font-size: 26px; }
+.biography .idea { background: var(--tint); border-color: transparent; }
+.biography .idea > * + * { margin-top: 10px; }
+
 .tip { border-color: transparent; background: var(--amberpane); }
 .tip p:first-child { font-size: 14px; font-weight: 600; }
 .tip h2 { margin: 6px 0 8px; }

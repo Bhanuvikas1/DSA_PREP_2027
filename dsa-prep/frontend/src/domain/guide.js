@@ -213,9 +213,14 @@ export function chaptersOf(progress) {
           tip: 'Go back to the recommended order at any time.', href: '#/plan/order', link: 'Change the order',
         },
         {
+          id: 'scientists', title: 'The scientist of the month', alt: 'Twelve cards, one scientist for each month',
+          text: 'The site gets new colours and a new drawing every month. Each month is about one person whose ideas you use here.',
+          steps: ['Read the short story on Home, or click the name at the bottom of the menu.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
+        },
+        {
           id: 'look', title: 'Colours and dark mode', alt: 'The site in dark green',
           text: 'Choose how the site looks. Dark is good for the evening, and Sepia is easy on the eyes.',
-          steps: ['Open the menu and choose a theme.', 'Click one of the three colours below it.'], href: '#/', link: 'Open Home',
+          steps: ['Open the menu and choose a theme.', 'Click one of the four colours below it. The first one changes every month, and the others always stay the same.'], href: '#/', link: 'Open Home',
         },
         {
           id: 'profile', title: 'A profile you can share', alt: 'A public page with solved problems, points, a streak and a link to LeetCode',

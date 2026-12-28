@@ -1,0 +1,34 @@
+{
+  "knuth": {
+    "width": 720,
+    "height": 900,
+    "artist": "Alex Handy",
+    "page": "https://commons.wikimedia.org/wiki/File:Donald_Ervin_Knuth_(cropped).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+  },
+  "lovelace": {
+    "width": 720,
+    "height": 900,
+    "artist": "Alfred Edward Chalon",
+    "page": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg",
+    "licence": "Public domain",
+    "licenceUrl": null
+  },
+  "tarjan": {
+    "width": 720,
+    "height": 900,
+    "artist": "Renatokeshet",
+    "page": "https://commons.wikimedia.org/wiki/File:Bob_Tarjan.jpg",
+    "licence": "GFDL 1.2",
+    "licenceUrl": "/licences/gfdl-1.2.txt"
+  },
+  "turing": {
+    "width": 720,
+    "height": 900,
+    "artist": "Elliott & Fry",
+    "page": "https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951)_(crop).jpg",
+    "licence": "Public domain",
+    "licenceUrl": null
+  }
+}

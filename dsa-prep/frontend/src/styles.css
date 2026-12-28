@@ -586,3 +586,9 @@ sup { font-size: .72em; line-height: 0; }
 .health div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .health b { padding: 2px 10px; border-radius: 999px; background: var(--goodpane); font-size: 14px; }
 .health.bad b { background: var(--badpane); }
+.people { margin: 12px 0 0; padding: 0; list-style: none; }
+.people li { display: grid; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.people b { overflow-wrap: anywhere; }
+.people span { font-size: 14px; color: var(--soft); }
+@media (min-width: 900px) { .people li { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); align-items: center; } }
+.charthd input { width: min(100%, 280px); min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }

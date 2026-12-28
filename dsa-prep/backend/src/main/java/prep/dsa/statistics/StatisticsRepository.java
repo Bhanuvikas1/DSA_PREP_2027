@@ -2,6 +2,7 @@ package prep.dsa.statistics;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -55,6 +56,20 @@ class StatisticsRepository {
 
     Map<LocalDate, Integer> submissionsByDay(LocalDate first) {
         return countByDay("submissions", "submitted_at", first);
+    }
+
+    /** The newest accounts come first. */
+    List<Statistics.User> findNewestUsers(int most) {
+        return jdbc.sql("""
+                SELECT u.id, u.email, u.created_at,
+                       (SELECT MAX(day) FROM visits v WHERE v.user_id = u.id) AS last_visit,
+                       (SELECT COUNT(*) FROM problem_results p WHERE p.user_id = u.id AND p.status IN ('solved', 'hint')) AS solved,
+                       (SELECT COUNT(*) FROM study_days d WHERE d.user_id = u.id AND d.done) AS finished
+                FROM users u ORDER BY u.id DESC LIMIT ?""")
+                .param(most)
+                .query((row, n) -> new Statistics.User(row.getInt("id"), row.getString("email"), row.getLong("created_at"),
+                        row.getObject("last_visit", LocalDate.class), row.getInt("solved"), row.getInt("finished")))
+                .list();
     }
 
     /** MySQL updates these sizes about once a day. */

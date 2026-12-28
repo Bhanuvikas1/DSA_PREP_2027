@@ -8,6 +8,7 @@ export const markMessage = (id, isDone) => api.put(`feedback-messages/${id}/stat
 export const deleteMessage = (id) => api.delete(`feedback-messages/${id}`);
 
 export const fetchStatistics = () => api.get('statistics');
+export const fetchUsers = () => api.get('statistics/users');
 
 export const fetchAbout = () => api.get('about');
 export const putAbout = (page) => api.put('about', page);

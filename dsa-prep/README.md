@@ -25,7 +25,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 - **Solved problems** keeps every problem you solved, with your own explanation and all the code you submitted. You can search it and filter it by pattern.
 - **System design** has the 14 sessions. Each starts with a simple explanation and links to videos and articles.
 - **Feedback** and the **Report a mistake** button under every lesson and problem send a message to the owner of the site. **Messages** lists them, for the owner only.
-- **Statistics** shows the owner how many people use the site and how the server is doing: disk, memory, load, the size of the database and the newest backup.
+- **Statistics** shows the owner how many people use the site, a list of the accounts with their progress, and how the server is doing: disk, memory, load, the size of the database and the newest backup.
 - **About me** is the owner's page, which the owner edits right there.
 - **All days** has a calendar of the whole plan and a search.
 - **My order** lets you move whole topics or swap single days. Your progress stays with each topic, and you can always go back to the recommended order.
@@ -115,7 +115,7 @@ Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `fro
 | `GET /languages`, `POST /code-runs` | Lists the installed languages, or runs a program |
 | `POST /feedback-messages` | Sends feedback or a reported mistake |
 | `GET /feedback-messages`, `PUT /feedback-messages/{id}/status`, `DELETE /feedback-messages/{id}` | Reads and sorts the messages, for the owner only |
-| `GET /statistics` | Counts users and activity, and reads the health of the server, for the owner only |
+| `GET /statistics`, `GET /statistics/users` | Counts users and activity, reads the health of the server, and lists the accounts, for the owner only |
 | `GET` or `PUT /about` | Reads the About me page, or changes it (owner only) |
 | `GET` or `POST /account`, `PUT /account/password`, `POST /account/email-codes`, `POST /account/password-reset`, `POST /account/deletion` | Accounts, on the internet only |
 | `POST` or `DELETE /session` | Logs in or out |

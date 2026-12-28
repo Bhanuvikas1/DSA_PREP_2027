@@ -1,5 +1,7 @@
 package prep.dsa.statistics;
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,5 +20,10 @@ class StatisticsController {
     @GetMapping
     Statistics get(@RequestAttribute int userId) {
         return service.get(userId);
+    }
+
+    @GetMapping("/users")
+    List<Statistics.User> listUsers(@RequestAttribute int userId) {
+        return service.listUsers(userId);
     }
 }

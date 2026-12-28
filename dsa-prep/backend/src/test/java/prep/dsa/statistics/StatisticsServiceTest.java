@@ -32,6 +32,7 @@ class StatisticsServiceTest {
     void onlyTheOwnerSeesTheNumbers() {
         doThrow(new ResponseStatusException(HttpStatus.FORBIDDEN)).when(accounts).requireOwner(READER);
         assertThatThrownBy(() -> service.get(READER)).isInstanceOf(ResponseStatusException.class);
+        assertThatThrownBy(() -> service.listUsers(READER)).isInstanceOf(ResponseStatusException.class);
         verifyNoInteractions(repository);
     }
 

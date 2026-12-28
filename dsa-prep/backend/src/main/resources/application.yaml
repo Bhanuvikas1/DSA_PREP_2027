@@ -18,6 +18,12 @@ spring:
     init:
       mode: always
       encoding: UTF-8
+  # Browsers must not keep a copy of the site, or an old page can still show after an update.
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-store: true
 
 # Only this computer can open the site, because it has no login.
 server:

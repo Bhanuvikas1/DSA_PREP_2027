@@ -230,7 +230,7 @@ export function timeSplit(progress, day) {
     case 'mock': {
       const review = q ? 20 : 25;
       const redo = 115 - review - d.min - q;
-      return [...first, [d.min, 'Timed set'], [review, 'Review it'], ...(redo > 0 ? [[redo, 'Redo weak ones']] : []), [5, 'Log']];
+      return [...first, [d.min, d.contest ? 'Contest' : 'Timed set'], [review, 'Review it'], ...(redo > 0 ? [[redo, 'Redo weak ones']] : []), [5, 'Log']];
     }
     case 'weak': return [[20, 'Reread concepts'], [95, 'Solve'], [5, 'Log']];
     case 'light': return [[25, 'Templates'], [15, 'Warm-up'], [75, 'Stories'], [5, 'Log']];
@@ -241,6 +241,7 @@ export function timeSplit(progress, day) {
 /**
  * The to-do list of a day, in working order. `tab` is where the work happens.
  * An item with `problem` or `session` is done when that has a result. The others are ticked by name.
+ * `taken` tells that the contest of the day was started.
  */
 export function todoOf(progress, day) {
   const d = DAYS[day];
@@ -260,11 +261,12 @@ export function todoOf(progress, day) {
     case 'mock':
       return [
         ...question,
+        ...(d.contest ? [{ ...task('contest', `Take the contest: ${d.min} minutes, 3 problems`, 'problems', d.min), ...(progress.contests[d.contest] && { done: true, taken: true }) }] : []),
         ...d.pr.map((id, i) => ({
           ...problem(id, progress.problems[id]?.status ? `Timed set: ${PROBLEMS[id].title}` : `Timed set: unseen problem ${i + 1}`, 'problems'),
           minutes: d.min / d.pr.length,
         })),
-        task('review', 'Compare with a strong solution', 'problems', minutes['Review it']),
+        task('review', d.contest ? 'Explain the problems and read the solutions' : 'Compare with a strong solution', 'problems', minutes['Review it']),
         ...(minutes['Redo weak ones'] ? [task('redo', 'Redo your weakest problems', 'problems', minutes['Redo weak ones'])] : []), log,
       ];
     case 'weak':

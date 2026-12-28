@@ -8,10 +8,14 @@ const EMPTY = {
   design: { status: 'not_started', score: null, checks: [], note: '' },
   tasks: { done: [] },
   words: { text: '' },
+  code: { text: '' },
+  contests: { attempt: 1, startedAt: 0, finishedAt: null, points: [0, 0, 0], best: 0 },
+  mistakes: { cause: null, text: '', at: 0 },
+  cards: { correct: false, at: 0 },
 };
 const CANNOT_LOAD = 'Your progress could not be loaded. Check that the Java server and MySQL are running.';
 
-let saved = { startDate: '2026-12-28', order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {} };
+let saved = { startDate: '2026-12-28', order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {}, code: {}, contests: {}, mistakes: {}, cards: {} };
 let phase = 'loading'; // loading, ready or failed
 let message = 'Loading your progress…';
 const unsent = new Map(); // 'days/9' -> value, or null for a delete
@@ -99,5 +103,7 @@ const subscribe = (listener) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
+/** The progress right now, for work that started before the latest change. */
+export const latestProgress = () => snapshot;
 export const useProgress = () => useSyncExternalStore(subscribe, () => snapshot);
 export const itemOf = (progress, kind, id) => progress[kind][id] ?? EMPTY[kind];

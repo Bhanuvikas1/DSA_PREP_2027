@@ -1,6 +1,6 @@
 # 100-day interview prep
 
-A local website with your whole plan: 100 days of DSA lessons in Java, 67 new questions, LeetCode problems with approaches, and 14 system design sessions. Your progress is saved in MySQL on your computer.
+A local website with your whole plan: 100 days of DSA lessons in Java, 67 new questions, LeetCode problems with approaches, 29 contests, and 14 system design sessions. It has a code editor for Java, Python, C#, C and C++. Your progress is saved in MySQL on your computer.
 
 ## Start it
 
@@ -18,15 +18,36 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 
 - **Home** shows the topics of the week, the current day on the trail to day 100, your problems solved, the to-do list, a DSA tip for the day, your streak and your progress in each pattern. You can also change the start date there, to today or later.
 - **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab is a reading view with its own contents list, text size and page colour.
-- **Revision** lists the problems to solve again, and shows your weak patterns.
+- **Contests** has one contest for each of the 24 topics, four that mix topics, and a final one. Each has an easy, a medium and a hard problem and lasts 70 minutes. A topic contest is ready when you have marked all days of its topic done. It is extra and never affects your streak.
+- **Guess the pattern** gives you five short problems a day. You only name the pattern.
+- **Revision** lists the problems to solve again, and shows your weak patterns. Its second tab is your mistake log, with your most common mistakes.
 - **All days** has a calendar of the whole plan and a search.
 - **My order** lets you move whole topics or swap single days. Your progress stays with each topic, and you can always go back to the recommended order.
 
 Under every problem there is a box to explain your solution in your own words. The approach or solution opens after that, or when you say that you are stuck.
 
+**Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best attempt counts. Every problem solved in the plan adds 10 points.
+
 The streak counts study days in a row that you marked done. Rest days do not break it, and today only counts once it is done.
 
 Only your own computer can open the site, because it has no login. The LeetCode problems and the system design readings are links, so they need internet.
+
+## Write and run code
+
+The new questions and the contest problems have an editor with tests. LeetCode's own tests are not included, so for a LeetCode problem you write a whole program with your own examples. Your code is saved for each problem and language.
+
+The code runs on your own computer, with the compilers you have. The language list shows which ones are missing. On Windows you can add them in a terminal:
+
+| Language | Command |
+| --- | --- |
+| Java | Needs a JDK, which you already have if you built the site |
+| Python | `winget install Python.Python.3.14` |
+| C and C++ | `winget install BrechtSanders.WinLibs.POSIX.UCRT` |
+| C# | `winget install Microsoft.DotNet.SDK.10`. Without it, the site uses the older C# 5 compiler that is part of Windows. |
+
+Then close the terminal or VS Code, open it again, and start the site again, because a running program does not notice new installations.
+
+A program is stopped when one test takes longer than 4 seconds, or 12 in Python. It runs with your own rights, like any program you start yourself, so only run code that you understand. Other websites can't use the editor.
 
 ## Use a separate MySQL user
 
@@ -57,7 +78,7 @@ mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
 ## Change the code
 
 - `backend/` is the Java server (Spring Boot). `schema.sql` in `src/main/resources` has the tables, and `application.yaml` there has the default settings.
-- `frontend/` is the React site (Vite). The lessons, plan and system design sessions are JSON files in `src/content`. `src/schedule.js` decides which day falls on which date.
+- `frontend/` is the React site (Vite). The lessons, plan, contests, tests and system design sessions are JSON files in `src/content`. `src/judge` prepares code and tests for each language, and `CodeRunner.java` in the backend runs them. `src/schedule.js` decides which day falls on which date.
 
 To work on the React code, keep the Java server running and start Vite in a second terminal. It needs Node 20.19 or newer (22.12 or newer on Node 22).
 

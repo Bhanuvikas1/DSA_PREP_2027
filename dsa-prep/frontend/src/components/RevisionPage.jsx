@@ -1,17 +1,16 @@
 import { dueProblems, patternStrength } from '../plan.js';
 import { useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
+import MistakeLog from './MistakeLog.jsx';
 import ProblemRow from './ProblemRow.jsx';
 
 const SHOWN = 8;
 
-export default function RevisionPage() {
+function Due() {
   const progress = useProgress();
   const due = dueProblems(progress);
   return (
-    <>
-      <Banner title="Revision"><p>Solving a problem again a few days later is what makes it stick. Do these from a blank editor.</p></Banner>
-      <main className="band"><div className="in two">
+      <div className="in two">
         <section>
           <h2>Due for revision</h2>
           <p className="lead">After you solve one, rate it again. Low ratings come back in 2 to 3 days and high ones after weeks.</p>
@@ -33,7 +32,21 @@ export default function RevisionPage() {
             );
           })}
         </section>
-      </div></main>
+      </div>
+  );
+}
+
+export default function RevisionPage({ tab }) {
+  const isLog = tab === 'mistakes';
+  return (
+    <>
+      <Banner
+        title="Revision" tabsLabel="Revision"
+        tabs={[{ href: '#/revision', label: 'Problems to redo', open: !isLog }, { href: '#/revision/mistakes', label: 'Mistake log', open: isLog }]}
+      >
+        <p>{isLog ? 'Most people repeat the same few mistakes. Knowing yours is the fastest way to more points.' : 'Solving a problem again a few days later is what makes it stick. Do these from a blank editor.'}</p>
+      </Banner>
+      <main className="band">{isLog ? <MistakeLog /> : <Due />}</main>
     </>
   );
 }

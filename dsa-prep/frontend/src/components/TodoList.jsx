@@ -21,7 +21,7 @@ export default function TodoList({ day }) {
       {items.map((item) => (
         <li key={item.name} className={item.done ? 'done' : item === next ? 'next' : undefined}>
           <input
-            type="checkbox" aria-label={`Done: ${item.title}`} checked={item.done} disabled={!progress.ready}
+            type="checkbox" aria-label={`Done: ${item.title}`} checked={item.done} disabled={!progress.ready || Boolean(item.taken)}
             onChange={() => toggle(progress, day, item)}
           />
           <a href={dayLink(progress, day, item.tab)}>{item.title}</a>

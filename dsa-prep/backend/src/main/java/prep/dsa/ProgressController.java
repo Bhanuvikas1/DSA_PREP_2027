@@ -21,8 +21,12 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+import prep.dsa.Progress.Card;
+import prep.dsa.Progress.Code;
+import prep.dsa.Progress.Contest;
 import prep.dsa.Progress.Day;
 import prep.dsa.Progress.Design;
+import prep.dsa.Progress.Mistake;
 import prep.dsa.Progress.Problem;
 import prep.dsa.Progress.Tasks;
 import prep.dsa.Progress.Words;
@@ -36,6 +40,9 @@ class ProgressController {
     private static final Set<String> RESULTS = Set.of("solved", "hint", "stuck");
     private static final Set<String> SESSION_STATES = Set.of("not_started", "done", "redo");
     private static final int MAX_NOTE = 10_000;
+    private static final int MAX_CODE = 100_000;
+    /** A LeetCode number, n and a day for a new question, or c, a contest and a place for a contest problem. */
+    private static final String PROBLEM = "(n?\\d{1,5}|c\\d{1,2}-[123])";
 
     record Plan(LocalDate startDate, List<Integer> order) {}
 
@@ -117,6 +124,41 @@ class ProgressController {
         repository.saveWords(id, body);
     }
 
+    /** The id names the problem, for a contest also the attempt, and the language: n12.java or c7-2.1.python */
+    @PutMapping("/code/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void saveCode(@PathVariable String id, @RequestBody Code body) {
+        require(id.matches(PROBLEM + "(\\.\\d{1,3})?\\.(java|python|csharp|c|cpp)"), "unknown program id");
+        require(body.text() != null && body.text().length() <= MAX_CODE, "code is missing or too long");
+        repository.saveCode(id, body);
+    }
+
+    @PutMapping("/contests/{contest}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void saveContest(@PathVariable int contest, @RequestBody Contest body) {
+        require(contest >= 1 && contest <= 29, "contest must be 1 to 29");
+        require(body.attempt() >= 1 && body.attempt() <= 999 && body.best() >= 0 && body.best() <= 100
+                && body.points() != null && body.points().size() == 3
+                && body.points().stream().allMatch(p -> p != null && p >= 0 && p <= 100), "contest is not valid");
+        repository.saveContest(contest, body);
+    }
+
+    @PutMapping("/mistakes/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void saveMistake(@PathVariable String id, @RequestBody Mistake body) {
+        requireProblemId(id);
+        require(body.cause() == null || body.cause().matches("[a-z]{1,12}"), "unknown cause");
+        require(body.text() != null && body.text().length() <= 300, "text is missing or too long");
+        repository.saveMistake(id, body);
+    }
+
+    @PutMapping("/cards/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void saveCard(@PathVariable String id, @RequestBody Card body) {
+        require(id.matches("[a-z0-9]{1,12}-\\d{1,2}"), "unknown card id");
+        repository.saveCard(id, body);
+    }
+
     @ExceptionHandler(DataAccessException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     Map<String, String> databaseFailed(DataAccessException e) {
@@ -125,7 +167,7 @@ class ProgressController {
     }
 
     private static void requireProblemId(String id) {
-        require(id.matches("n?\\d{1,5}"), "unknown problem id");
+        require(id.matches(PROBLEM), "unknown problem id");
     }
 
     private static void requireNote(String note) {

@@ -1,12 +1,18 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import AllDaysPage from './components/AllDaysPage.jsx';
+import ContestsPage from './components/ContestsPage.jsx';
 import DayPage from './components/DayPage.jsx';
 import DesignPage from './components/DesignPage.jsx';
 import HomePage from './components/HomePage.jsx';
 import PlanPage from './components/PlanPage.jsx';
 import RevisionPage from './components/RevisionPage.jsx';
+import { CONTESTS } from './extras.js';
 import { LAST_DAY, idAt, slotOf, todayOf } from './plan.js';
 import { load, useProgress } from './progress.js';
+
+// These need the code editor or a lot of text, so they load when they are opened.
+const ContestPage = lazy(() => import('./components/ContestPage.jsx'));
+const DrillPage = lazy(() => import('./components/DrillPage.jsx'));
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -21,7 +27,7 @@ function useHash() {
 function Header({ page }) {
   const progress = useProgress();
   const today = `day/${slotOf(progress, todayOf(progress))}`;
-  const pages = [['', 'Home'], [today, 'Today'], ['revision', 'Revision'], ['design', 'System design'], ['days', 'All days'], ['plan', 'My order']];
+  const pages = [['', 'Home'], [today, 'Today'], ['contests', 'Contests'], ['drill', 'Guess the pattern'], ['revision', 'Revision'], ['design', 'System design'], ['days', 'All days'], ['plan', 'My order']];
   return (
     <header className="head">
       <div className="in">
@@ -42,6 +48,9 @@ export default function App() {
   const progress = useProgress();
   const [, dayPath, number, tab] = /^(day\/(\d+))(?:\/(\w+))?$/.exec(path) ?? [];
   const day = Number(number);
+  const [, contestNumber, problem] = /^contest\/(\d+)(?:\/(\d))?$/.exec(path) ?? [];
+  const contest = CONTESTS[contestNumber - 1];
+  const [first, second] = path.split('/');
 
   useEffect(() => {
     load();
@@ -53,12 +62,14 @@ export default function App() {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage /> };
-  const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} /> : pages[path] ?? <HomePage />;
+  const pages = { revision: <RevisionPage tab={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage /> };
+  const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} />
+    : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
+      : pages[first] ?? <HomePage />;
   return (
     <>
-      <Header page={dayPath ?? path} />
-      {page}
+      <Header page={contest ? 'contests' : dayPath ?? first} />
+      <Suspense fallback={<main className="band"><p className="in">Loading…</p></main>}>{page}</Suspense>
     </>
   );
 }

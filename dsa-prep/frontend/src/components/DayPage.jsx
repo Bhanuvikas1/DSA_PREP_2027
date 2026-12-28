@@ -1,3 +1,4 @@
+import { CONTESTS, attemptOf, contestLink } from '../extras.js';
 import {
   DAYS, LAST_DAY, PATTERNS, QUESTIONS, dateOf, dayLink, earlierTopic, longDate, questionOn, sessionOf, slotOf, todayOf, weakest,
   weekOf,
@@ -38,9 +39,27 @@ function Recall({ day }) {
   );
 }
 
+function ContestDay({ day, d }) {
+  const progress = useProgress();
+  const contest = CONTESTS[d.contest - 1];
+  const { phase, best } = attemptOf(progress, contest);
+  return (
+    <div className="txt">
+      <Box title={contest.name}>
+        <p>Three problems that you have never seen, in {d.min} minutes. {contest.key === 'final' ? 'They can use any topic of the plan.' : `They can use ${contest.topics.map((t) => PATTERNS[t].toLowerCase()).join(', ')}.`}</p>
+        {phase === 'over' && <p className="strong">Your best score is {best} of 100.</p>}
+        <div><a className="btn go" href={contestLink(contest)}>{phase === 'new' ? 'Go to the contest' : phase === 'running' ? 'Back to the contest' : 'See your contest'}</a></div>
+      </Box>
+      <Box title="Focus"><p>{d.focus}</p></Box>
+      <Box title="Afterwards"><p>Explain each problem in your own words, read the solution, and write one line about what went wrong. Tick <a href={dayLink(progress, day, 'todo')}>your list</a>, then use the remaining time on your <a href="#/revision">revision list</a>.</p></Box>
+    </div>
+  );
+}
+
 function SpecialDay({ day, d }) {
   switch (d.k) {
     case 'mock':
+      if (d.contest) return <ContestDay day={day} d={d} />;
       return (
         <div className="txt">
           <Box title="Timed set"><p>Set a timer for {d.min} minutes and solve both problems without notes. The pattern stays hidden until you record a result.</p></Box>
@@ -129,7 +148,7 @@ function tabsOf(progress, day) {
     todo,
     topicDay && ['question', 'New question', <Question topicDay={topicDay} />],
     d.k === 'study' && ['concept', 'Concept', <Reader day={day} />],
-    ['problems', d.k === 'light' ? 'Practice' : 'Problems', <Problems day={day} d={d} />],
+    ['problems', d.contest ? 'Contest' : d.k === 'light' ? 'Practice' : 'Problems', <Problems day={day} d={d} />],
     notes,
   ].filter(Boolean);
 }

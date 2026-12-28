@@ -47,3 +47,34 @@ CREATE TABLE IF NOT EXISTS explanations (
     problem_id VARCHAR(8) PRIMARY KEY,
     words      TEXT NOT NULL
 ) CHARACTER SET utf8mb4;
+
+-- The user's programs. program_id is the problem, for a contest also the attempt, and the language: n12.java or c7-2.1.python
+CREATE TABLE IF NOT EXISTS solutions (
+    program_id VARCHAR(24) PRIMARY KEY,
+    code       MEDIUMTEXT NOT NULL
+) CHARACTER SET utf8mb4;
+
+-- The latest attempt at each contest. points holds three numbers separated by commas, and best is the best score so far.
+CREATE TABLE IF NOT EXISTS contest_results (
+    contest_no  TINYINT PRIMARY KEY,
+    attempt     SMALLINT NOT NULL,
+    started_at  BIGINT NOT NULL,
+    finished_at BIGINT NULL,
+    points      VARCHAR(12) NOT NULL,
+    best        TINYINT NOT NULL
+) CHARACTER SET utf8mb4;
+
+-- Why the user got stuck on a problem
+CREATE TABLE IF NOT EXISTS mistakes (
+    problem_id VARCHAR(8) PRIMARY KEY,
+    cause      VARCHAR(12) NULL,
+    note       VARCHAR(300) NOT NULL,
+    noted_at   BIGINT NOT NULL
+) CHARACTER SET utf8mb4;
+
+-- The latest answer to each card of the pattern drill
+CREATE TABLE IF NOT EXISTS drill_answers (
+    card_id     VARCHAR(16) PRIMARY KEY,
+    correct     BOOLEAN NOT NULL,
+    answered_at BIGINT NOT NULL
+) CHARACTER SET utf8mb4;

@@ -279,22 +279,23 @@
   "21": {
    "k": "mock",
    "p": "mock",
-   "t": "Review and timed set",
-   "min": 55,
-   "pr": [
-    1004,
-    394
-   ],
+   "t": "Review and mixed contest 1",
+   "min": 70,
+   "pr": [],
    "tags": [
     "window",
     "stack"
    ],
    "focus": "Say your plan and its complexity before you type anything.",
-   "st": [],
+   "st": [
+    1004,
+    394
+   ],
    "ap": {
     "394": "Use a stack. At [ push the text so far and the number, and at ] pop them and append the inner text that many times.",
     "1004": "This is the longest window with at most k zeros. Count zeros and shrink while there are more than k."
-   }
+   },
+   "contest": 25
   },
   "22": {
    "k": "study",
@@ -667,22 +668,23 @@
   "49": {
    "k": "mock",
    "p": "mock",
-   "t": "Halfway mock interview",
-   "min": 50,
-   "pr": [
-    662,
-    692
-   ],
+   "t": "Halfway: mixed contest 2",
+   "min": 70,
+   "pr": [],
    "tags": [
     "tree",
     "heap"
    ],
    "focus": "This is the halfway check. Look at your weak patterns afterwards and decide what the next Sunday must fix.",
-   "st": [],
+   "st": [
+    662,
+    692
+   ],
    "ap": {
     "662": "Level-order traversal with heap numbering: the children of i are 2i and 2i + 1. Subtract the first number of each level to avoid overflow. Width = last - first + 1.",
     "692": "Count words and keep a heap of size k with the weakest on top. Compare by count, then by reverse alphabetical order for ties."
-   }
+   },
+   "contest": 26
   },
   "50": {
    "k": "study",
@@ -1050,22 +1052,23 @@
   "77": {
    "k": "mock",
    "p": "mock",
-   "t": "Review and timed set",
-   "min": 45,
-   "pr": [
-    91,
-    1091
-   ],
+   "t": "Review and mixed contest 3",
+   "min": 70,
+   "pr": [],
    "tags": [
     "dp1",
     "path"
    ],
-   "focus": "From here on, use real interview time: 45 minutes for two medium problems.",
-   "st": [],
+   "focus": "From here on, use the clock as in an interview: a plan within 5 minutes, and code after 10.",
+   "st": [
+    91,
+    1091
+   ],
    "ap": {
     "91": "ways(i) adds ways(i - 1) if the last digit is not 0, and ways(i - 2) if the last two digits are from 10 to 26.",
     "1091": "BFS from the top left with eight directions, counting cells. Check that the start and the end are open."
-   }
+   },
+   "contest": 27
   },
   "78": {
    "k": "study",
@@ -1248,22 +1251,23 @@
   "91": {
    "k": "mock",
    "p": "mock",
-   "t": "Review and timed set",
-   "min": 45,
-   "pr": [
-    523,
-    785
-   ],
+   "t": "Review and mixed contest 4",
+   "min": 70,
+   "pr": [],
    "tags": [
     "prefix",
     "graph"
    ],
    "focus": "Say your plan and its cost before you type. If you have no plan after 10 minutes, say the brute force and improve it.",
-   "st": [],
+   "st": [
+    523,
+    785
+   ],
    "ap": {
     "523": "Keep a map from each prefix sum modulo k to the first index where it appeared. The same remainder at least two positions apart is a match. Start with remainder 0 at index -1.",
     "785": "Colour the nodes with two colours by BFS or DFS, starting from every node that has no colour yet. If two neighbours share a colour, the answer is false."
-   }
+   },
+   "contest": 28
   },
   "92": {
    "k": "study",
@@ -1357,22 +1361,23 @@
   "99": {
    "k": "mock",
    "p": "mock",
-   "t": "Full mock interview 3",
-   "min": 60,
-   "pr": [
-    636,
-    1235
-   ],
+   "t": "The final contest",
+   "min": 70,
+   "pr": [],
    "tags": [
     "stack",
     "dp1"
    ],
    "focus": "This is your last rehearsal. Do it at the time of day you expect to be interviewed, and talk through every step.",
-   "st": [],
+   "st": [
+    636,
+    1235
+   ],
    "ap": {
     "636": "Keep a stack of running functions and the time of the last event. On every event, add the time since then to the function on top. An end event includes its own second.",
     "1235": "Sort the jobs by end time. best[i] is the larger of skipping job i, and its profit plus the best among jobs that end by its start, found with binary search."
-   }
+   },
+   "contest": 29
   },
   "100": {
    "k": "light",

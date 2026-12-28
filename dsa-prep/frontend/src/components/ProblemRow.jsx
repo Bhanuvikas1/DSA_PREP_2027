@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { PATTERNS, PROBLEMS, dayLink, dayOfProblem, rate } from '../plan.js';
 import { itemOf, removeProblem, update, useProgress } from '../progress.js';
 import Explain, { Locked } from './Explain.jsx';
+import LazyWorkspace from './LazyWorkspace.jsx';
+import MistakeNote from './MistakeNote.jsx';
 
 const RESULTS = [['solved', 'Solved'], ['hint', 'With hint'], ['stuck', 'Stuck']];
 
@@ -8,6 +11,17 @@ export function ProblemLink({ id }) {
   const progress = useProgress();
   const p = PROBLEMS[id];
   return p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.title}</a> : <a href={dayLink(progress, dayOfProblem(progress, id), 'question')}>{p.title}</a>;
+}
+
+/** An editor for a problem from LeetCode. It loads when it is opened for the first time. */
+function Editor({ id }) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <details onToggle={(e) => { if (e.currentTarget.open) setOpened(true); }}>
+      <summary>Write code here</summary>
+      {opened && <LazyWorkspace id={id} />}
+    </details>
+  );
 }
 
 /** `hidePattern` keeps the pattern secret in a mock until a result is recorded. */
@@ -38,8 +52,10 @@ export default function ProblemRow({ id, hidePattern = false }) {
         {(result.status || result.confidence) && <button className="link" disabled={off} onClick={() => removeProblem(id)}>Clear</button>}
       </div>
       <div className="approach">
+        {['hint', 'stuck'].includes(result.status) && <MistakeNote id={id} />}
         <Explain id={id} />
         {p.approach && <Locked id={id} title="Approach"><p>{p.approach}</p></Locked>}
+        {p.url && <Editor id={id} />}
       </div>
     </div>
   );

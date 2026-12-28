@@ -11,8 +11,12 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import prep.dsa.Progress.Card;
+import prep.dsa.Progress.Code;
+import prep.dsa.Progress.Contest;
 import prep.dsa.Progress.Day;
 import prep.dsa.Progress.Design;
+import prep.dsa.Progress.Mistake;
 import prep.dsa.Progress.Problem;
 import prep.dsa.Progress.Tasks;
 import prep.dsa.Progress.Words;
@@ -66,7 +70,30 @@ class ProgressRepository {
             words.put(rs.getString("problem_id"), new Words(rs.getString("words")));
         });
 
-        return new Progress(start, order, days, problems, design, tasks, words);
+        Map<String, Code> code = new HashMap<>();
+        jdbc.sql("SELECT program_id, code FROM solutions").query(rs -> {
+            code.put(rs.getString("program_id"), new Code(rs.getString("code")));
+        });
+
+        Map<Integer, Contest> contests = new HashMap<>();
+        jdbc.sql("SELECT contest_no, attempt, started_at, finished_at, points, best FROM contest_results").query(rs -> {
+            contests.put(rs.getInt("contest_no"),
+                    new Contest(rs.getInt("attempt"), rs.getLong("started_at"), rs.getObject("finished_at", Long.class),
+                            split(rs.getString("points")), rs.getInt("best")));
+        });
+
+        Map<String, Mistake> mistakes = new HashMap<>();
+        jdbc.sql("SELECT problem_id, cause, note, noted_at FROM mistakes").query(rs -> {
+            mistakes.put(rs.getString("problem_id"),
+                    new Mistake(rs.getString("cause"), rs.getString("note"), rs.getLong("noted_at")));
+        });
+
+        Map<String, Card> cards = new HashMap<>();
+        jdbc.sql("SELECT card_id, correct, answered_at FROM drill_answers").query(rs -> {
+            cards.put(rs.getString("card_id"), new Card(rs.getBoolean("correct"), rs.getLong("answered_at")));
+        });
+
+        return new Progress(start, order, days, problems, design, tasks, words, code, contests, mistakes, cards);
     }
 
     /** Saves the start date and the order together, because one without the other would show a wrong calendar. */
@@ -116,6 +143,30 @@ class ProgressRepository {
 
     void saveWords(String id, Words w) {
         jdbc.sql("REPLACE INTO explanations (problem_id, words) VALUES (?, ?)").params(id, w.text()).update();
+    }
+
+    void saveCode(String id, Code c) {
+        jdbc.sql("REPLACE INTO solutions (program_id, code) VALUES (?, ?)").params(id, c.text()).update();
+    }
+
+    void saveContest(int contest, Contest c) {
+        jdbc.sql("""
+                REPLACE INTO contest_results (contest_no, attempt, started_at, finished_at, points, best)
+                VALUES (:contest, :attempt, :startedAt, :finishedAt, :points, :best)""")
+                .param("contest", contest).param("attempt", c.attempt()).param("startedAt", c.startedAt())
+                .param("finishedAt", c.finishedAt()).param("points", join(c.points())).param("best", c.best())
+                .update();
+    }
+
+    void saveMistake(String id, Mistake m) {
+        jdbc.sql("REPLACE INTO mistakes (problem_id, cause, note, noted_at) VALUES (:id, :cause, :note, :at)")
+                .param("id", id).param("cause", m.cause()).param("note", m.text()).param("at", m.at())
+                .update();
+    }
+
+    void saveCard(String id, Card c) {
+        jdbc.sql("REPLACE INTO drill_answers (card_id, correct, answered_at) VALUES (?, ?, ?)")
+                .params(id, c.correct(), c.at()).update();
     }
 
     private static String join(List<Integer> numbers) {

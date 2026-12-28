@@ -11,7 +11,11 @@ public record Progress(LocalDate startDate,
                        Map<String, Problem> problems,
                        Map<Integer, Design> design,
                        Map<Integer, Tasks> tasks,
-                       Map<String, Words> words) {
+                       Map<String, Words> words,
+                       Map<String, Code> code,
+                       Map<Integer, Contest> contests,
+                       Map<String, Mistake> mistakes,
+                       Map<String, Card> cards) {
 
     public record Day(boolean done, Long doneAt, String note) {}
 
@@ -26,4 +30,16 @@ public record Progress(LocalDate startDate,
 
     /** The user's own explanation of a solution. */
     public record Words(String text) {}
+
+    /** The user's program for one problem in one language. */
+    public record Code(String text) {}
+
+    /** The latest attempt at a contest, with the points of its three problems, and the best score of all attempts. */
+    public record Contest(int attempt, long startedAt, Long finishedAt, List<Integer> points, int best) {}
+
+    /** Why the user got stuck on a problem: a cause such as edge, which can be null, and one line of their own. */
+    public record Mistake(String cause, String text, long at) {}
+
+    /** The latest answer to one card of the pattern drill. */
+    public record Card(boolean correct, long at) {}
 }

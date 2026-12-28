@@ -13,8 +13,8 @@ const rowOf = (progress, day) => {
   const titles = (ids) => ids.map((id) => PROBLEMS[id].title).join(', ');
   return {
     day, title: d.t,
-    detail: question + (hidden ? 'Two unseen problems' : titles(d.pr)),
-    search: [d.t, PATTERNS[d.p], question, hidden ? 'mock' : titles([...d.pr, ...d.st])].join(' ').toLowerCase(),
+    detail: question + (d.contest ? 'Contest with three unseen problems' : hidden ? 'Two unseen problems' : titles(d.pr)),
+    search: [d.t, PATTERNS[d.p], question, hidden ? 'mock contest' : titles([...d.pr, ...d.st])].join(' ').toLowerCase(),
   };
 };
 

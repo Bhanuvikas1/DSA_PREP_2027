@@ -117,7 +117,7 @@ export default function Concept({ day, page }) {
     ? <a className={look} href={problems}>Go to the problems</a>
     : <button className={look} disabled={!progress.ready} onClick={read}>I understand it, go to the problems</button>);
   return (
-    <div className="concept">
+    <div className="concept" data-tour="concept">
       <Steps
         label="Pages of this concept" at={at} after={finishAs('btn go')}
         pages={pages.map(([title], i) => ({ title, href: dayLink(progress, day, `concept/${i + 1}`) }))}

@@ -9,7 +9,7 @@ const groups = (today, { loginRequired, ownsSite }) => [
   ['Learn', [['', 'Home', 'home'], [today, 'Today', 'today'], ['start', 'Start here', 'start'], ['days', 'All days', 'days'], ['design', 'System design', 'design']]],
   ['Practise', [['contests', 'Contests', 'contests'], ['drill', 'Guess the pattern', 'drill'], ['revision', 'Revision', 'revision'], ['solved', 'Solved problems', 'solved']]],
   ['Settings', [['plan', 'My order', 'plan'], ['account', loginRequired ? 'Account' : 'Backup', 'account']]],
-  ['This site', [['feedback', 'Feedback', 'feedback'], ...(ownsSite ? [['messages', 'Messages', 'messages'], ['statistics', 'Statistics', 'statistics']] : []), ['about', 'About me', 'about']]],
+  ['This site', [['guide', 'Site guide', 'article'], ['feedback', 'Feedback', 'feedback'], ...(ownsSite ? [['messages', 'Messages', 'messages'], ['statistics', 'Statistics', 'statistics']] : []), ['about', 'About me', 'about']]],
 ];
 
 function Look() {
@@ -40,10 +40,10 @@ export default function Sidebar({ page, path }) {
     <header className={open ? 'side open' : 'side'}>
       <div className="sidetop">
         <h1><a href="#/"><b>{LAST_DAY}</b> days to interview ready</a></h1>
-        <button className="btn quiet menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} />Menu</button>
+        <button className="btn quiet menu" data-tour="menu" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} />Menu</button>
       </div>
       <div className="sidebody">
-        <nav aria-label="Pages">
+        <nav aria-label="Pages" data-tour="menu">
           {groups(`day/${slotOf(progress, todayOf(progress))}`, account).map(([title, pages]) => (
             <div key={title}>
               <p>{title}</p>

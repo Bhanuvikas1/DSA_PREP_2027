@@ -48,12 +48,12 @@ export default function ProblemRow({ id, hidePattern = false, hideLink = false }
           ? <a className="btn" href={p.url} target="_blank" rel="noreferrer">Read it on LeetCode<Icon name="link" /></a>
           : !hideLink && <a className="btn" href={dayLink(progress, dayOfProblem(progress, id), 'question')}>Open the question<Icon name="next" /></a>}
       </header>
-      <div className="approach">
+      <div className="approach" data-tour="solve">
         <Explain id={id} />
         {p.url && <Editor id={id} />}
         {p.approach && <Locked id={id} title="Our approach"><p>{p.approach}</p></Locked>}
       </div>
-      <div className="ctl">
+      <div className="ctl" data-tour="rate">
         <b>How did it go?</b>
         <div className="seg" role="group" aria-label={`Result for ${p.title}`}>
           {RESULTS.map(([status, label]) => (

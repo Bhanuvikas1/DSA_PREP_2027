@@ -31,7 +31,7 @@ function Hero({ day, left }) {
   return (
     <section className="hero">
       <div className="in">
-        <div>
+        <div data-tour="today">
           <p className="weekname">{week.title} week</p>
           <p className="daynumber">Day {slotOf(progress, day)} <span>of {LAST_DAY}, week {week.number}</span></p>
           <h2><a href={dayLink(progress, day)}>{unbroken(d.title)}</a></h2>
@@ -207,7 +207,7 @@ export default function HomePage() {
         <div className="in home">
           <div>
             <CatchUp />
-            <section className="card">
+            <section className="card" data-tour="todo">
               <div className="todohd">
                 <h2>{items.length ? 'To do today' : 'Rest day'}</h2>
                 {items.length > 0 && <p>{items.length - left.length} of {items.length} done</p>}

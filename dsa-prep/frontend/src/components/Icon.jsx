@@ -10,6 +10,7 @@ const PATHS = {
   solved: 'M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0M8.5 12l2.5 2.5 4.5-5',
   design: 'M9 4h6v5H9zM3 15h6v5H3zM15 15h6v5h-6zM12 9v3M6 15v-3h12v3',
   plan: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14',
   feedback: 'M4 5h16v11H11l-5 4v-4H4z',
   messages: 'M4 6h16v12H4zM4 7l8 6 8-6',
   statistics: 'M4 20h16M7 16v-5M12 16V5M17 16v-8',

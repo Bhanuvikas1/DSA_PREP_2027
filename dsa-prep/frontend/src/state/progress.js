@@ -20,7 +20,7 @@ const EMPTY = {
 };
 const advice = () => (currentAccount().loginRequired ? 'Check your connection' : 'Check that the Java server and MySQL are running');
 
-let saved = { startDate: '2026-12-28', planDays: 100, dailyMinutes: 120, order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {}, code: {}, contests: {}, mistakes: {}, cards: {}, submissions: {} };
+let saved = { startDate: '2026-12-28', planDays: 100, dailyMinutes: 120, order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {}, code: {}, contests: {}, earlierScores: {}, mistakes: {}, cards: {}, submissions: {} };
 let phase = 'loading'; // loading, ready or failed
 let message = 'Loading your progress…';
 const unsent = new Map(); // 'days/9' -> value, or null for a delete
@@ -126,7 +126,7 @@ export const removeProblem = (id) => send(`problems/${id}`, null);
 /** Saves the start date, the time and the order of the lessons. See schedule.js. */
 export const savePlan = (plan) => send('plan', planPart(plan));
 
-/** Starts again from zero, with today as the first day. The plan and the contests stay. Throws an error when the server does not do it. */
+/** Starts again from zero, with today as the first day. The plan and the old contest scores stay. Throws an error when the server does not do it. */
 export async function resetProgress() {
   await Promise.all(queues.values()); // a change that is still on its way must not come back afterwards
   try {

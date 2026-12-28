@@ -16,14 +16,14 @@ const RESOURCES = {
 export const KINDS = Object.keys(RESOURCES);
 
 export async function fetchProgress() {
-  const { studyPlan, submissionSummaries, ...items } = await api.get('progress');
+  const { studyPlan, submissionSummaries, earlierContestScores, ...items } = await api.get('progress');
   return {
-    ...studyPlan, submissions: submissionSummaries,
+    ...studyPlan, submissions: submissionSummaries, earlierScores: earlierContestScores,
     ...Object.fromEntries(KINDS.map((kind) => [kind, items[RESOURCES[kind][0]]])),
   };
 }
 
-/** Deletes everything except the plan and the contests. */
+/** Deletes everything except the plan and the old contest scores. */
 export const deleteProgress = () => api.delete('progress');
 export const putPlan = (plan, options) => api.put('study-plan', plan, options);
 export const putItem = (kind, id, value, options) => api.put(RESOURCES[kind][1](encodeURIComponent(id)), value, options);

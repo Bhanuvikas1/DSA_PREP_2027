@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CONTEST_MINUTES, OPEN_AT, attemptOf, contestLink, contestPhase, contestsInOrder, pointsOf, readiness } from '../domain/contests.js';
+import { CONTEST_MINUTES, OPEN_AT, attemptOf, contestLink, contestPhase, contestsInOrder, earlierScoreText, pointsOf, readiness } from '../domain/contests.js';
 import { PATTERNS } from '../domain/plan.js';
 import { useProgress } from '../state/progress.js';
 import Banner from '../components/Banner.jsx';
@@ -13,6 +13,7 @@ function ContestCard({ contest }) {
   const { phase } = contest;
   const { percent, missing } = readiness(progress, contest);
   const { score } = attemptOf(progress, contest);
+  const earlier = earlierScoreText(progress, contest);
   const text = {
     locked: `${missing} more ${missing === 1 ? 'part' : 'parts'} to open it`,
     open: `Open, ${CONTEST_MINUTES} minutes, one attempt`,
@@ -25,6 +26,7 @@ function ContestCard({ contest }) {
       <b>{contest.name}</b>
       {contest.mixed && <small>{contest.key === 'final' ? 'All topics' : contest.topics.map((t) => PATTERNS[t]).join(', ')}</small>}
       <span>{text}</span>
+      {earlier && <span>{earlier}</span>}
       {phase === 'locked' && <span className="meter" title={`${percent}% done, opens at ${OPEN_AT}%`}><i style={{ width: `${percent}%` }} /><u style={{ left: `${OPEN_AT}%` }} /></span>}
     </a>
   );

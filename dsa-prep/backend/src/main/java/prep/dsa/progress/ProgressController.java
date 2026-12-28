@@ -50,7 +50,7 @@ class ProgressController {
         return service.load(userId);
     }
 
-    /** Starts again from zero. Contests stay, see {@link ProgressService#reset}. */
+    /** Starts again from zero. Only the plan and the old contest scores stay. */
     @DeleteMapping("/progress")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void deleteProgress(@RequestAttribute int userId) {

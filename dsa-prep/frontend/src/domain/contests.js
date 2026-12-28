@@ -49,6 +49,12 @@ export function attemptOf(progress, contest, now = Date.now()) {
   return { ...saved, phase: !saved.finishedAt && now < end ? 'running' : 'over', end, score: sum(saved.points) };
 }
 
+/** What someone scored before they reset their progress, as a text, or null. It does not count as points. */
+export function earlierScoreText(progress, contest) {
+  const scores = progress.earlierScores[contest.number];
+  return scores ? `${scores.length === 1 ? 'Earlier score' : 'Earlier scores'}: ${scores.join(', ')}` : null;
+}
+
 /** Without the extra lessons, unless there is nothing else. */
 const planned = (progress, ids) => {
   const inPlan = ids.filter((id) => !isExtra(progress, id));

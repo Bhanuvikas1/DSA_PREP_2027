@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import sizes from '../src/guide/sizes.json';
 import { chaptersOf } from '../src/domain/guide.js';
 
-const progress = { startDate: '2027-01-04', planDays: 100, dailyMinutes: 120, order: null, days: {}, problems: {}, tasks: {}, words: {}, contests: {} };
+const progress = { startDate: '2027-01-04', planDays: 100, dailyMinutes: 120, order: null, days: {}, problems: {}, tasks: {}, words: {}, contests: {}, earlierScores: {} };
 const features = chaptersOf(progress).flatMap((chapter) => chapter.features);
 
 describe('the site guide', () => {

@@ -34,12 +34,13 @@ class ProgressService {
     }
 
     /**
-     * Deletes what the user has done and written. The plan stays. So does everything about contests, because each one can be
-     * taken only once, and a reset must not give a second attempt.
+     * Deletes what the user has done and written. The plan stays. Each contest can be taken once more, and its old score
+     * stays visible without counting as points.
      */
     @Transactional
     void reset(int userId) {
-        repository.deleteAllExceptContests(userId);
+        repository.keepContestScores(userId);
+        repository.deleteAllExceptPlan(userId);
     }
 
     /** Saves the settings and the order together, because one without the other would show a wrong calendar. */

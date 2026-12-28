@@ -84,8 +84,8 @@ function Reset() {
       {state.done ? <p role="status">Your progress is reset. <a href="#/">Go to Home</a></p> : (
         <div className="folds">
           <Fold title="Reset my progress">
-            <p><b>This is deleted:</b> finished days, solved problems, confidence, notes, explanations, your code, the mistake log, Guess the pattern and system design.</p>
-            <p><b>This stays:</b> your plan, and your contest results with their points, because each contest can be taken only once.{loginRequired && ' Your profile, your groups and the problems you added stay too.'}</p>
+            <p><b>This is deleted:</b> finished days, solved problems, confidence, notes, explanations, your code, the mistake log, Guess the pattern, system design, and your contests with their points. You can take every contest again.</p>
+            <p><b>This stays:</b> your plan{loginRequired && ', your profile, your groups, the problems you added,'} and your old contest scores. You still see them next to each contest, but they give no points.</p>
             <p className="warn">It can&apos;t be undone. If you may want it back, download your progress above first.</p>
             <form className="reset" onSubmit={reset}>
               <label>Type {CONFIRMATION} to confirm

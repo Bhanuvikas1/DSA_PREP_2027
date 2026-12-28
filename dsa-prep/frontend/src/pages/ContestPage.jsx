@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CONTEST_MINUTES, MAX_POINTS, OPEN_AT, attemptOf, contestLink, contestPhase, contestProblem, modulesOf, pointsFor, readiness, withPoints } from '../domain/contests.js';
+import { CONTEST_MINUTES, MAX_POINTS, OPEN_AT, attemptOf, contestLink, contestPhase, contestProblem, earlierScoreText, modulesOf, pointsFor, readiness, withPoints } from '../domain/contests.js';
 import { contestProblems } from '../judge/problems.js';
 import { showArguments, showValue } from '../judge/run.js';
 import { DAYS, PATTERNS, dayLink, nameOfDay, slotOf } from '../domain/plan.js';
@@ -141,6 +141,7 @@ export default function ContestPage({ contest, tab }) {
   const now = useClock(running);
   const attempt = attemptOf(progress, contest, Math.max(now, Date.now()));
   const index = ['1', '2', '3'].includes(tab) ? tab - 1 : 0;
+  const earlier = earlierScoreText(progress, contest);
   const isNew = attempt.phase === 'new';
   const title = contest.mixed ? contest.name : `${contest.name} contest`;
   return (
@@ -159,6 +160,7 @@ export default function ContestPage({ contest, tab }) {
           </div>
         )}
       >
+        {earlier && <p>{earlier} of 100, from before you reset your progress.</p>}
         {attempt.phase === 'over' && (
           <p>{attempt.finishedAt ? 'Finished.' : 'The time is over.'} This was your one attempt, so the score stays. Explain each problem in your own words, then compare with the solution. You can still practise here.</p>
         )}

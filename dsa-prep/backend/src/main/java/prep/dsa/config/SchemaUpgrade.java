@@ -8,7 +8,10 @@ import org.springframework.stereotype.Component;
 
 import jakarta.annotation.PostConstruct;
 
-/** Adds user_id to tables from the version without accounts. Their rows belong to user 1, so nothing is lost. */
+/**
+ * Brings tables from earlier versions up to date. Rows from the version without accounts belong to user 1, so nothing is lost.
+ * Accounts once had a name and a recovery code instead of an email address.
+ */
 @Component
 @DependsOnDatabaseInitialization
 class SchemaUpgrade {
@@ -26,21 +29,28 @@ class SchemaUpgrade {
     }
 
     @PostConstruct
-    void addUsers() {
+    void upgrade() {
         KEYS.forEach((table, key) -> addUser(table, "", key));
         addUser("plan_settings", "DROP COLUMN id, ", "");
         addUser("plan_order", "DROP COLUMN id, ", "");
+        if (hasColumn("users", "recovery")) {
+            jdbc.sql("ALTER TABLE users DROP COLUMN recovery, "
+                    + "CHANGE COLUMN name email VARCHAR(254) CHARACTER SET ascii COLLATE ascii_bin NOT NULL").update();
+        }
     }
 
     /** MySQL does the whole statement or nothing. */
     private void addUser(String table, String first, String key) {
-        boolean isNew = jdbc.sql("""
-                SELECT COUNT(*) FROM information_schema.columns
-                WHERE table_schema = DATABASE() AND table_name = ? AND column_name = 'user_id'""")
-                .param(table).query(Integer.class).single() > 0;
-        if (!isNew) {
+        if (!hasColumn(table, "user_id")) {
             jdbc.sql("ALTER TABLE " + table + " " + first + "ADD COLUMN user_id INT NOT NULL DEFAULT 1 FIRST, "
                     + "DROP PRIMARY KEY, ADD PRIMARY KEY (user_id" + key + ")").update();
         }
+    }
+
+    private boolean hasColumn(String table, String column) {
+        return jdbc.sql("""
+                SELECT COUNT(*) FROM information_schema.columns
+                WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?""")
+                .params(table, column).query(Integer.class).single() > 0;
     }
 }

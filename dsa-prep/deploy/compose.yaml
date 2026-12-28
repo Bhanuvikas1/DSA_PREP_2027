@@ -23,6 +23,8 @@ services:
       SITE_ADDRESS: ${SITE_ADDRESS}
       SITE_SIGNUPCODE: ${SIGN_UP_CODE:-}
       SITE_RUNNER: http://runner:8091
+      EMAIL_APIKEY: ${RESEND_KEY:-}
+      EMAIL_FROM: "${EMAIL_FROM:+DSA prep <${EMAIL_FROM}>}"
       SERVER_ADDRESS: 0.0.0.0
       SERVER_FORWARDHEADERSSTRATEGY: native
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/dsa_prep?allowPublicKeyRetrieval=true
@@ -33,7 +35,7 @@ services:
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    networks: [front, database, programs]
+    networks: [internet, front, database, programs] # internet is only for sending emails
     depends_on:
       mysql: { condition: service_healthy }
 

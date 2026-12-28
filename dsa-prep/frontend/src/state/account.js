@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { api } from '../api/client.js';
 
-let account = { phase: 'loading', loginRequired: false, name: null, invitationRequired: false, ownsSite: false }; // loading, ready or failed
+let account = { phase: 'loading', loginRequired: false, email: null, invitationRequired: false, ownsSite: false }; // loading, ready or failed
 const listeners = new Set();
 
 function show(next) {
@@ -18,11 +18,13 @@ export async function loadAccount() {
   }
 }
 
-// Each of these throws an error with a message for the user. Those that set a password return { recoveryCode }.
-export const signUp = (name, password, invitationCode, startDate) => api.post('account', { name, password, invitationCode, startDate });
-export const logIn = (name, password) => api.post('session', { name, password });
+// Each of these throws an error with a message for the user.
+/** Sends a code by email. purpose is SIGN_UP or PASSWORD_RESET. */
+export const sendEmailCode = (email, purpose, invitationCode) => api.post('account/email-codes', { email, purpose, invitationCode });
+export const signUp = (email, code, password, invitationCode, startDate) => api.post('account', { email, code, password, invitationCode, startDate });
+export const logIn = (email, password) => api.post('session', { email, password });
 export const logOut = () => api.delete('session');
-export const resetPassword = (name, recoveryCode, newPassword) => api.post('account/password-reset', { name, recoveryCode, newPassword });
+export const resetPassword = (email, code, newPassword) => api.post('account/password-reset', { email, code, newPassword });
 export const changePassword = (password, newPassword) => api.put('account/password', { password, newPassword });
 export const deleteAccount = (password) => api.post('account/deletion', { password });
 

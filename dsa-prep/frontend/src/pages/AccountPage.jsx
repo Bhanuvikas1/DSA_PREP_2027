@@ -4,7 +4,6 @@ import { download, readFile, restore } from '../state/backup.js';
 import { useProgress } from '../state/progress.js';
 import AccountForm from '../components/AccountForm.jsx';
 import Banner from '../components/Banner.jsx';
-import RecoveryCode from '../components/RecoveryCode.jsx';
 import { Fold } from '../components/Text.jsx';
 
 function Backup() {
@@ -59,22 +58,22 @@ function Backup() {
   );
 }
 
-function Login({ name }) {
+function Login({ email }) {
   const { ownsSite } = useAccount();
-  const [recovery, setRecovery] = useState(null);
+  const [changed, setChanged] = useState(false);
   const [problem, setProblem] = useState(null);
-  if (recovery) return <RecoveryCode code={recovery} done={() => setRecovery(null)} />;
   const leave = () => logOut().then(startAgain, (error) => setProblem(error.message));
   return (
     <section className="card">
       <h3>Your login</h3>
-      <p>You are logged in as <b>{name}</b>.</p>
+      <p>You are logged in as <b>{email}</b>.</p>
       <p><button className="btn" onClick={leave}>Log out</button></p>
       {problem && <p className="warn">{problem}</p>}
       <div className="folds">
         <Fold title="Change my password">
-          <p>This logs you out everywhere else and gives you a new recovery code.</p>
-          <AccountForm fields={['password', 'newPassword']} button="Change password" send={async (values) => setRecovery((await changePassword(values.password, values.newPassword)).recoveryCode)} />
+          <p>This logs you out everywhere else.</p>
+          {changed ? <p role="status">Your password was changed.</p>
+            : <AccountForm fields={['password', 'newPassword']} button="Change password" send={async (values) => { await changePassword(values.password, values.newPassword); setChanged(true); }} />}
         </Fold>
         <Fold title="Delete my account">
           <p>This deletes your account and all your progress at once. It can&apos;t be undone, so download your progress first if you want to keep it.</p>
@@ -89,12 +88,12 @@ function Login({ name }) {
 
 /** Backups for everyone, and the login for the site on the internet. */
 export default function AccountPage() {
-  const { loginRequired, name } = useAccount();
+  const { loginRequired, email } = useAccount();
   return (
     <>
       <Banner title={loginRequired ? 'Account' : 'Backup'} />
       <main className="band"><div className="in accounts">
-        {loginRequired && <Login name={name} />}
+        {loginRequired && <Login email={email} />}
         <Backup />
       </div></main>
     </>

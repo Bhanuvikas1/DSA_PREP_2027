@@ -22,7 +22,7 @@ class FeedbackRepository {
     /** The newest come first. */
     List<FeedbackMessage> findNewest(int most) {
         return jdbc.sql("""
-                SELECT m.id, u.name AS sender, m.target, m.message, m.sent_at, m.is_done
+                SELECT m.id, u.email AS sender, m.target, m.message, m.sent_at, m.is_done
                 FROM feedback_messages m LEFT JOIN users u ON u.id = m.user_id
                 ORDER BY m.sent_at DESC, m.id DESC LIMIT ?""")
                 .param(most)

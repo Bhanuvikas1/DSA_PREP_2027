@@ -11,7 +11,7 @@ export default function FeedbackPage() {
         <section className="card narrow">
           <MessageForm target={null} label="Your message" />
           <p className="soft">For a mistake in a lesson or a problem, use <b>Report a mistake</b> at the end of that page. It also sends where you were.</p>
-          {loginRequired && <p className="soft">The owner of this site sees your message and the name of your account.</p>}
+          {loginRequired && <p className="soft">The owner of this site sees your message and your email address, so they can answer you.</p>}
         </section>
       </div></main>
     </>

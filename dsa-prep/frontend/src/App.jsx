@@ -66,9 +66,9 @@ function Site({ path }) {
 
 export default function App() {
   const path = useHash();
-  const { phase, loginRequired, name } = useAccount();
+  const { phase, loginRequired, email } = useAccount();
   useEffect(() => { loadAccount(); }, []);
   if (phase === 'loading') return null;
-  if (loginRequired && !name) return path === 'privacy' ? <PrivacyPage /> : path === 'about' ? <AboutPage /> : <WelcomePage form={path} />;
+  if (loginRequired && !email) return path === 'privacy' ? <PrivacyPage /> : path === 'about' ? <AboutPage /> : <WelcomePage form={path} />;
   return <Site path={path} />; // also when the server did not answer, because the pages then offer to try again
 }

@@ -69,7 +69,7 @@ function Profile({ page }) {
 
 /** The page about the owner of the site, who can edit it right here. It also opens without a login. */
 export default function AboutPage() {
-  const { loginRequired, name, ownsSite } = useAccount();
+  const { loginRequired, email, ownsSite } = useAccount();
   const [page, setPage] = useState(null);
   const [problem, setProblem] = useState(null);
   const [isEditing, setEditing] = useState(false);
@@ -92,7 +92,7 @@ export default function AboutPage() {
                 {ownsSite && <p><button className="btn go" onClick={() => setEditing(true)}>Write it now</button></p>}
               </section>
             ))}
-        {loginRequired && !name && <p><a href="#/">Back</a></p>}
+        {loginRequired && !email && <p><a href="#/">Back</a></p>}
       </div></main>
     </>
   );

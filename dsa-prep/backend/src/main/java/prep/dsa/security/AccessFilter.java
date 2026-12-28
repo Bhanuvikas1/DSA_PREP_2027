@@ -27,6 +27,7 @@ class AccessFilter extends OncePerRequestFilter {
     private static final Set<String> LOCAL_NAMES = Set.of("localhost", "127.0.0.1", "[::1]");
     /** What someone without a login may do. */
     private static final Set<String> OPEN = Set.of("GET /api/v1/about", "GET /api/v1/account", "POST /api/v1/account",
+            "POST /api/v1/account/email-codes",
             "POST /api/v1/account/password-reset", "POST /api/v1/session");
 
     private final SiteProperties site;

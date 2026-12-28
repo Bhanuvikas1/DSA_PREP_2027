@@ -1,9 +1,11 @@
 #!/bin/bash
 # Puts the site on a new Ubuntu server. Run it as root:
-#   curl -fsSL https://raw.githubusercontent.com/Bhanuvikas1/DSA_PREP_2027/main/dsa-prep/deploy/setup.sh | SIGN_UP_CODE=choose-a-code bash
+#   curl -fsSL https://raw.githubusercontent.com/Bhanuvikas1/DSA_PREP_2027/main/dsa-prep/deploy/setup.sh | SITE_ADDRESS=example.com RESEND_KEY=re_... bash
 # Run it again to update the site. Settings, passwords and saved progress stay.
 #   SITE_ADDRESS   your domain. Without one, the site gets a free name made from the server's IP address.
 #   SIGN_UP_CODE   the code people need to create an account. Without one, everybody can.
+#   RESEND_KEY     the key of your account at resend.com, which sends the emails. Without one, emails only appear in the log.
+#   EMAIL_FROM     the address that the emails come from. Without one, it is hello@ and your domain.
 set -euo pipefail
 REPOSITORY=https://github.com/Bhanuvikas1/DSA_PREP_2027.git
 FOLDER=/opt/dsa-prep
@@ -51,6 +53,8 @@ if [ ! -e .env ]; then
   cat > .env <<SETTINGS
 SITE_ADDRESS=${SITE_ADDRESS:-${ip//./-}.sslip.io}
 SIGN_UP_CODE=${SIGN_UP_CODE:-}
+RESEND_KEY=${RESEND_KEY:-}
+EMAIL_FROM=${EMAIL_FROM:-${SITE_ADDRESS:+hello@$SITE_ADDRESS}}
 SANDBOX_RUNTIME=runsc
 MYSQL_PASSWORD=$(openssl rand -hex 24)
 MYSQL_ROOT_PASSWORD=$(openssl rand -hex 24)

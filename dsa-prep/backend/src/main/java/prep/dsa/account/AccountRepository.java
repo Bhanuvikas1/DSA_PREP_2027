@@ -12,12 +12,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 class AccountRepository {
 
-    record Account(int id, String name, String password, String recovery) {}
+    record Account(int id, String email, String password) {}
 
     private static final List<String> TABLES = List.of("plan_settings", "plan_order", "study_days", "problem_results",
             "design_sessions", "day_tasks", "explanations", "solutions", "contest_entries", "mistakes", "drill_answers", "submissions",
             "feedback_messages", "logins");
-    private static final String SELECT = "SELECT id, name, password, recovery FROM users WHERE ";
+    private static final String SELECT = "SELECT id, email, password FROM users WHERE ";
 
     private final JdbcClient jdbc;
 
@@ -25,20 +25,20 @@ class AccountRepository {
         this.jdbc = jdbc;
     }
 
-    Optional<Account> findByName(String name) {
-        return jdbc.sql(SELECT + "name = ?").param(name).query(Account.class).optional();
+    Optional<Account> findByEmail(String email) {
+        return jdbc.sql(SELECT + "email = ?").param(email).query(Account.class).optional();
     }
 
     Account get(int id) {
         return jdbc.sql(SELECT + "id = ?").param(id).query(Account.class).single();
     }
 
-    /** Throws DuplicateKeyException when the name is taken. */
+    /** Throws DuplicateKeyException when the address already has an account. */
     @Transactional
-    int create(String name, String password, String recovery, LocalDate startDate) {
+    int create(String email, String password, LocalDate startDate) {
         GeneratedKeyHolder key = new GeneratedKeyHolder();
-        jdbc.sql("INSERT INTO users (name, password, recovery, created_at) VALUES (?, ?, ?, ?)")
-                .params(name, password, recovery, System.currentTimeMillis()).update(key);
+        jdbc.sql("INSERT INTO users (email, password, created_at) VALUES (?, ?, ?)")
+                .params(email, password, System.currentTimeMillis()).update(key);
         int id = key.getKey().intValue();
         jdbc.sql("INSERT INTO plan_settings (user_id, start_date) VALUES (?, ?)").params(id, startDate).update();
         return id;
@@ -46,8 +46,8 @@ class AccountRepository {
 
     /** A new password logs out every browser. */
     @Transactional
-    void changePassword(int id, String password, String recovery) {
-        jdbc.sql("UPDATE users SET password = ?, recovery = ? WHERE id = ?").params(password, recovery, id).update();
+    void changePassword(int id, String password) {
+        jdbc.sql("UPDATE users SET password = ? WHERE id = ?").params(password, id).update();
         jdbc.sql("DELETE FROM logins WHERE user_id = ?").param(id).update();
     }
 

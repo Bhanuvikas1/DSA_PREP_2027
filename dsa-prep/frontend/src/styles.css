@@ -499,6 +499,7 @@ sup { font-size: .72em; line-height: 0; }
 .welcome > div p { margin: 16px 0; font-size: 1.1rem; }
 .welcome > div ul { display: grid; gap: 8px; padding-left: 1.2em; }
 .welcome nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; }
+.welcome section > p, .welcome section > .nav { margin-block: 12px; }
 .account { display: grid; gap: 14px; margin-top: 16px; max-width: 420px; }
 .account label { display: grid; gap: 4px; font-weight: 600; }
 .account input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-weight: 400; }
@@ -506,8 +507,6 @@ sup { font-size: .72em; line-height: 0; }
 .account .warn { margin: 0; }
 .account .warn:empty { display: none; }
 .btn.danger { border-color: var(--red); color: var(--red); }
-.recovery { display: grid; gap: 14px; justify-items: start; max-width: 560px; }
-.recovery output { padding: 12px 18px; border-radius: 10px; background: var(--amberpane); font: 600 1.1rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
 .accounts { display: grid; gap: 20px; }
 .accounts .card { display: grid; gap: 12px; }
 .accounts .btn { justify-self: start; }

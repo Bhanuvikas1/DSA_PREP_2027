@@ -10,7 +10,6 @@ import java.util.HexFormat;
 final class Secrets {
 
     private static final SecureRandom RANDOM = new SecureRandom();
-    private static final String LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // without 0, O, 1, I and L
 
     private Secrets() {}
 
@@ -20,19 +19,12 @@ final class Secrets {
         return HexFormat.of().formatHex(bytes);
     }
 
-    /** Easy to write down: five groups of four, such as K7QM-2RTX-... It is too long to be guessed. */
-    static String recoveryCode() {
-        StringBuilder code = new StringBuilder();
-        for (int i = 0; i < 20; i++) {
-            if (i > 0 && i % 4 == 0) {
-                code.append('-');
-            }
-            code.append(LETTERS.charAt(RANDOM.nextInt(LETTERS.length())));
-        }
-        return code.toString();
+    /** Six digits, which are easy to type. It is only safe with few tries and a short life, see EmailCodeRepository. */
+    static String emailCode() {
+        return "%06d".formatted(RANDOM.nextInt(1_000_000));
     }
 
-    /** A fast hash is enough for long random secrets. Passwords use BCrypt instead. */
+    /** A fast hash is enough for long random secrets, and for codes that expire within minutes. Passwords use BCrypt instead. */
     static String hash(String secret) {
         try {
             byte[] bytes = MessageDigest.getInstance("SHA-256").digest(secret.getBytes(StandardCharsets.UTF_8));

@@ -1,11 +1,10 @@
 import { useState } from 'react';
 
 const FIELDS = {
-  name: { label: 'Name', autoComplete: 'username' },
-  newName: { label: 'Name', autoComplete: 'username', note: '3 to 30 letters or digits. It does not have to be your real name.' },
+  email: { label: 'Email address', type: 'email', autoComplete: 'username', maxLength: 254 },
   password: { label: 'Password', type: 'password', autoComplete: 'current-password' },
-  newPassword: { label: 'New password', type: 'password', autoComplete: 'new-password', note: 'At least 10 characters.' },
-  recoveryCode: { label: 'Recovery code', autoComplete: 'off' },
+  newPassword: { label: 'New password', type: 'password', autoComplete: 'new-password', minLength: 10, maxLength: 72, note: 'At least 10 characters.' },
+  code: { label: 'Code from the email', autoComplete: 'one-time-code', inputMode: 'numeric', maxLength: 10, note: 'Six digits. It works for 15 minutes.' },
   invitationCode: { label: 'Invitation code', autoComplete: 'off', note: 'You get it from the person who runs this site.' },
 };
 

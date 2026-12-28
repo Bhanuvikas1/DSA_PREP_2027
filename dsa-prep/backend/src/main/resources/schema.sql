@@ -103,11 +103,20 @@ CREATE TABLE IF NOT EXISTS drill_answers (
 -- Accounts are only used when the site is on the internet. Number 1 stays free for the site without login.
 CREATE TABLE IF NOT EXISTS users (
     id         INT AUTO_INCREMENT PRIMARY KEY,
-    name       VARCHAR(30) NOT NULL UNIQUE,
+    email      VARCHAR(254) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
     password   CHAR(60) NOT NULL,
-    recovery   CHAR(64) NOT NULL,
     created_at BIGINT NOT NULL
 ) CHARACTER SET utf8mb4 AUTO_INCREMENT = 2;
+
+-- The codes that were sent by email, as hashes. purpose is SIGN_UP or PASSWORD_RESET.
+CREATE TABLE IF NOT EXISTS email_codes (
+    email      VARCHAR(254) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    purpose    VARCHAR(20) NOT NULL,
+    code       CHAR(64) NOT NULL,
+    tries      INT NOT NULL,
+    expires_at BIGINT NOT NULL,
+    PRIMARY KEY (email, purpose)
+) CHARACTER SET utf8mb4;
 
 -- One row for each browser that is logged in. Only a hash of its secret is kept.
 CREATE TABLE IF NOT EXISTS logins (

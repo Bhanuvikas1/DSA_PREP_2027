@@ -90,7 +90,7 @@ mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
 
 | Folder | What it holds |
 | --- | --- |
-| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `feedback`, `about`, `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
+| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `feedback`, `about`, `email`, `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
 | `frontend/src/pages`, `components` | React. A page for each address, and the parts they share. |
 | `frontend/src/domain` | The rules, without React: the calendar, contests, points and revision |
 | `frontend/src/state`, `api` | Saved progress in the browser, and the only code that calls the server |
@@ -115,25 +115,31 @@ Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `fro
 | `POST /feedback-messages` | Sends feedback or a reported mistake |
 | `GET /feedback-messages`, `PUT /feedback-messages/{id}/status`, `DELETE /feedback-messages/{id}` | Reads and sorts the messages, for the owner only |
 | `GET` or `PUT /about` | Reads the About me page, or changes it (owner only) |
-| `GET` or `POST /account`, `PUT /account/password`, `POST /account/password-reset`, `POST /account/deletion` | Accounts, on the internet only |
+| `GET` or `POST /account`, `PUT /account/password`, `POST /account/email-codes`, `POST /account/password-reset`, `POST /account/deletion` | Accounts, on the internet only |
 | `POST` or `DELETE /session` | Logs in or out |
 
 ## Put it on the internet
 
-There, everyone has an account with their own progress, and each program that a user runs gets its own locked container: no network, no access to the server, and limits on time and memory. Accounts have no email address. A recovery code replaces a forgotten password.
+There, everyone has an account with their own progress, and each program that a user runs gets its own locked container: no network, no access to the server, and limits on time and memory. People sign up with their email address and prove that it is theirs with a code from an email. A forgotten password is replaced the same way.
 
-You need a new server with Ubuntu 24.04 and at least 2 GB of memory. Never install this next to something else, because the runner controls Docker on the whole server.
+You need three things:
 
-When you create the server, paste this into the field for startup scripts (at DigitalOcean: **Additional Options**, then **Startup scripts**). Choose your own code instead of `choose-a-code`. Only people who know it can create an account.
+1. **A domain**, such as `example.com`.
+2. **An account at [resend.com](https://resend.com)**, which sends the emails. Add your domain there, copy the DNS records it shows to the company where you bought the domain, and create an API key that may only send. The free plan sends 100 emails a day.
+3. **A new server** with Ubuntu 24.04 and at least 2 GB of memory. Never install this next to something else, because the runner controls Docker on the whole server.
+
+When you create the server, paste this into the field for startup scripts (at DigitalOcean: **Additional Options**, then **Startup scripts**), with your own values. Only people who know the `SIGN_UP_CODE` can create an account. Leave it out to let everybody in.
 
 ```bash
 #!/bin/bash
-curl -fsSL https://raw.githubusercontent.com/Bhanuvikas1/DSA_PREP_2027/main/dsa-prep/deploy/setup.sh | SIGN_UP_CODE=choose-a-code bash
+curl -fsSL https://raw.githubusercontent.com/Bhanuvikas1/DSA_PREP_2027/main/dsa-prep/deploy/setup.sh | SITE_ADDRESS=example.com RESEND_KEY=re_your_key SIGN_UP_CODE=choose-a-code bash
 ```
+
+Then add a DNS record of type A for your domain with the IP address of the server. After about 15 minutes the site answers at `https://example.com`. The emails come from `hello@example.com`. Set `EMAIL_FROM` to use another address of the domain.
 
 **Create your own account first.** The first account owns the site: it reads the messages and edits the About me page.
 
-After about 15 minutes the site answers at `https://1-2-3-4.sslip.io`, with your server's IP address in place of `1-2-3-4`. To use your own domain, point it at the IP address first, and write `SITE_ADDRESS=prep.example.com` in front of `SIGN_UP_CODE`.
+To try the site without a domain, leave out `SITE_ADDRESS` and `RESEND_KEY`. It then answers at `https://1-2-3-4.sslip.io`, with your server's IP address in place of `1-2-3-4`, and the emails with the codes are only written to the messages of the site (see below).
 
 These commands are for the server, in `/opt/dsa-prep/dsa-prep/deploy`:
 
@@ -142,7 +148,7 @@ These commands are for the server, in `/opt/dsa-prep/dsa-prep/deploy`:
 | Update the site to the newest version on GitHub | `bash setup.sh` |
 | See whether everything runs | `docker compose ps` |
 | Read the messages of the site | `docker compose logs --tail 50 site` |
-| Change the address or the sign-up code | Edit `.env`, then `docker compose up -d` |
+| Change the address, the sign-up code or the email key | Edit `.env`, then `docker compose up -d` |
 
 **Backups:** every night the server saves the database in `deploy/backups` and keeps the last 14 copies. They are on the same server, so also turn on the backups of your hosting company, or download a copy now and then. To load one:
 

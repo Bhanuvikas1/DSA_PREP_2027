@@ -1,35 +1,81 @@
 import { useState } from 'react';
-import { logIn, resetPassword, signUp, startAgain, useAccount } from '../state/account.js';
+import { logIn, resetPassword, sendEmailCode, signUp, startAgain, useAccount } from '../state/account.js';
 import { isoOf } from '../domain/plan.js';
 import AccountForm from '../components/AccountForm.jsx';
-import RecoveryCode from '../components/RecoveryCode.jsx';
 
+// Two of the forms send an email first (askForCode), and then ask for the code in it (codeFields).
 const FORMS = {
   login: {
-    title: 'Log in', fields: ['name', 'password'], button: 'Log in',
-    send: ({ name, password }) => logIn(name.trim(), password),
+    title: 'Log in', fields: ['email', 'password'], button: 'Log in',
+    send: ({ email, password }) => logIn(email, password),
   },
   signup: {
-    title: 'Create an account', fields: ['newName', 'newPassword'], button: 'Create account',
-    send: ({ newName, newPassword, invitationCode }) => signUp(newName.trim(), newPassword, invitationCode, isoOf(new Date())),
+    title: 'Create an account', fields: ['email', 'newPassword'], button: 'Continue',
+    askForCode: ({ email, invitationCode }) => sendEmailCode(email, 'SIGN_UP', invitationCode),
+    codeFields: ['code'], codeButton: 'Create account',
+    send: ({ email, code, newPassword, invitationCode }) => signUp(email, code, newPassword, invitationCode, isoOf(new Date())),
   },
   recover: {
-    title: 'Set a new password', fields: ['name', 'recoveryCode', 'newPassword'], button: 'Save new password',
-    send: ({ name, recoveryCode, newPassword }) => resetPassword(name.trim(), recoveryCode, newPassword),
+    title: 'Set a new password', fields: ['email'], button: 'Send me a code',
+    askForCode: ({ email }) => sendEmailCode(email, 'PASSWORD_RESET'),
+    codeFields: ['code', 'newPassword'], codeButton: 'Save new password',
+    send: ({ email, code, newPassword }) => resetPassword(email, code, newPassword),
   },
 };
 
+function CodeStep({ form, values, back }) {
+  const [message, setMessage] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const sendAgain = async () => {
+    setBusy(true);
+    try {
+      await form.askForCode(values);
+      setMessage('We sent a new email. Only the newest code works.');
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <h2>Check your email</h2>
+      <p>{form === FORMS.recover ? <>If <b>{values.email}</b> has an account, we sent a code to it.</> : <>We sent an email to <b>{values.email}</b>.</>} It can take a minute. If you don&apos;t see it, look in your spam folder.</p>
+      <AccountForm fields={form.codeFields} button={form.codeButton} send={async (more) => { await form.send({ ...values, ...more }); startAgain(); }} />
+      <p role="status">{message}</p>
+      <div className="nav">
+        <button className="btn" disabled={busy} onClick={sendAgain}>Send a new code</button>
+        <button className="btn" onClick={back}>Change the address</button>
+      </div>
+    </>
+  );
+}
+
+function Entry({ form }) {
+  const { invitationRequired } = useAccount();
+  const [values, setValues] = useState(null); // of the first step, once the email is on its way
+  if (values) return <CodeStep form={form} values={values} back={() => setValues(null)} />;
+  const submit = async (given) => {
+    const trimmed = { ...given, email: given.email.trim() };
+    if (form.askForCode) {
+      await form.askForCode(trimmed);
+      setValues(trimmed);
+    } else {
+      await form.send(trimmed);
+      startAgain();
+    }
+  };
+  return (
+    <>
+      <h2>{form.title}</h2>
+      <AccountForm fields={form === FORMS.signup && invitationRequired ? [...form.fields, 'invitationCode'] : form.fields} button={form.button} send={submit} />
+    </>
+  );
+}
+
 /** What someone sees before logging in. */
 export default function WelcomePage({ form }) {
-  const { invitationRequired } = useAccount();
-  const [recoveryCode, setRecoveryCode] = useState(null);
   const open = FORMS[form] ? form : 'login';
-  const { title, fields, button, send } = FORMS[open];
-  const submit = async (values) => {
-    const answer = await send(values);
-    if (answer?.recoveryCode) setRecoveryCode(answer.recoveryCode);
-    else startAgain();
-  };
   return (
     <main className="welcome">
       <div>
@@ -42,19 +88,16 @@ export default function WelcomePage({ form }) {
           <li>A code editor for Java, Python, C#, C and C++</li>
         </ul>
       </div>
-      {recoveryCode ? <RecoveryCode code={recoveryCode} done={startAgain} /> : (
-        <section className="card">
-          <h2>{title}</h2>
-          <AccountForm key={open} fields={open === 'signup' && invitationRequired ? [...fields, 'invitationCode'] : fields} button={button} send={submit} />
-          <nav aria-label="Other ways in">
-            {open !== 'login' && <a href="#/login">I have an account</a>}
-            {open !== 'signup' && <a href="#/signup">Create an account</a>}
-            {open !== 'recover' && <a href="#/recover">I forgot my password</a>}
-            <a href="#/about">About me</a>
-            <a href="#/privacy">Privacy</a>
-          </nav>
-        </section>
-      )}
+      <section className="card">
+        <Entry key={open} form={FORMS[open]} />
+        <nav aria-label="Other ways in">
+          {open !== 'login' && <a href="#/login">I have an account</a>}
+          {open !== 'signup' && <a href="#/signup">Create an account</a>}
+          {open !== 'recover' && <a href="#/recover">I forgot my password</a>}
+          <a href="#/about">About me</a>
+          <a href="#/privacy">Privacy</a>
+        </nav>
+      </section>
     </main>
   );
 }

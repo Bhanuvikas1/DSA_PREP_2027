@@ -31,6 +31,7 @@ site:
   address: ""       # the name of the site on the internet, such as prep.example.com. It turns the login on.
   sign-up-code: ""  # if set, only people who know it can create an account
   runner: ""        # the address of the separate program that runs code in locked containers
+  backups: ""       # the folder with the copies of the database, so that the Statistics page can show the newest
 email:
   api-url: https://api.resend.com/emails
   api-key: ""       # without a key, emails are written to the log instead

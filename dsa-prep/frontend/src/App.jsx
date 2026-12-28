@@ -22,6 +22,7 @@ import { load, useProgress } from './state/progress.js';
 // These need the code editor or a lot of text, so they load when they are opened.
 const ContestPage = lazy(() => import('./pages/ContestPage.jsx'));
 const DrillPage = lazy(() => import('./pages/DrillPage.jsx'));
+const StatisticsPage = lazy(() => import('./pages/StatisticsPage.jsx'));
 const SolvedPage = lazy(() => import('./pages/SolvedPage.jsx'));
 
 function useHash() {
@@ -52,7 +53,7 @@ function Site({ path }) {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, messages: <MessagesPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;

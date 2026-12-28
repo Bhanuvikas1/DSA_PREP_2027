@@ -41,7 +41,7 @@ class AccountServiceTest {
     private final EmailCodeRepository codes = mock();
     private final EmailSender emails = mock();
     private final AccountService service =
-            new AccountService(new SiteProperties("prep.example", INVITATION, "runner"), accounts, codes, emails);
+            new AccountService(new SiteProperties("prep.example", INVITATION, "runner", ""), accounts, codes, emails);
 
     @BeforeEach
     void nobodyHasAnAccount() {

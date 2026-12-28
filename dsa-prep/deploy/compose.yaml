@@ -23,6 +23,7 @@ services:
       SITE_ADDRESS: ${SITE_ADDRESS}
       SITE_SIGNUPCODE: ${SIGN_UP_CODE:-}
       SITE_RUNNER: http://runner:8091
+      SITE_BACKUPS: /backups
       EMAIL_APIKEY: ${RESEND_KEY:-}
       EMAIL_FROM: "${EMAIL_FROM:+DSA prep <${EMAIL_FROM}>}"
       SERVER_ADDRESS: 0.0.0.0
@@ -31,6 +32,7 @@ services:
       SPRING_DATASOURCE_USERNAME: prep
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
       SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: 10
+    volumes: ["./backups:/backups:ro"] # only to show when the newest copy was made. It can't open the files.
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
@@ -82,6 +84,7 @@ services:
     entrypoint: ["bash", "/backup.sh"]
     environment:
       MYSQL_PWD: ${MYSQL_PASSWORD}
+      FIRST_COPY_AFTER: 2m
     volumes:
       - ./backup.sh:/backup.sh:ro
       - ./backups:/backups

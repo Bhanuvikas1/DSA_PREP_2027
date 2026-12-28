@@ -14,6 +14,9 @@ import StartDate from '../components/StartDate.jsx';
 import TodoList from '../components/TodoList.jsx';
 import Trail from '../components/Trail.jsx';
 
+/** Keeps a word such as Big-O on one line: a word joiner after the hyphen forbids the break. */
+const unbroken = (title) => title.replace(/-(?=\S)/g, '-\u2060');
+
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function Hero({ day, left }) {
@@ -31,7 +34,7 @@ function Hero({ day, left }) {
         <div>
           <p className="weekname">{week.title} week</p>
           <p className="daynumber">Day {slotOf(progress, day)} <span>of {LAST_DAY}, week {week.number}</span></p>
-          <h2><a href={dayLink(progress, day)}>{d.title}</a></h2>
+          <h2><a href={dayLink(progress, day)}>{unbroken(d.title)}</a></h2>
           <p>{when}{longDate(dateOf(progress, day))}{d.kind === 'study' && `. ${PATTERNS[d.pattern]}`}</p>
           {d.kind === 'rest' && <p>No study today. Rest days do not break your streak.</p>}
           {done && <p className="strong">This day is done. Well done.</p>}

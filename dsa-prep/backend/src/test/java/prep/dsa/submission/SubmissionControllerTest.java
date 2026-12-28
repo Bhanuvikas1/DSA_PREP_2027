@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import prep.dsa.account.AccountService;
 import prep.dsa.config.SiteProperties;
+import prep.dsa.statistics.VisitRecorder;
 
 @WebMvcTest(SubmissionController.class)
 @EnableConfigurationProperties(SiteProperties.class)
@@ -35,6 +36,8 @@ class SubmissionControllerTest {
     private SubmissionService service;
     @MockitoBean
     private AccountService accounts;
+    @MockitoBean
+    private VisitRecorder visits;
 
     @Test
     void listsTheSubmissionsOfAProblem() throws Exception {

@@ -2,7 +2,10 @@ package prep.dsa.security;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
@@ -12,13 +15,15 @@ import org.springframework.mock.web.MockHttpServletResponse;
 
 import prep.dsa.account.AccountService;
 import prep.dsa.config.SiteProperties;
+import prep.dsa.statistics.VisitRecorder;
 
 class AccessFilterTest {
 
-    private static final SiteProperties LOCAL = new SiteProperties("", "", "");
-    private static final SiteProperties PUBLIC = new SiteProperties("prep.example", "", "runner");
+    private static final SiteProperties LOCAL = new SiteProperties("", "", "", "");
+    private static final SiteProperties PUBLIC = new SiteProperties("prep.example", "", "runner", "");
 
     private final AccountService accounts = mock();
+    private final VisitRecorder visits = mock();
 
     @Test
     void letsTheOwnPageInOnThisComputer() throws Exception {
@@ -45,11 +50,19 @@ class AccessFilterTest {
         when(accounts.findUserId(any())).thenReturn(null);
         assertThat(statusOf(PUBLIC, request("GET", "/api/v1/progress", "prep.example"))).isEqualTo(401);
         assertThat(statusOf(PUBLIC, request("GET", "/api/v1/account", "prep.example"))).isEqualTo(200);
+        verify(visits, never()).record(anyInt());
+    }
+
+    @Test
+    void recordsTheVisitOfAUser() throws Exception {
+        when(accounts.findUserId(any())).thenReturn(7);
+        assertThat(statusOf(PUBLIC, request("GET", "/api/v1/progress", "prep.example"))).isEqualTo(200);
+        verify(visits).record(7);
     }
 
     private int statusOf(SiteProperties site, MockHttpServletRequest request) throws Exception {
         MockHttpServletResponse response = new MockHttpServletResponse();
-        new AccessFilter(site, accounts).doFilter(request, response, new MockFilterChain());
+        new AccessFilter(site, accounts, visits).doFilter(request, response, new MockFilterChain());
         return response.getStatus();
     }
 

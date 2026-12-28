@@ -22,6 +22,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import prep.dsa.account.AccountService;
 import prep.dsa.config.SiteProperties;
+import prep.dsa.statistics.VisitRecorder;
 
 @WebMvcTest(ProgressController.class)
 @EnableConfigurationProperties(SiteProperties.class)
@@ -36,6 +37,8 @@ class ProgressControllerTest {
     private ProgressService service;
     @MockitoBean
     private AccountService accounts;
+    @MockitoBean
+    private VisitRecorder visits;
 
     @Test
     void savesAProblemResult() throws Exception {

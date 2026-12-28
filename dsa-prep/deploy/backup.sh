@@ -1,7 +1,9 @@
 #!/bin/bash
-# Runs in the backup container: one copy at the start, then one every 24 hours.
+# Runs in the backup container: one copy soon after the start, then one every 24 hours.
+# On a new server the site first needs a moment to create its tables.
 set -o pipefail
 umask 077
+sleep "$FIRST_COPY_AFTER"
 while true; do
   file="/backups/dsa-prep-$(date +%F-%H%M).sql.gz"
   if mysqldump -h mysql -u prep --single-transaction --no-tablespaces dsa_prep | gzip > "$file.part"; then

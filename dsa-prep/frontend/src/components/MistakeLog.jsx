@@ -1,6 +1,7 @@
 import { CAUSES, commonCauses, mistakesOf } from '../extras.js';
 import { shortDate } from '../plan.js';
 import { useProgress } from '../progress.js';
+import { Paged } from './Pager.jsx';
 
 const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
 
@@ -25,22 +26,22 @@ export default function MistakeLog() {
   const causes = commonCauses(progress);
   const most = causes[0]?.count ?? 1;
   if (!list.length) {
-    return <div className="in"><h2>No mistakes yet</h2><p className="lead">When you record a problem as &quot;With hint&quot; or &quot;Stuck&quot;, a line opens under it that asks what went wrong. The same happens after a contest. Your answers are collected here.</p></div>;
+    return <div className="in"><section className="card"><h2>No mistakes yet</h2><p className="lead">When you record a problem as &quot;With hint&quot; or &quot;Stuck&quot;, a line opens under it that asks what went wrong. The same happens after a contest. Your answers are collected here.</p></section></div>;
   }
   return (
     <div className="in two">
-      <section>
+      <section className="card">
         <h2>All mistakes</h2>
         <p className="lead">Read these before a contest or a mock interview.</p>
-        {list.map((m) => (
+        <Paged items={list} size={8} label="Mistakes">{(shown) => shown.map((m) => (
           <div className="logline" key={m.id}>
             <p><a href={m.href}>{m.title}</a> <span className="sm">{shortDate(new Date(m.at))}</span></p>
             {m.text && <p>{m.text}</p>}
             {m.cause && <p className="sm">{CAUSES[m.cause]}</p>}
           </div>
-        ))}
+        ))}</Paged>
       </section>
-      <section>
+      <section className="card">
         <h2>Most common</h2>
         <p className="lead">Work on the first one this week.</p>
         {causes.map((c) => (

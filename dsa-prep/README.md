@@ -17,16 +17,19 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 ## Find your way around
 
 - **Home** shows the topics of the week, the current day on the trail to day 100, your problems solved, the to-do list, a DSA tip for the day, your streak and your progress in each pattern. You can also change the start date there, to today or later.
-- **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab is a reading view with its own contents list, text size and page colour.
-- **Contests** has one contest for each of the 24 topics, four that mix topics, and a final one. Each has an easy, a medium and a hard problem and lasts 70 minutes. A topic contest is ready when you have marked all days of its topic done. It is extra and never affects your streak.
+- **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab explains the idea in six short pages: an everyday picture, the steps and the reason for each, an example to click through, the code line by line, a question, and the details for interviews.
+- **Contests** has one contest for each of the 24 topics, four that mix topics, and a final one. Each has an easy, a medium and a hard problem and lasts 70 minutes. You can take each contest once. It opens when 80% of its topics are done, counting every concept, problem and new question. A day that you marked done counts as a whole. Topic contests are extra and never affect your streak.
 - **Guess the pattern** gives you five short problems a day. You only name the pattern.
 - **Revision** lists the problems to solve again, and shows your weak patterns. Its second tab is your mistake log, with your most common mistakes.
+- **System design** has the 14 sessions. Each starts with a simple explanation and links to videos and articles.
 - **All days** has a calendar of the whole plan and a search.
 - **My order** lets you move whole topics or swap single days. Your progress stays with each topic, and you can always go back to the recommended order.
 
 Under every problem there is a box to explain your solution in your own words. The approach or solution opens after that, or when you say that you are stuck.
 
-**Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best attempt counts. Every problem solved in the plan adds 10 points.
+At the bottom of the menu you can choose a light, sepia or dark theme and one of three colours.
+
+**Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best run in the 70 minutes counts. Every problem solved in the plan adds 10 points.
 
 The streak counts study days in a row that you marked done. Rest days do not break it, and today only counts once it is done.
 

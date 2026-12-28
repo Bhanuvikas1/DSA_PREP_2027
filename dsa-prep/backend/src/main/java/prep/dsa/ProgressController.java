@@ -124,23 +124,25 @@ class ProgressController {
         repository.saveWords(id, body);
     }
 
-    /** The id names the problem, for a contest also the attempt, and the language: n12.java or c7-2.1.python */
+    /** The id names the problem, for a contest also its start in seconds, and the language: n12.java or c7-2.1798407602.python */
     @PutMapping("/code/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void saveCode(@PathVariable String id, @RequestBody Code body) {
-        require(id.matches(PROBLEM + "(\\.\\d{1,3})?\\.(java|python|csharp|c|cpp)"), "unknown program id");
+        require(id.matches(PROBLEM + "(\\.\\d{1,10})?\\.(java|python|csharp|c|cpp)"), "unknown program id");
         require(body.text() != null && body.text().length() <= MAX_CODE, "code is missing or too long");
         repository.saveCode(id, body);
     }
 
+    /** Starts a contest, or updates it until it is finished. A second start is refused. */
     @PutMapping("/contests/{contest}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void saveContest(@PathVariable int contest, @RequestBody Contest body) {
         require(contest >= 1 && contest <= 29, "contest must be 1 to 29");
-        require(body.attempt() >= 1 && body.attempt() <= 999 && body.best() >= 0 && body.best() <= 100
-                && body.points() != null && body.points().size() == 3
+        require(body.startedAt() > 0 && body.points() != null && body.points().size() == 3
                 && body.points().stream().allMatch(p -> p != null && p >= 0 && p <= 100), "contest is not valid");
-        repository.saveContest(contest, body);
+        if (!repository.saveContest(contest, body)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "a contest can be taken only once");
+        }
     }
 
     @PutMapping("/mistakes/{id}")

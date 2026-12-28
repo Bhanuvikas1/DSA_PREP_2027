@@ -1,52 +1,59 @@
+import { useState } from 'react';
 import {
-  CONTEST_MINUTES, attemptOf, contestLink, contestPhase, contestSlot, contestsInOrder, pointsOf,
+  CONTEST_MINUTES, OPEN_AT, attemptOf, contestLink, contestPhase, contestsInOrder, pointsOf, readiness,
 } from '../extras.js';
 import { PATTERNS } from '../plan.js';
 import { useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
+import Icon from './Icon.jsx';
+import { Paged } from './Pager.jsx';
 
-const ORDER = [['running', 'Running now'], ['waiting', 'Ready for you'], ['later', 'Later in the plan'], ['over', 'Taken']];
+const FILTERS = { all: 'All', open: 'Open', locked: 'Locked', over: 'Taken' };
 
-function note(progress, c, phase) {
-  const attempt = attemptOf(progress, c);
-  if (phase === 'over') return `Best score ${attempt.best} of 100`;
-  if (phase === 'running') return 'The clock is running';
-  if (phase === 'waiting') return `${CONTEST_MINUTES} minutes`;
-  return c.mixed ? `On day ${contestSlot(progress, c)}` : `After day ${contestSlot(progress, c)}`;
+function ContestCard({ contest }) {
+  const progress = useProgress();
+  const { phase } = contest;
+  const { percent, missing } = readiness(progress, contest);
+  const { score } = attemptOf(progress, contest);
+  const text = {
+    locked: `${missing} more ${missing === 1 ? 'part' : 'parts'} to open it`,
+    open: `Open, ${CONTEST_MINUTES} minutes, one attempt`,
+    running: 'The clock is running',
+    over: `${score} of 100 points`,
+  }[phase];
+  return (
+    <a className={`card contest ${phase}`} href={contestLink(contest)}>
+      <Icon name={phase === 'locked' ? 'lock' : phase === 'over' ? 'check' : 'contests'} />
+      <b>{contest.name}</b>
+      {contest.mixed && <small>{contest.key === 'final' ? 'All topics' : contest.topics.map((t) => PATTERNS[t]).join(', ')}</small>}
+      <span>{text}</span>
+      {phase === 'locked' && <span className="meter" title={`${percent}% done, opens at ${OPEN_AT}%`}><i style={{ width: `${percent}%` }} /><u style={{ left: `${OPEN_AT}%` }} /></span>}
+    </a>
+  );
 }
 
 export default function ContestsPage() {
   const progress = useProgress();
+  const [filter, setFilter] = useState('all');
   const list = contestsInOrder(progress).map((c) => ({ ...c, phase: contestPhase(progress, c) }));
   const { contests } = pointsOf(progress);
+  const inFilter = (name) => list.filter((c) => name === 'all' || c.phase === name || (name === 'open' && c.phase === 'running'));
+  const shown = inFilter(filter);
   return (
     <>
-      <Banner
-        title="Contests"
-        side={<p className="clock">{progress.ready ? contests : '–'}<span> of {list.length * 100} points</span></p>}
-      >
-        <p>There is one for each topic, four that mix topics, and a final one. Topic contests are extra: take them when you have time. Skipping one never breaks your streak.</p>
+      <Banner title="Contests" side={<p className="clock">{progress.ready ? contests : '–'}<span> of {list.length * 100} points</span></p>}>
+        <p>Three new problems in {CONTEST_MINUTES} minutes, and you can take each contest once. A contest opens when {OPEN_AT}% of its topic is done: the concepts, the problems and the new questions.</p>
       </Banner>
-      <main className="band"><div className="in contests">
-        {ORDER.map(([phase, title]) => {
-          const some = list.filter((c) => c.phase === phase);
-          return some.length > 0 && (
-            <section key={phase}>
-              <h2>{title}</h2>
-              <ul>
-                {some.map((c) => (
-                  <li key={c.key}>
-                    <a href={contestLink(c)}>
-                      <b>{c.name}</b>
-                      <span>{note(progress, c, phase)}</span>
-                      {c.mixed && <small>{c.key === 'final' ? 'All topics' : c.topics.map((t) => PATTERNS[t]).join(', ')}</small>}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
+      <main className="band"><div className="in">
+        <div className="seg" role="group" aria-label="Which contests">
+          {Object.entries(FILTERS).map(([name, label]) => (
+            <button key={name} aria-pressed={filter === name} onClick={() => setFilter(name)}>{label} {inFilter(name).length}</button>
+          ))}
+        </div>
+        {!shown.length && <p className="lead">{filter === 'open' ? 'No contest is open yet. Finish the first topic to open one.' : 'You have not taken a contest yet.'}</p>}
+        <Paged key={filter} items={shown} size={12} label="Contests">
+          {(some) => <div className="cards">{some.map((c) => <ContestCard key={c.key} contest={c} />)}</div>}
+        </Paged>
       </div></main>
     </>
   );

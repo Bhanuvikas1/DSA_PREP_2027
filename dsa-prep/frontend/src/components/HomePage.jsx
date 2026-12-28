@@ -3,10 +3,12 @@ import {
   missedDays, rawToday, shortDate, slotOf, streak, tipOf, todayOf, todoOf, totals, weekOf,
 } from '../plan.js';
 import {
-  CARDS_A_DAY, CONTEST_MINUTES, answeredToday, contestLink, contestPhase, contestsInOrder, pointsOf,
+  CARDS_A_DAY, OPEN_AT, answeredToday, contestLink, contestPhase, contestsInOrder, pointsOf, readiness,
 } from '../extras.js';
 import { savePlan, useProgress } from '../progress.js';
 import { continueWith, orderOf } from '../schedule.js';
+import Icon from './Icon.jsx';
+import { Paged } from './Pager.jsx';
 import DoneButton from './DoneButton.jsx';
 import StartDate from './StartDate.jsx';
 import TodoList from './TodoList.jsx';
@@ -48,26 +50,27 @@ function Hero({ day, left }) {
   );
 }
 
-function Solved() {
+function Numbers() {
   const progress = useProgress();
   const { solved, explained, problems, daysDone, studyDays } = totals(progress);
   const points = pointsOf(progress);
   const show = (n) => (progress.ready ? n : '–');
   return (
-    <section className="solved" aria-labelledby="solved">
-      <div className="in">
-        <div className="solvedhd">
-          <h2 id="solved"><b>{show(solved)}</b> of {problems} problems solved</h2>
-          <h2 className="points"><b>{show(points.total)}</b> points <a href="#/contests">{show(points.contests)} from contests, {show(points.problems)} from problems</a></h2>
-        </div>
-        <div className="meter" role="progressbar" aria-labelledby="solved" aria-valuemin={0} aria-valuemax={problems} aria-valuenow={solved}>
+    <section className="numbers" aria-label="Your progress">
+      <div className="card wide">
+        <h2 id="solved"><b>{show(solved)}</b> of {problems} problems solved</h2>
+        <div className="meter big" role="progressbar" aria-labelledby="solved" aria-valuemin={0} aria-valuemax={problems} aria-valuenow={solved}>
           <i style={{ width: `${(solved / problems) * 100}%` }} />
         </div>
-        <p className="levels">
-          {byDifficulty(progress).map((l) => <span key={l.name}>{l.name} <b>{show(l.solved)}</b> / {l.total}</span>)}
-          <span>Explained in your words <b>{show(explained)}</b> / {problems}</span>
-          <span>Study days <b>{show(daysDone)}</b> / {studyDays}</span>
-        </p>
+        <p className="levels">{byDifficulty(progress).map((l) => <span key={l.name}>{l.name} <b>{show(l.solved)}</b> / {l.total}</span>)}</p>
+      </div>
+      <div className="card">
+        <h2><b>{show(points.total)}</b> points</h2>
+        <p>{show(points.problems)} from problems, {show(points.contests)} from <a href="#/contests">contests</a></p>
+      </div>
+      <div className="card">
+        <h2><b>{show(daysDone)}</b> of {studyDays} days done</h2>
+        <p>{show(explained)} {explained === 1 ? 'problem' : 'problems'} explained in your own words</p>
       </div>
     </section>
   );
@@ -77,7 +80,7 @@ function Tip({ day }) {
   const progress = useProgress();
   const tip = tipOf(day);
   return (
-    <section className="tip">
+    <section className="card tip">
       <p>DSA tip for day {slotOf(progress, day)}</p>
       <h2>{tip.title}</h2>
       <p>{tip.text}</p>
@@ -94,7 +97,7 @@ function Streak({ day }) {
       : progress.days[day]?.done ? 'Today is counted.'
         : current ? 'Mark today done to keep it going.' : 'Mark today done to start one.';
   return (
-    <section className="streak">
+    <section className="card streak">
       <h3><b>{progress.ready ? current : '–'}</b> {current === 1 ? 'day' : 'days'} in a row</h3>
       <div className="week">
         {weekOf(progress, day).ids.map((d) => {
@@ -128,14 +131,14 @@ function movedToToday(progress) {
 function Contests() {
   const progress = useProgress();
   const list = contestsInOrder(progress).map((c) => ({ ...c, phase: contestPhase(progress, c) }));
-  const ready = list.filter((c) => c.phase === 'running' || c.phase === 'waiting');
-  const next = list.find((c) => c.phase === 'later');
+  const ready = list.filter((c) => c.phase === 'running' || c.phase === 'open');
+  const next = list.find((c) => c.phase === 'locked');
   return (
-    <section>
-      <h3>{ready.length ? 'Contests waiting for you' : 'Contests'}</h3>
-      {ready.slice(0, 3).map((c) => <p key={c.key}><a href={contestLink(c)}>{c.name}</a>{c.phase === 'running' && ', the clock is running'}</p>)}
-      {!ready.length && next && <p><a href={contestLink(next)}>{next.name}</a> {next.mixed ? 'comes on a review day.' : 'opens when you finish the topic.'}</p>}
-      <p className="soft">{ready.length > 3 && `${ready.length - 3} more. `}Extra, {CONTEST_MINUTES} minutes each. <a href="#/contests">See all</a></p>
+    <section className="card">
+      <h3><Icon name="contests" />{ready.length ? 'Contests open for you' : 'Next contest'}</h3>
+      {ready.slice(0, 2).map((c) => <p key={c.key}><a href={contestLink(c)}>{c.name}</a>{c.phase === 'running' && ', the clock is running'}</p>)}
+      {!ready.length && next && <p><a href={contestLink(next)}>{next.name}</a>, {readiness(progress, next).percent}% ready. It opens at {OPEN_AT}%.</p>}
+      <p className="soft">{ready.length > 2 && `${ready.length - 2} more. `}<a href="#/contests">See all contests</a></p>
     </section>
   );
 }
@@ -143,8 +146,8 @@ function Contests() {
 function DrillLink() {
   const answered = Math.min(CARDS_A_DAY, answeredToday(useProgress()).length);
   return (
-    <section>
-      <h3>Guess the pattern</h3>
+    <section className="card">
+      <h3><Icon name="drill" />Guess the pattern</h3>
       <p><a href="#/drill">{answered === CARDS_A_DAY ? 'Done for today. See your result' : answered ? `Continue, ${answered} of ${CARDS_A_DAY} done` : `${CARDS_A_DAY} short problems, no code`}</a></p>
       <p className="soft">About 5 minutes, any time today.</p>
     </section>
@@ -158,11 +161,11 @@ function CatchUp() {
   const moved = movedToToday(progress);
   const end = addDays(new Date(`${moved.startDate}T00:00`), LAST_DAY - 1);
   return (
-    <section>
+    <section className="card catchup">
       <h3>{plural(missed.length, 'day')} to catch up</h3>
       <p>Start with <a href={dayLink(progress, missed[0])}>day {slotOf(progress, missed[0])}, {DAYS[missed[0]].t}</a>.</p>
       <p className="soft">Or move your unfinished days so that they continue from {progress.days[todayOf(progress)]?.done ? 'tomorrow' : 'today'}. The plan then ends on {shortDate(end)}.</p>
-      <button className="link" onClick={() => savePlan(moved)}>Move unfinished days</button>
+      <button className="btn" onClick={() => savePlan(moved)}>Move unfinished days</button>
     </section>
   );
 }
@@ -173,14 +176,14 @@ function Patterns() {
     <section className="patterns">
       <h2>Your patterns</h2>
       <p className="soft">Problems solved in each pattern, in the order you will learn them. <a href="#/plan">Change the order</a></p>
-      <div>
-        {byPattern(progress).map((p) => (
-          <a key={p.key} href={dayLink(progress, p.day)} className={p.solved ? 'begun' : undefined}>
+      <Paged items={byPattern(progress)} size={12} label="Patterns">{(shown) => <div className="cards">
+        {shown.map((p) => (
+          <a key={p.key} href={dayLink(progress, p.day)} className="card pattern">
             <b>{p.name}</b><span>{p.solved} / {p.total}</span>
             <span className="meter"><i style={{ width: `${(p.solved / p.total) * 100}%` }} /></span>
           </a>
         ))}
-      </div>
+      </div>}</Paged>
     </section>
   );
 }
@@ -195,11 +198,12 @@ export default function HomePage() {
   return (
     <>
       <Hero day={day} left={left} />
-      <Solved />
       <main className="band">
+        <Numbers />
         <div className="in home">
           <div>
-            <section>
+            <CatchUp />
+            <section className="card">
               <div className="todohd">
                 <h2>{items.length ? 'To do today' : 'Rest day'}</h2>
                 {items.length > 0 && <p>{items.length - left.length} of {items.length} done</p>}
@@ -212,14 +216,13 @@ export default function HomePage() {
             <div className="after">
               <DrillLink />
               <Contests />
-              <CatchUp />
-              <section>
-                <h3>Revision</h3>
+              <section className="card">
+                <h3><Icon name="revision" />Revision</h3>
                 <p>{due ? <a href="#/revision">{plural(due, 'problem')} to solve again</a> : 'Nothing is due. Problems return here a few days after you solve them.'}</p>
               </section>
               {next && (
-                <section>
-                  <h3>Up next</h3>
+                <section className="card">
+                  <h3><Icon name="next" />Up next</h3>
                   <p><a href={dayLink(progress, next)}>Day {slotOf(progress, next)}, {DAYS[next].t}</a></p>
                   <p className="soft">{shortDate(dateOf(progress, next))}</p>
                 </section>

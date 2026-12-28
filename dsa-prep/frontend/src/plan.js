@@ -1,12 +1,13 @@
 // The 100-day plan and the rules for scores, revision and dates. No React in here.
 // A plan day is known by its id, 1 to 100, which is its place in the recommended order. Saved progress uses the id.
 // Its slot is its place in the user's own order, and decides the number and the date on screen. See schedule.js.
+import basics from './content/basics.json';
 import plan from './content/plan.json';
 import lessons from './content/lessons.json';
 import tips from './content/tips.json';
 import { orderOf, slotsOf } from './schedule.js';
 
-export { lessons };
+export { basics, lessons };
 export const DAYS = plan.days;
 export const QUESTIONS = plan.questions; // by the id of the topic day
 export const LAST_DAY = 100;
@@ -66,7 +67,7 @@ for (const day of DAY_NUMBERS) {
     PROBLEMS[id] = {
       id: String(id), title: `${id}. ${title}`, url: `https://leetcode.com/problems/${slug}/`, day,
       difficulty: DIFFICULTY[level][0], minutes: DIFFICULTY[level][1], pattern: d.tags ? d.tags[i] : d.p,
-      approach: lessons[day]?.ap[id] ?? d.ap?.[id],
+      approach: basics[day]?.approach[id] ?? d.ap?.[id],
     };
   });
 }

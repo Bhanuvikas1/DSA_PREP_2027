@@ -99,8 +99,8 @@
    "focus": "The goal is habit, not speed: talk out loud for the whole hour, even alone.",
    "st": [],
    "ap": {
-    "36": "Keep a set for each row, column and box. The box number is r / 3 * 3 + c / 3. Fail when a digit is already in one of its three sets.",
-    "454": "Count all sums of the first two arrays in a map. For each sum of the other two, add the count of its negative. O(n²)."
+    "36": "Each digit may appear once in its row, column and box. Keep a set for each of them. For every cell, check if the digit is already in one of its three sets. If it is, the board is wrong. To find the box, count in threes: box number = (row / 3) × 3 + column / 3.",
+    "454": "Four loops would take n⁴ steps. Split the problem in half. Store all sums of the first two arrays in a map, with how often each appears. Then, for each sum of the other two arrays, look up its negative, because together they must give 0. That is n² steps."
    }
   },
   "8": {
@@ -292,8 +292,8 @@
     394
    ],
    "ap": {
-    "394": "Use a stack. At [ push the text so far and the number, and at ] pop them and append the inner text that many times.",
-    "1004": "This is the longest window with at most k zeros. Count zeros and shrink while there are more than k."
+    "394": "Brackets inside brackets ask for a pile. At \"[\", put the text so far and the number on the pile, and start with an empty text. At \"]\", take them back and add the inner text that many times. The number can have more than one digit.",
+    "1004": "You may flip k zeros, so look for the longest window with at most k zeros in it. Grow on the right. When there are too many zeros, move the left end until one zero is out. Remember the longest window."
    },
    "contest": 25
   },
@@ -484,8 +484,8 @@
    "focus": "Write code in a plain editor with no autocomplete, then trace one example by hand.",
    "st": [],
    "ap": {
-    "2": "Walk both lists together with a carry and add to a tail behind a dummy node. Do not forget a final carry.",
-    "74": "Treat the matrix as one sorted list of m × n items. Index i is row i / n and column i % n. Then use binary search."
+    "2": "Add as you do on paper: digit by digit, with a carry. The lists start with the last digit, so you can begin at once. Attach each new digit to a list that starts with a dummy node. At the end, do not forget a carry that is left.",
+    "74": "Each row goes on where the row before ended, so the table is one long sorted list. Search it by halving. Position i is in row i / columns and in column i % columns."
    }
   },
   "36": {
@@ -681,8 +681,8 @@
     692
    ],
    "ap": {
-    "662": "Level-order traversal with heap numbering: the children of i are 2i and 2i + 1. Subtract the first number of each level to avoid overflow. Width = last - first + 1.",
-    "692": "Count words and keep a heap of size k with the weakest on top. Compare by count, then by reverse alphabetical order for ties."
+    "662": "Give each node a number, as if the tree had no gaps: the children of i are 2i and 2i + 1. The width of a level is its last number minus its first, plus 1. Subtract the first number in every level, or the numbers become too large.",
+    "692": "Count the words. Keep a heap with the k best ones and the weakest of them on top, so that it can leave when a better one comes. With equal counts, the word that comes later in the alphabet is weaker."
    },
    "contest": 26
   },
@@ -872,8 +872,8 @@
    "focus": "Ask yourself two clarifying questions per problem before you start.",
    "st": [],
    "ap": {
-    "17": "Backtracking: one digit per level, one branch per letter. Return an empty list for empty input.",
-    "130": "Start from every O on the border and mark what is connected to it. All other Os are enclosed, so flip them."
+    "17": "Each digit stands for a few letters. Choose a letter for the first digit, go on with the next digit, and then come back and try the next letter. When all digits are used, save the word. For an empty input, return an empty list.",
+    "130": "An area is not surrounded if it touches the border. So start at every O on the border and mark everything connected to it. These are safe. All other O cells are surrounded, so turn them into X."
    }
   },
   "64": {
@@ -1065,8 +1065,8 @@
     1091
    ],
    "ap": {
-    "91": "ways(i) adds ways(i - 1) if the last digit is not 0, and ways(i - 2) if the last two digits are from 10 to 26.",
-    "1091": "BFS from the top left with eight directions, counting cells. Check that the start and the end are open."
+    "91": "Look at the end of the text. The last digit alone is a letter if it is not 0. The last two digits are a letter if they are from 10 to 26. So the number of ways is the ways without the last digit, plus the ways without the last two.",
+    "1091": "All steps cost the same, so BFS finds the shortest way. Go out from the top left corner in all eight directions, level by level. Count the cells, so the start counts as 1. First check that the start and the end are open."
    },
    "contest": 27
   },
@@ -1264,8 +1264,8 @@
     785
    ],
    "ap": {
-    "523": "Keep a map from each prefix sum modulo k to the first index where it appeared. The same remainder at least two positions apart is a match. Start with remainder 0 at index -1.",
-    "785": "Colour the nodes with two colours by BFS or DFS, starting from every node that has no colour yet. If two neighbours share a colour, the answer is false."
+    "523": "If two running totals leave the same remainder when divided by k, the part between them is divisible by k. Remember where each remainder first appeared. When it appears again at least two places later, the answer is true. Start with remainder 0 at position -1.",
+    "785": "Paint neighbours in two different colours. Start anywhere and give each neighbour the other colour. If a neighbour already has your colour, it cannot work. Start again in every part that has no colour yet."
    },
    "contest": 28
   },
@@ -1315,8 +1315,8 @@
    "focus": "Do it with a friend or a mock platform if you can. Otherwise record yourself and listen back.",
    "st": [],
    "ap": {
-    "863": "Store each node's parent in a map, then run BFS from the target to left, right and parent for k levels.",
-    "1249": "Keep a stack of indices of unmatched opening brackets. Mark unmatched closing ones as well, then build the string without the marked positions."
+    "863": "In a tree you can only go down, but here you must also go up. So first store the parent of each node. Then go out from the target in rings: left, right and parent. After k rings, the nodes you reached are the answer.",
+    "1249": "Put the position of each \"(\" on a pile. A \")\" takes one off. If the pile is empty, this \")\" has no partner, so mark it. At the end, the positions left on the pile have no partner either. Build the text without all marked ones."
    }
   },
   "95": {
@@ -1342,8 +1342,8 @@
    "focus": "One medium and one hard. If the hard one stalls, still state a brute force and improve it out loud.",
    "st": [],
    "ap": {
-    "227": "Keep a stack of terms. For + and - push the number with its sign, and for * and / combine it with the top. Add up the stack at the end.",
-    "329": "DFS with memo: the longest path from a cell is 1 plus the best among larger neighbours. No visited set is needed, since the values strictly increase."
+    "227": "Multiplication comes before addition, so do not add at once. Keep a pile of parts. For + and -, put the number with its sign on it. For * and /, take the top, calculate, and put the result back. At the end, add up the pile.",
+    "329": "From each cell you can go to a larger neighbour. The longest way from a cell is 1 plus the longest way from its best neighbour. Store every answer, so that you calculate each cell once. You can never run in circles, because the numbers always grow."
    }
   },
   "97": {
@@ -1374,8 +1374,8 @@
     1235
    ],
    "ap": {
-    "636": "Keep a stack of running functions and the time of the last event. On every event, add the time since then to the function on top. An end event includes its own second.",
-    "1235": "Sort the jobs by end time. best[i] is the larger of skipping job i, and its profit plus the best among jobs that end by its start, found with binary search."
+    "636": "Only the function on top of the pile is running. At every line of the log, add the time since the last line to the function on top. A start puts a new one on the pile, and an end takes it off. An end counts its own second too, so add 1.",
+    "1235": "Sort the jobs by their end. For each job, compare two plans: leave it and keep the best so far, or take it and add the best of all jobs that end before it starts. Binary search finds the last of those jobs."
    },
    "contest": 29
   },
@@ -1388,7 +1388,7 @@
    ],
    "st": [],
    "ap": {
-    "680": "Two pointers from the ends. At the first mismatch, check if skipping the left or the right letter leaves a palindrome."
+    "680": "Compare from both ends. At the first pair that differs, one of the two letters must go. So check two cases: without the left one, or without the right one. If either rest is a palindrome, the answer is true."
    }
   }
  },

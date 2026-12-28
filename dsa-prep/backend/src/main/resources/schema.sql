@@ -48,20 +48,19 @@ CREATE TABLE IF NOT EXISTS explanations (
     words      TEXT NOT NULL
 ) CHARACTER SET utf8mb4;
 
--- The user's programs. program_id is the problem, for a contest also the attempt, and the language: n12.java or c7-2.1.python
+-- The user's programs. program_id is the problem, for a contest also its start in seconds, and the language: n12.java or c7-2.1798407602.python
 CREATE TABLE IF NOT EXISTS solutions (
     program_id VARCHAR(24) PRIMARY KEY,
     code       MEDIUMTEXT NOT NULL
 ) CHARACTER SET utf8mb4;
 
--- The latest attempt at each contest. points holds three numbers separated by commas, and best is the best score so far.
-CREATE TABLE IF NOT EXISTS contest_results (
+-- The only attempt at each contest. points holds three numbers separated by commas.
+-- An older version allowed several attempts and kept them in contest_results, which is not used any more.
+CREATE TABLE IF NOT EXISTS contest_entries (
     contest_no  TINYINT PRIMARY KEY,
-    attempt     SMALLINT NOT NULL,
     started_at  BIGINT NOT NULL,
     finished_at BIGINT NULL,
-    points      VARCHAR(12) NOT NULL,
-    best        TINYINT NOT NULL
+    points      VARCHAR(12) NOT NULL
 ) CHARACTER SET utf8mb4;
 
 -- Why the user got stuck on a problem

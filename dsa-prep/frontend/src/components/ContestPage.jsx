@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import {
-  CONTEST_MINUTES, MAX_POINTS, attemptOf, contestLink, contestProblem, contestSlot, notYetLearned, pointsFor, withPoints,
+  CONTEST_MINUTES, MAX_POINTS, OPEN_AT, attemptOf, contestLink, contestPhase, contestProblem, modulesOf, pointsFor, readiness, withPoints,
 } from '../extras.js';
 import { contestProblems } from '../judge/problems.js';
 import { showArguments, showValue } from '../judge/run.js';
-import { PATTERNS, idAt, dayLink } from '../plan.js';
+import { DAYS, PATTERNS, dayLink, slotOf } from '../plan.js';
 import { latestProgress, update, useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
 import CodeEditor from './CodeEditor.jsx';
 import { CommonMistakes } from './MistakeLog.jsx';
 import Explain, { Locked } from './Explain.jsx';
 import MistakeNote from './MistakeNote.jsx';
+import { Paged } from './Pager.jsx';
 import { Box, JavaCode, Prose } from './Text.jsx';
 
 const LEVELS = { E: 'Easy', M: 'Medium', H: 'Hard' };
@@ -32,33 +33,57 @@ const clock = (ms) => {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 };
 
-const start = (contest, saved) => update('contests', contest.number, {
-  attempt: (saved?.attempt ?? 0) + 1, startedAt: Date.now(), finishedAt: null, points: [0, 0, 0], best: saved?.best ?? 0,
-});
+const start = (contest) => update('contests', contest.number, { startedAt: Date.now(), finishedAt: null, points: [0, 0, 0] });
+
+function NotOpenYet({ contest }) {
+  const progress = useProgress();
+  const { done, total, percent, missing } = readiness(progress, contest);
+  const open = modulesOf(progress, contest).filter((d) => d.done < d.total).sort((a, b) => slotOf(progress, a.id) - slotOf(progress, b.id));
+  return (
+    <section className="card">
+      <h2>{missing} more {missing === 1 ? 'part' : 'parts'} to open this contest</h2>
+      <p className="lead">It opens at {OPEN_AT}%, so that you meet it prepared. You have only one attempt. Every concept, problem and new question of {contest.mixed ? 'its topics' : 'the topic'} is one part.</p>
+      <p className="strong">{percent}% done, {done} of {total} parts</p>
+      <div className="meter big"><i style={{ width: `${percent}%` }} /><u style={{ left: `${OPEN_AT}%` }} /></div>
+      <h3>Do these next</h3>
+      <Paged items={open} size={6} label="Days to finish">
+        {(shown) => shown.map((d) => (
+          <a className="row short" key={d.id} href={dayLink(progress, d.id)}><span>Day {slotOf(progress, d.id)}</span><b>{DAYS[d.id].t}</b><span>{d.done} of {d.total} done</span></a>
+        ))}
+      </Paged>
+    </section>
+  );
+}
+
+function Start({ contest }) {
+  const progress = useProgress();
+  const [sure, setSure] = useState(false);
+  if (!sure) return <button className="btn go" disabled={!progress.ready} onClick={() => setSure(true)}>Start the contest</button>;
+  return (
+    <div className="confirm" role="alert">
+      <p><b>You have one attempt.</b> The clock runs for {CONTEST_MINUTES} minutes and cannot be stopped. Are you ready?</p>
+      <div className="nav">
+        <button className="btn go" onClick={() => start(contest)}>Yes, start the clock</button>
+        <button className="btn" onClick={() => setSure(false)}>Not now</button>
+      </div>
+    </div>
+  );
+}
 
 function Before({ contest }) {
-  const progress = useProgress();
-  const later = notYetLearned(progress, contest);
-  const slot = contestSlot(progress, contest);
   return (
-    <div className="in two">
-      <section className="txt">
-        <h2>3 problems in {CONTEST_MINUTES} minutes</h2>
-        <p>One is easy, one is medium and one is hard. They were written for this plan, so you will not have seen them before.{contest.mixed && ' They can use any of the topics below, and nobody tells you which.'}</p>
-        <ul>
-          <li>The points are {MAX_POINTS.join(', ')}, so 100 in total. You get all points for a problem when every test passes, and up to half for some of them.</li>
-          <li>You can run all tests as often as you like. Your best run counts.</li>
-          <li>The clock keeps running if you close the page. Solutions open at the end.</li>
-          <li>Before you type, say your plan and its cost out loud, as in an interview.</li>
-        </ul>
-        {later.length > 0 && <p className="strong">In your order, these topics come later: {later.map((t) => PATTERNS[t]).join(', ')}. You may want to wait with this contest.</p>}
-        {!contest.mixed && !contest.days.every((id) => progress.days[id]?.done) && (
-          <p>This topic ends on <a href={dayLink(progress, idAt(progress, slot))}>day {slot}</a>. If you know it already, you can take the contest now.</p>
-        )}
-        <div><button className="btn go" disabled={!progress.ready} onClick={() => start(contest, null)}>Start the clock</button></div>
-      </section>
-      <aside><CommonMistakes topics={contest.topics} /></aside>
-    </div>
+    <section className="card txt">
+      <h2>3 problems in {CONTEST_MINUTES} minutes</h2>
+      <p>One is easy, one is medium and one is hard. They were written for this plan, so you will not have seen them before.{contest.mixed && ' They can use any of the topics above, and nobody tells you which.'}</p>
+      <ul>
+        <li>You can take this contest only once.</li>
+        <li>The points are {MAX_POINTS.join(', ')}, so 100 in total. You get all points for a problem when every test passes, and up to half for some of them.</li>
+        <li>You can run the tests as often as you like. Your best run counts.</li>
+        <li>The clock keeps running if you close the page. Solutions open at the end.</li>
+        <li>Before you type, say your plan and its cost out loud, as in an interview.</li>
+      </ul>
+      <Start contest={contest} />
+    </section>
   );
 }
 
@@ -69,12 +94,12 @@ function Problem({ contest, index, attempt }) {
   const [first] = p.tests;
   const checked = (passed, total, startedAt) => {
     const saved = latestProgress().contests[contest.number];
-    if (saved.finishedAt || saved.attempt !== attempt.attempt || startedAt > attempt.end) return;
-    update('contests', contest.number, withPoints(saved, index, pointsFor(index, passed, total)));
+    if (saved.finishedAt || startedAt > attempt.end) return;
+    update('contests', contest.number, { points: withPoints(saved.points, index, pointsFor(index, passed, total)) });
   };
   return (
     <div className="in solve">
-      <div className="txt">
+      <div className="txt card">
         <h2>{p.title}</h2>
         <p className="sm"><b className={`level ${LEVELS[p.level]}`}>{LEVELS[p.level]}</b> {attempt.points[index]} of {MAX_POINTS[index]} points</p>
         <Prose text={p.q} />
@@ -91,7 +116,7 @@ function Problem({ contest, index, attempt }) {
           </div>
         )}
       </div>
-      <CodeEditor id={`${id}.${attempt.attempt}`} problem={p} onChecked={over ? undefined : checked} />
+      <CodeEditor id={`${id}.${Math.floor(attempt.startedAt / 1000)}`} problem={p} onChecked={over ? undefined : checked} />
     </div>
   );
 }
@@ -103,17 +128,6 @@ function Finish({ contest }) {
     <>
       <button className="btn go" onClick={() => update('contests', contest.number, { finishedAt: Date.now() })}>Finish and see solutions</button>
       <button className="btn" onClick={() => setSure(false)}>Keep going</button>
-    </>
-  );
-}
-
-function Again({ contest, saved }) {
-  const [sure, setSure] = useState(false);
-  if (!sure) return <button className="btn" onClick={() => setSure(true)}>Try it again</button>;
-  return (
-    <>
-      <button className="btn go" onClick={() => start(contest, saved)}>Start a new {CONTEST_MINUTES} minutes</button>
-      <button className="btn" onClick={() => setSure(false)}>Not now</button>
     </>
   );
 }
@@ -138,17 +152,21 @@ export default function ContestPage({ contest, tab }) {
             {attempt.phase === 'over' && <p className="clock">{attempt.score}<span> of 100</span></p>}
             <div className="nav">
               {attempt.phase === 'running' && <Finish contest={contest} />}
-              {attempt.phase === 'over' && <Again contest={contest} saved={progress.contests[contest.number]} />}
             </div>
           </div>
         )}
       >
         {attempt.phase === 'over' && (
-          <p>{attempt.finishedAt ? 'Finished.' : 'The time is over.'} {attempt.best > attempt.score ? `Your best score is ${attempt.best}. ` : ''}Explain each problem in your own words, then compare with the solution. You can still improve your code, but the score stays.</p>
+          <p>{attempt.finishedAt ? 'Finished.' : 'The time is over.'} This was your one attempt, so the score stays. Explain each problem in your own words, then compare with the solution. You can still practise here.</p>
         )}
       </Banner>
-      <main className="band" key={`${index}/${attempt.attempt}`}>
-        {isNew ? <Before contest={contest} /> : <Problem contest={contest} index={index} attempt={attempt} />}
+      <main className="band" key={index}>
+        {isNew ? (
+          <div className="in two">
+            {contestPhase(progress, contest) === 'locked' ? <NotOpenYet contest={contest} /> : <Before contest={contest} />}
+            <aside className="card"><CommonMistakes topics={contest.topics} /></aside>
+          </div>
+        ) : <Problem contest={contest} index={index} attempt={attempt} />}
       </main>
     </>
   );

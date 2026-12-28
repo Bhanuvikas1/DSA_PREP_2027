@@ -76,10 +76,10 @@ class ProgressRepository {
         });
 
         Map<Integer, Contest> contests = new HashMap<>();
-        jdbc.sql("SELECT contest_no, attempt, started_at, finished_at, points, best FROM contest_results").query(rs -> {
+        jdbc.sql("SELECT contest_no, started_at, finished_at, points FROM contest_entries").query(rs -> {
             contests.put(rs.getInt("contest_no"),
-                    new Contest(rs.getInt("attempt"), rs.getLong("started_at"), rs.getObject("finished_at", Long.class),
-                            split(rs.getString("points")), rs.getInt("best")));
+                    new Contest(rs.getLong("started_at"), rs.getObject("finished_at", Long.class),
+                            split(rs.getString("points"))));
         });
 
         Map<String, Mistake> mistakes = new HashMap<>();
@@ -149,13 +149,17 @@ class ProgressRepository {
         jdbc.sql("REPLACE INTO solutions (program_id, code) VALUES (?, ?)").params(id, c.text()).update();
     }
 
-    void saveContest(int contest, Contest c) {
-        jdbc.sql("""
-                REPLACE INTO contest_results (contest_no, attempt, started_at, finished_at, points, best)
-                VALUES (:contest, :attempt, :startedAt, :finishedAt, :points, :best)""")
-                .param("contest", contest).param("attempt", c.attempt()).param("startedAt", c.startedAt())
-                .param("finishedAt", c.finishedAt()).param("points", join(c.points())).param("best", c.best())
-                .update();
+    /** Returns false when the contest was already finished, or was started at another time. */
+    @Transactional
+    boolean saveContest(int contest, Contest c) {
+        jdbc.sql("INSERT IGNORE INTO contest_entries (contest_no, started_at, points) VALUES (?, ?, '0,0,0')")
+                .params(contest, c.startedAt()).update();
+        return jdbc.sql("""
+                UPDATE contest_entries SET finished_at = :finishedAt, points = :points
+                WHERE contest_no = :contest AND started_at = :startedAt AND finished_at IS NULL""")
+                .param("contest", contest).param("startedAt", c.startedAt())
+                .param("finishedAt", c.finishedAt()).param("points", join(c.points()))
+                .update() == 1;
     }
 
     void saveMistake(String id, Mistake m) {

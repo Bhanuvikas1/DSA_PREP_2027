@@ -7,11 +7,6 @@
   "vary": "- When the possible values are few and known, such as 26 letters, an array is a faster hash table with no collisions.\n- To detect a repeat inside a limited distance, keep only recent items in the set and remove old ones.\n- LinkedHashSet keeps insertion order. TreeSet keeps sorted order but costs O(log n) per operation.",
   "bugs": "- Comparing two Integer objects with ==. It works from -128 to 127 because those are cached, then fails.\n- Using a mutable object or an int[] as a key. Arrays use identity, so two equal arrays are different keys.\n- Forgetting to count the memory when asked for complexity.\n- Building a string with + in a loop, which is O(n²). Use StringBuilder.",
   "ans": "Lookup is O(1) only if values spread across buckets. In the worst case they all land in one bucket, and Java's tree bucket gives O(log n) for comparable keys. The contract is that equal objects must have equal hash codes. Two unequal objects may share a hash code.",
-  "ap": {
-   "217": "Add to a HashSet and return true as soon as add() returns false.",
-   "242": "Count up for one string and down for the other in an int[26]. Every count must end at 0.",
-   "1929": "Make an array of length 2n and set ans[i] = ans[i + n] = nums[i]."
-  },
   "q": "A robot walks along a corridor picking up tools. `items[i]` is the id of the tool it finds at step i. An id of 0 is a trapdoor: everything in the toolbox falls out. The robot needs every id listed in `need` to be in the box at the same time.\nReturn the first step after which the box holds all needed tools, or -1 if that never happens. Tools that are not needed can be ignored.",
   "lim": "- 1 to 100,000 items, 1 to 1,000 distinct ids in `need`, all needed ids are positive",
   "ex": "items = [3, 5, 0, 5, 9, 3, 5], need = [3, 5]\nOutput: 1\nBoth tools are in the box after step 1, before the trapdoor.\n---\nitems = [3, 0, 5, 9, 3], need = [3, 5]\nOutput: 4",
@@ -33,11 +28,6 @@
   "vary": "- To count pairs instead of finding one, store how many times each value has passed and add that count.\n- For a difference of k, look up both x - k and x + k, or fix which one comes first.\n- For four numbers, store sums of pairs. That turns O(n⁴) into O(n²).",
   "bugs": "- Storing before looking, which lets 9 pair with itself for target 18.\n- Building count keys without a separator, so that 1,11 and 11,1 give the same string.\n- Calling map.get(x) and unboxing null into an int, which throws a NullPointerException.",
   "ans": "If you insert first, the current number can match itself when target is exactly twice its value. Looking first means the map holds only earlier positions, so any match is a different element.",
-  "ap": {
-   "1": "Look up target - x, then store x with its index.",
-   "49": "Use the sorted word, or its 26 counts, as the map key and collect words under it.",
-   "383": "Count the magazine's letters in an int[26], subtract for the note, and fail if any count goes below 0."
-  },
   "q": "Box i has weight `w[i]` and colour `c[i]`. You want to ship two boxes together. Their weights must add to exactly `target`, and their colours must be different.\nReturn the number of valid pairs of boxes.",
   "lim": "- 1 to 100,000 boxes, weights from -10^9 to 10^9, colours from 0 to 10^9\n- The answer can be larger than an int",
   "ex": "w = [4, 6, 6, 4], c = [1, 1, 2, 2], target = 10\nOutput: 2\nBoxes 0 and 2 work, and so do boxes 1 and 3. Boxes 0 and 1 share colour 1.",
@@ -58,11 +48,6 @@
   "vary": "- A heap of size k solves top k in O(n log k) and is the better answer when data arrives as a stream.\n- To sort characters by frequency, use the same buckets and repeat each character count times.\n- For runs, you can also store the run length at both ends in a map and join neighbours as numbers arrive.",
   "bugs": "- Making n buckets instead of n + 1. A value that fills the whole array has count n.\n- Looping over the original array for runs. If the start value repeats many times, you walk the same run each time.\n- Overflow at x + 1 when x is Integer.MAX_VALUE. Mention it even if the limits exclude it.",
   "ans": "The inner loop runs only from a start, and it visits numbers of that run alone. Runs do not overlap, so over the whole outer loop each number is visited at most once by the inner loop. Outer work n plus inner work n gives O(n).",
-  "ap": {
-   "128": "Put all numbers in a set and count upwards only from numbers whose predecessor is missing.",
-   "347": "Count with a map, put values into buckets by count, and read from the top.",
-   "451": "Count characters, bucket them by count, then append each one count times from high to low."
-  },
   "q": "A gym logs one entry each time you check in. `days[i]` is the day number of a check-in. The log is not in order, and a day appears once for every visit made on it.\nA day is strong if you checked in at least `m` times on it. Return the length of the longest run of consecutive strong days, or 0 if there are none.",
   "lim": "- 1 to 200,000 entries, day numbers from -10^9 to 10^9, m from 1 to 100\n- Aim for O(n)",
   "ex": "days = [4, 2, 3, 4, 2, 7, 3, 5, 7], m = 2\nOutput: 3\nDays 2, 3, 4 and 7 are strong. Day 5 has only one visit, so the best run is 2, 3, 4.",
@@ -83,11 +68,6 @@
   "vary": "- In two dimensions, the sum of a rectangle is the big prefix minus two strips plus the corner that was removed twice.\n- XOR works like a sum here, because XOR undoes itself.\n- If the condition compares a sum to something else, move everything to one side and change each element first. The new question on this topic uses this.",
   "bugs": "- Forgetting the starting entry {0:1}. You then miss every range that begins at index 0.\n- Updating the map before looking up, which counts an empty range when k = 0.\n- Off-by-one errors. With size n + 1, index i always means 'before element i'.",
   "ans": "A sliding window relies on growth making the sum larger and shrinking making it smaller. A negative number breaks that: adding an element can reduce the sum, so you no longer know which side to move. Prefix sums with a map make no assumption about sign.",
-  "ap": {
-   "238": "Fill the answer with products of everything to the left, then sweep from the right multiplying by a running right product.",
-   "303": "Build the prefix array in the constructor and subtract two entries per query.",
-   "560": "Count earlier prefixes equal to total - k, starting the map with 0 seen once."
-  },
   "q": "A small shop writes down its profit for each day. The profit can be negative. A stretch of one or more consecutive days is fair if its total profit equals the number of profitable days in it. A profitable day is one with profit above 0.\nReturn the number of fair stretches.",
   "lim": "- 1 to 100,000 days, profits from -10^6 to 10^6",
   "ex": "profit = [2, -1, 1, 0]\nOutput: 6\nThey are [2, -1], [2, -1, 1], [2, -1, 1, 0], [1], [1, 0] and [0]. For example, [2, -1, 1] totals 2 and has two profitable days.",
@@ -108,11 +88,6 @@
   "vary": "- To ask for a length of at least 2, or some other minimum, compare the stored index with the current one.\n- When each letter must appear an even number of times, the state is a bitmask of odd counts.\n- If updates and reads are mixed, a difference array is not enough. That needs a Fenwick tree.",
   "bugs": "- Negative remainders. In Java, -3 % 5 is -3, so normalise it.\n- Overwriting the first index with a later one when you want the longest range.\n- Writing diff[r + 1] outside the array. Make it one longer than the data.",
   "ans": "For the longest range you want the earliest matching prefix, and later ones can only give shorter ranges, so the first index is enough. For a count, every earlier matching prefix gives a different range, so you need to know how many there were.",
-  "ap": {
-   "525": "Count 0 as -1 and store the first index of each balance.",
-   "974": "Count earlier prefixes with the same normalised remainder.",
-   "1109": "Record +seats at the first flight and -seats after the last one, then take a running sum."
-  },
   "q": "A fence has `n` boards, numbered from 0. Each painter covers a range: `coats[i] = [l, r]` adds one coat of paint to every board from l to r, both included.\nOnce all painters are done, you photograph one unbroken section of fence. The total number of coats on the boards in the photo must be divisible by `k`. Return the largest number of boards the photo can show, or 0 if no section works.",
   "lim": "- n and the number of painters are each up to 100,000, and k is from 1 to 10^9",
   "ex": "n = 5, coats = [[0, 2], [1, 3]], k = 3\nOutput: 5\nThe boards have 1, 2, 2, 1 and 0 coats. All five together have 6, which is divisible by 3.\n---\nn = 4, coats = [[0, 0], [0, 3]], k = 4\nOutput: 3\nThe boards have 2, 1, 1 and 1 coats. Boards 0 to 2 have 4 in total.",
@@ -133,11 +108,6 @@
   "vary": "- To count pairs with a sum below a limit, note that if the ends fit, then every index between them also fits with the left value. Add r - l in one go.\n- To merge two sorted arrays, use one pointer in each and take the smaller front.\n- If the array is not sorted and you need indices, a hash map is usually simpler.",
   "bugs": "- Using l <= r for pairs, which lets one element pair with itself.\n- Moving both pointers when only one has been ruled out.\n- Forgetting that sorting changes the indices.",
   "ans": "Call the heights at the ends short and tall. The area is limited by short. If you move the tall side, the width shrinks and the height is still at most short, so every such container is no bigger. All pairs using the short side are therefore finished, and it is safe to move it.",
-  "ap": {
-   "11": "Compute the area, then move the lower side.",
-   "125": "Skip characters that are not letters or digits, and compare the rest in lower case from both ends.",
-   "167": "Move the left pointer up when the sum is small and the right one down when it is large. Return indices from 1."
-  },
   "q": "A restaurant takes bookings from single guests. Guest i expects to spend `spend[i]`. A table seats one or two guests, and it is worth opening if the people at it spend at least `goal` together. Each guest can sit at one table at most, and some guests may be turned away.\nReturn the largest number of tables worth opening.",
   "lim": "- 1 to 100,000 guests, spend from 0 to 10^9, goal from 1 to 2 × 10^9",
   "ex": "spend = [5, 1, 12, 4, 6, 2], goal = 10\nOutput: 2\nThe guest spending 12 gets a table alone, and 6 sits with 4 or 5. The remaining guests do not reach 10 in any pair.",
@@ -158,11 +128,6 @@
   "vary": "- For k numbers, fix k - 2 of them with loops or recursion and finish with two pointers, for O(n^(k-1)).\n- To count triplets with a sum below a limit, add r - l whenever the current sum is small enough.\n- For a triangle, fix the largest side and look for two smaller sides whose sum is bigger.",
   "bugs": "- Comparing a[i] with a[i + 1] to skip duplicates. That skips triplets such as -1, -1, 2.\n- Overflow in 4Sum. Add as long.\n- Forgetting to move both pointers after recording a match, which loops forever.",
   "ans": "Skip after a value has been used, by comparing with the previous one: a[i] == a[i - 1] for the first number, and the same test on the left pointer after a match. If you skip before using a value, by comparing with the next one, you jump past the first copy and lose triplets that need two equal numbers.",
-  "ap": {
-   "15": "Sort, fix the first number, walk two pointers for the rest, and skip repeated values.",
-   "16": "Use the same walk, and keep the sum with the smallest distance to the target.",
-   "18": "Fix two numbers with nested loops, then use two pointers with long sums."
-  },
   "q": "A workshop has rods of different lengths. Welding two rods end to end adds a joint of length `j`, so rods of length x and y make one of length x + y + j.\nA customer already owns a long rod and wants a welded one to match it. Find how many different combinations of lengths (x, y, z) exist with x ≤ y and x + y + j = z, using three separate rods from the workshop. Two combinations are the same if all three lengths match.",
   "lim": "- 3 to 2,000 rods, lengths from 1 to 10^9, j from 0 to 10^9",
   "ex": "rods = [2, 3, 6, 2, 5, 9], j = 1\nOutput: 4\nThe combinations are (2, 2, 5), (2, 3, 6), (2, 6, 9) and (3, 5, 9).",
@@ -183,11 +148,6 @@
   "vary": "- Moving zeroes to the end is a partition with two regions and one write pointer.\n- The partition step is the heart of quicksort and quickselect, which has its own lesson.\n- Water can also be solved with prefix maximum arrays or a decreasing stack. Know all three, since interviewers often ask for another way.",
   "bugs": "- Advancing mid after swapping with high. The new item could be a 0.\n- Using mid < high, which leaves the last item unchecked.\n- In the water problem, adding a negative amount because the maximum was not updated first.",
   "ans": "The promise is: a[0..low-1] are 0, a[low..mid-1] are 1, a[high+1..] are 2. If a[mid] is 0, it swaps with a[low], which is a 1 or is mid itself, so both regions grow by one. If it is 1, only the middle region grows. If it is 2, it goes to the end and the item that arrives stays in the unchecked part.",
-  "ap": {
-   "42": "Move the side with the lower maximum, adding that maximum minus the height.",
-   "75": "Keep three regions with low, mid and high, and place one unchecked item per step.",
-   "283": "Keep a write index for the next non-zero value and swap each non-zero into it."
-  },
   "q": "Bars of different heights stand in a row, each one unit wide, as in the usual rain problem. This time one bar, at index `d`, has a drain on its top. Any water that reaches the top of bar d runs away, so no water ever stands on that bar, and water beside it can rise no higher than that bar's top if it is free to flow there.\nAfter endless rain, return how many units of water remain.",
   "lim": "- 1 to 100,000 bars, heights from 0 to 10^4, 0 ≤ d < number of bars",
   "ex": "h = [4, 1, 3, 0, 2, 0, 5], d = 4\nOutput: 6\nThe bar with the drain has height 2. The walls of height 4 and 3 hold 2 units over index 1. Indexes 3 and 5 are next to the drain, so they fill only to height 2, with 2 units each.",
@@ -208,11 +168,6 @@
   "vary": "- To find all anagram positions, record the index instead of returning.\n- 'Fewest swaps to bring all the 1s together' is a fixed window whose size is the number of 1s. Look for the window with the most 1s.\n- If you must remove exactly k items from the two ends, the items you keep form a fixed window of size n - k.",
   "bugs": "- Starting best at 0 when all values may be negative.\n- Removing a[i - k + 1] instead of a[i - k]. Write down one small case to check.\n- Dividing with ints when a decimal average is wanted.",
   "ans": "Keep one number that describes how close the window is to matching, such as the count of letters still missing. When a letter enters, reduce missing only if that letter was still needed. When a letter leaves, increase missing only if it is now needed again. Both changes are O(1), and a match is missing == 0.",
-  "ap": {
-   "567": "Slide a window of the pattern's length and track how many letters are still missing.",
-   "643": "Slide a sum of k values and keep the largest, starting from the first window.",
-   "1456": "Slide a count of vowels, adding the new letter and removing the old one."
-  },
   "q": "A hotel lists a price for each night, and every price is an even number. You will stay exactly `k` nights in a row and choose when to start. The hotel's offer is that the 2nd, 4th, 6th night of your stay, and so on, cost half the listed price.\nReturn the smallest total you can pay.",
   "lim": "- 1 to 100,000 nights, 1 ≤ k ≤ number of nights, prices from 0 to 10^6 and even",
   "ex": "price = [10, 8, 6, 20, 2], k = 3\nOutput: 18\nStarting on night 0 costs 10 + 4 + 6 = 20. Starting on night 1 costs 8 + 3 + 20 = 31. Starting on night 2 costs 6 + 10 + 2 = 18.",
@@ -233,11 +188,6 @@
   "vary": "- 'At most k distinct values' keeps a count map and shrinks while the map has more than k keys.\n- 'At most k zeros' keeps one counter. Many problems about flips or replacements are this one in disguise.\n- For 'remove items from both ends so that the rest has some property', look for the longest valid middle.",
   "bugs": "- Recording the length before the window is valid again.\n- Forgetting to remove a key when its count reaches 0, if you rely on the map's size.\n- Using this method for sums with negative numbers. The property does not hold there.",
   "ans": "The answer improves only when some letter reaches a higher count than ever before inside a window. A maxFreq that is out of date is too high, so it can only make a window look acceptable at a length already achieved earlier. It never produces a longer length than the true best, so there is no need to lower it.",
-  "ap": {
-   "3": "Shrink from the left while the letter that just entered appears twice.",
-   "424": "The window is valid while its length minus its most common letter is at most k.",
-   "904": "This is the longest window with at most two distinct values."
-  },
   "q": "Your playlist is a list of songs, and `artist[i]` is the artist of song i. You want to play one unbroken section of it. To keep things varied, at most one artist may appear more than once in the section. That one favourite may appear any number of times.\nReturn the length of the longest section you can play.",
   "lim": "- 1 to 100,000 songs, artist ids from 1 to 10^9",
   "ex": "artist = [1, 2, 1, 3, 1, 2, 4]\nOutput: 5\nThe section [1, 2, 1, 3, 1] repeats only artist 1. Adding the next song would make artist 2 repeat as well. The section [2, 1, 3, 1, 2] fails, but [1, 3, 1, 2, 4] also has length 5.",
@@ -258,10 +208,6 @@
   "vary": "- With negative numbers, the shortest range with sum at least K needs prefix sums and a monotonic deque.\n- To count the windows that are good, note that if l is the first start that fails, then all l earlier starts work. Add l.\n- When the needed items form a set, track the number of different ones found, not the total.",
   "bugs": "- Recording after shrinking. The window is no longer good at that point.\n- Returning Integer.MAX_VALUE when no window exists.\n- Calling substring for every candidate, which costs O(n²).",
   "ans": "For the longest, the shrinking loop runs while the window is invalid, so the window is valid after the loop and you record there. For the shortest, the loop runs while the window is valid, so you record inside the loop before each removal.",
-  "ap": {
-   "76": "Count the letters still missing, and shrink while none are missing.",
-   "209": "Shrink while the sum is still at least the target, recording the length each time."
-  },
   "q": "Socks come off a conveyor belt one at a time, and `colour[i]` is the colour of sock i. Two socks of the same colour make a matching pair. Any two equal socks count, so three red socks give 3 pairs and four give 6.\nFind the shortest unbroken stretch of the belt that contains at least `k` matching pairs. Return its length, or -1 if there is none.",
   "lim": "- 1 to 100,000 socks, colours from 1 to 10^9, k from 1 to 10^9",
   "ex": "colour = [1, 2, 1, 1, 3, 1], k = 3\nOutput: 4\nThe stretch [1, 2, 1, 1] has three 1s, which make 3 pairs. The stretch [1, 1, 3, 1] also works. No shorter one does.",
@@ -282,11 +228,6 @@
   "vary": "- For odd numbers or ones, you can also use prefix counts and a map, as in Subarray Sum Equals K.\n- A single pass is possible with two left pointers, one for 'at most k' and one for 'at most k - 1'.\n- Products below a limit count the same way, as long as all numbers are at least 1.",
   "bugs": "- Not handling k - 1 = -1 when k is 0.\n- Adding 1 per right end instead of r - l + 1.\n- Overflow. An array of 100,000 items has about 5 billion windows, so use long if the limits allow it.",
   "ans": "Each subarray has exactly one right end, so it can only be counted in the step for that end. In that step, the valid starts are precisely l, l + 1, up to r: earlier starts break the rule, and later ones give smaller windows that also obey it. So each valid subarray is counted once.",
-  "ap": {
-   "930": "Do the same with the sum, returning 0 when the goal is below 0.",
-   "992": "Do the same with the number of distinct values.",
-   "1248": "Count windows with at most k odd numbers, minus those with at most k - 1."
-  },
   "q": "A hiker records the altitude every minute. There is a dip at minute i if `alt[i]` is lower than `alt[i-1]`. For a section of the walk from minute l to minute r, only dips between two minutes that are both inside the section count.\nReturn how many sections of one or more minutes contain exactly `k` dips.",
   "lim": "- 1 to 100,000 minutes, 0 ≤ k ≤ number of minutes, altitudes fit in an int",
   "ex": "alt = [5, 3, 4, 2], k = 1\nOutput: 4\nThe dips are at minutes 1 and 3. The sections are [5, 3], [5, 3, 4], [4, 2] and [3, 4, 2]. The whole walk has two dips, so it does not count.",
@@ -307,12 +248,6 @@
   "vary": "- To make brackets valid with the fewest removals, store indices of unmatched ones and delete those positions.\n- For one kind of bracket, a counter replaces the stack.\n- A queue can be built from two stacks: one for arrivals, one for departures, and you pour one into the other when it runs empty. Each item moves twice at most.",
   "bugs": "- Popping without checking for an empty stack.\n- Forgetting the final check that nothing is left open.\n- Swapping the operands of minus and divide.",
   "ans": "Each entry stores the minimum of itself and all entries below it. Entries below cannot change while it is on the stack. When it is popped, the new top still carries the minimum for its own part of the stack, so nothing has to be recalculated.",
-  "ap": {
-   "20": "Push the closing bracket you expect, and compare it when a closer arrives.",
-   "71": "Split by '/', ignore empty parts and '.', and pop one folder for '..'.",
-   "150": "Push numbers. On an operator, pop the right operand, then the left, and push the result.",
-   "155": "Store the minimum so far next to each value."
-  },
   "q": "A ledger is changed by a list of commands, processed in order:\n- a whole number, such as `5` or `-3`, is added to the current total\n- `open` starts a draft\n- `keep` closes the most recent open draft and keeps its changes\n- `drop` closes the most recent open draft and cancels every change made since it was opened, including changes from inner drafts that were kept\nReturn the total at the end. Drafts still open at the end are dropped. Every keep and drop has a matching open draft.",
   "lim": "- 1 to 100,000 commands, and the total always fits in a long",
   "ex": "cmds = [\"10\", \"open\", \"5\", \"open\", \"7\", \"keep\", \"drop\", \"2\"]\nOutput: 12\nThe inner draft adds 7 and is kept, but the outer draft is then dropped, which cancels both 5 and 7. The result is 10 + 2.",
@@ -333,11 +268,6 @@
   "vary": "- For the previous greater item, look at the stack after popping and before pushing. The top is the answer for the new item.\n- For the next smaller item, reverse the comparison and keep the stack increasing.\n- For 'greater or equal', change < to <=. Always decide this on purpose, using an example with equal values.",
   "bugs": "- Storing values when the question needs distances.\n- Pushing indices twice in the circular version.\n- Forgetting a default for items that never get an answer.",
   "ans": "The stack holds the indices of items that have not yet met a larger item to their right. From bottom to top the indices increase and the values do not increase.",
-  "ap": {
-   "496": "Compute the next greater value for every item of the larger array, store it in a map, and look up the smaller array.",
-   "503": "Go through the array twice with i % n, pushing only on the first pass.",
-   "739": "Keep indices of days waiting for a warmer one, and record the distance when popping."
-  },
   "q": "A message is passed along a row of towers from left to right. From tower i, it can only be sent to the first tower to its right that is strictly taller. If there is no such tower, the message stops.\nYou may start at any tower. Return the largest number of times a message can be passed on.",
   "lim": "- 1 to 100,000 towers, heights from 1 to 10^9",
   "ex": "height = [2, 5, 1, 3, 4, 6]\nOutput: 3\nFrom height 1 the message goes to 3, then 4, then 6. Starting at height 2 it goes to 5 and then 6, which is only 2 passes.",
@@ -358,10 +288,6 @@
   "vary": "- The largest rectangle of 1s in a grid is this problem once per row, with heights counting the 1s above each cell.\n- The sum of the minimums of all subarrays multiplies each value by its reach to the left and to the right. Treat equal values as smaller on one side only, so that nothing is counted twice.",
   "bugs": "- Computing the width from the popped index. The bar may reach further left than its own position.\n- Forgetting the sentinel, which leaves bars unprocessed.\n- Pushing the sentinel's index and then reading h at that index. In the loop above it ends right after, so it is safe.",
   "ans": "At a pop, i is the first index to the right with a height that is not larger, and the new top is the nearest index to the left with a smaller height. Everything strictly between them is at least as tall as the popped bar. There are i - top - 1 such positions, or i when nothing is left on the stack.",
-  "ap": {
-   "84": "When a bar is popped, the current index and the new top give its width.",
-   "901": "Keep pairs of price and span, and add the span of each popped price to today's."
-  },
   "q": "A row of buildings stands side by side, each one metre wide, with heights `h[i]`. You want to hang one rectangular banner flat against them. Its bottom edge is at ground level, and it must be fully backed by buildings. The banner must be at least `w` metres wide, or nobody will be able to read it.\nReturn the largest area the banner can have, or 0 if no banner fits.",
   "lim": "- 1 to 100,000 buildings, heights from 0 to 10^4, 1 ≤ w ≤ number of buildings",
   "ex": "h = [2, 1, 5, 6, 2, 3], w = 3\nOutput: 8\nWithout the width rule the best is 5 × 2 = 10, but that is only 2 wide. With at least 3 metres, the best is height 2 over the last four buildings.",
@@ -382,10 +308,6 @@
   "vary": "- For the longest window whose maximum minus minimum is at most d, keep two deques, one for each end.\n- A DP where dp[i] depends on the best of the last k entries becomes O(n) with this deque.\n- A heap also solves window maximum, in O(n log n), if you discard old items when they reach the top.",
   "bugs": "- Storing values, so you cannot tell when an item has expired.\n- Removing from the back with < in one place and <= in another without checking duplicates.\n- In collisions, forgetting that equal sizes destroy both.",
   "ans": "Count per item, not per step. Every index is added exactly once and can be removed at most once, from either end. So the total number of additions and removals over the whole run is at most 2n, even if one step removes many.",
-  "ap": {
-   "239": "Keep a deque of indices with decreasing values. The front is the maximum of the window.",
-   "735": "Keep a stack of survivors. A left-moving asteroid fights right-moving ones on top until one of them is gone."
-  },
   "q": "A trader buys one crate of green mangoes and later sells it. `price[i]` is the price on day i, for buying and for selling. The mangoes need at least `g` days to ripen before they can be sold, and after more than `k` days they are rotten. So a crate bought on day i can be sold on any day from i + g to i + k.\nReturn the highest profit possible, or 0 if no trade makes money.",
   "lim": "- 1 to 200,000 days, 1 ≤ g ≤ k ≤ number of days, prices from 0 to 10^9",
   "ex": "price = [3, 9, 1, 2, 4, 12, 10], g = 2, k = 3\nOutput: 11\nBuy on day 2 for 1 and sell on day 5 for 12.\n---\nThe same prices with g = 2, k = 2\nOutput: 10\nNow the best is to buy on day 3 for 2 and sell on day 5 for 12.",
@@ -406,11 +328,6 @@
   "vary": "- The insert position is exactly the lower bound.\n- For the last yes, find the first no and subtract 1. This avoids a second template.\n- If you do not know the size, double hi until the answer is yes, then search inside.",
   "bugs": "- Writing lo = mid with a middle that rounds down. With two items left, nothing changes and the loop never ends.\n- Mixing templates, such as while (lo <= hi) together with hi = mid.\n- Using (lo + hi) / 2, which can overflow for large indices.",
   "ans": "When two positions are left, rounding down gives mid = lo. Then hi = mid ends the search and lo = mid + 1 also makes progress. If mid rounded up to hi, then hi = mid would change nothing, and the loop would run forever.",
-  "ap": {
-   "34": "Find the first index of at least x and the first index above x.",
-   "35": "The answer is the lower bound itself.",
-   "704": "Take the lower bound and check that the value there equals the target."
-  },
   "q": "A factory stamps each product with a batch number and stores the stamps in one huge sorted list. A batch can contain millions of products, but there are only a few different batches.\nGiven the sorted array `stamp` and a number `m`, return how many batches contain at least `m` products. Reading the whole array is too slow. If there are d different batches, aim for O(d log n).",
   "lim": "- 1 to 10^7 stamps in sorted order, d is at most 1,000, m at least 1",
   "ex": "stamp = [4, 4, 4, 7, 7, 9, 9, 9, 9], m = 3\nOutput: 2\nBatch 4 has 3 products and batch 9 has 4. Batch 7 has only 2.",
@@ -431,11 +348,6 @@
   "vary": "- A simpler way to search: find the minimum, then run an ordinary binary search on the right piece.\n- For a peak, compare the middle with its right neighbour and walk uphill. There is always a peak on the higher side.\n- The index of the minimum is also the number of positions the array was rotated.",
   "bugs": "- Writing a[lo] < a[mid] without equality. With two items left, lo equals mid and the wrong half is chosen.\n- Comparing the middle with a[lo] to find the minimum, which fails for an array that is not rotated.",
   "ans": "With duplicates, a[lo], a[mid] and a[hi] can all be equal, and then you cannot tell which half is in order. All you can do is shrink the range by one at each end. If almost every value is the same, that happens each time, so the worst case is O(n).",
-  "ap": {
-   "33": "Decide which half is in order, then check if the target lies between its ends.",
-   "153": "Compare the middle with the last value to find the first value of the second piece.",
-   "162": "Move towards the higher neighbour, since a peak must exist on that side."
-  },
   "q": "A weather station keeps its last n readings in a circular buffer. All readings are different, and the instrument stores them in increasing order. But the buffer may start anywhere, so the array `t` is a sorted array rotated by an unknown amount.\nReturn how many readings differ from `x` by at most `w`. Use O(log n) time.",
   "lim": "- 1 to 10^6 different readings, values and x from -10^9 to 10^9, w from 0 to 10^9",
   "ex": "t = [12, 15, 18, 2, 5, 9], x = 10, w = 3\nOutput: 2\nOnly 12 and 9 are between 7 and 13.",
@@ -456,10 +368,6 @@
   "vary": "- For the largest value that works, the pattern is yes, yes, no. Find the first no and subtract 1.\n- For decimal answers, repeat about 60 to 100 times instead of testing lo < hi.\n- The same method finds the kth smallest item in a sorted matrix: guess a value and count how many are not above it.",
   "bugs": "- A lower limit that is too low for the check, such as speed 0, which divides by zero.\n- A capacity below the heaviest package, so the check never loads it.\n- Using an int for the total hours when the speed is small.",
   "ans": "lo should be the smallest value that could make sense, for example 1, or the largest single item if one item cannot be split. hi should be a value that certainly works, such as the largest pile or the total weight. If you are unsure, choose a larger hi: doubling it costs only one more step.",
-  "ap": {
-   "875": "Guess the speed. The check adds up the rounded-up hours per pile.",
-   "1011": "Guess the capacity, from the heaviest package to the total. The check fills each day greedily."
-  },
   "q": "A video editor has a list of clips, and clip i needs `len[i]` minutes of work. Each day the editor works on one clip only, for at most `r` minutes. A clip that needs more than r minutes continues on later working days, and any leftover time on a day is lost.\nAfter every `c` working days in a row, the editor must take one full day off, but no day off is needed after the last working day. Find the smallest whole number r that finishes everything within `D` days, or return -1 if it cannot be done.",
   "lim": "- 1 to 100,000 clips, len[i] from 1 to 10^9, c and D from 1 to 10^9",
   "ex": "len = [30, 60, 45], c = 2, D = 5\nOutput: 45\nWith r = 45 the clips take 1 + 2 + 1 = 4 working days, plus 1 day off after the second, which makes 5. With r = 44 the last clip needs 2 days. That is 5 working days and 2 days off, which is too many.",
@@ -480,11 +388,6 @@
   "vary": "- 'Exactly k parts' and 'at most k parts' have the same answer here, because cutting a part in two never raises the largest sum.\n- To make the smallest gap as large as possible, place items greedily and count how many fit for a guessed gap.\n- For the median of two sorted arrays, search for the cut in the shorter array so that everything on the left is at most everything on the right.",
   "bugs": "- Setting lo to 0 or 1. A limit below the largest item cannot work, and the greedy count is then wrong.\n- Counting cuts instead of parts, which is off by one.",
   "ans": "Compare greedy with any valid split. Greedy's first part ends at least as late as the other's first part, because it stops only when it must. By the same argument its second part, starting no earlier, also ends at least as late, and so on. So greedy reaches the end with no more parts than any other split.",
-  "ap": {
-   "4": "Search for a cut in the shorter array so both left sides hold half of all items and are not above the right sides.",
-   "410": "Guess the largest sum and count parts greedily.",
-   "981": "Keep a list or TreeMap per key and find the last timestamp not after the query."
-  },
   "q": "Boxes stand in a line and must be loaded in that order. Box i weighs `w[i]`. You have `k` trucks, and each truck takes an unbroken run of boxes. Some trucks may stay empty.\nThe effort of a truck is the total weight of its boxes plus the weight of its heaviest box, because the heaviest one has to be carried up twice. Return the smallest possible value for the largest effort among the trucks.",
   "lim": "- 1 to 100,000 boxes, weights from 1 to 10^6, 1 ≤ k ≤ number of boxes",
   "ex": "w = [4, 2, 7, 3, 3], k = 2\nOutput: 20\nThe split [4, 2, 7] and [3, 3] has efforts 13 + 7 = 20 and 6 + 3 = 9. The split [4, 2] and [7, 3, 3] has 6 + 4 = 10 and 13 + 7 = 20.",
@@ -505,12 +408,6 @@
   "vary": "- To find where a cycle begins, let the walkers meet, move one back to the head, then advance both one step at a time. They meet at the start of the cycle.\n- To check for a palindrome, reverse the second half and compare it with the first.\n- Starting fast at head.next gives the first middle instead of the second. Choose it when you want to cut the list in two.",
   "bugs": "- Losing the rest of the list by overwriting next too early.\n- Returning head after a reversal. The new head is prev.\n- Not cutting the first half with next = null, which leaves a cycle after joining.",
   "ans": "First find the middle with slow and fast pointers. Then cut there and reverse the second half. Finally merge the two halves by taking one node from each in turn.",
-  "ap": {
-   "141": "Slow and fast meet if and only if there is a cycle.",
-   "143": "Find the middle, reverse the second half, and weave the halves together.",
-   "206": "Turn each link around while holding the next node, and return prev.",
-   "876": "Move fast two steps for each step of slow."
-  },
   "q": "A delivery driver has a linked list of stops. On the way out, the driver visits only the stops in odd positions (1st, 3rd, 5th and so on). On the way back, the driver visits the stops in even positions, in the opposite order.\nRearrange the links so that the list shows the stops in the order they are visited. Do not create new nodes, and use O(1) extra memory.",
   "lim": "- 0 to 100,000 stops",
   "ex": "list = 1 → 2 → 3 → 4 → 5 → 6\nOutput: 1 → 3 → 5 → 6 → 4 → 2\n---\nlist = 7 → 8 → 9\nOutput: 7 → 9 → 8",
@@ -531,11 +428,6 @@
   "vary": "- To merge two sorted lists, keep a tail pointer after a dummy, attach the smaller node each time, then attach what is left.\n- To reverse in groups of k, first check that k nodes remain, reverse them, and connect the borders.\n- To rotate a list, join its end to its head and cut at the right place.",
   "bugs": "- Returning head instead of dummy.next when the head has been removed or moved.\n- Moving a pointer to a node that you have just unlinked.\n- Not testing a part that starts at the head or ends at the tail.",
   "ans": "To remove a node you must stand on the one before it. When front falls off the end and becomes null, back should be at the predecessor of the nth node from the end. That is n + 1 steps behind null, so the gap has to be n + 1.",
-  "ap": {
-   "19": "Keep two pointers n + 1 apart, starting from a dummy, and unlink the node after the back one.",
-   "21": "Attach the smaller front node to a tail that starts at a dummy.",
-   "92": "Stand before the part and move each following node to its front."
-  },
   "q": "A concert is stored as a linked list of songs. The band decides to open with a block from the middle. Given positions `l` and `r`, counted from 1, move songs l to r to the start of the list, keeping their order. All other songs also keep their order.\nChange links only, use one pass, and use O(1) extra memory.",
   "lim": "- 1 ≤ l ≤ r ≤ number of songs ≤ 100,000",
   "ex": "songs = 1 → 2 → 3 → 4 → 5 → 6, l = 3, r = 5\nOutput: 3 → 4 → 5 → 1 → 2 → 6",
@@ -556,11 +448,6 @@
   "vary": "- Insert, delete and get random in O(1): use an ArrayList plus a map to indices. To delete, swap the item with the last one.\n- An LFU cache keeps one list per use count and remembers the lowest count.\n- In real Java code, LinkedHashMap in access order with removeEldestEntry does all this in a few lines.",
   "bugs": "- Reading tail.prev after unlinking it, or removing the node from only one of the two structures.\n- Not moving a key to the front when put updates it.\n- Copying random pointers in a first pass, before the copies exist.",
   "ans": "When the cache is full, you find the oldest node through the list. You must then delete it from the map, and the map needs the key. Without the key in the node, you would have to search the whole map.",
-  "ap": {
-   "25": "Check that k nodes remain, reverse that group, connect it, and repeat.",
-   "138": "Map each node to its copy, then set next and random through the map.",
-   "146": "Combine a map from key to node with a doubly linked list ordered by use."
-  },
   "q": "A phone keeps at most `capacity` apps in memory. Build a class with these operations, each in O(1) on average:\n- `open(id)` makes the app the most recently used. If it is not in memory, load it. When memory is full, first remove the least recently used app that is not pinned. If all apps in memory are pinned, nothing is loaded.\n- `pin(id)` and `unpin(id)` protect an app from removal or end the protection. They do nothing if the app is not in memory. Unpinning also makes the app the most recently used.\n- `loaded(id)` returns true if the app is in memory.",
   "lim": "- 1 to 200,000 operations, capacity from 1 to 100,000",
   "ex": "capacity = 2: open(1), open(2), pin(1), open(3), loaded(1), loaded(2)\nOutput: true, false\nApp 1 is the least recently used but it is pinned, so app 2 is removed instead.",
@@ -581,10 +468,6 @@
   "vary": "- Merging from the bottom up, with blocks of 1, 2, 4 and so on, avoids recursion and sorts a list with O(1) extra memory.\n- External sorting uses the same merge for data too big for memory.\n- Quicksort does its work before recursing, and merge sort does it afterwards. Knowing this helps you choose for a new problem.",
   "bugs": "- Allocating new arrays in every call, which is correct but slow.\n- Forgetting to cut the list in two before sorting the halves, which recurses forever.\n- Using < instead of <= in the merge, which loses stability and miscounts equal pairs as inversions.",
   "ans": "Stability means that equal items keep their original order. It matters when you sort by one field and then by another, such as by name and then by department. In Java, Collections.sort, List.sort and Arrays.sort on objects are stable. Arrays.sort on primitive arrays makes no such promise, and equal ints cannot be told apart anyway.",
-  "ap": {
-   "148": "Split at the middle with slow and fast pointers, sort both halves, and merge.",
-   "912": "Write merge sort with one shared temporary array."
-  },
   "q": "You sold the same item on n different days, and `price[i]` is what you got on day i. You look back at every pair of days i < j. If the price later fell by more than `t`, you wish you had sold everything on day i, and your regret is the part of the fall beyond t, that is price[i] - price[j] - t. Falls of t or less do not bother you.\nReturn the total regret over all pairs.",
   "lim": "- 1 to 100,000 days, prices from 0 to 10^6, t from 0 to 10^6\n- The answer fits in a long",
   "ex": "price = [9, 2, 6, 1], t = 2\nOutput: 15\nThe falls above 2 are 9 to 2, 9 to 6, 9 to 1 and 6 to 1. They give 5 + 1 + 6 + 3 = 15. The fall from 2 to 1 is ignored.",
@@ -605,11 +488,6 @@
   "vary": "- For the k closest points, partition by squared distance and return the first k in any order.\n- For a stream, or when the data must not be changed, use a heap of size k. It costs O(n log k).\n- To arrange numbers into the largest possible number, sort with a custom rule that compares a + b with b + a as strings.",
   "bugs": "- Mixing up 'kth largest' with index k. The index is n - k in increasing order.\n- Always using the first item as the pivot. Sorted input is then the worst case.\n- Computing square roots for distances. Squared distances give the same order and stay exact.",
   "ans": "Sort if n is small or you need the order anyway: O(n log n) and one line. Use a heap of size k for streams, or when k is much smaller than n: O(n log k) time and O(k) memory. Use quickselect when all the data is in memory and may be reordered: O(n) on average.",
-  "ap": {
-   "179": "Sort strings by comparing b + a with a + b, and handle the case where all are zero.",
-   "215": "Quickselect for index n - k, or keep a min-heap of size k.",
-   "973": "Quickselect by squared distance, or keep a max-heap of size k."
-  },
   "q": "A company wants to bring its salaries closer together. Imagine all n salaries written in increasing order, with positions counted from 1. Everyone below position `p` is raised to the salary at position p. Everyone above position `q` is cut to the salary at position q. The others keep what they have.\nReturn the total size of all changes, counting raises and cuts both as positive. Do it without fully sorting, and aim for O(n) time on average.",
   "lim": "- 1 to 10^6 employees, salaries from 1 to 10^9, 1 ≤ p ≤ q ≤ n",
   "ex": "salary = [40, 10, 30, 15, 90], p = 2, q = 4\nOutput: 55\nIn order they are 10, 15, 30, 40, 90. The 10 is raised to 15 and the 90 is cut to 40, so 5 + 50.",
@@ -630,13 +508,6 @@
   "vary": "- To compare two trees, recurse on both together: both empty is equal, one empty is not, otherwise compare values and both sides.\n- To check balance, return -1 as a signal for 'not balanced', so that each depth is calculated only once.\n- For a mirror image, compare the left of one with the right of the other.",
   "bugs": "- Calling depth at every node from another recursive function, which costs O(n²) on a chain.\n- Overwriting n.left before saving it when inverting.\n- Mixing up depth counted in nodes and in edges. Read the statement.",
   "ans": "The call stack is as deep as the tree is high. A balanced tree with n nodes has a height of about log n, so the space is O(log n). In a chain, every node has a single child, the height is n and the space is O(n). In Java, a chain of tens of thousands of nodes can overflow the stack.",
-  "ap": {
-   "100": "Recurse on both trees at once and compare values.",
-   "104": "Return 1 plus the larger depth of the two children.",
-   "110": "Return the depth, or -1 as soon as a subtree is unbalanced.",
-   "226": "Swap the children of every node.",
-   "543": "Return the depth, and record left depth plus right depth as the best path."
-  },
   "q": "A hanging mobile is a binary tree. Each node carries a weight `val`. A node is tilted if the total weight hanging below its left side and the total weight below its right side differ by more than `k`. A missing side has a total weight of 0. A node's own weight does not count for its own tilt.\nReturn the number of tilted nodes.",
   "lim": "- 0 to 10,000 nodes, weights from 1 to 10^5, k from 0 to 10^9",
   "ex": "tree = [5, 3, 1, 2, 4], k = 5\nOutput: 1\nBelow node 5 the left total is 3 + 2 + 4 = 9 and the right total is 1. The difference is 8, so node 5 is tilted. Below node 3 there are 2 and 4, a difference of 2.",
@@ -657,11 +528,6 @@
   "vary": "- For zigzag order, keep the same queue and reverse every second level, or add to the front of a LinkedList.\n- For minimum depth, return at the first node with no children.\n- For the width including gaps, number the nodes as in a heap: children of i are 2i and 2i + 1. Subtract the first number of each level to avoid overflow.",
   "bugs": "- Writing i < q.size() as the loop condition. The queue grows inside the loop.\n- Adding null children to an ArrayDeque, which throws an exception.\n- Forgetting the empty tree.",
   "ans": "Do a DFS that visits the right child before the left one, and pass the depth along. The first node you meet at each new depth is the rightmost one there. You know that the depth is new when it equals the size of the result list.",
-  "ap": {
-   "102": "Process the queue one level at a time using its size at the start of the round.",
-   "103": "Do the same and reverse every second level.",
-   "199": "Do the same and keep only the last node of each level."
-  },
   "q": "A family tree is drawn as a binary tree, and each person's node shows their age. For the family photo, each generation stands in a row, from left to right as in the drawing, with no gaps for missing people.\nTwo people next to each other in a row have an age gap. Return the generation with the largest single age gap, counting the root as generation 0. If several generations tie, return the smallest one. If no row has two people, return -1.",
   "lim": "- 1 to 100,000 people, ages from 0 to 120",
   "ex": "tree = [60, 35, 31, 8, null, 2, 9]\nOutput: 2\nGeneration 1 has one gap, 35 to 31, which is 4. Generation 2 stands as 8, 2, 9, with gaps of 6 and 7.",
@@ -682,11 +548,6 @@
   "vary": "- For downward paths with a given sum, use prefix sums along the path from the root. Remove the current prefix when you leave the node.\n- If nodes have parent links, finding the common ancestor is the same as finding where two linked lists join.\n- The distance between two nodes is depth(p) + depth(q) - 2 × depth(common ancestor).",
   "bugs": "- Returning the turning path to the parent, which creates a fork.\n- Starting the best at 0. A tree with only negative values then gives a wrong answer.\n- In common ancestor, comparing values rather than nodes when values can repeat.",
   "ans": "Record the best path that turns at the node, left + value + right. Return only value + the better single branch. The parent will extend what you return, and a path that already uses both children cannot be extended upwards without visiting the node twice.",
-  "ap": {
-   "124": "Return the best single branch and record the best path that turns at each node.",
-   "236": "Return p or q when found. The first node that hears from both sides is the answer.",
-   "437": "Keep prefix sums from the root in a map and look up sum - target, undoing the entry on the way back."
-  },
   "q": "Every node of a binary tree has a number painted on it. A trail is a path between any two nodes that never visits a node twice. A trail is alternating if the numbers along it switch between odd and even at every step.\nReturn the length of the longest alternating trail, measured in steps between nodes. A single node is a trail of length 0.",
   "lim": "- 1 to 10,000 nodes, numbers from -10^6 to 10^6",
   "ex": "tree = [4, 7, 2, 6, 10, null, 5]\nOutput: 2\nOne such trail is 6, 7, 10. The trail 6, 7, 4 also has 2 steps, but it cannot go on to 2 because 4 and 2 are both even.",
@@ -707,11 +568,6 @@
   "vary": "- For the common ancestor in a BST, go down while both values are on the same side. Where they split is the answer.\n- To delete a node with two children, replace its value with the smallest value of its right subtree, then delete that one.\n- If kth smallest is asked often, store subtree sizes in the nodes to answer in O(height).",
   "bugs": "- Checking only the direct children.\n- Using Integer.MIN_VALUE as the starting limit when that value can appear in the tree.\n- Collecting the whole tree into a list when you could stop after k values.",
   "ans": "Take root 5 with right child 8, and give 8 a left child 4. Then 8 is greater than 5, and 4 is less than 8, so every parent-child check passes. But 4 lies in the right subtree of 5 and is smaller than 5, so the tree is not a BST.",
-  "ap": {
-   "98": "Pass allowed limits down, or check that an in-order walk strictly increases.",
-   "230": "Walk in order with a stack and stop at the kth value.",
-   "235": "Go left or right while both targets are on the same side, and stop where they part."
-  },
   "q": "Seat numbers are positive whole numbers 1, 2, 3 and so on. The seats already taken are stored in a binary search tree with all values different.\nGiven `k`, return the number of the kth free seat, counting from seat 1 upwards. Do not copy the tree into a list, and stop as soon as you know the answer.",
   "lim": "- 0 to 10^5 taken seats, seat numbers and k from 1 to 10^9",
   "ex": "taken = tree with 5, 2, 8, 1, 6 inserted in that order, k = 3\nOutput: 7\nThe taken seats are 1, 2, 5, 6 and 8. The free ones begin 3, 4, 7, 9.",
@@ -732,10 +588,6 @@
   "vary": "- With postorder and in-order, read the postorder from the end and build the right side first.\n- A BST needs only its preorder, since the allowed ranges tell you which side a value belongs to.\n- Level order also works for serialising, with a queue on both sides.",
   "bugs": "- Building the right side before the left with preorder. The shared index then points at the wrong value.\n- Copying subarrays in each call, which costs O(n²) on a chain.\n- Forgetting separators, so 1 and 12 cannot be told apart.",
   "ans": "If a node has only one child, preorder and postorder look the same whether the child is on the left or on the right. For example, root 1 with the single child 2 gives preorder 1, 2 and postorder 2, 1 in both cases. In-order would tell them apart.",
-  "ap": {
-   "105": "Take roots from preorder and split the in-order range using a map of positions.",
-   "297": "Write preorder with marks for empty children and read it back in the same order."
-  },
   "q": "A tree was saved in an unusual way. The file has two arrays. `pre` lists the values in preorder. `leftSize[i]` is the number of nodes in the left subtree of the node at position i of that list. Values may repeat.\nReturn the values of the tree in postorder. You do not have to build the tree. Aim for O(n) time.",
   "lim": "- 1 to 5,000 nodes, and the two arrays always describe a real tree",
   "ex": "pre = [1, 2, 4, 5, 3], leftSize = [3, 1, 0, 0, 0]\nOutput: [4, 5, 2, 3, 1]\nNode 1 has 3 nodes on its left, which are 2, 4 and 5. The remaining node, 3, is on its right.",
@@ -756,11 +608,6 @@
   "vary": "- Store a count in each node to answer how many words share a prefix.\n- For a grid search, store the whole word at its end node and clear it once found, so that it is reported only once.\n- A trie over the bits of numbers finds the pair with the largest XOR: at each bit, try the opposite branch first.",
   "bugs": "- Returning true from search when the path exists but no word ends there.\n- Forgetting to check for a null child before going on.\n- Using 26-wide arrays when the text can hold other characters.",
   "ans": "A trie is better when you need prefixes, wildcards or many searches that can stop early, or when words share long beginnings. If you only need exact lookups, a HashSet is simpler and uses far less memory, since each trie node here carries 26 references.",
-  "ap": {
-   "208": "Follow or create one child per letter and set a flag at the last one.",
-   "211": "Do the same, and at a '.' try every child.",
-   "212": "Put all the words in a trie and run a DFS from each cell that follows the trie."
-  },
   "q": "A firewall has a list of rules. Each rule is `+` or `-` followed by a prefix made of digits, for example `+12` or `-1`. The rule with the longest prefix that matches the start of an address decides: `+` allows the address and `-` blocks it. If the same prefix appears twice, the later rule replaces the earlier one. If no rule matches, the address is blocked. A rule with an empty prefix matches everything.\nReturn how many of the given addresses are allowed.",
   "lim": "- Up to 10^5 rules and 10^5 addresses, each with at most 20 digits",
   "ex": "rules = [\"+1\", \"-12\", \"+123\", \"-5\"], addresses = [\"1999\", \"1240\", \"1234\", \"5\", \"7\"]\nOutput: 2\n1999 matches only +1, so it is allowed. 1240 is blocked by -12. 1234 is allowed by +123. 5 is blocked, and 7 matches nothing.",
@@ -781,11 +628,6 @@
   "vary": "- For tasks with a waiting time, use a heap of ready tasks plus a queue of those that are cooling down. There is also a counting formula based on the most frequent task.\n- To remove any item from a heap, mark it as deleted and throw it away when it reaches the top.\n- Building a heap from n known items at once takes O(n), not O(n log n).",
   "bugs": "- Expecting to loop over a PriorityQueue in sorted order. Only poll() gives sorted order.\n- Changing an object's priority while it is in the heap. Remove it, change it, and add it again.\n- Writing (a, b) -> b - a, which overflows for large values of opposite sign.",
   "ans": "You must often find and remove the weakest of the k items you hold, because it is the one a better item replaces. A min-heap has that item on top. With a max-heap you would see the strongest, which never needs to leave, and the weakest would be hidden.",
-  "ap": {
-   "621": "Schedule the most frequent task first, or use the formula (max - 1) × (n + 1) + number of tasks with that maximum, and at least the number of tasks.",
-   "703": "Keep a min-heap of k items. Its top is the answer.",
-   "1046": "Take the two heaviest from a max-heap and put back the difference."
-  },
   "q": "A waiter serves one customer per minute. During minute i, starting from 0, new customers with tips `arrive[i]` walk in first, and then the waiter may serve one waiting customer and collects that customer's current tip. After that, the tip of everyone still waiting falls by 1. A customer whose tip reaches 0 leaves.\nNobody arrives after the last listed minute, but the waiter goes on serving until no one is left. If the waiter always serves the customer with the highest current tip, return the total collected.",
   "lim": "- Up to 10^5 minutes and 10^5 customers, tips from 1 to 10^9",
   "ex": "arrive = [[3, 5], [4], []]\nOutput: 10\nMinute 0: collect 5, and 3 falls to 2. Minute 1: 4 arrives, collect 4, and 2 falls to 1. Minute 2: collect 1.",
@@ -806,11 +648,6 @@
   "vary": "- You can also merge the lists in pairs, then merge the results in pairs. That is O(N log k) too and needs no heap.\n- For the kth smallest item in a sorted matrix, treat each row as a list, or binary search on the value.\n- For the smallest range that touches all k lists, keep one front per list plus the current largest front.",
   "bugs": "- Adding null to the heap when a list is empty.\n- Filling the heap with all items, which loses the benefit.\n- In the pairs problem, adding both (i + 1, j) and (i, j + 1), which reaches the same pair twice.",
   "ans": "Give every pair exactly one way to enter the heap. Start with (i, 0) for each i, and after taking (i, j) add only (i, j + 1). Then (i, j) can only come from (i, j - 1), so nothing appears twice and no visited set is needed.",
-  "ap": {
-   "23": "Keep one node per list in a heap.",
-   "373": "Treat each item of the first array as a sorted list of pairs, and merge these lists.",
-   "378": "Merge the rows with a heap for k steps, or binary search the value and count items not above it."
-  },
   "q": "Each of `k` servers keeps a strictly increasing list of the version numbers it has stored. A version is safe once it is stored on at least `q` servers.\nReturn the smallest safe version number, or -1 if there is none. The lists may be long, so stop as soon as you have the answer.",
   "lim": "- 1 ≤ q ≤ k ≤ 1,000, up to 10^6 versions in total, versions from 0 to 10^9",
   "ex": "lists = [[1, 4, 7], [2, 4, 9], [1, 2, 7]], q = 3\nOutput: -1\nNo version is on all three servers.\n---\nThe same lists with q = 2\nOutput: 1",
@@ -831,10 +668,6 @@
   "vary": "- For the median of a sliding window, items must also leave. Use two TreeMaps, or heaps where deleted items are only marked.\n- For other percentiles, keep the two sizes in another ratio.\n- If all numbers lie in a small range, an array of counts is simpler.",
   "bugs": "- Putting a number directly in a heap without comparing it to the tops.\n- Overflow when adding the two middle numbers as ints.\n- Changing count[c] while c is still inside the heap that is ordered by it.",
   "ans": "You cannot know from the number alone which half it belongs to. If you put it in the lower heap and then move that heap's largest item up, the item that moves is the correct one to cross, whether it is the new number or an old one. It removes a pair of if statements, and with them the mistakes in the special cases.",
-  "ap": {
-   "295": "Keep a max-heap for the lower half and a min-heap for the upper half.",
-   "767": "Take the most frequent letter each time and hold back the one just used."
-  },
   "q": "Friends join a shared gift one after another. When friend i joins, they say they are happy to pay `amount[i]`. The group always wants everybody to pay the same whole number. Moving one person's payment up or down by 1 costs one unit of annoyance.\nAfter each friend joins, report the smallest total annoyance needed to make all payments so far equal. Return the list of n answers.",
   "lim": "- 1 to 100,000 friends, amounts from 0 to 10^9",
   "ex": "amount = [5, 1, 9, 2]\nOutput: [0, 4, 8, 11]\nWith 5, 1 and 9 the group settles on 5, for 4 + 4 = 8. When 2 joins, any value from 2 to 5 costs 11.",
@@ -855,11 +688,6 @@
   "vary": "- For the parts shared by two sorted lists, take max of starts and min of ends, then move on in the list whose interval ends first.\n- To check that one person can attend all meetings, sort by start and compare neighbours.\n- To find free time, merge the busy intervals and read the gaps between them.",
   "bugs": "- Setting the end to the new interval's end instead of the larger of both.\n- Not asking if [1,2] and [2,3] count as overlapping. It differs between problems.\n- Changing the caller's arrays by accident.",
   "ans": "Intervals [a, b] and [c, d] overlap when a <= d && c <= b, if touching ends count as overlapping. If they do not count, use a < d && c < b. It is often easier to state when they do not overlap, and then negate it.",
-  "ap": {
-   "56": "Sort by start and extend the last merged interval while the next one touches it.",
-   "57": "Copy the intervals before, merge those that touch, and copy the rest.",
-   "986": "Walk both lists. The overlap is from the larger start to the smaller end."
-  },
   "q": "A room is open from minute `open` to minute `close`. It has some bookings `[start, end]`, in no particular order, and bookings may overlap. The cleaning team needs `b` free minutes after every booking and also `b` free minutes before every booking. Cleaning is not needed at opening or closing time.\nYou want to hold a workshop of `len` minutes. The workshop is not a booking, so it needs no cleaning time of its own. Return the earliest minute at which it can start, or -1 if it does not fit.",
   "lim": "- 0 to 100,000 bookings inside opening hours, times and b from 0 to 10^9, len at least 1",
   "ex": "open = 0, close = 100, bookings = [[60, 70], [10, 20], [30, 50]], b = 5, len = 20\nOutput: 75\nWith cleaning, the busy times are 5 to 25, 25 to 55 and 55 to 75. Before minute 5 there is too little time, and from 75 to 100 there are 25 minutes.",
@@ -880,11 +708,6 @@
   "vary": "- Bursting balloons with the fewest arrows is the same choice: shoot at the earliest end and skip all balloons that contain that point.\n- If intervals have values, earliest end is no longer right. Sort by end and use DP with binary search.\n- A min-heap of end times also gives the number of rooms, and tells you which room becomes free.",
   "bugs": "- Sorting by start or by length when you want to keep the most intervals. Find a small counterexample for each.\n- Handling equal times in the wrong order.\n- Removing the interval that ends first in an overlap. Remove the one that ends last.",
   "ans": "Take any optimal selection and let X be its first interval. Let E be the interval that ends earliest overall. E ends no later than X, so E does not overlap anything after X in the selection. Replace X with E: the size is the same and it is still valid. So there is an optimal selection that starts with E, and you repeat this for the intervals that begin after E.",
-  "ap": {
-   "435": "Keep intervals by earliest end. The answer is the total minus the number kept.",
-   "452": "Shoot at the earliest end, skip all balloons that contain it, and repeat.",
-   "2406": "The answer is the highest number of intervals active at the same time."
-  },
   "q": "A café records when each guest arrives and leaves as `[in, out]`. A guest is present from minute `in` up to, but not including, minute `out`. The rush hour is all the time during which the number of guests is at its highest value of the day. It may consist of several separate parts.\nReturn the total length of the rush hour in minutes.",
   "lim": "- 1 to 100,000 guests, 0 ≤ in < out ≤ 10^9",
   "ex": "visits = [[0, 10], [5, 15], [12, 20], [30, 40]]\nOutput: 8\nThe highest number of guests is 2. That is true from 5 to 10 and from 12 to 15, which is 5 + 3 = 8 minutes.",
@@ -905,10 +728,6 @@
   "vary": "- The fewest taps to water a garden, or clips to cover a video, turn into jumps: for each start, store the furthest end.\n- If jumps may also go backwards, reach is no longer enough. Use a real BFS.\n- If each landing has a cost or a score, use DP, often with a monotonic deque.",
   "bugs": "- Looping to the last index in the fewest jumps version, which can add one jump too many.\n- Checking the reach after raising it, so that you raise it from an index you cannot stand on.\n- An array with a single item. The answer is true, with 0 jumps.",
   "ans": "Level 0 is index 0. Level 1 is every index reachable with one jump, level 2 every new index reachable with two, and so on. Each level is an unbroken range, because from a position you can choose any shorter jump. The variable waveEnd is the last index of the current level, and passing it means moving to the next level.",
-  "ap": {
-   "45": "Count a jump each time you reach the end of the current wave.",
-   "55": "Track the furthest reachable index and fail if you pass it."
-  },
   "q": "You stand on the first of n stones in a river. Stone i lets you jump forward by 1 to `power[i]` stones. A stone with power 0 does not let you jump at all.\nOnce during the crossing, you may use a super jump. On that jump, the power of the stone you stand on is doubled. Return true if you can reach the last stone.",
   "lim": "- 1 to 100,000 stones, power from 0 to 10^5",
   "ex": "power = [2, 1, 0, 0, 1]\nOutput: true\nUse the super jump on the first stone to land on stone 4. A normal jump would leave you at stone 2 at best, with no way on.\n---\npower = [1, 1, 0, 0, 1]\nOutput: false",
@@ -929,11 +748,6 @@
   "vary": "- For ordering problems, compare two neighbours: work out when swapping them helps. That condition is your sorting rule.\n- For brackets with wildcards, track the lowest and highest possible number of open brackets.\n- Often a heap supplies the greedy choice when the best option changes over time.",
   "bugs": "- Trusting a greedy because it passes the examples.\n- In Gas Station, forgetting the check on the total.\n- Writing a comparator that divides whole numbers. Multiply across instead.",
   "ans": "For Partition Labels: a part that contains a letter must stretch to that letter's last position, so every part has to reach at least the largest last position among its letters. The greedy ends the part at exactly that point, the first place where a cut is allowed. Cutting as early as possible never prevents a later cut, so it gives the most parts.",
-  "ap": {
-   "134": "When the tank goes below zero at i, restart from i + 1. The total decides if any start works.",
-   "678": "Keep the smallest and largest possible number of open brackets and fail when the largest drops below 0.",
-   "763": "Extend the part to the last position of every letter in it, and cut when you arrive there."
-  },
   "q": "Several speakers wait at the side of a stage. Speaker i will talk for `d[i]` minutes and has `f[i]` fans in the audience. Between two talks, the stage needs `s` minutes of setup. The first talk starts at minute 0 with no setup.\nEvery fan waits until their speaker has finished. The total waiting time is the sum, over all speakers, of f[i] multiplied by the minute at which that talk ends. Choose the order of the speakers and return the smallest possible total.",
   "lim": "- 1 to 100,000 speakers, d, f and s from 1 to 1,000\n- The answer fits in a long",
   "ex": "d = [3, 1, 2], f = [3, 5, 1], s = 1\nOutput: 28\nIn the order 1, 0, 2 the talks end at minutes 1, 5 and 8. The total is 5 × 1 + 3 × 5 + 1 × 8 = 28.",
@@ -954,10 +768,6 @@
   "vary": "- With bitmasks, the numbers from 0 to 2^n - 1 each describe one subset. This is short when you only need sums or counts.\n- When n is about 40, split the items into two halves, list the subsets of each and combine them. This is called meet in the middle.\n- If you need the number of subsets with a given sum and not the subsets themselves, use DP.",
   "bugs": "- Saving path without copying it, so every result ends up empty.\n- Calling path.remove(x) with an int when you mean to remove that value. Java treats an int as an index.\n- Forgetting to sort before skipping duplicates.",
   "ans": "Equal values must be skipped only when they would be the same choice at the same level of the tree. At i == start, the previous equal value was chosen one level higher, and using this one as well gives a new subset such as [2, 2]. At i > start, the previous one was already tried at this level, so it would repeat. With i > 0 you would lose [2, 2].",
-  "ap": {
-   "78": "At each level, loop over the next item to add and save the path every time.",
-   "90": "Sort first, and skip an item equal to the previous one at the same level."
-  },
   "q": "You are packing a lunchbox. Item i has `cal[i]` calories and belongs to group `g[i]`, such as fruit or drinks, with groups numbered from 0 to 9. You may put in at most one item from each group. The total calories must be between `lo` and `hi`, both included.\nItems are different things even if their numbers are equal. Return the number of different lunchboxes, where an empty one counts if lo is 0.",
   "lim": "- 1 to 20 items, calories from 1 to 1,000, 0 ≤ lo ≤ hi",
   "ex": "cal = [5, 3, 4, 5], g = [0, 0, 1, 2], lo = 8, hi = 10\nOutput: 4\nThe boxes are items {0, 2} with 9, {0, 3} with 10, {1, 3} with 8 and {2, 3} with 9.",
@@ -978,11 +788,6 @@
   "vary": "- For permutations with duplicates, sort, then skip a[i] if it equals a[i - 1] and that one is not in use.\n- The next permutation in order can be found directly: find the last rise, swap, and reverse the tail.\n- If you only need to count the combinations, use DP. The knapsack lesson shows the difference between ordered and unordered counts.",
   "bugs": "- Passing start + 1 instead of i + 1 to the next call.\n- Undoing the path but not the used flag.\n- Breaking out of the loop without having sorted.",
   "ans": "There are n! permutations. Each finished one is copied in O(n). The inner nodes of the search tree number fewer than 3 × n!, and each loops over n items. So the total is O(n × n!), with O(n) extra memory apart from the output.",
-  "ap": {
-   "39": "Loop from the current index so an item can repeat, and stop when it exceeds what is needed.",
-   "40": "Each item can be used once, so pass i + 1, and skip equal values at the same level.",
-   "46": "At each position try every unused item."
-  },
   "q": "A photographer lines up n people for a photo. Two people who stand side by side must differ in height by at least `gap` centimetres. A line and its mirror image count as two different line-ups, and people of equal height are still different people.\nReturn how many line-ups are allowed.",
   "lim": "- 1 to 9 people, heights from 100 to 220, gap from 0 to 120",
   "ex": "height = [150, 160, 170], gap = 15\nOutput: 0\nPerson 160 differs by only 10 from both others and must stand next to someone.\n---\nheight = [150, 160, 170, 185], gap = 15\nOutput: 4\nThey are 170, 150, 185, 160 and 150, 170, 185, 160, plus the mirror image of each.",
@@ -1003,11 +808,6 @@
   "vary": "- For Sudoku, keep the used digits of each row, column and box as bitmasks, and fill the cell with the fewest options first.\n- For palindrome partitioning, choose where the next piece ends and continue only if that piece is a palindrome.\n- Quick checks before the search, such as whether the grid has enough of each letter, can save all of it.",
   "bugs": "- Returning early on success before restoring the cell, when the grid is used again later.\n- A negative index for r - c. Add n.\n- Checking the whole board only at the end.",
   "ans": "Word Search asks about one path at a time. A cell used by a failed path may be needed by the next one, so it must be free again. Number of Islands asks which cells belong together. Once a cell has been counted, no other search needs it, so it stays marked for good.",
-  "ap": {
-   "51": "Place one queen per row and track columns and both kinds of diagonals.",
-   "79": "From each cell, trace the word with a DFS that marks the cell and restores it.",
-   "131": "Try each end for the next piece, and go on only if the piece is a palindrome."
-  },
   "q": "A stage is a grid of `n` rows and `n` columns. Cells marked `#` are broken and cannot hold a lamp. You must hang exactly one lamp in every row. No column may hold more than one lamp. To avoid glare, lamps in neighbouring rows must be at least 2 columns apart.\nReturn the number of ways to hang the lamps.",
   "lim": "- 1 to 9 rows, cells are `.` or `#`",
   "ex": "grid = [\"....\", \".#..\", \"....\", \"....\"]\nOutput: 2\nThe columns by row are 1, 3, 0, 2 and 2, 0, 3, 1.",
@@ -1028,11 +828,6 @@
   "vary": "- For regions that must not touch the border, start from the border first and mark what is connected to it. The rest are the enclosed ones.\n- To compare the shapes of islands, record the cells relative to the starting cell.\n- If diagonal neighbours count, use eight directions.",
   "bugs": "- Marking a cell when it is taken out rather than when it is put in.\n- Changing the input grid without asking if that is allowed.\n- In a flood fill, looping for ever when the new colour equals the old one.",
   "ans": "Mark when adding. Otherwise a cell can be added by several neighbours before it is taken out for the first time. The result may still be right, but the queue can grow very large, and counts such as the size of the island become wrong.",
-  "ap": {
-   "200": "Scan for unmarked land, count one, and mark the whole island.",
-   "695": "Do the same, but let the search return the number of cells.",
-   "733": "Spread from the start to neighbours of the old colour, and return early if the colours are equal."
-  },
   "q": "A map shows land as `1` and water as `0`. A region is a group of land cells connected up, down, left or right. The government wants regions that could join two shores: those that touch exactly two of the four sides of the map. The sides are top, bottom, left and right. A corner cell touches two sides at once.\nReturn the number of such regions.",
   "lim": "- 1 to 500 rows and columns",
   "ex": "map = [\"1100\", \"0100\", \"0001\", \"1001\"]\nOutput: 3\nThe large region at the top left touches the top and the left. The single cell at the bottom left touches the left and the bottom. The region on the right touches the right and the bottom.",
@@ -1053,10 +848,6 @@
   "vary": "- To find the cell farthest from all sources, take the last cell that BFS reaches.\n- To connect two islands with the shortest bridge, mark one island with DFS and start a BFS from all its cells.\n- If steps cost 0 or 1, use a deque: add cells reached at cost 0 to the front, and the others to the back.",
   "bugs": "- Starting a separate BFS for each source.\n- Counting one round too many, because the last round adds nothing.\n- Forgetting cells that cannot be reached at all.",
   "ans": "Every cell wants its nearest zero. Starting from the zeros, a single BFS reaches each cell first from its nearest zero, for O(rows × cols) in total. Starting from the ones, each needs a search of its own, which can cost O((rows × cols)²).",
-  "ap": {
-   "542": "Start from all zeros at once and store the distances.",
-   "994": "Start from all rotten oranges at once and count the rounds. Return -1 if fresh ones remain."
-  },
   "q": "In a flooded cave, water comes in through some cells and rescue teams enter through others. Each minute, both spread from every cell they have reached to all four neighbouring open cells. They pass through each other without any effect. In the map, `W` is a water entrance, `R` a rescue entrance, `.` is open and `#` is rock.\nReturn the number of open or entrance cells that water and rescue teams reach at exactly the same minute. A cell that only one of them reaches, or neither, does not count.",
   "lim": "- 1 to 500 rows and columns, any number of W and R",
   "ex": "map = [\"W...R\", \"#.#.#\", \".....\"]\nOutput: 2\nThe middle cell of the top row is 2 minutes from both, and the middle cell of the bottom row is 4 minutes from both.",
@@ -1077,10 +868,6 @@
   "vary": "- For enclosed regions, start from the border and mark everything connected to it. What is left is enclosed.\n- For 'who can be reached from everywhere', combine a forward and a backward search.\n- For safe nodes that can never enter a cycle, reverse the edges and remove nodes with no way out, as in tomorrow's topic.",
   "bugs": "- Putting the copy in the map after the loop over neighbours, which recurses for ever on a cycle.\n- Reversing the search but not the condition. Going up means the next height is at least the current one.\n- Sharing one visited array between the two oceans.",
   "ans": "With m × n cells, a search from every cell can cost O(m × n) each, so O((m × n)²) in total. Two searches from the oceans each visit a cell at most once, which gives O(m × n). For a 200 by 200 grid, that is about 80,000 steps rather than 1.6 billion.",
-  "ap": {
-   "133": "Keep a map from original to copy, filled before going to the neighbours.",
-   "417": "Climb from the cells of each ocean and return the cells reached from both."
-  },
   "q": "A building has `n` rooms, numbered from 0, and some one-way doors. `doors[i] = [a, b]` lets you go from room a to room b, but not back. There are two exit rooms, `x` and `y`.\nA room is safe if a person who starts there can choose to walk to exit x, and could also have chosen to walk to exit y. An exit room can reach itself. Return the number of safe rooms.",
   "lim": "- 1 to 100,000 rooms, up to 200,000 doors, x and y are different",
   "ex": "n = 6, doors = [[0, 1], [1, 2], [1, 3], [4, 3], [2, 5], [5, 1]], x = 2, y = 3\nOutput: 4\nRooms 0, 1, 2 and 5 can reach both exits. Room 2 is itself an exit and reaches 3 through 5 and 1. Room 4 reaches only room 3.",
@@ -1101,11 +888,6 @@
   "vary": "- For the smallest order in alphabetical or number terms, use a priority queue in place of the queue.\n- For the fewest rounds when tasks can run in parallel, process the queue level by level.\n- For the longest path in a graph with no cycles, go through the nodes in topological order and pass the best values forward.",
   "bugs": "- Pointing the arrows the wrong way. Say it out loud: 'p[1] must come before p[0]'.\n- Forgetting to start with all tasks that have no requirements.\n- Returning a partial order when there is a cycle.",
   "ans": "In a directed graph you can reach a node twice without a cycle. With arrows 0 to 1, 0 to 2, 1 to 3 and 2 to 3, node 3 is reached by two routes, yet no cycle exists. A plain visited set cannot tell this apart from coming back to a node that is still on the current path. You need the third state, 'in progress'.",
-  "ap": {
-   "207": "Run Kahn's algorithm and check that all courses come out.",
-   "210": "Return the order that it produces, or an empty array if there is a cycle.",
-   "2115": "Treat ingredients and recipes as nodes. A recipe is ready when all of its ingredients are."
-  },
   "q": "A project has `n` tasks. Task i takes `hours[i]` hours, and `needs[j] = [a, b]` means that task a can start only after task b has finished. Any number of tasks can run at the same time, and there are no cycles.\nLet F be the earliest time at which the whole project can be finished. A task is critical if delaying it by even one hour, with everything else going as well as possible, would make the project finish later than F. Return an array with F and the number of critical tasks.",
   "lim": "- 1 to 100,000 tasks, up to 200,000 requirements, hours from 1 to 10^4",
   "ex": "hours = [3, 2, 5, 1], needs = [[1, 0], [2, 0], [3, 1], [3, 2]]\nOutput: [9, 3]\nTask 0 ends at 3, tasks 1 and 2 at 5 and 8, and task 3 at 9. Tasks 0, 2 and 3 are critical. Task 1 could start 3 hours late.",
@@ -1126,10 +908,6 @@
   "vary": "- To handle removals, go through the events backwards, so that removals become additions.\n- Extra data per group, such as the size, sum or maximum, is stored at the root and combined in union.\n- Kruskal's algorithm for a minimum spanning tree sorts the edges and keeps each one for which union returns true.",
   "bugs": "- Comparing parent[a] with parent[b] in place of find(a) with find(b).\n- Attaching a itself to b, not the root of a to the root of b.\n- Reading size[x] for an x that is not a root.",
   "ans": "Union-find is better when edges are added over time and you ask questions in between, since a DFS would have to start again each time. It cannot remove an edge, cannot give you the path between two nodes, and says nothing about distances or directions.",
-  "ap": {
-   "547": "Join every connected pair and count the groups that remain.",
-   "684": "The answer is the first edge whose ends already have the same root."
-  },
   "q": "A village has `n` houses with no phone lines. On each day one line is laid: `lines[i] = [a, b]` connects houses a and b on day i, counted from 0. A line is wasted if its two houses could already call each other through other lines.\nThe network opens on the first day on which some group of connected houses contains at least half of all houses. Return the day it opens and the number of lines wasted up to and including that day. If it never opens, return [-1, number of wasted lines].",
   "lim": "- 2 to 100,000 houses, up to 200,000 lines, a and b are different",
   "ex": "n = 7, lines = [[0, 1], [1, 2], [0, 2], [3, 4], [2, 4], [5, 6]]\nOutput: [4, 1]\nHalf of 7 houses means at least 4. On day 4 the group {0, 1, 2, 3, 4} forms. The line of day 2 was wasted.",
@@ -1150,11 +928,6 @@
   "vary": "- For stones that share a row or a column, treat rows and columns as items, and let each stone join its row with its column.\n- To connect all computers, count the spare cables and the groups. You need groups - 1 moves.\n- With ratios such as a / b = 2, store in each item its ratio to its parent. This is a weighted union-find.",
   "bugs": "- Joining people by name. Two people can have the same name.\n- Using find results from before a later union.\n- Checking inequalities before all equalities are done.",
   "ans": "Let N be the total number of emails in the input. The union-find work is close to O(N) plus the cost of hashing the strings. Sorting the emails for the output costs O(N log N) string comparisons, and this is the largest part.",
-  "ap": {
-   "721": "Join accounts through the first owner of each email, then collect the emails per root.",
-   "990": "Join all the equal pairs first, then check that no unequal pair shares a root.",
-   "1319": "You need at least n - 1 cables, and the answer is the number of groups minus 1."
-  },
   "q": "A shop wants to know its loyal customers, but people pay with different cards. Each purchase is recorded as three strings `[card, phone, amount]`. The phone can be empty, as `\"\"`, if it was not given.\nTwo purchases belong to the same customer if they share a card or share a phone that is not empty, directly or through a chain of other purchases. Return the number of customers whose purchases add to at least `goal`.",
   "lim": "- 1 to 100,000 purchases, amounts from 1 to 10^6",
   "ex": "purchases = [[\"c1\", \"555-1\", \"40\"], [\"c2\", \"\", \"30\"], [\"c2\", \"555-1\", \"20\"], [\"c3\", \"\", \"80\"], [\"c4\", \"\", \"80\"]], goal = 85\nOutput: 1\nThe first three purchases belong to one customer, who spent 90. The last two have no phone, so they are two customers with 80 each.",
@@ -1175,11 +948,6 @@
   "vary": "- If you want one target only, stop when it comes out of the queue.\n- For the most reliable path, multiply probabilities and use a max-heap.\n- To recover the path, store for each node which node improved it last.\n- For the smallest largest step, binary search plus BFS, or union-find on sorted edges, also work.",
   "bugs": "- Marking a node as visited when it is added rather than when it is taken out.\n- Overflow when adding to Integer.MAX_VALUE. The code above adds only to real distances.\n- Forgetting the skip, which can make it very slow.",
   "ans": "Take edges A-B 2, A-C 3 and C-B with cost -2. Dijkstra takes B first with distance 2 and calls it final. The route through C costs 3 - 2 = 1. In this lazy version B may be corrected, but nodes already reached through B were handled with the wrong value, and in larger graphs the guarantee and the running time are lost. Use Bellman-Ford for negative edges.",
-  "ap": {
-   "743": "Run Dijkstra from the source. The answer is the largest distance, or -1 if a node was not reached.",
-   "778": "Do the same, with the highest cell on the path as the cost.",
-   "1631": "Run Dijkstra on the grid with the largest height difference as the path cost."
-  },
   "q": "There are `n` islands and some two-way ferry lines. `lines[i] = [a, b, travel, every]` means that a ferry leaves at minutes 0, every, 2 × every and so on, from both a and b. The trip takes `travel` minutes. If you arrive at an island exactly when a ferry leaves, you can catch it.\nYou are on island 0 at minute 0. Return the earliest minute at which you can be on island n - 1, or -1 if you cannot get there.",
   "lim": "- 1 to 10,000 islands, up to 50,000 lines, travel and every from 1 to 1,000",
   "ex": "n = 3, lines = [[0, 1, 5, 10], [1, 2, 3, 4], [0, 2, 20, 1]]\nOutput: 11\nTake the ferry at minute 0 to island 1 and arrive at 5. The next ferry to island 2 leaves at 8 and arrives at 11. The direct one arrives at 20.",
@@ -1200,10 +968,6 @@
   "vary": "- Bellman-Ford accepts negative edges. If a round after n - 1 still improves something, there is a negative cycle.\n- Floyd-Warshall gives all pairs of shortest paths in O(n³), with the middle node in the outermost loop.\n- If only some edges count towards the limit, make the state (node, number used). The new question does this.",
   "bugs": "- Being off by one between stops and edges.\n- Updating in place, which allows several edges per round.\n- Confusing a minimum spanning tree with shortest paths. The tree does not give the shortest route between two nodes.",
   "ans": "Dijkstra keeps only the cheapest cost for each node and drops the others. Suppose you can reach B for 1 using 3 stops, or for 5 using 0 stops. If only one more stop is allowed in total, just the second way can continue. The state has to include the number of stops, not the node alone.",
-  "ap": {
-   "787": "Run stops + 1 rounds of Bellman-Ford, using a copy each time.",
-   "1584": "Run Prim's algorithm with an array of the cheapest links to the tree."
-  },
   "q": "A country has `n` cities and two-way roads. `roads[i] = [a, b, minutes, toll]`, where toll is 1 for a toll road and 0 for a free one. You have `k` passes, and each pass lets you drive one toll road once. Free roads have no limit.\nReturn the smallest number of minutes to drive from city 0 to city n - 1, or -1 if it is not possible with your passes.",
   "lim": "- 1 to 10,000 cities, up to 50,000 roads, 0 ≤ k ≤ 10, minutes from 1 to 10^4",
   "ex": "n = 4, roads = [[0, 1, 4, 1], [1, 3, 4, 1], [0, 2, 9, 0], [2, 3, 6, 0], [1, 2, 1, 0]], k = 1\nOutput: 11\nWith one pass, drive 0 to 1 on the toll road, then 1 to 2 and 2 to 3 for free: 4 + 1 + 6. Two passes would allow 8 minutes.",
@@ -1224,10 +988,6 @@
   "vary": "- With keys and doors in a maze, the state is the position plus a bitmask of the keys you hold.\n- If moves have different costs, use Dijkstra on the same states.\n- For all the shortest ladders, store the parents of each word level by level, then walk back.",
   "bugs": "- Leaving something out of the state. Two different situations then look the same.\n- Forgetting that the start can equal the goal, or can be forbidden.\n- Counting words when moves are asked for, or the other way round.",
   "ans": "If each position has b neighbours and the answer is d moves away, a search from one side sees about b^d positions. Two searches that meet in the middle see about 2 × b^(d/2). With b = 10 and d = 6, that is about 2,000 rather than 1,000,000. Always expand the smaller side.",
-  "ap": {
-   "127": "BFS over words, changing one letter at a time and looking the result up in a set.",
-   "752": "Treat each 4-digit code as a node with 8 neighbours, and mark the dead ends as visited at the start."
-  },
   "q": "A calculator shows a whole number from 0 to 9999. Only three keys still work:\n- `+1` adds 1, and 9999 becomes 0\n- `rev` reverses the digits and drops zeros at the front, so 120 becomes 21\n- `cut` removes the last digit, so 57 becomes 5 and a single digit becomes 0\nReturn the fewest key presses needed to get from number `a` to number `b`.",
   "lim": "- 0 ≤ a, b ≤ 9999",
   "ex": "a = 38, b = 94\nOutput: 3\nPress +1 to get 39, rev to get 93, and +1 to get 94.",
@@ -1248,11 +1008,6 @@
   "vary": "- For a circle, the first and last items clash. Solve it twice, once without the first and once without the last.\n- To count the ways, add the options. To find the best, take the maximum or minimum.\n- To recover the choices and not only the value, walk back through the dp array and see which option gave each value.",
   "bugs": "- An unclear dp meaning, such as mixing 'ends at i' with 'up to i'.\n- Using 0 to mean 'not calculated yet' when 0 is a valid answer.\n- Updating the two variables in the wrong order.",
   "ans": "dp[i] is the largest total you can steal from the first i houses without robbing two neighbours. It does not say that house i is robbed. If your sentence says 'robbing house i', the recurrence and the final answer are both different.",
-  "ap": {
-   "70": "The last step was 1 or 2 stairs, so ways(n) = ways(n - 1) + ways(n - 2).",
-   "198": "Skip the last house, or take it and add the best up to two houses before.",
-   "213": "Solve the line twice: without the first house and without the last one."
-  },
   "q": "A runner plans n days. A hard session on day i gives `gain[i]` points. Hard sessions come in blocks of one or two days in a row. The second day of a two-day block gives an extra `bonus` points. After every block there must be at least one rest day before the next block begins. No rest is needed after the last day.\nReturn the most points the runner can collect.",
   "lim": "- 1 to 100,000 days, gain from 0 to 10^6, bonus from 0 to 10^6",
   "ex": "gain = [4, 1, 6, 5, 3], bonus = 2\nOutput: 17\nTrain on day 0, rest on day 1, train on days 2 and 3 for 6 + 5 + 2, and rest on day 4. That gives 4 + 13 = 17.",
@@ -1273,11 +1028,6 @@
   "vary": "- Perfect Squares is Coin Change with the coins 1, 4, 9, 16 and so on.\n- To list every possible sentence, combine a memo with backtracking, and store the lists of results.\n- To count the ways to make an amount, the order of the loops decides if 1 + 2 and 2 + 1 are different. See day 78.",
   "bugs": "- Filling with Integer.MAX_VALUE and then adding 1, which overflows to a negative number.\n- Forgetting dp[0]. It stands for the empty case and makes everything else work.\n- Looping over all j when the longest word is short.",
   "ans": "With the coins 1, 3 and 4 and the amount 6, greedy takes 4, 1 and 1, which is three coins. The best is 3 and 3, which is two. Greedy happens to work for many real currencies, but not for coin sets in general.",
-  "ap": {
-   "139": "The first i letters can be split if some earlier split point leaves a dictionary word.",
-   "279": "Do the same as for coins, with square numbers as the coins.",
-   "322": "Try each coin as the last one and take the smallest result plus 1."
-  },
   "q": "You are tiling a strip of length `n`. Tiles come in the lengths listed in `len`, all different, and you have as many of each as you like. The strip must be filled exactly, and two neighbouring tiles must never have the same length.\nReturn the smallest number of tiles, or -1 if it cannot be done.",
   "lim": "- 1 to 5,000 for n, up to 50 different lengths, each from 1 to n",
   "ex": "n = 9, len = [3, 1, 4]\nOutput: 3\nUse 4, 1, 4. The tiling 3, 3, 3 also has three tiles but is not allowed.\n---\nn = 4, len = [2]\nOutput: -1",
@@ -1298,11 +1048,6 @@
   "vary": "- If equal values may follow each other, find the first tail that is larger than x instead.\n- For envelopes in two dimensions, sort by width ascending and height descending, then run it on the heights.\n- To recover the sequence itself, store for each item the index of the one before it.",
   "bugs": "- Returning dp[n - 1] instead of the best over all positions.\n- Updating hi before calculating lo from the old hi.\n- Reading the tails array as if it were the subsequence.",
   "ans": "tails[k] is the smallest possible last value among all increasing subsequences of length k + 1 seen so far. The entries may come from different subsequences, so the array as a whole need not exist in the input. But each entry proves that a subsequence of its length exists, and so the size is the correct answer.",
-  "ap": {
-   "53": "At each item, extend the current sum or start again, whichever is larger.",
-   "152": "Carry the largest and the smallest product that end at each position.",
-   "300": "Keep the smallest tail for each length and place each number by binary search."
-  },
   "q": "A climber looks at a list of rock holds, and `h[i]` is the height of hold i. The climber moves through the list from left to right and may skip holds. Each hold used must be higher than the one before it, but by at most `reach`, or it is too far away.\nReturn the largest number of holds that can be used.",
   "lim": "- 1 to 2,000 holds, heights from 0 to 10^9, reach from 1 to 10^9",
   "ex": "h = [1, 9, 3, 4, 8, 6, 9], reach = 3\nOutput: 5\nUse the holds 1, 3, 4, 6 and 9. The steps are 2, 1, 2 and 3.",
@@ -1323,11 +1068,6 @@
   "vary": "- With obstacles, set dp to 0 on blocked cells.\n- When you need the lowest starting energy that survives a path, go backwards from the end.\n- For two people walking at the same time, use one state with both positions, and move them together step by step.",
   "bugs": "- Taking the minimum with a border of 0, which makes a false free way in.\n- Moving diagonally by mistake.\n- Using this method when moves in all four directions are allowed.",
   "ans": "With four directions, cells depend on each other in circles, so there is no order in which everything needed is ready. The cheapest path may go up or left for a while. Treat the grid as a weighted graph and use Dijkstra, or BFS if every step costs the same.",
-  "ap": {
-   "62": "Each cell is the sum of the cell above and the cell to the left.",
-   "64": "Add the cell's cost to the smaller of above and left.",
-   "221": "The side is 1 plus the smallest of the squares above, left and diagonal."
-  },
   "q": "A park is a grid of gates, and `fee[r][c]` is the price for passing gate (r, c). You enter at the top left, leave at the bottom right, and move only right or down. You pay at every gate you pass, including the first and the last.\nYou have one voucher that makes a single gate free. Return the smallest total you can pay.",
   "lim": "- 1 to 500 rows and columns, fees from 0 to 10^6",
   "ex": "fee = [[1, 9, 1], [4, 5, 9], [7, 1, 2]]\nOutput: 8\nWalk 1, 4, 5, 1, 2 for 13 and use the voucher on the 5. The cheapest path without a voucher is the same one here, but that is not always so.",
@@ -1348,11 +1088,6 @@
   "vary": "- The longest palindromic subsequence of s is the common subsequence of s and its reverse.\n- For a common substring, which must be unbroken, reset to 0 when the letters differ and keep the best value seen.\n- To count how often t occurs as a subsequence, add the two options on a match rather than taking the larger one.",
   "bugs": "- Mixing up table index i with string index i - 1.\n- Forgetting the first row and column in Edit Distance.\n- With one-row memory, losing the diagonal value before you use it.",
   "ans": "You turn s into t. Going up, dp[i-1][j] + 1, deletes the last letter of s. Going left, dp[i][j-1] + 1, inserts the last letter of t. The diagonal, dp[i-1][j-1] + 1, replaces one by the other, or costs nothing if they are equal.",
-  "ap": {
-   "72": "Take the cheapest of replace, delete and insert.",
-   "115": "If the letters match, add the ways that use the match to the ways that skip this letter of s.",
-   "1143": "If the last letters match, extend the diagonal. Otherwise take the better neighbour."
-  },
   "q": "Two people copied the same message by hand, and you want to score how similar the copies are. Line up the two strings from left to right without changing the order of the letters. For each letter you may do one of two things:\n- pair it with a letter of the other string. Two equal letters score 3 points. Two letters next to each other in the alphabet, such as `m` and `n`, score 1 point. No other pairs are allowed.\n- skip it, which costs 1 point\nReturn the highest total score. It can be negative.",
   "lim": "- 1 to 2,000 lower-case letters in each string",
   "ex": "s = \"came\", t = \"bane\"\nOutput: 8\nPair c with b for 1, a with a for 3, m with n for 1 and e with e for 3.\n---\ns = \"ab\", t = \"xy\"\nOutput: -4",
@@ -1373,11 +1108,6 @@
   "vary": "- For Target Sum, the items with a plus add to P and those with a minus to N. P + N = total and P - N = target, so P = (total + target) / 2.\n- With values as well as sizes, store the best value for each size instead of true or false.\n- For two limits, such as zeros and ones, use two dimensions, both going down.",
   "bugs": "- Looping upwards for items that can be used only once.\n- In Target Sum, not checking that total + target is even and not negative.\n- Swapping the loops when counting, which counts ordered sequences instead of combinations.",
   "ans": "With coins in the outer loop, you finish coin 1 before you start with coin 2. So each combination is built in one fixed coin order and counted once. With amounts in the outer loop, every amount tries every coin as the last one, and 1 + 2 and 2 + 1 are counted separately.",
-  "ap": {
-   "416": "Ask if a subset can reach half of the total.",
-   "494": "Count the subsets with sum (total + target) / 2.",
-   "518": "Put coins in the outer loop and go upwards, so coins can be reused."
-  },
   "q": "A shop has n different items. Item i costs `price[i]` and is worth `joy[i]` to you. You can buy each item at most once, and you have `budget` to spend. All prices are even.\nYou also have a birthday voucher: you may buy one item of your choice at half its price. Return the greatest total joy.",
   "lim": "- 1 to 100 items, prices from 2 to 1,000 and even, joy from 0 to 10^6, budget from 0 to 10,000",
   "ex": "price = [8, 6, 10], joy = [10, 7, 11], budget = 11\nOutput: 18\nBuy the third item for 5 and the second for 6. This gives 11 + 7. Items one and three would cost 8 + 5 = 13.",
@@ -1398,12 +1128,6 @@
   "vary": "- For at most two trades, use four variables in a row: first buy, first sell, second buy, second sell.\n- For at most k trades, use arrays of size k. If k is at least n / 2, there is effectively no limit.\n- With no fee and no limit, the answer is simply the sum of all rises from one day to the next.",
   "bugs": "- Using today's new value where yesterday's is needed.\n- Starting 'hold' at 0, as if you had received a share for free.\n- Using Integer.MIN_VALUE and then subtracting from it, which overflows.",
   "ans": "There are three states: hold, sold and free. Arrows: hold to hold (wait), hold to sold (sell, + price), sold to free (the cooldown), free to free (wait), free to hold (buy, - price). There is no arrow from sold to hold, and this is exactly the cooldown rule.",
-  "ap": {
-   "121": "Keep the lowest price so far and the best difference from it.",
-   "122": "Move between holding and free, or add up all daily rises.",
-   "309": "Use the three states hold, sold and free.",
-   "714": "Use two states and pay the fee when you sell."
-  },
   "q": "A food truck can park in town A or town B. On day i it earns `a[i]` in A or `b[i]` in B. The truck may drive to the other town overnight. The first night on which it drives after staying put costs `move`. If it drives again on the very next night, the engine is still set up for travel and the drive costs only half, `move / 2`.\nThe truck can start in either town for free. Return the highest total: earnings minus the cost of all drives.",
   "lim": "- 1 to 100,000 days, earnings from 0 to 10^4, move from 0 to 10^4 and even",
   "ex": "a = [5, 0, 9, 1], b = [1, 8, 2, 9], move = 4\nOutput: 23\nFollow A, B, A, B and earn 5 + 8 + 9 + 9 = 31. The three drives cost 4 + 2 + 2.",
@@ -1424,11 +1148,6 @@
   "vary": "- To count palindromic substrings, add 1 for each successful expansion.\n- For the cheapest order of cuts in a stick, choose the first cut in a range. The two parts are independent there.\n- For games where players take from both ends, the state is the remaining range, and you maximise your lead.",
   "bugs": "- Looping over i upwards and j upwards without regard to length. Inner ranges may not be ready.\n- Unclear borders. Decide if i and j belong to the range or lie just outside it.\n- Forgetting centres between two letters.",
   "ans": "After the first balloon bursts, the balloon to its left and the one to its right become neighbours. The coins on the left then depend on what is left on the right, so the two parts cannot be solved separately. With the last balloon fixed, it stands between the parts until both are finished, so they never affect each other.",
-  "ap": {
-   "5": "Expand from each of the 2n - 1 centres.",
-   "312": "For each range, choose the balloon that bursts last.",
-   "647": "Count every step of the expansion from every centre."
-  },
   "q": "A string has an even number of beads in a row, and bead i has the value `v[i]`. In one move you take two beads that are next to each other, remove both, and earn the product of their values. The gap then closes, so beads that were apart can become neighbours.\nYou go on until no beads are left. Return the greatest total you can earn.",
   "lim": "- 2 to 300 beads, an even number, values from 0 to 1,000",
   "ex": "v = [1, 5, 6, 2]\nOutput: 32\nRemove 5 and 6 first for 30, then 1 and 2 for 2. Removing 1 and 5, then 6 and 2, gives only 17.",
@@ -1449,10 +1168,6 @@
   "vary": "- For the shortest tour through all places, the state is (mask, last place), which gives O(2^n × n²).\n- To go through all subsets of a mask, use sub = (sub - 1) & mask. Over all masks this takes O(3^n).\n- For answers at every node of a tree, do one pass up and a second one down. This is called rerooting.",
   "bugs": "- Writing mask & 1 << i == 0. In Java, == is applied first, so use brackets.\n- Calling the recursion twice for each child, which makes it exponential without a memo.\n- Forgetting that 1 << n needs n below 31.",
   "ans": "There is one state for each set of used numbers, so 2^n states. The sum of the open group follows from the mask, so it is not a separate dimension. Each state tries up to n numbers, which gives O(n × 2^n). For n = 16 this is about a million steps.",
-  "ap": {
-   "337": "Return the best with and without robbing the node, and combine both children.",
-   "698": "Fill groups one after another. For each mask, store how full the current group is."
-  },
   "q": "There are n hikers. You must split them up so that everyone either hikes in a pair or hikes alone. Pairing hikers i and j causes `friction[i][j]` units of trouble, and the table is symmetric. If hiker i goes alone, this causes `alone[i]` units of worry.\nReturn the smallest possible total.",
   "lim": "- 1 to 16 hikers, all values from 0 to 10^6, friction[i][i] is 0 and has no meaning",
   "ex": "friction = [[0, 5, 9], [5, 0, 2], [9, 2, 0]], alone = [4, 6, 3]\nOutput: 6\nHiker 0 goes alone for 4, and 1 and 2 form a pair for 2.",
@@ -1473,12 +1188,6 @@
   "vary": "- If two numbers appear once, XOR everything, take any 1 bit of the result and use it to split the numbers into two groups.\n- If all others appear three times, count each bit position modulo 3.\n- To add without +, use XOR for the sum without carries and (a & b) << 1 for the carries, and repeat.",
   "bugs": "- Using while (n > 0) for a number that may be negative.\n- Shifting by 32 or more. Java uses only the lowest five bits of the shift for an int, so 1 << 32 is 1.\n- Leaving out brackets around &, | and ^ next to ==.",
   "ans": "If the two ends differ at some bit, counting from one to the other changes that bit and runs through both values of every lower bit. So all of those bits are 0 somewhere in the range, and the AND clears them. The front part that is equal in both ends never changes, so it remains.",
-  "ap": {
-   "136": "XOR all numbers. Pairs cancel.",
-   "191": "Clear the lowest 1 bit until nothing is left.",
-   "201": "Shift both ends right until they are equal, then shift back.",
-   "338": "Use bits[i >> 1] plus the last bit of i."
-  },
   "q": "Each of n panels has 30 small lights, and the integer `p[i]` says which of them are on: bit b is 1 if light b is on. In one step you can switch a single light on a single panel on or off.\nYou want every panel to have the same number of lights switched on. Which lights are on does not matter, only how many. Return the smallest number of steps.",
   "lim": "- 1 to 100,000 panels, values from 0 to 2^30 - 1",
   "ex": "p = [7, 8, 5, 0]\nOutput: 4\nThe panels have 3, 1, 2 and 0 lights on. If each one ends with 1 light, the steps are 2 + 0 + 1 + 1 = 4. Ending with 2 lights costs 1 + 1 + 0 + 2 = 4 as well.",
@@ -1499,11 +1208,6 @@
   "vary": "- To set rows and columns to zero in place, use the first row and first column as notes, plus a flag for each of the two.\n- For sums over ranges with updates in between, use a Fenwick tree: both operations take O(log n), and moving to the next node adds or removes the lowest 1 bit.\n- In a matrix with sorted rows and columns, start at the top right corner. Each comparison removes a row or a column.",
   "bugs": "- Transposing the whole matrix, which swaps every pair twice and changes nothing.\n- Leaving out the two checks in the spiral.\n- Mixing up rows and columns when the matrix is not square.",
   "ans": "Any template that took you more than five minutes, or that needed a second try, was slow. Write its name in your notes for today. Day 95 takes your weakest patterns from your ratings, so rate honestly now.",
-  "ap": {
-   "48": "Transpose, then reverse each row.",
-   "54": "Read along four borders and move each one in after using it.",
-   "307": "Use a Fenwick tree with point updates and prefix sums, both in O(log n)."
-  },
   "q": "Seats in a hall form a grid with `m` rows and `n` columns. Tickets are numbered from 0 and were handed out ring by ring, from the outside in. Each ring starts at its own top left seat. The outer ring runs clockwise: right along the top, down, left along the bottom, and up. The next ring runs the other way, first down its left side, then right, up, and left along its top. The rings go on alternating like this.\nGiven a seat (r, c), return its ticket number. The hall can be enormous, so you cannot walk through the spiral.",
   "lim": "- 1 to 10^9 rows and columns, 0 ≤ r < m, 0 ≤ c < n",
   "ex": "m = 4, n = 5, r = 2, c = 1\nOutput: 15\nThe outer ring has 14 seats with numbers 0 to 13. The second ring starts at (1, 1) with number 14 and goes down first, so (2, 1) has number 15.",
@@ -1524,11 +1228,6 @@
   "vary": "- If the values run from 0 to n - 1, marking with a minus sign fails for 0. Add n to the position instead, and read values with % n.\n- For one missing number, XOR or a sum is shorter and does not change the array.\n- To restore the array after marking, take Math.abs of every entry in a last pass.",
   "bugs": "- Forgetting Math.abs when reading a value that an earlier step has marked.\n- Writing the swap in the wrong order. Once a[i] has changed, a[a[i] - 1] points somewhere else, so store the home index first.\n- Looping while a[i] != i + 1. Two equal values then swap with each other for ever. Compare with the value at the home position instead.",
   "ans": "Each swap puts one value in its home, and a value at home is never moved again. So there can be at most n swaps over the whole run. The outer loop adds n more steps, which gives O(n).",
-  "ap": {
-   "41": "Swap each value from 1 to n into its home. The first index holding the wrong value gives the answer.",
-   "287": "Read the array as arrows from i to a[i]. Find where slow and fast pointers meet, then walk one pointer from the start until they meet again. That is the duplicate.",
-   "442": "Mark position v - 1 as negative for each value v. If it is already negative, v appears twice."
-  },
   "q": "A room has n lockers, numbered from 1. Each locker contains exactly one key, and every key opens a different locker: `key[i]` is the number of the locker opened by the key inside locker i. All lockers are shut and you hold no keys.\nYou may break any locker open. Breaking locker i costs i coins. Once a locker is open, by key or by force, you can take its key and use it for free.\nReturn the smallest number of coins needed to open every locker. Use O(1) extra memory. You may change the array.",
   "lim": "- 1 to 100,000 lockers, and `key` is given for lockers 1 to n in order",
   "ex": "key = [3, 5, 1, 4, 2]\nOutput: 7\nBreak locker 1 to open 3. Break locker 2 to open 5. Locker 4 holds its own key, so break it too. The total is 1 + 2 + 4.",
@@ -1549,11 +1248,6 @@
   "vary": "- For a negative exponent, use 1 / x and -n. Hold n in a long first, because -Integer.MIN_VALUE does not fit in an int.\n- \"Return the answer modulo 1,000,000,007\" means taking the remainder after every addition and multiplication.\n- To count multiples of a or b up to T, add T / a and T / b, then subtract T / lcm, because shared multiples were counted twice.",
   "bugs": "- Writing (long) (p * p). The multiplication has already overflowed. Write (long) p * p.\n- Computing a * b / gcd. The product can overflow even when the result fits.\n- Forgetting that % gives a negative result for a negative number in Java. Use Math.floorMod when you need 0 or more.",
   "ans": "Any smaller multiple of p, such as p × k with k < p, has a prime factor that is at most k. That prime is smaller than p, so it was handled earlier and has already crossed the number out.",
-  "ap": {
-   "29": "Subtract the largest doubled divisor that still fits, and add the matching power of two. Work with negative numbers or long to avoid overflow.",
-   "50": "Square the base and halve the exponent, multiplying the result in when the bit is 1. Hold n in a long to handle the smallest int.",
-   "204": "Sieve: for each number still marked prime, cross out its multiples from p × p upwards."
-  },
   "q": "Two lighthouses start together at second 0. The first flashes every `a` seconds and the second every `b` seconds, so the first flashes at a, 2a, 3a and so on. A flash is lonely if only one of the two lighthouses flashes in that second.\nReturn the second in which the n-th lonely flash happens.",
   "lim": "- 1 to 10^9 for a, b and n, and a is not equal to b",
   "ex": "a = 2, b = 3, n = 4\nOutput: 8\nThe lonely flashes come at 2, 3, 4, 8, 9 and so on. At 6 both lighthouses flash, so it does not count. The fourth lonely flash is at 8.",
@@ -1574,11 +1268,6 @@
   "vary": "- The last value of fail answers \"longest beginning that is also an ending\" directly.\n- If n is divisible by n - fail[n - 1] and that value is smaller than n, the string is a smaller block repeated.\n- To find every match, set k = fail[k - 1] after each one and keep going.\n- With only four letters, as in DNA, two bits per letter give an exact code for a window of 10, so no comparison is needed.",
   "bugs": "- Moving the text index back after a mismatch. Only k falls back.\n- Using if instead of while when falling back. One step may not be enough.\n- Trusting a hash match without checking. Say this out loud in an interview, even if you skip it in the code.",
   "ans": "The variable k grows by at most 1 for each letter of the text, so it grows at most n times in total. Every step of the while loop makes k smaller, and k never goes below 0. So the while loop runs at most n times over the whole search, not n times per letter.",
-  "ap": {
-   "28": "Build the failure array and run KMP. The simple double loop is accepted too, but be ready to explain KMP.",
-   "187": "Slide a window of 10 letters and keep two sets: seen once and seen again. Two bits per letter turn each window into an int.",
-   "1392": "The answer is the beginning with length fail[n - 1]."
-  },
   "q": "A ring has coloured beads, written as a string `ring` read clockwise from a mark. The ring has no real end, so after the last bead comes the first again. A customer gives you a string `design`.\nReturn the number of beads from which you can start, walk clockwise, and read exactly the design. The design can be longer than the ring, and then your walk goes round more than once.",
   "lim": "- 1 to 100,000 beads, and the design has 1 to 100,000 letters\n- Lowercase letters only",
   "ex": "ring = \"aba\", design = \"abaab\"\nOutput: 1\nThe walks of 5 beads are abaab from the first bead, baaba from the second and aabaa from the third. Only the first one matches.",
@@ -1599,11 +1288,6 @@
   "vary": "- If duplicates are allowed, the map holds a set of indices for each value.\n- For \"least frequently used\", keep one linked list per use count and remember the lowest count.\n- To pick from a stream of unknown length, keep the i-th item with probability 1 / i. This is called reservoir sampling.",
   "bugs": "- Forgetting to update the map for the item that was moved.\n- Removing the last item itself. The moved item and the removed one are then the same, and putting it back in the map brings it back to life.\n- Calling list.remove(x) with an int in Java. That removes by index. To remove a value, you would need Integer.valueOf(x).\n- Drawing from 0 to the total. That gives the first item one chance too many.",
   "ans": "If the removed item is itself the last one, the code would write it back into the map after deleting it. Later, insert would say the value is already there, although it is not in the array. The check for last != x prevents this.",
-  "ap": {
-   "380": "Keep an array list plus a map from value to index. Remove by moving the last item into the gap.",
-   "460": "Keep a map from key to node, and one linked list per use count. Track the lowest count, which is reset to 1 on every insert.",
-   "528": "Build prefix sums, draw a number from 1 to the total, and binary search for the first prefix that is at least that number."
-  },
   "q": "A music app plays songs in random order, but it never repeats a song until all the others have been played. Design a class `FairShuffle`.\n- `add(song)` adds a song that is not in the list. It counts as not yet played in the current round.\n- `remove(song)` removes a song that is in the list.\n- `next()` returns a random song that has not been played in this round, each with the same chance, and marks it as played. If every song has been played, a new round starts first. If there are no songs, return -1.\nEvery method must take O(1) on average.",
   "lim": "- Up to 100,000 calls, and songs are different positive numbers",
   "ex": "add(1), add(2), add(3), next(), next(), add(4), next(), next(), next()\nOutput: 2, 3, 4, 1, 3\nThis is one possible result. After 2 and 3 are played, song 4 joins the round, so 1 and 4 are left. When they have been played, a new round starts with all four songs.",
@@ -1624,10 +1308,6 @@
   "vary": "- The sum of items l to r is sum(r) - sum(l - 1), just as with prefix sums.\n- For the smallest or largest value in a range, use a segment tree. You cannot subtract a minimum.\n- If the array never changes, plain prefix sums are simpler and faster. Say so before you reach for a tree.",
   "bugs": "- Calling add with index 0. The lowest 1 bit of 0 is 0, so the loop never ends. Start positions at 1.\n- Counting equal numbers by accident. \"Smaller\" needs sum(rank - 1), and \"smaller or equal\" needs sum(rank).\n- Using int for the final count of pairs. With 100,000 items there can be about 5 billion.",
   "ans": "Each step removes one 1 bit from the index, and an index up to n has at most about log2 n bits. So a prefix sum needs at most one step per bit, which is 17 for 100,000 items.",
-  "ap": {
-   "315": "Go from right to left. For each number, count the recorded numbers with a lower rank, then record it.",
-   "493": "Before you record a number, count the earlier numbers greater than twice its value. Compress with the doubled values included and use long, or count while merging in merge sort."
-  },
   "q": "Runners start a race one after another, in the order of the array. `finish[i]` is the finishing time of the runner who started at position i. Runner j overtook runner i if j started later but finished earlier.\nThe organisers only care about close overtakes, where the two runners started at most `k` positions apart. Return the number of close overtakes.",
   "lim": "- 1 to 100,000 runners, finishing times from 1 to 10^9\n- 1 ≤ k ≤ the number of runners\n- Equal finishing times are not an overtake",
   "ex": "finish = [5, 3, 4, 1], k = 2\nOutput: 4\nThe close overtakes are 3 before 5, 4 before 5, 1 before 3 and 1 before 4. Runner 4 also overtook runner 1, but they started 3 positions apart.",
@@ -1648,10 +1328,6 @@
   "vary": "- A node whose loss splits the network is an articulation point. For a node that is not the root, the test is low[v] >= number[u]. The root is one if it has two or more DFS children.\n- With directed links, the same numbers find strongly connected components, where every node can reach every other.\n- If the question only asks whether two nodes are connected, use union-find. It is shorter.",
   "bugs": "- Skipping the parent by node when two links can join the same pair. You then report a bridge that is not one.\n- Using low[v] >= number[u] for bridges. That is the test for articulation points.\n- Deep recursion. A path of a few thousand nodes can already overflow the default Java stack. Mention it, and offer a thread with a larger stack or your own stack.",
   "ans": "low[v] = number[u] means that something below v has another link to u itself. If you remove the link u-v, that part can still reach u. So the link lies on a cycle and is not a bridge. Only low[v] > number[u] rules out every other way.",
-  "ap": {
-   "1192": "Run one DFS with visit numbers and low values. A link from u to v is critical when low[v] is greater than the number of u.",
-   "1568": "The answer is never above 2, because you can cut off a corner cell. Return 0 if there is not exactly one island, and 1 if removing some single cell splits it or leaves nothing."
-  },
   "q": "A valley has n towns, numbered from 0, and two-way roads. Every town can reach every other. Some pairs of towns are joined by more than one road.\nA storm will close exactly one road, and you want to prepare for the worst. Return the largest number of pairs of towns that can no longer reach each other after a single road closes. If no closure separates any towns, return 0.",
   "lim": "- 1 to 2,000 towns and up to 10,000 roads",
   "ex": "n = 5, roads = [[0,1],[1,2],[2,0],[1,3],[3,4]]\nOutput: 6\nClosing 1-3 leaves the groups {0, 1, 2} and {3, 4}, so 3 × 2 = 6 pairs are cut. Closing 3-4 cuts only 4 pairs, and closing any road of the triangle cuts none.",

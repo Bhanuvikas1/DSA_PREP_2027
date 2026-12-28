@@ -1,6 +1,6 @@
 // The rules for contests, points, the mistake log and the pattern drill. No React in here.
 import {
-  DAYS, PATTERNS, PROBLEMS, dayLink, dayOfProblem, daysBetween, rawToday, slotOf,
+  DAYS, PATTERNS, PROBLEMS, QUESTIONS, dayLink, dayOfProblem, daysBetween, rawToday, slotOf,
 } from './plan.js';
 import { itemOf } from './progress.js';
 
@@ -22,7 +22,8 @@ const DAY_IDS = Object.keys(DAYS).map(Number);
 /** These days return to a pattern much later, with a harder topic. Its contest does not wait for them. */
 const LATE_DAYS = [86, 92, 93];
 
-/** Saved results and plan.json use the number, so the order of this list must stay. `days` are the ids of the days a contest waits for. */
+/** Saved results and plan.json use the number, so the order of this list must stay. `days` are the ids of the days that end with this contest, and
+ * `modules` the ids of the study days that it is about. */
 export const CONTESTS = [
   ...TOPICS.map((key) => ({
     key, name: PATTERNS[key], topics: [key],
@@ -31,7 +32,11 @@ export const CONTESTS = [
   ...MIXED.map(([key, name, topics], i) => ({
     key, name, topics, mixed: true, days: [DAY_IDS.find((id) => DAYS[id].contest === TOPICS.length + i + 1)],
   })),
-].map((c, i) => ({ ...c, number: i + 1 }));
+].map((c, i, all) => ({
+  ...c, number: i + 1,
+  modules: c.key === 'final' ? DAY_IDS.filter((id) => DAYS[id].k === 'study')
+    : c.mixed ? c.topics.flatMap((key) => all[TOPICS.indexOf(key)].days) : c.days,
+}));
 
 export const contestOf = (key) => CONTESTS.find((c) => c.key === key);
 export const contestLink = (c, tab) => `#/contest/${c.number}${tab ? `/${tab}` : ''}`;
@@ -40,45 +45,57 @@ export const contestProblem = (c, i) => `c${c.number}-${i + 1}`;
 
 const sum = (numbers) => numbers.reduce((a, b) => a + b, 0);
 
-/** Where the latest attempt stands. An attempt ends when it is finished or when its time is over. */
+/** Where the only attempt stands: new, running or over. It ends when it is finished or when its time is over. */
 export function attemptOf(progress, contest, now = Date.now()) {
   const saved = progress.contests[contest.number];
-  if (!saved) return { phase: 'new', best: 0 };
+  if (!saved) return { phase: 'new' };
   const end = saved.startedAt + CONTEST_MINUTES * 60000;
-  const running = !saved.finishedAt && now < end;
-  return { ...saved, phase: running ? 'running' : 'over', end, score: sum(saved.points) };
+  return { ...saved, phase: !saved.finishedAt && now < end ? 'running' : 'over', end, score: sum(saved.points) };
 }
 
-/** The slot of the last day a contest waits for. */
+/** The slot of the last day before a contest. */
 export const contestSlot = (progress, c) => Math.max(...c.days.map((id) => slotOf(progress, id)));
 
-/** A topic contest opens when all its days are done, and a mixed one on its day. */
-const isOpen = (progress, c) => (c.mixed ? contestSlot(progress, c) <= rawToday(progress) : c.days.every((id) => progress.days[id]?.done));
+export const OPEN_AT = 80; // percent of the modules
 
-/** running, waiting, over or later */
+/**
+ * What a contest asks you to finish first, as one entry per study day: { id, done, total }.
+ * A day has a module for its concept, one for each problem and one for its new question.
+ */
+export const modulesOf = (progress, c) => c.modules.map((id) => {
+  const isDone = (day) => Boolean(progress.days[day]?.done); // a day marked done counts as a whole
+  const isRated = (problem) => Boolean(progress.problems[problem]?.status);
+  const parts = [
+    isDone(id) || itemOf(progress, 'tasks', id).done.includes('concept'),
+    ...DAYS[id].pr.map((problem) => isDone(id) || isRated(problem)),
+    ...(QUESTIONS[id] ? [isDone(dayOfProblem(progress, `n${id}`)) || isRated(`n${id}`)] : []),
+  ];
+  return { id, done: parts.filter(Boolean).length, total: parts.length };
+});
+
+/** The share of finished modules, as { done, total, percent }. A contest opens at OPEN_AT percent. */
+export function readiness(progress, c) {
+  const days = modulesOf(progress, c);
+  const done = sum(days.map((d) => d.done)), total = sum(days.map((d) => d.total));
+  return { done, total, percent: Math.floor((done / total) * 100), missing: Math.max(0, Math.ceil((total * OPEN_AT) / 100) - done) };
+}
+
+/** running, open, over or locked */
 export function contestPhase(progress, c) {
   const { phase } = attemptOf(progress, c);
-  return phase !== 'new' ? phase : isOpen(progress, c) ? 'waiting' : 'later';
+  return phase !== 'new' ? phase : readiness(progress, c).percent >= OPEN_AT ? 'open' : 'locked';
 }
 
 export const contestsInOrder = (progress) => [...CONTESTS].sort((a, b) => contestSlot(progress, a) - contestSlot(progress, b) || a.number - b.number);
 
-/** Topics of a mixed contest that come later in the user's own order. */
-export const notYetLearned = (progress, c) => (!c.mixed ? [] : c.topics.filter(
-  (key) => contestSlot(progress, contestOf(key)) > contestSlot(progress, c),
-));
-
 /** Points for a run: all of them if every test passed, otherwise up to half by the share of passed tests. */
 export const pointsFor = (index, passed, total) => (passed === total ? MAX_POINTS[index] : Math.floor((MAX_POINTS[index] / 2) * (passed / total)));
 
-/** The contest after a run or at its end. A lower result never replaces a better one. */
-export function withPoints(saved, index, points) {
-  const all = saved.points.map((p, i) => (i === index ? Math.max(p, points) : p));
-  return { points: all, best: Math.max(saved.best, sum(all)) };
-}
+/** The points after a run. A lower result never replaces a better one. */
+export const withPoints = (points, index, now) => points.map((p, i) => (i === index ? Math.max(p, now) : p));
 
 export function pointsOf(progress) {
-  const contests = sum(Object.values(progress.contests).map((c) => c.best));
+  const contests = sum(Object.values(progress.contests).map((c) => sum(c.points)));
   const solved = Object.entries(progress.problems).filter(([id, r]) => PROBLEMS[id] && ['solved', 'hint'].includes(r.status)).length;
   return { total: contests + solved * POINTS_PER_PROBLEM, contests, problems: solved * POINTS_PER_PROBLEM };
 }

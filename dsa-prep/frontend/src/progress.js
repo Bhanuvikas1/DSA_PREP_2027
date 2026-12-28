@@ -9,7 +9,7 @@ const EMPTY = {
   tasks: { done: [] },
   words: { text: '' },
   code: { text: '' },
-  contests: { attempt: 1, startedAt: 0, finishedAt: null, points: [0, 0, 0], best: 0 },
+  contests: { startedAt: 0, finishedAt: null, points: [0, 0, 0] },
   mistakes: { cause: null, text: '', at: 0 },
   cards: { correct: false, at: 0 },
 };

@@ -34,8 +34,8 @@ public record Progress(LocalDate startDate,
     /** The user's program for one problem in one language. */
     public record Code(String text) {}
 
-    /** The latest attempt at a contest, with the points of its three problems, and the best score of all attempts. */
-    public record Contest(int attempt, long startedAt, Long finishedAt, List<Integer> points, int best) {}
+    /** The only attempt at a contest, with the points of its three problems. */
+    public record Contest(long startedAt, Long finishedAt, List<Integer> points) {}
 
     /** Why the user got stuck on a problem: a cause such as edge, which can be null, and one line of their own. */
     public record Mistake(String cause, String text, long at) {}

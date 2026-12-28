@@ -2,7 +2,8 @@ import design from '../content/design.json';
 import { dateOf, dayLink, dayOfSession, shortDate } from '../plan.js';
 import { itemOf, useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
-import { Box, Rich } from './Text.jsx';
+import { Paged } from './Pager.jsx';
+import { Fold, Rich } from './Text.jsx';
 
 const LABEL = { not_started: 'Not started', done: 'Done', redo: 'Redo' };
 
@@ -12,10 +13,10 @@ export default function DesignPage() {
   return (
     <>
       <Banner title="System design">
-        <p>Fourteen 2-hour sessions, one a week, from fundamentals to timed mocks. The readings open on other websites. {guide.missed}</p>
+        <p>Fourteen 2-hour sessions, one a week, from fundamentals to timed mocks. Each one starts with a simple explanation and has videos and articles to go with it. {guide.missed}</p>
       </Banner>
       <main className="band"><div className="in">
-        {sessions.map((s) => {
+        <Paged items={sessions} size={7} label="Sessions" nameOf={(i) => (i ? 'Sessions 8 to 14' : 'Sessions 1 to 7')}>{(shown) => shown.map((s) => {
           const day = dayOfSession(s.n);
           const mine = itemOf(progress, 'design', s.n);
           return (
@@ -24,12 +25,13 @@ export default function DesignPage() {
               <span>{s.topic}. {LABEL[mine.status]}{mine.score !== null && `, ${mine.score} out of 10`}</span>
             </a>
           );
-        })}
-        <div className="txt guide">
-          <Box title="What interviewers expect"><Rich>{guide.expect}</Rich></Box>
-          <Box title="The 45-minute framework"><Rich>{guide.framework}</Rich></Box>
-          <Box title="Explaining a trade-off"><Rich>{guide.tradeoffs}</Rich></Box>
-          <Box title="Scoring yourself"><Rich>{guide.scoring}</Rich></Box>
+        })}</Paged>
+        <div className="card guide">
+          <h2>Guides for every session</h2>
+          <Fold title="What interviewers expect"><Rich>{guide.expect}</Rich></Fold>
+          <Fold title="The 45-minute framework"><Rich>{guide.framework}</Rich></Fold>
+          <Fold title="Explaining a trade-off"><Rich>{guide.tradeoffs}</Rich></Fold>
+          <Fold title="Scoring yourself"><Rich>{guide.scoring}</Rich></Fold>
         </div>
       </div></main>
     </>

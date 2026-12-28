@@ -5,6 +5,7 @@ import {
 import { savePlan, useProgress } from '../progress.js';
 import { orderOf, planOf } from '../schedule.js';
 import Banner from './Banner.jsx';
+import { Paged } from './Pager.jsx';
 
 const LAST_FREE = LAST_DAY - 2; // the final mock and the light day close the plan
 
@@ -58,7 +59,7 @@ function Days({ plan, done, firstSlot, change }) {
       <p className="picked" role="status">
         {picked === null ? 'Choose a day to move it.' : `Now choose the day to swap with "${DAYS[picked].t}". Choose it again to cancel.`}
       </p>
-      {weeksOf(plan).map((week) => (
+      <Paged items={weeksOf(plan)} size={5} label="Weeks" nameOf={(i) => `Weeks ${i * 5 + 1} to ${i * 5 + 5}`}>{(shown) => shown.map((week) => (
         <section className="weekrow" key={week.number}>
           <h3><span>Week {week.number}</span>{week.title}</h3>
           <div>
@@ -79,7 +80,7 @@ function Days({ plan, done, firstSlot, change }) {
             })}
           </div>
         </section>
-      ))}
+      ))}</Paged>
     </>
   );
 }

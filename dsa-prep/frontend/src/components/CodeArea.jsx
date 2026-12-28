@@ -13,7 +13,7 @@ import { useEffect, useRef } from 'react';
 const MODES = { java, python, csharp: () => StreamLanguage.define(csharp), c: cpp, cpp };
 
 const colours = syntaxHighlighting(HighlightStyle.define([
-  { tag: [tags.keyword, tags.modifier, tags.operatorKeyword], color: 'var(--green)', fontWeight: 600 },
+  { tag: [tags.keyword, tags.modifier, tags.operatorKeyword], color: 'var(--main)', fontWeight: 600 },
   { tag: [tags.string, tags.character], color: 'var(--red)' },
   { tag: [tags.number, tags.bool, tags.null], color: 'light-dark(#1d4fa8, #9cc3ff)' },
   { tag: [tags.typeName, tags.className], color: 'light-dark(#7a3d9a, #dcb0f5)' },

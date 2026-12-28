@@ -10,7 +10,7 @@ export default function NewQuestion({ topicDay }) {
   return (
     <div className="solve">
       <div>
-        <div className="txt">
+        <div className="txt card">
         <Box title="The question"><Prose text={x.q} /></Box>
         <Box title="Limits"><Prose text={x.lim} /></Box>
         {examples.map(([, io, note], i) => (
@@ -18,7 +18,7 @@ export default function NewQuestion({ topicDay }) {
         ))}
       </div>
       {x.hint.split('\n').map((h, i) => <Fold key={i} title={`Hint ${i + 1}`}><Prose text={h.replace(/^- /, '')} /></Fold>)}
-      <ProblemRow id={`n${topicDay}`} />
+      <ProblemRow id={`n${topicDay}`} hideLink />
       <Locked id={`n${topicDay}`} title="Solution"><Prose text={x.sol} /><JavaCode code={x.java} /></Locked>
       </div>
       <LazyWorkspace id={`n${topicDay}`} />

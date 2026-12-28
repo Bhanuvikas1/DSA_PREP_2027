@@ -1,4 +1,4 @@
-/** The green top of a page: a title, a line above it, a side slot and an optional row of tabs. */
+/** The top of a page: a title, a line above it, a side slot and an optional row of tabs. */
 export default function Banner({ title, kicker, side, tabs, tabsLabel, children }) {
   return (
     <div className={tabs ? 'banner tabbed' : 'banner'}>

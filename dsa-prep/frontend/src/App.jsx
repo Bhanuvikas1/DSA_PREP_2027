@@ -6,6 +6,7 @@ import DesignPage from './components/DesignPage.jsx';
 import HomePage from './components/HomePage.jsx';
 import PlanPage from './components/PlanPage.jsx';
 import RevisionPage from './components/RevisionPage.jsx';
+import Sidebar from './components/Sidebar.jsx';
 import { CONTESTS } from './extras.js';
 import { LAST_DAY, idAt, slotOf, todayOf } from './plan.js';
 import { load, useProgress } from './progress.js';
@@ -24,29 +25,10 @@ function useHash() {
   return hash.replace(/^#\/?/, '');
 }
 
-function Header({ page }) {
-  const progress = useProgress();
-  const today = `day/${slotOf(progress, todayOf(progress))}`;
-  const pages = [['', 'Home'], [today, 'Today'], ['contests', 'Contests'], ['drill', 'Guess the pattern'], ['revision', 'Revision'], ['design', 'System design'], ['days', 'All days'], ['plan', 'My order']];
-  return (
-    <header className="head">
-      <div className="in">
-        <h1><a href="#/">100-day interview prep</a></h1>
-        <nav className="pages" aria-label="Pages">
-          {pages.map(([path, label]) => <a key={label} href={`#/${path}`} aria-current={page === path ? 'page' : undefined}>{label}</a>)}
-        </nav>
-        <p role="status">
-          {progress.message} {progress.phase === 'failed' && <button className="link" onClick={load}>Try again</button>}
-        </p>
-      </div>
-    </header>
-  );
-}
-
 export default function App() {
   const path = useHash();
   const progress = useProgress();
-  const [, dayPath, number, tab] = /^(day\/(\d+))(?:\/(\w+))?$/.exec(path) ?? [];
+  const [, dayPath, number, tab, step] = /^(day\/(\d+))(?:\/(\w+))?(?:\/(\d+))?$/.exec(path) ?? [];
   const day = Number(number);
   const [, contestNumber, problem] = /^contest\/(\d+)(?:\/(\d))?$/.exec(path) ?? [];
   const contest = CONTESTS[contestNumber - 1];
@@ -63,13 +45,13 @@ export default function App() {
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
   const pages = { revision: <RevisionPage tab={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage /> };
-  const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} />
+  const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
   return (
-    <>
-      <Header page={contest ? 'contests' : dayPath ?? first} />
-      <Suspense fallback={<main className="band"><p className="in">Loading…</p></main>}>{page}</Suspense>
-    </>
+    <div className="app">
+      <Sidebar page={contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first} path={path} />
+      <div className="page"><Suspense fallback={<main className="band"><p className="in">Loading…</p></main>}>{page}</Suspense></div>
+    </div>
   );
 }

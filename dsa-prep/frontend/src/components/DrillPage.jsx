@@ -13,7 +13,7 @@ function Card({ card, number, total, onNext }) {
     update('cards', card.id, { correct: key === card.pattern, at: Date.now() });
   };
   return (
-    <section className="card">
+    <section className="card drill">
       <p className="sm">Problem {number} of {total}</p>
       <h2>{card.text}</h2>
       <div className="options">
@@ -42,7 +42,7 @@ function Drill() {
   if (at < cards.length) return <Card key={at} card={cards[at]} number={at + 1} total={cards.length} onNext={() => setAt(at + 1)} />;
   const right = cards.filter((c) => progress.cards[c.id]?.correct).length;
   return (
-    <section className="card">
+    <section className="card drill">
       <h2>{right} of {cards.length} right today</h2>
       <ul>{cards.map((c) => <li key={c.id}><b>{PATTERNS[c.pattern]}{!progress.cards[c.id]?.correct && ', missed'}.</b> {c.text} <span className="soft">{c.why}</span></li>)}</ul>
       <p>New ones come tomorrow.</p>

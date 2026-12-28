@@ -5,6 +5,9 @@ import {
 import { orderOf } from '../schedule.js';
 import { useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
+import { Paged } from './Pager.jsx';
+
+const WEEKS = 4; // on one page
 
 const rowOf = (progress, day) => {
   const d = DAYS[day];
@@ -21,8 +24,22 @@ const rowOf = (progress, day) => {
 function Calendar() {
   const progress = useProgress();
   const today = rawToday(progress);
-  return weeksOf(progress).map((week) => (
-    <section className="weekrow" key={week.number}>
+  const weeks = weeksOf(progress);
+  const now = Math.floor((Math.min(LAST_DAY, Math.max(1, today)) - 1) / 7 / WEEKS);
+  return (
+    <Paged
+      key={progress.ready} items={weeks} size={WEEKS} start={now} label="Weeks"
+      nameOf={(i) => `Weeks ${i * WEEKS + 1} to ${Math.min(weeks.length, (i + 1) * WEEKS)}`}
+    >
+      {(shown) => shown.map((week) => <Week key={week.number} week={week} today={today} />)}
+    </Paged>
+  );
+}
+
+function Week({ week, today }) {
+  const progress = useProgress();
+  return (
+    <section className="weekrow">
       <h3><span>Week {week.number}</span>{week.title}</h3>
       <div>
         {week.ids.map((day) => {
@@ -38,18 +55,18 @@ function Calendar() {
         })}
       </div>
     </section>
-  ));
+  );
 }
 
 function Results({ words }) {
   const progress = useProgress();
   const rows = orderOf(progress).map((day) => rowOf(progress, day)).filter((r) => r.search.includes(words));
   if (!rows.length) return <p>No day matches that. Try a pattern, a problem name or its number.</p>;
-  return rows.map((r) => (
+  return <Paged key={words} items={rows} size={12} label="Results">{(shown) => shown.map((r) => (
     <a className="row" key={r.day} href={dayLink(progress, r.day)}>
       <b>{slotOf(progress, r.day)}</b><span>{shortDate(dateOf(progress, r.day))}{progress.days[r.day]?.done && ', done'}</span><b>{r.title}</b><span>{r.detail}</span>
     </a>
-  ));
+  ))}</Paged>;
 }
 
 export default function AllDaysPage() {

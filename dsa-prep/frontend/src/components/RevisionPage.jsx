@@ -2,9 +2,8 @@ import { dueProblems, patternStrength } from '../plan.js';
 import { useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
 import MistakeLog from './MistakeLog.jsx';
+import { Paged } from './Pager.jsx';
 import ProblemRow from './ProblemRow.jsx';
-
-const SHOWN = 8;
 
 function Due() {
   const progress = useProgress();
@@ -14,14 +13,13 @@ function Due() {
         <section>
           <h2>Due for revision</h2>
           <p className="lead">After you solve one, rate it again. Low ratings come back in 2 to 3 days and high ones after weeks.</p>
-          {due.slice(0, SHOWN).map((id) => <ProblemRow key={id} id={id} />)}
-          {due.length > SHOWN && <p className="sm">{due.length - SHOWN} more after these.</p>}
-          {!due.length && <p className="sm">{progress.ready ? 'Nothing is due. Problems appear here a few days after you rate them.' : 'Waiting for your saved progress.'}</p>}
+          <Paged items={due} size={3} label="Problems to redo">{(shown) => <div className="stack">{shown.map((id) => <ProblemRow key={id} id={id} />)}</div>}</Paged>
+          {!due.length && <p className="card">{progress.ready ? 'Nothing is due. Problems appear here a few days after you rate them.' : 'Waiting for your saved progress.'}</p>}
         </section>
-        <section>
+        <section className="card">
           <h2>Pattern strength</h2>
           <p className="lead">This is your average confidence, marked down when you needed a hint or got stuck. Anything under 60% counts as weak.</p>
-          {patternStrength(progress).map((p) => {
+          <Paged items={patternStrength(progress)} size={8} label="Patterns">{(shown) => shown.map((p) => {
             const weak = p.score !== null && p.score < 60;
             return (
               <div className={weak ? 'bar low' : 'bar'} key={p.key}>
@@ -30,7 +28,7 @@ function Due() {
                 <div><i style={{ width: `${p.score ?? 0}%` }} /></div>
               </div>
             );
-          })}
+          })}</Paged>
         </section>
       </div>
   );

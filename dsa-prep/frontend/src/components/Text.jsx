@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 
 // Shows 10^5 and 2^n as real powers. A spaced a ^ b is Java's XOR and stays as written.
 const powers = (text) => text.split(/(?<=[\w)])\^(\d+|[a-z]\b)/g).map((part, i) => (i % 2 ? <sup key={i}>{part}</sup> : part));
-const Inline = ({ text }) => text.split(/`([^`]+)`/g).map((part, i) => (i % 2 ? <code key={i}>{part}</code> : <Fragment key={i}>{powers(part)}</Fragment>));
+export const Inline = ({ text }) => text.split(/`([^`]+)`/g).map((part, i) => (i % 2 ? <code key={i}>{part}</code> : <Fragment key={i}>{powers(part)}</Fragment>));
 
 /** Lesson text: paragraphs, "- " lists, ``` blocks and `code`. Everything else is shown as written. */
 export function Prose({ text }) {

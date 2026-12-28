@@ -643,3 +643,89 @@ sup { font-size: .72em; line-height: 0; }
 .extras p { margin-bottom: 14px; }
 .hero p a { color: inherit; }
 @media (max-width: 1159px) { .setup + .ordersave { order: 0; } }
+
+/* Study groups */
+.badge { margin-left: auto; padding: 1px 9px; border-radius: 99px; background: var(--main); color: var(--onmain); font-size: 13px; font-weight: 700; }
+.groups { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 900px) { .groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; color: inherit; text-decoration: none; }
+.group:hover { border-color: var(--main); }
+.group b { font-size: 19px; }
+.group span:not(.badge) { color: var(--soft); }
+.members { list-style: none; padding-block: 8px; }
+.members li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px 12px; align-items: center; padding: 14px 0; overflow-wrap: anywhere; }
+.members li + li { border-top: 1px solid var(--line); }
+.members .place { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--pane); font-size: 14px; }
+.members .me .place { background: var(--main); color: var(--onmain); }
+.members dl, .members .link, .members .nav { grid-column: 2; justify-self: start; }
+.members dl { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.members dl div { display: flex; flex-direction: column-reverse; }
+.members dt { font-size: 13px; color: var(--soft); }
+.members dd { font-weight: 700; }
+.chat { display: grid; gap: 14px; padding: 0; overflow: hidden; }
+.chat > .warn { margin-inline: 20px; }
+.groups .share, .members ~ .share, .narrow.share { display: grid; gap: 12px; justify-items: start; }
+.share .account { width: 100%; }
+.talk { height: clamp(260px, 100vh - 520px, 720px); padding: 20px; overflow-y: auto; overscroll-behavior: contain; text-align: center; }
+.talk ol { display: grid; gap: 12px; padding: 0; list-style: none; text-align: left; }
+.talk li:not(.date) { max-width: min(640px, 88%); justify-self: start; }
+.talk li.mine { justify-self: end; }
+.talk .mine :is(.who, .acts) { text-align: right; }
+.talk .date { justify-self: center; font-size: 13px; font-weight: 600; color: var(--soft); }
+.talk .who { font-size: 13px; color: var(--soft); }
+.talk .empty { padding-top: 60px; color: var(--soft); }
+.bubble { width: fit-content; max-width: 100%; margin-top: 2px; padding: 10px 14px; border-radius: 4px 14px 14px; background: var(--pane); white-space: pre-wrap; overflow-wrap: anywhere; }
+.mine .bubble { margin-left: auto; border-radius: 14px 4px 14px 14px; background: var(--tint); }
+.bubble pre { margin: 8px 0; padding: 12px; border-radius: 8px; overflow-x: auto; background: var(--card); font-size: 14px; white-space: pre; }
+.shared { margin: 4px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); white-space: normal; }
+.shared a { font-weight: 700; }
+.shared p { font-size: 14px; }
+.acts { display: flow-root; font-size: 13px; color: var(--soft); }
+.acts .link { min-height: 28px; margin-right: 12px; font-size: 13px; color: var(--soft); }
+.mine .acts .link { margin: 0 0 0 12px; }
+.composer { display: grid; gap: 10px; padding: 16px 20px 20px; border-top: 1px solid var(--line); }
+.composer textarea { margin: 0; min-height: 60px; }
+.chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.picker { display: grid; gap: 4px; }
+.picker input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.picker button { display: flex; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 12px; border-radius: 8px; text-align: left; align-items: center; }
+.picker button:hover { background: var(--pane); }
+@media (min-width: 900px) {
+  .members li { grid-template-columns: 32px minmax(0, 1fr) auto 90px; }
+  .members .place, .members p, .members dl, .members .link { grid-row: 1; }
+  .members dl { grid-column: 3; flex-wrap: nowrap; }
+  .members dl div { width: 80px; }
+  .members .link { grid-column: 4; }
+  .members .nav { grid-column: 2 / -1; grid-row: 2; }
+  .talk { height: max(300px, 100vh - 430px); }
+}
+
+/* Community problems */
+.solvedrow .state { font-weight: 600; color: var(--soft); }
+.solvedrow .APPROVED { color: var(--good); }
+.solvedrow .RETURNED { color: var(--red); }
+.decision { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.decision ol { display: grid; gap: 4px; padding-left: 22px; }
+.decision label { font-weight: 600; }
+.decision textarea { min-height: 80px; margin-bottom: 0; font-weight: 400; }
+.quote { padding: 12px 16px; border-radius: 10px; background: var(--pane); }
+.contribute { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 860px; }
+.contribute .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.contribute label:not(.switch, .editorbar label) { display: grid; gap: 6px; font-weight: 600; }
+.contribute :is(input:not([type="checkbox"]), select, textarea) { width: 100%; margin: 0; font-weight: 400; }
+.contribute input:not([type="checkbox"]) { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.contribute .editorbar select { width: auto; }
+.contribute small { font-weight: 400; color: var(--soft); }
+.contribute .mono { font-family: var(--mono); font-size: 15px; }
+.contribute .tall { min-height: 180px; }
+.contribute .short { min-height: 70px; }
+.contribute .switch { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.contribute .switch input { flex: none; width: 22px; height: 22px; accent-color: var(--main); }
+.contribute ul { padding-left: 22px; }
+.contribute .warn { margin: 0; }
+.pair { display: grid; gap: 12px 20px; align-items: end; }
+.pair > .link { justify-self: start; }
+.testcase { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; padding: 14px 18px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.testcase legend { padding: 0 6px; font-weight: 700; }
+.testcase .link { justify-self: start; }
+@media (min-width: 700px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pair > .link { grid-column: 1 / -1; } }

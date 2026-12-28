@@ -12,7 +12,7 @@ import prep.dsa.common.RateLimiter;
 
 /** Everyone can send a message. Only the owner of the site can read them. */
 @Service
-class FeedbackService {
+public class FeedbackService {
 
     static final int MAX_PER_DAY = 30;
     private static final int MAX_LISTED = 1000;
@@ -24,6 +24,11 @@ class FeedbackService {
     FeedbackService(FeedbackRepository repository, AccountService accounts) {
         this.repository = repository;
         this.accounts = accounts;
+    }
+
+    /** For other parts of the site that have something to tell the owner. target is as in FeedbackMessage.Request. */
+    public void send(int userId, String target, String message) {
+        send(userId, new FeedbackMessage.Request(target, message.substring(0, Math.min(message.length(), FeedbackMessage.MAX_LENGTH))));
     }
 
     void send(int userId, FeedbackMessage.Request request) {

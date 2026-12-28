@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
@@ -16,13 +17,15 @@ class AccountRepository {
 
     private static final List<String> TABLES = List.of("plan_settings", "plan_order", "study_days", "problem_results",
             "design_sessions", "day_tasks", "explanations", "solutions", "contest_entries", "mistakes", "drill_answers", "submissions",
-            "feedback_messages", "visits", "profiles", "logins");
+            "feedback_messages", "visits", "profiles", "group_messages", "group_members", "logins");
     private static final String SELECT = "SELECT id, email, password FROM users WHERE ";
 
     private final JdbcClient jdbc;
+    private final ApplicationEventPublisher events;
 
-    AccountRepository(JdbcClient jdbc) {
+    AccountRepository(JdbcClient jdbc, ApplicationEventPublisher events) {
         this.jdbc = jdbc;
+        this.events = events;
     }
 
     Optional<Account> findByEmail(String email) {
@@ -55,6 +58,7 @@ class AccountRepository {
     void delete(int id) {
         TABLES.forEach(table -> jdbc.sql("DELETE FROM " + table + " WHERE user_id = ?").param(id).update());
         jdbc.sql("DELETE FROM users WHERE id = ?").param(id).update();
+        events.publishEvent(new AccountDeleted(id));
     }
 
     /** Returns the secret for the cookie of this browser. */

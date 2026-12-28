@@ -164,6 +164,40 @@ export function chaptersOf(progress) {
       ],
     },
     {
+      path: 'together', title: 'Study together', intro: 'It is easier to keep going with friends. A group is only for the people you invite.',
+      features: [
+        {
+          id: 'group', title: 'Study groups', alt: 'Three members with their points, solved problems and streaks',
+          text: 'Create a group with your friends, and see how far everyone has come.',
+          steps: ['Open Study groups, and create a group.', 'Copy the link and send it to your friends.', 'They open it, choose a name, and are in.'],
+          tip: 'The others see your results, but never your notes, code or email address. You can leave at any time.', href: '#/groups', link: 'See my groups',
+        },
+        {
+          id: 'chat', title: 'Group chat', alt: 'A chat about a shared problem, with a few lines of code',
+          text: 'Talk about problems and help each other. A shared problem shows who has solved it already.',
+          steps: ['Write a message, or click Share a problem and search for one.', 'Click Add code to send a few lines of code.', 'You can also share a problem from its own page, with the link below it.'],
+          tip: 'Is a message not okay? Click Report, and the owner of the site gets a copy.', href: '#/groups', link: 'Open a chat',
+        },
+      ],
+    },
+    {
+      path: 'community', title: 'Community problems', intro: 'Users of this site write these problems, and the owner checks each one before you see it.',
+      features: [
+        {
+          id: 'community', title: 'Solve community problems', alt: 'A list of problems with their level, topic and author',
+          text: 'Here you find new questions from other learners. You solve them in the same editor as all the others.',
+          steps: ['Open Community problems, and choose one. You can filter by topic and level.', 'Explain your idea, write your code, and submit it.', 'Rate how sure you are. The problem then comes back in your revision.'],
+          tip: 'These problems are extra. They don\u2019t give points, and they never count as missed.', href: '#/community', link: 'See the problems',
+        },
+        {
+          id: 'contribute', title: 'Add your own problem', alt: 'The form with the name of the function, its inputs and the test cases',
+          text: 'Do you know a good question? Write it in your own words, and everyone can practise with it. Your name stands below it.',
+          steps: ['Click Add a problem, and describe the question.', 'Name the function and its inputs, and add at least three test cases.', 'Write a solution that passes your tests, and send it.', 'The owner of the site approves it, or tells you what to change.'],
+          tip: 'Under My problems you see if yours is still waiting.', href: '#/community/new', link: 'Add a problem',
+        },
+      ],
+    },
+    {
       path: 'yours', title: 'Make it yours', intro: 'Change the plan and the look so that they fit you.',
       features: [
         {

@@ -16,12 +16,9 @@ const introOf = (id, problem) => {
   return `There are no tests here, because this problem ${WITHOUT_TESTS[id]}. Write a whole program, print the results of your own examples, and submit it on LeetCode.`;
 };
 
-/** The editor of a problem in the daily plan. */
-export default function Workspace({ id }) {
+/** The editor of a problem with its tests. A program that passes all of them marks the problem as solved. */
+export function Solver({ id, title, problem, intro }) {
   const [accepted, setAccepted] = useState(false);
-  const { topic, title } = PROBLEMS[id];
-  const problem = topic ? dailyTests(topic) : leetcodeTests(id);
-  const intro = introOf(id, problem);
   const onChecked = (passed, total) => {
     setAccepted(passed === total);
     if (passed < total) return;
@@ -36,9 +33,16 @@ export default function Workspace({ id }) {
         <div className="accepted" role="status">
           <p><b>Accepted.</b> Your code is saved in <a href={solvedLink(id)}>Solved problems</a>. How confident are you, from 1 to 5?</p>
           <Confidence id={id} title={title} />
-          <p className="soft">Now explain your approach in the box above the editor, while it is fresh.</p>
+          <p className="soft">Now explain your approach in your own words, while it is fresh.</p>
         </div>
       )}
     </div>
   );
+}
+
+/** The editor of a problem in the daily plan. */
+export default function Workspace({ id }) {
+  const { topic, title } = PROBLEMS[id];
+  const problem = topic ? dailyTests(topic) : leetcodeTests(id);
+  return <Solver id={id} title={title} problem={problem} intro={introOf(id, problem)} />;
 }

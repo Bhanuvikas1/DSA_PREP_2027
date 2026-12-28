@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { deleteGroupMessage } from '../api/groups.js';
 import { deleteMessage, fetchMessages, markMessage } from '../api/site.js';
 import Banner from '../components/Banner.jsx';
 import { Paged } from '../components/Pager.jsx';
@@ -7,14 +8,22 @@ import { aboutTarget } from '../domain/targets.js';
 import { useAccount } from '../state/account.js';
 import { useProgress } from '../state/progress.js';
 
+/** Lets the owner remove a reported message from the chat of a group they are not in. */
+function Reported({ message: { groupId, messageId } }) {
+  const [note, setNote] = useState(null);
+  const remove = () => deleteGroupMessage(groupId, messageId).then(() => setNote('The message is gone from the group.'), (error) => setNote(error.message));
+  return note ? <p role="status">{note}</p> : <button className="link" onClick={remove}>Delete this message from the group</button>;
+}
+
 function Message({ message, onMark, onDelete }) {
   const target = aboutTarget(useProgress(), message.target);
   const [sure, setSure] = useState(false);
   return (
     <article className="card message">
       <p className="soft">{message.sender ?? 'You'}, {longDate(new Date(message.sentAt))}</p>
-      <h3>{target ? <a href={target.href}>{target.title}</a> : 'Feedback'}</h3>
+      <h3>{target?.href ? <a href={target.href}>{target.title}</a> : target?.title ?? 'Feedback'}</h3>
       <p className="written">{message.message}</p>
+      {target?.groupMessage && <Reported message={target.groupMessage} />}
       <div className="nav">
         <button className="btn" onClick={() => onMark(message)}>{message.isDone ? 'Open it again' : 'Mark as done'}</button>
         {sure

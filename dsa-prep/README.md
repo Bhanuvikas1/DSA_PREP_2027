@@ -29,6 +29,8 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 - **Site guide** explains every feature with a picture. Its texts are in `domain/guide.js`, and its pictures and their sizes in `guide/`. It also starts a tour on the real pages, which opens by itself for someone new.
 - **About me** is the owner's page, which the owner edits right there.
 - **All days** has a calendar of the whole plan and a search.
+- **Study groups** (only with accounts) let friends see each other's results and chat. They can share a problem and see who solved it. People join with a link, and an admin can remove members and messages.
+- **Community problems** are written by users. The author describes the question, the function and at least three test cases, and has to send a solution that passes them. The owner of the site sees new ones under **Waiting for you**, can run that solution, and approves the problem or sends it back with a message. Approved problems show "Contributed by" and a name. They give no points, but they come back in Revision.
 - **My plan** fits the plan to your time. Choose 30, 60 or 100 days, or the date of your interview, and from 30 minutes to 4 hours a day. The most important lessons that fit are the plan, and the others stay open as extra lessons. Under **My order** you can move whole topics or swap single days. Your progress always stays, and you can go back to the recommended order.
 
 Under every problem there is a box to explain your solution in your own words. The approach or solution opens after that, or when you say that you are stuck.
@@ -92,7 +94,7 @@ mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
 
 | Folder | What it holds |
 | --- | --- |
-| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `feedback`, `about`, `profile` (the page a user can share), `statistics`, `email`, `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
+| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `feedback`, `about`, `profile` (the page a user can share), `group` (study groups and their chat), `community` (problems that users write), `statistics`, `email`, `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
 | `frontend/src/pages`, `components` | React. A page for each address, and the parts they share. |
 | `frontend/src/domain` | The rules, without React: the calendar, contests, points and revision |
 | `frontend/src/state`, `api` | Saved progress in the browser, and the only code that calls the server |
@@ -118,6 +120,13 @@ Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `fro
 | `GET /feedback-messages`, `PUT /feedback-messages/{id}/status`, `DELETE /feedback-messages/{id}` | Reads and sorts the messages, for the owner only |
 | `GET /statistics`, `GET /statistics/users` | Counts users and activity, reads the health of the server, and lists the accounts, for the owner only |
 | `GET` or `PUT /about` | Reads the About me page, or changes it (owner only) |
+| `GET /groups`, `POST /groups`, `GET /groups/{id}` | Lists the study groups of the user, creates one, or reads one with its members and their results |
+| `GET /group-invitations/{code}`, `POST /group-memberships` | Shows the group behind an invitation, or joins it |
+| `POST /groups/{id}/invite-code`, `DELETE /groups/{id}/members/{memberId}` | Makes a new invitation, or leaves the group (an admin can remove others) |
+| `GET` or `POST /groups/{id}/messages`, `DELETE /groups/{id}/messages/{messageId}` | Reads, sends or deletes messages of the chat |
+| `POST /groups/{id}/messages/{messageId}/reports`, `PUT /groups/{id}/read-marker` | Reports a message to the owner of the site, or remembers what was read |
+| `GET` or `POST /community-problems`, `GET /community-problems/mine`, `GET /community-problems/waiting` | Lists the approved problems or adds one, lists the user's own, or lists those that wait for the owner |
+| `GET`, `PUT` or `DELETE /community-problems/{id}`, `PUT /community-problems/{id}/decision` | Reads, changes or deletes a problem, or approves it or sends it back (owner only) |
 | `GET` or `PUT /profile`, `GET /profiles/{handle}` | Reads or changes the user's own profile, or reads a public one (also without a login) |
 | `GET` or `POST /account`, `PUT /account/password`, `POST /account/email-codes`, `POST /account/password-reset`, `POST /account/deletion` | Accounts, on the internet only |
 | `POST` or `DELETE /session` | Logs in or out |

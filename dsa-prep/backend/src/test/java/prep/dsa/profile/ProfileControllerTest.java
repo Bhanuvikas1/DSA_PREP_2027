@@ -2,8 +2,6 @@ package prep.dsa.profile;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.anyLong;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -67,7 +65,7 @@ class ProfileControllerTest {
 
     @Test
     void hidesAPageThatIsOffOrMissing() throws Exception {
-        when(repository.findPublic(eq("sam"), anyLong())).thenReturn(Optional.empty());
+        when(repository.findPublic("sam")).thenReturn(Optional.empty());
         mvc.perform(get("/api/v1/profiles/sam").requestAttr("userId", USER)).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").exists());
     }

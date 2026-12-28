@@ -14,6 +14,7 @@ import jakarta.validation.constraints.Pattern;
 
 /**
  * The id of a problem: a LeetCode number such as 146, n and a day for a question written for the plan such as n12,
+ * u and a number for a problem that a user wrote such as u8,
  * or c, a contest and a place for a contest problem such as c7-2.
  */
 @NotNull
@@ -25,7 +26,7 @@ import jakarta.validation.constraints.Pattern;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ProblemId {
 
-    String FORMAT = "(n?\\d{1,5}|c\\d{1,2}-[123])";
+    String FORMAT = "([nu]?\\d{1,5}|c\\d{1,2}-[123])";
 
     String message() default "must be a known problem id";
 

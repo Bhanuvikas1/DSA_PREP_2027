@@ -180,3 +180,60 @@ CREATE TABLE IF NOT EXISTS profiles (
     leetcode  VARCHAR(40) NOT NULL,
     is_public BOOLEAN NOT NULL
 ) CHARACTER SET utf8mb4;
+
+-- Groups of friends who study together. Whoever has the invite code can join.
+CREATE TABLE IF NOT EXISTS study_groups (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name        VARCHAR(60) NOT NULL,
+    invite_code VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+    created_at  BIGINT NOT NULL
+) CHARACTER SET utf8mb4;
+
+-- name is what the others in the group see instead of the email address. last_read is the id of the newest message the member has seen.
+CREATE TABLE IF NOT EXISTS group_members (
+    group_id  BIGINT NOT NULL,
+    user_id   INT NOT NULL,
+    name      VARCHAR(40) NOT NULL,
+    is_admin  BOOLEAN NOT NULL,
+    joined_at BIGINT NOT NULL,
+    last_read BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (group_id, user_id),
+    UNIQUE KEY (group_id, name),
+    KEY (user_id)
+) CHARACTER SET utf8mb4;
+
+-- The chat of a group. problem_id is a problem that was shared with the message.
+CREATE TABLE IF NOT EXISTS group_messages (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    group_id   BIGINT NOT NULL,
+    user_id    INT NOT NULL,
+    text       VARCHAR(2000) NOT NULL,
+    problem_id VARCHAR(8) NULL,
+    sent_at    BIGINT NOT NULL,
+    KEY (group_id, id),
+    KEY (user_id)
+) CHARACTER SET utf8mb4;
+
+-- Problems that users wrote. Others see one only while its status is APPROVED. user_id is NULL when the author has deleted their account.
+-- tests is a JSON list of { input, answer }. The other tables call a problem u and its id, such as u12.
+CREATE TABLE IF NOT EXISTS community_problems (
+    id                BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id           INT NULL,
+    status            VARCHAR(10) NOT NULL,
+    note              VARCHAR(1000) NOT NULL,
+    title             VARCHAR(80) NOT NULL,
+    difficulty        VARCHAR(6) NOT NULL,
+    pattern           VARCHAR(12) NOT NULL,
+    contributor       VARCHAR(40) NOT NULL,
+    statement         TEXT NOT NULL,
+    limits            VARCHAR(1000) NOT NULL,
+    signature         VARCHAR(300) NOT NULL,
+    is_any_order      BOOLEAN NOT NULL,
+    tests             MEDIUMTEXT NOT NULL,
+    approach          TEXT NOT NULL,
+    solution_language VARCHAR(8) NOT NULL,
+    solution_code     MEDIUMTEXT NOT NULL,
+    updated_at        BIGINT NOT NULL,
+    KEY (status),
+    KEY (user_id)
+) CHARACTER SET utf8mb4;

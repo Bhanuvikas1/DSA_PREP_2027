@@ -84,24 +84,27 @@ function fits({ type, methods }, value) {
   return Number.isInteger(value) && Math.abs(value) <= (LIMITS[type] ?? LIMITS.int);
 }
 
+/** Reads one value that the user typed as JSON. Returns { value } or { problem }. */
+export function readValue(param, line) {
+  const { type, name } = param;
+  let value;
+  try {
+    value = JSON.parse(line.replace(/^\w+\s*=\s*/, ''));
+  } catch {
+    return { problem: `The line for ${name} can't be read. Use the same form as in the example.` };
+  }
+  if (!fits(param, value)) return { problem: `The line for ${name} does not fit its type. Use the same form as in the example.` };
+  return { value: type === 'TreeNode' ? value.map(String) : value };
+}
+
 /** Reads the user's own test, one value per line. Returns { args } or { problem }. */
 export function readArguments(signature, text) {
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
   const params = signature.inputs;
   if (lines.length !== params.length) return { problem: `Write ${params.length} ${params.length === 1 ? 'line' : 'lines'}, one for each value: ${params.map((p) => p.name).join(', ')}.` };
-  const args = [];
-  for (const [i, param] of params.entries()) {
-    const { type, name } = param;
-    let value;
-    try {
-      value = JSON.parse(lines[i].replace(/^\w+\s*=\s*/, ''));
-    } catch {
-      return { problem: `The line for ${name} can't be read. Use the same form as in the example.` };
-    }
-    if (!fits(param, value)) return { problem: `The line for ${name} does not fit its type. Use the same form as in the example.` };
-    args.push(type === 'TreeNode' ? value.map(String) : value);
-  }
-  return { args };
+  const read = params.map((param, i) => readValue(param, lines[i]));
+  const wrong = read.find((r) => r.problem);
+  return wrong ?? { args: read.map((r) => r.value) };
 }
 
 const LONGEST = 400;

@@ -213,3 +213,27 @@ CREATE TABLE IF NOT EXISTS group_messages (
     KEY (group_id, id),
     KEY (user_id)
 ) CHARACTER SET utf8mb4;
+
+-- Problems that users wrote. Others see one only while its status is APPROVED. user_id is NULL when the author has deleted their account.
+-- tests is a JSON list of { input, answer }. The other tables call a problem u and its id, such as u12.
+CREATE TABLE IF NOT EXISTS community_problems (
+    id                BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id           INT NULL,
+    status            VARCHAR(10) NOT NULL,
+    note              VARCHAR(1000) NOT NULL,
+    title             VARCHAR(80) NOT NULL,
+    difficulty        VARCHAR(6) NOT NULL,
+    pattern           VARCHAR(12) NOT NULL,
+    contributor       VARCHAR(40) NOT NULL,
+    statement         TEXT NOT NULL,
+    limits            VARCHAR(1000) NOT NULL,
+    signature         VARCHAR(300) NOT NULL,
+    is_any_order      BOOLEAN NOT NULL,
+    tests             MEDIUMTEXT NOT NULL,
+    approach          TEXT NOT NULL,
+    solution_language VARCHAR(8) NOT NULL,
+    solution_code     MEDIUMTEXT NOT NULL,
+    updated_at        BIGINT NOT NULL,
+    KEY (status),
+    KEY (user_id)
+) CHARACTER SET utf8mb4;

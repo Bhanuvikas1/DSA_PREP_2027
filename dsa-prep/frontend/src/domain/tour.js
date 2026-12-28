@@ -37,6 +37,7 @@ export const stopsOf = (progress, hasGroups = true) => {
     },
     { href: '#/design', target: 'banner', title: 'Learn system design too', text: 'Once a week you learn how large systems are built. Each session has a simple explanation, videos and articles.' },
     ...(hasGroups ? [{ href: '#/groups', target: 'banner', title: 'Study with friends', text: 'Create a group and send your friends the link. You see how far everyone is, and you can chat and share problems.' }] : []),
+    { href: '#/community', target: 'banner', title: 'Problems from other learners', text: 'Solve questions that other users wrote, or add your own. The owner of the site checks each one before it appears.' },
     { href: '#/plan', target: 'banner', title: 'Make the plan fit your time', text: 'Choose how many days and hours you have, and the site picks the most important lessons for you. Under My order you can also learn another topic first.' },
     { href: '#/feedback', target: 'banner', title: 'Tell us what you think', text: 'Send us your ideas here. If a lesson or a problem has a mistake, use the button under it.' },
     { href: '#/', target: 'menu', title: 'Everything is in the menu', text: 'You can also change the colours and open your account here. The site guide explains every part again, with pictures.' },

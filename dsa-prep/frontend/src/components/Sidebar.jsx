@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAccount } from '../state/account.js';
 import { LAST_DAY, slotOf, todayOf } from '../domain/plan.js';
+import { useCommunity } from '../state/community.js';
 import { useGroups } from '../state/groups.js';
 import { load, useProgress } from '../state/progress.js';
 import { COLOURS, MODES, useLook } from '../state/theme.js';
@@ -8,7 +9,7 @@ import Icon from './Icon.jsx';
 
 const groups = (today, { loginRequired, ownsSite }) => [
   ['Learn', [['', 'Home', 'home'], [today, 'Today', 'today'], ['start', 'Start here', 'start'], ['days', 'All days', 'days'], ['design', 'System design', 'design']]],
-  ['Practise', [['contests', 'Contests', 'contests'], ['drill', 'Guess the pattern', 'drill'], ['revision', 'Revision', 'revision'], ['solved', 'Solved problems', 'solved']]],
+  ['Practise', [['contests', 'Contests', 'contests'], ['drill', 'Guess the pattern', 'drill'], ['revision', 'Revision', 'revision'], ['solved', 'Solved problems', 'solved'], ['community', 'Community problems', 'community']]],
   ...(loginRequired ? [['Together', [['groups', 'Study groups', 'groups']]]] : []),
   ['Settings', [['plan', 'My plan', 'plan'], ...(loginRequired ? [['profile', 'My profile', 'profile']] : []), ['account', loginRequired ? 'Account' : 'Backup', 'account']]],
   ['This site', [['guide', 'Site guide', 'article'], ['feedback', 'Feedback', 'feedback'], ...(ownsSite ? [['messages', 'Messages', 'messages'], ['statistics', 'Statistics', 'statistics']] : []), ['about', 'About me', 'about']]],
@@ -32,11 +33,16 @@ function Look() {
   );
 }
 
+const News = ({ of: [count, what] = [0] }) => count > 0 && <b className="badge" aria-label={`${count} ${what}`}>{count > 99 ? '99+' : count}</b>;
+
 /** The menu. On a small screen it is closed until the button is pressed. */
 export default function Sidebar({ page, path }) {
   const progress = useProgress();
   const account = useAccount();
-  const unread = (useGroups() ?? []).reduce((sum, g) => sum + g.unreadCount, 0);
+  const news = {
+    groups: [(useGroups() ?? []).reduce((sum, g) => sum + g.unreadCount, 0), 'unread messages'],
+    community: [useCommunity().waiting.length, 'problems wait for you'],
+  };
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   return (
@@ -51,7 +57,7 @@ export default function Sidebar({ page, path }) {
             <div key={title}>
               <p>{title}</p>
               {pages.map(([to, label, icon]) => (
-                <a key={label} href={`#/${to}`} aria-current={page === to ? 'page' : undefined}><Icon name={icon} />{label}{to === 'groups' && unread > 0 && <b className="badge" aria-label={`${unread} unread messages`}>{unread > 99 ? '99+' : unread}</b>}</a>
+                <a key={label} href={`#/${to}`} aria-current={page === to ? 'page' : undefined}><Icon name={icon} />{label}<News of={news[to]} /></a>
               ))}
             </div>
           ))}

@@ -20,10 +20,14 @@ import Tour from './components/Tour.jsx';
 import WelcomePage from './pages/WelcomePage.jsx';
 import { CONTESTS } from './domain/contests.js';
 import { LAST_DAY, idAt, slotOf, todayOf } from './domain/plan.js';
+import { watchCommunity } from './state/community.js';
 import { keepInvitation, takeInvitation, watchGroups } from './state/groups.js';
 import { load, useProgress } from './state/progress.js';
 
 // These need the code editor or a lot of text, so they load when they are opened.
+const CommunityPage = lazy(() => import('./pages/CommunityPage.jsx'));
+const CommunityProblemPage = lazy(() => import('./pages/CommunityProblemPage.jsx'));
+const ContributePage = lazy(() => import('./pages/ContributePage.jsx'));
 const ContestPage = lazy(() => import('./pages/ContestPage.jsx'));
 const DrillPage = lazy(() => import('./pages/DrillPage.jsx'));
 const GroupsPage = lazy(() => import('./pages/GroupsPage.jsx'));
@@ -43,7 +47,7 @@ function useHash() {
 }
 
 function Site({ path }) {
-  const { loginRequired } = useAccount();
+  const { loginRequired, ownsSite } = useAccount();
   const progress = useProgress();
   const [, dayPath, number, tab, step] = /^(day\/(\d+))(?:\/(\w+))?(?:\/(\d+))?$/.exec(path) ?? [];
   const day = Number(number);
@@ -66,9 +70,13 @@ function Site({ path }) {
     return watchGroups();
   }, [loginRequired]);
 
+  useEffect(() => watchCommunity(ownsSite), [ownsSite]);
+
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage tab={second} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage />, groups: <GroupsPage id={second} tab={third} />, join: <JoinPage key={second} code={second ?? ''} /> }) };
+  const community = second === 'new' || third === 'edit' ? <ContributePage key={second} id={second === 'new' ? null : second} />
+    : /^\d+$/.test(second ?? '') ? <CommunityProblemPage key={second} id={second} /> : <CommunityPage tab={second} />;
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, community, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage tab={second} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage />, groups: <GroupsPage id={second} tab={third} />, join: <JoinPage key={second} code={second ?? ''} /> }) };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;

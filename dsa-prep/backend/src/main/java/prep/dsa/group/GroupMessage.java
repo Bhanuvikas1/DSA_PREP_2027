@@ -11,7 +11,7 @@ record GroupMessage(long id, int memberId, String author, String text, String pr
 
     /** The text can be empty when a problem is shared. Contest problems can't be shared, because others may not have seen them. */
     record Request(@NotNull @Size(max = MAX_LENGTH) String text,
-                   @Pattern(regexp = "n?\\d{1,5}", message = "can't be shared") String problemId) {}
+                   @Pattern(regexp = "[nu]?\\d{1,5}", message = "can't be shared") String problemId) {}
 
     record ReadMarker(long messageId) {}
 }

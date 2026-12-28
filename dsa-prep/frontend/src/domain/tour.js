@@ -1,7 +1,8 @@
 // The guided tour: its stops, who sees it by itself, and where its card goes. No React in here.
 import { CONTEST_MINUTES, OPEN_AT } from './contests.js';
 import { CARDS_A_DAY } from './drill.js';
-import { LAST_DAY, dayLink } from './plan.js';
+import { dayLink, unitOf } from './plan.js';
+import { lessonsIn } from './schedule.js';
 import { BUCKETS } from './revision.js';
 
 const FIRST_LESSON = 1; // the day whose lesson and problems the tour shows
@@ -13,14 +14,14 @@ export const stopsOf = (progress) => {
   return [
     {
       href: '#/', target: null, title: 'Welcome! Let us show you around',
-      text: `This site prepares you for coding interviews in ${LAST_DAY} days, a little every day. The tour shows you every part in about four minutes. You can leave it at any time.`,
+      text: `This site prepares you for coding interviews, a little every day. The tour shows you every part in about four minutes. You can leave it at any time.`,
     },
     { href: '#/', target: 'today', title: 'Your day starts here', text: 'Home always shows the topic of today. Press Start to begin. If you want to start later, choose another start date here.' },
     { href: '#/', target: 'numbers', title: 'See how far you are', text: 'Here you see the problems you have solved, your points, and the days you have finished.' },
     { href: '#/', target: 'todo', title: 'Follow the list', text: 'These are your tasks for today. Work from top to bottom, and mark the day as done at the end.' },
     { href: '#/', target: 'streak', title: 'Keep your streak', text: 'It counts the days in a row that you have finished. Rest days never break it. If you miss a day, finish it later and the streak is repaired.' },
     { href: '#/start', target: 'banner', title: 'New to all of this?', text: 'Ten short pages explain the basics from zero, such as lists, loops and Big-O. Read them before day 1.' },
-    { href: '#/days', target: 'banner', title: `All ${LAST_DAY} days`, text: 'This is the whole plan. Open any day, or search for a topic or a problem.' },
+    { href: '#/days', target: 'banner', title: `All ${lessonsIn(progress)} ${unitOf(progress)}s`, text: 'This is the whole plan. Open any part of it, or search for a topic or a problem.' },
     { href: concept, target: 'concept', title: 'First, learn the idea', text: 'Every topic is explained in ten short pages, in simple words. You see an everyday example, the steps, the code, and the mistakes people make.' },
     { href: problem, target: 'solve', title: 'Then solve problems', text: 'First explain your idea in your own words. Then write the code and test it here, in Java, Python, C#, C or C++. Our approach opens after your explanation.' },
     { href: problem, target: 'rate', title: 'Say how it went', text: 'Choose your result and how confident you feel, from 1 to 5. Be honest, because this decides when the problem comes back.' },
@@ -35,7 +36,7 @@ export const stopsOf = (progress) => {
       text: `Every topic has a contest with three new problems and ${CONTEST_MINUTES} minutes. It opens when ${OPEN_AT}% of the topic is done, and you can take it only once.`,
     },
     { href: '#/design', target: 'banner', title: 'Learn system design too', text: 'Once a week you learn how large systems are built. Each session has a simple explanation, videos and articles.' },
-    { href: '#/plan', target: 'banner', title: 'Change the order', text: 'Do you want to learn another topic first? Move it here. You can always go back to the recommended order.' },
+    { href: '#/plan', target: 'banner', title: 'Make the plan fit your time', text: 'Choose how many days and hours you have, and the site picks the most important lessons for you. Under My order you can also learn another topic first.' },
     { href: '#/feedback', target: 'banner', title: 'Tell us what you think', text: 'Send us your ideas here. If a lesson or a problem has a mistake, use the button under it.' },
     { href: '#/', target: 'menu', title: 'Everything is in the menu', text: 'You can also change the colours and open your account here. The site guide explains every part again, with pictures.' },
   ];

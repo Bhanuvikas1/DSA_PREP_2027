@@ -58,7 +58,7 @@ function Site({ path }) {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage /> }) };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage tab={second} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage /> }) };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;

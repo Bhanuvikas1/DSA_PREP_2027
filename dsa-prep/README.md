@@ -29,7 +29,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 - **Site guide** explains every feature with a picture. Its texts are in `domain/guide.js`, and its pictures and their sizes in `guide/`. It also starts a tour on the real pages, which opens by itself for someone new.
 - **About me** is the owner's page, which the owner edits right there.
 - **All days** has a calendar of the whole plan and a search.
-- **My order** lets you move whole topics or swap single days. Your progress stays with each topic, and you can always go back to the recommended order.
+- **My plan** fits the plan to your time. Choose 30, 60 or 100 days, or the date of your interview, and from 30 minutes to 4 hours a day. The most important lessons that fit are the plan, and the others stay open as extra lessons. Under **My order** you can move whole topics or swap single days. Your progress always stays, and you can go back to the recommended order.
 
 Under every problem there is a box to explain your solution in your own words. The approach or solution opens after that, or when you say that you are stuck.
 
@@ -106,7 +106,7 @@ Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `fro
 | Request | What it does |
 | --- | --- |
 | `GET /progress` | Everything the user has saved |
-| `PUT /study-plan` | Saves the start date and the order |
+| `PUT /study-plan` | Saves the start date, the number of days, the minutes a day and the order |
 | `PUT /study-days/{day}`, `PUT /study-days/{day}/tasks` | Saves a day and its to-do list |
 | `PUT` or `DELETE /problem-results/{problemId}` | Saves or clears a result and the confidence |
 | `PUT /explanations/{problemId}`, `PUT /mistakes/{problemId}` | Saves what the user wrote about a problem |

@@ -2,9 +2,12 @@
 -- An older version had no user_id. SchemaUpgrade.java adds it to tables that already exist.
 -- All times are milliseconds since 1970 (UTC). To read one: FROM_UNIXTIME(rated_at / 1000)
 
+-- The time that the user has: this many days with this many minutes
 CREATE TABLE IF NOT EXISTS plan_settings (
     user_id INT NOT NULL DEFAULT 1,
     start_date DATE NOT NULL,
+    plan_days SMALLINT NOT NULL DEFAULT 100,
+    daily_minutes SMALLINT NOT NULL DEFAULT 120,
     PRIMARY KEY (user_id)
 ) CHARACTER SET utf8mb4;
 

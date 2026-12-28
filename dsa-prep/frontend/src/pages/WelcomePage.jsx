@@ -84,7 +84,8 @@ export default function WelcomePage({ form }) {
         <ul>
           <li>67 concepts, explained with everyday examples</li>
           <li>More than 200 problems and 29 contests</li>
-          <li>System design every week</li>
+          <li>System design sessions</li>
+          <li>A plan that fits your time, from 30 minutes a day</li>
           <li>A code editor for Java, Python, C#, C and C++</li>
         </ul>
       </div>

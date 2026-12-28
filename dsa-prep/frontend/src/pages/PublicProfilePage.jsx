@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { fetchPublicProfile } from '../api/profile.js';
 import Banner from '../components/Banner.jsx';
 import Icon from '../components/Icon.jsx';
-import { LAST_DAY } from '../domain/plan.js';
+import { LAST_DAY, unitOf } from '../domain/plan.js';
 import { leetcodeLink, resultsOf } from '../domain/profile.js';
 import { useAccount } from '../state/account.js';
 
-function Numbers({ results }) {
+function Numbers({ results, unit }) {
   const { solved, problems, levels, points, daysDone, studyDays, longestStreak } = results;
   return (
     <section className="numbers" aria-label="Results">
@@ -22,18 +22,18 @@ function Numbers({ results }) {
         <p>From problems and contests</p>
       </div>
       <div className="card">
-        <h2><b>{longestStreak}</b> {longestStreak === 1 ? 'day' : 'days'} in a row</h2>
-        <p>Longest streak. {daysDone} of {studyDays} study days done</p>
+        <h2><b>{longestStreak}</b> {longestStreak === 1 ? unit : `${unit}s`} in a row</h2>
+        <p>Longest streak. {daysDone} of {studyDays} study {unit}s done</p>
       </div>
     </section>
   );
 }
 
-function Results({ results }) {
+function Results({ results, unit }) {
   const { patterns, finishedPatterns, contests } = results;
   return (
     <>
-      <Numbers results={results} />
+      <Numbers results={results} unit={unit} />
       {patterns.length > 0 && (
         <section className="patterns">
           <h2>Patterns</h2>
@@ -72,16 +72,16 @@ export default function PublicProfilePage({ handle }) {
     <>
       <Banner
         title={profile?.name ?? 'Profile'}
-        kicker={`Preparing for coding interviews in ${LAST_DAY} days`}
+        kicker="Preparing for coding interviews"
         side={profile?.leetcode && <a className="btn go" href={leetcodeLink(profile.leetcode)} target="_blank" rel="noreferrer">LeetCode profile<Icon name="link" /></a>}
       />
       <main className="band"><div className="in">
         {problem && <p className="warn">{problem}</p>}
-        {profile && <Results results={resultsOf(profile)} />}
+        {profile && <Results results={resultsOf(profile)} unit={unitOf(profile)} />}
         {isVisitor && (
           <section className="card">
             <h3>Prepare for interviews too</h3>
-            <p>This site teaches data structures, algorithms and system design in {LAST_DAY} days, a little every day.</p>
+            <p>This site teaches data structures, algorithms and system design in up to {LAST_DAY} days, a little every day.</p>
             <p><a className="btn" href="#/">See the site</a></p>
           </section>
         )}

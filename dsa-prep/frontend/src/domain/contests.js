@@ -1,5 +1,5 @@
 // The rules for contests and points. No React in here.
-import { DAYS, PATTERNS, PROBLEMS, QUESTIONS, dayOfProblem, slotOf } from './plan.js';
+import { DAYS, PATTERNS, PROBLEMS, QUESTIONS, dayOfProblem, isExtra, slotOf } from './plan.js';
 import { itemOf } from '../state/progress.js';
 
 export const CONTEST_MINUTES = 70;
@@ -49,16 +49,21 @@ export function attemptOf(progress, contest, now = Date.now()) {
   return { ...saved, phase: !saved.finishedAt && now < end ? 'running' : 'over', end, score: sum(saved.points) };
 }
 
+/** Without the extra lessons, unless there is nothing else. */
+const planned = (progress, ids) => {
+  const inPlan = ids.filter((id) => !isExtra(progress, id));
+  return inPlan.length ? inPlan : ids;
+};
 /** The slot of the last day before a contest. */
-export const contestSlot = (progress, c) => Math.max(...c.days.map((id) => slotOf(progress, id)));
+export const contestSlot = (progress, c) => Math.max(...planned(progress, c.days).map((id) => slotOf(progress, id)));
 
 export const OPEN_AT = 80; // percent of the modules
 
 /**
- * What a contest asks you to finish first, as one entry per study day: { id, done, total }.
+ * What a contest asks you to finish first, as one entry per study day of the plan: { id, done, total }.
  * A day has a module for its concept, one for each problem and one for its new question.
  */
-export const modulesOf = (progress, c) => c.modules.map((id) => {
+export const modulesOf = (progress, c) => planned(progress, c.modules).map((id) => {
   const isDone = (day) => Boolean(progress.days[day]?.done); // a day marked done counts as a whole
   const isRated = (problem) => Boolean(progress.problems[problem]?.status);
   const parts = [

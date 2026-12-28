@@ -1,6 +1,6 @@
 import { CONTESTS, OPEN_AT, attemptOf, contestLink, contestPhase, readiness } from '../domain/contests.js';
 import {
-  DAYS, LAST_DAY, PATTERNS, QUESTIONS, dateOf, dayLink, earlierTopic, longDate, questionOn, sessionOf, slotOf, todayOf, weakest,
+  DAYS, LAST_DAY, PATTERNS, QUESTIONS, dateOf, dayLink, earlierTopic, longDate, nameOfDay, questionOn, sessionOf, slotName, slotOf, todayOf, weakest,
   weekOf,
 } from '../domain/plan.js';
 import { itemOf, tickTask, update, useProgress } from '../state/progress.js';
@@ -127,7 +127,7 @@ function Question({ topicDay }) {
   return (
     <>
       <h3>{QUESTIONS[topicDay].title}</h3>
-      <p className="sm under">A question written for this plan, on day {slotOf(progress, topicDay)}: {DAYS[topicDay].title}</p>
+      <p className="sm under">A question written for this plan, {nameOfDay(progress, topicDay).toLowerCase()}: {DAYS[topicDay].title}</p>
       <NewQuestion topicDay={topicDay} />
     </>
   );
@@ -174,17 +174,17 @@ export default function DayPage({ day, tab, step }) {
   return (
     <>
       <Banner
-        title={d.title} kicker={`Day ${slot}, ${longDate(dateOf(progress, day))}`}
-        tabs={tabs.map((t) => ({ href: dayLink(progress, day, t.path), label: t.label, open: t === open }))} tabsLabel={`Day ${slot}`}
+        title={d.title} kicker={`${nameOfDay(progress, day)}, ${longDate(dateOf(progress, day))}`}
+        tabs={tabs.map((t) => ({ href: dayLink(progress, day, t.path), label: t.label, open: t === open }))} tabsLabel={nameOfDay(progress, day)}
         side={(
           <div className="nav">
-            {slot > 1 && <a className="btn" href={`#/day/${slot - 1}`}><Icon name="back" />Day {slot - 1}</a>}
+            {slot > 1 && <a className="btn" href={`#/day/${slot - 1}`}><Icon name="back" />{slotName(progress, slot - 1)}</a>}
             {day !== today && <a className="btn" href={dayLink(progress, today)}>Today</a>}
-            {slot < LAST_DAY && <a className="btn" href={`#/day/${slot + 1}`}>Day {slot + 1}<Icon name="next" /></a>}
+            {slot < LAST_DAY && <a className="btn" href={`#/day/${slot + 1}`}>{slotName(progress, slot + 1)}<Icon name="next" /></a>}
           </div>
         )}
       >
-        {d.kind === 'study' && <p>{PATTERNS[d.pattern]}. {weekOf(progress, day).title} week.</p>}
+        {d.kind === 'study' && <p>{PATTERNS[d.pattern]}. {weekOf(progress, day) ? `${weekOf(progress, day).title} week.` : 'This did not fit into your time, so it is extra. It is never missed.'}</p>}
       </Banner>
       <main className="band" key={`${day}/${open.path}`}><div className="in">{open.content}</div></main>
     </>

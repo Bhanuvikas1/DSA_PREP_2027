@@ -2,6 +2,7 @@
 // If the server refuses a change, the page goes back to the last saved value.
 import { useSyncExternalStore } from 'react';
 import { deleteItem, fetchProgress, postSubmission, putItem, putPlan } from '../api/progress.js';
+import { planPart } from '../domain/schedule.js';
 import { currentAccount, loadAccount } from './account.js';
 
 const EMPTY = {
@@ -18,7 +19,7 @@ const EMPTY = {
 };
 const advice = () => (currentAccount().loginRequired ? 'Check your connection' : 'Check that the Java server and MySQL are running');
 
-let saved = { startDate: '2026-12-28', order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {}, code: {}, contests: {}, mistakes: {}, cards: {}, submissions: {} };
+let saved = { startDate: '2026-12-28', planDays: 100, dailyMinutes: 120, order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {}, code: {}, contests: {}, mistakes: {}, cards: {}, submissions: {} };
 let phase = 'loading'; // loading, ready or failed
 let message = 'Loading your progress…';
 const unsent = new Map(); // 'days/9' -> value, or null for a delete
@@ -121,8 +122,8 @@ export async function submit(submission) {
   }
 }
 export const removeProblem = (id) => send(`problems/${id}`, null);
-/** Saves the start date and the order of the days. See planOf in schedule.js. */
-export const savePlan = ({ startDate, order }) => send('plan', { startDate, order });
+/** Saves the start date, the time and the order of the lessons. See schedule.js. */
+export const savePlan = (plan) => send('plan', planPart(plan));
 
 const subscribe = (listener) => {
   listeners.add(listener);

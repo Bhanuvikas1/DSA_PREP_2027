@@ -630,3 +630,16 @@ sup { font-size: .72em; line-height: 0; }
 .address { overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; font-size: 14px; }
 .account .switch { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .account .switch input { width: 22px; min-height: 22px; accent-color: var(--main); }
+
+/* The plan for the user's time */
+.setup { display: grid; gap: 16px; align-content: start; }
+.setup .card { display: grid; gap: 14px; justify-items: start; }
+.setup h2 { font-size: 20px; }
+.setup label { display: grid; gap: 6px; }
+.setup input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+.yourplan { font-size: 14px; }
+.extras { margin-top: 12px; }
+.extras summary { min-height: 44px; font-weight: 700; cursor: pointer; }
+.extras p { margin-bottom: 14px; }
+.hero p a { color: inherit; }
+@media (max-width: 1159px) { .setup + .ordersave { order: 0; } }

@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
-  DAYS, LAST_DAY, PATTERNS, PROBLEMS, QUESTIONS, dateOf, dayLink, dayMonth, questionOn, rawToday, shortDate, slotOf, weeksOf,
+  DAYS, PATTERNS, PROBLEMS, QUESTIONS, dateOf, dayLink, dayMonth, daysSinceStart, isExtra, lessonsToday, questionOn, shortDate, slotOf, unitOf, weeksOf,
 } from '../domain/plan.js';
-import { orderOf } from '../domain/schedule.js';
+import { extrasOf, lessonsIn, orderOf } from '../domain/schedule.js';
 import { useProgress } from '../state/progress.js';
 import Banner from '../components/Banner.jsx';
 import { Paged } from '../components/Pager.jsx';
@@ -23,9 +23,10 @@ const rowOf = (progress, day) => {
 
 function Calendar() {
   const progress = useProgress();
-  const today = rawToday(progress);
+  const since = daysSinceStart(progress);
+  const today = since < 0 ? [] : lessonsToday(progress);
   const weeks = weeksOf(progress);
-  const now = Math.floor((Math.min(LAST_DAY, Math.max(1, today)) - 1) / 7 / WEEKS);
+  const now = Math.floor(Math.min(weeks.length - 1, Math.max(0, Math.floor(since / 7))) / WEEKS);
   return (
     <Paged
       key={progress.ready} items={weeks} size={WEEKS} start={now} label="Weeks"
@@ -40,14 +41,14 @@ function Week({ week, today }) {
   const progress = useProgress();
   return (
     <section className="weekrow">
-      <h3><span>Week {week.number}</span>{week.title}</h3>
+      <h3>{week.number && <span>Week {week.number}</span>}{week.title}</h3>
       <div>
         {week.ids.map((day) => {
           const slot = slotOf(progress, day);
           const done = Boolean(progress.days[day]?.done);
           return (
-            <a key={day} href={dayLink(progress, day)} className={`${DAYS[day].kind}${done ? ' done' : ''}${slot === today ? ' today' : ''}`}>
-              <span><b>{slot}</b>{dayMonth(dateOf(progress, day))}</span>
+            <a key={day} href={dayLink(progress, day)} className={`${DAYS[day].kind}${done ? ' done' : ''}${today.includes(day) ? ' today' : ''}`}>
+              <span>{!isExtra(progress, day) && <><b>{slot}</b>{dayMonth(dateOf(progress, day))}</>}</span>
               {DAYS[day].title}
               {done && <em>Done</em>}
             </a>
@@ -58,27 +59,41 @@ function Week({ week, today }) {
   );
 }
 
+/** What did not fit into the time of the user. */
+function Extras() {
+  const ids = extrasOf(useProgress());
+  if (!ids.length) return null;
+  return (
+    <details className="extras">
+      <summary>{ids.length} extra lessons</summary>
+      <p className="soft">These did not fit into your time. You can still open them, but they never count as missed.</p>
+      <Week week={{ title: 'Extra lessons', ids }} today={[]} />
+    </details>
+  );
+}
+
 function Results({ words }) {
   const progress = useProgress();
   const rows = orderOf(progress).map((day) => rowOf(progress, day)).filter((r) => r.search.includes(words));
-  if (!rows.length) return <p>No day matches that. Try a pattern, a problem name or its number.</p>;
+  if (!rows.length) return <p>Nothing matches that. Try a pattern, a problem name or its number.</p>;
   return <Paged key={words} items={rows} size={12} label="Results">{(shown) => shown.map((r) => (
     <a className="row" key={r.day} href={dayLink(progress, r.day)}>
-      <b>{slotOf(progress, r.day)}</b><span>{shortDate(dateOf(progress, r.day))}{progress.days[r.day]?.done && ', done'}</span><b>{r.title}</b><span>{r.detail}</span>
+      <b>{isExtra(progress, r.day) ? '+' : slotOf(progress, r.day)}</b><span>{isExtra(progress, r.day) ? 'Extra' : shortDate(dateOf(progress, r.day))}{progress.days[r.day]?.done && ', done'}</span><b>{r.title}</b><span>{r.detail}</span>
     </a>
   ))}</Paged>;
 }
 
 export default function AllDaysPage() {
+  const progress = useProgress();
   const [query, setQuery] = useState('');
   const words = query.trim().toLowerCase();
   return (
     <>
-      <Banner title={`All ${LAST_DAY} days`} side={<a className="btn" href="#/plan">Change the order</a>}>
+      <Banner title={`All ${lessonsIn(progress)} ${unitOf(progress)}s`} side={<a className="btn" href="#/plan">Change the plan</a>}>
         <label htmlFor="q">Find a topic or problem</label>
         <input id="q" type="search" placeholder="Try graph, or 560" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} />
       </Banner>
-      <main className="band"><div className="in">{words ? <Results words={words} /> : <Calendar />}</div></main>
+      <main className="band"><div className="in">{words ? <Results words={words} /> : <><Calendar /><Extras /></>}</div></main>
     </>
   );
 }

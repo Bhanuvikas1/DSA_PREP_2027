@@ -33,6 +33,10 @@ class SchemaUpgrade {
         KEYS.forEach((table, key) -> addUser(table, "", key));
         addUser("plan_settings", "DROP COLUMN id, ", "");
         addUser("plan_order", "DROP COLUMN id, ", "");
+        if (!hasColumn("plan_settings", "plan_days")) {
+            jdbc.sql("ALTER TABLE plan_settings ADD COLUMN plan_days SMALLINT NOT NULL DEFAULT 100, "
+                    + "ADD COLUMN daily_minutes SMALLINT NOT NULL DEFAULT 120").update();
+        }
         if (hasColumn("users", "recovery")) {
             jdbc.sql("ALTER TABLE users DROP COLUMN recovery, "
                     + "CHANGE COLUMN name email VARCHAR(254) CHARACTER SET ascii COLLATE ascii_bin NOT NULL").update();

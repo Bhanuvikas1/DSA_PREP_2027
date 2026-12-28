@@ -33,10 +33,10 @@ class ProgressService {
         return repository.load(userId);
     }
 
-    /** Saves the start date and the order together, because one without the other would show a wrong calendar. */
+    /** Saves the settings and the order together, because one without the other would show a wrong calendar. */
     @Transactional
     void saveStudyPlan(int userId, StudyPlan plan) {
-        repository.saveStartDate(userId, plan.startDate());
+        repository.savePlanSettings(userId, plan);
         if (plan.order() == null) {
             repository.deleteOrder(userId);
         } else {

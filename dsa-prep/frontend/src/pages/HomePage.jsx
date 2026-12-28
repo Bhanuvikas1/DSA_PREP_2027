@@ -1,16 +1,17 @@
 import {
-  DAYS, LAST_DAY, PATTERNS, addDays, byDifficulty, byPattern, dateOf, dayLink, idAt, isoOf, longDate,
-  missedDays, rawToday, shortDate, slotOf, streak, tipOf, todayOf, todoOf, totals, weekOf,
+  DAYS, PATTERNS, byDifficulty, byPattern, dateOf, dayLink, daysSinceStart, endOf, finishedLessons, hasEnded, idAt, lessonsToday, longDate,
+  missedDays, nameOfDay, nextFreeDate, rawToday, shortDate, slotOf, streak, tipOf, todayOf, todoOf, totals, unitOf, weekOf,
 } from '../domain/plan.js';
 import { OPEN_AT, contestLink, contestPhase, contestsInOrder, pointsOf, readiness } from '../domain/contests.js';
 import { CARDS_A_DAY, answeredToday } from '../domain/drill.js';
 import { dueProblems } from '../domain/revision.js';
 import { savePlan, useProgress } from '../state/progress.js';
-import { continueWith, orderOf } from '../domain/schedule.js';
+import { continueWith, lessonsIn, paceOf } from '../domain/schedule.js';
 import Icon from '../components/Icon.jsx';
 import { Paged } from '../components/Pager.jsx';
 import DoneButton from '../components/DoneButton.jsx';
 import StartDate from '../components/StartDate.jsx';
+import { hoursText } from '../domain/setup.js';
 import TodoList from '../components/TodoList.jsx';
 import Trail from '../components/Trail.jsx';
 
@@ -22,31 +23,35 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 function Hero({ day, left }) {
   const progress = useProgress();
   const d = DAYS[day];
-  const now = rawToday(progress);
+  const since = daysSinceStart(progress);
   const week = weekOf(progress, day);
   const done = Boolean(progress.days[day]?.done);
-  const minutes = left.reduce((sum, item) => sum + item.minutes, 0);
+  const minutes = Math.min(progress.dailyMinutes, left.reduce((sum, item) => sum + item.minutes, 0));
   const started = left.length < todoOf(progress, day).length;
-  const when = now === 0 ? 'Starts tomorrow, ' : now < 0 ? `Starts in ${1 - now} days, ` : now > LAST_DAY ? 'The plan has ended. Last day: ' : '';
+  const when = since === -1 ? 'Starts tomorrow, ' : since < 0 ? `Starts in ${-since} days, ` : hasEnded(progress) ? 'The plan has ended. Last day: ' : '';
+  const others = lessonsToday(progress).filter((id) => id !== day);
   return (
     <section className="hero">
       <div className="in">
         <div data-tour="today">
           <p className="weekname">{week.title} week</p>
-          <p className="daynumber">Day {slotOf(progress, day)} <span>of {LAST_DAY}, week {week.number}</span></p>
+          <p className="daynumber">{nameOfDay(progress, day)} <span>of {lessonsIn(progress)}, week {week.number}</span></p>
           <h2><a href={dayLink(progress, day)}>{unbroken(d.title)}</a></h2>
-          <p>{when}{longDate(dateOf(progress, day))}{d.kind === 'study' && `. ${PATTERNS[d.pattern]}`}</p>
+          <p>{when}{longDate(since < 0 || hasEnded(progress) || paceOf(progress) >= 1 ? dateOf(progress, day) : new Date())}{d.kind === 'study' && `. ${PATTERNS[d.pattern]}`}</p>
           {d.kind === 'rest' && <p>No study today. Rest days do not break your streak.</p>}
-          {done && <p className="strong">This day is done. Well done.</p>}
+          {paceOf(progress) < 1 && !done && d.kind !== 'rest' && <p>A lesson takes about 2 hours. With {hoursText(progress.dailyMinutes)} a day, you can spread it over {Math.ceil(1 / paceOf(progress))} days.</p>}
+          {others.length > 0 && <p>Also today: {others.map((id, i) => <span key={id}>{i > 0 && ', '}<a href={dayLink(progress, id)}>{DAYS[id].title}</a>{progress.days[id]?.done && ' (done)'}</span>)}</p>}
+          {done && <p className="strong">This {unitOf(progress)} is done. Well done.</p>}
           <div className="nav">
             {d.kind !== 'rest' && !done && left.length > 0 && (
               <a className="btn go" href={dayLink(progress, day, left[0].tab)}>{started ? 'Continue' : 'Start'}, {minutes} min</a>
             )}
             {d.kind !== 'rest' && !done && !left.length && <DoneButton day={day} />}
-            <a className="btn" href={dayLink(progress, day)}>Open day {slotOf(progress, day)}</a>
+            <a className="btn" href={dayLink(progress, day)}>Open {nameOfDay(progress, day).toLowerCase()}</a>
             {!totals(progress).daysDone && <a className="btn" href="#/start">New to DSA? Start here</a>}
           </div>
           <StartDate />
+          <p className="yourplan">Your plan: {lessonsIn(progress)} lessons, {hoursText(progress.dailyMinutes)} a day, until {shortDate(endOf(progress))}. <a href="#/plan">Change it</a></p>
         </div>
         <Trail />
       </div>
@@ -73,7 +78,7 @@ function Numbers() {
         <p>{show(points.problems)} from problems, {show(points.contests)} from <a href="#/contests">contests</a></p>
       </div>
       <div className="card">
-        <h2><b>{show(daysDone)}</b> of {studyDays} days done</h2>
+        <h2><b>{show(daysDone)}</b> of {studyDays} {unitOf(progress)}s done</h2>
         <p>{show(explained)} {explained === 1 ? 'problem' : 'problems'} explained in your own words</p>
       </div>
     </section>
@@ -85,7 +90,7 @@ function Tip({ day }) {
   const tip = tipOf(day);
   return (
     <section className="card tip">
-      <p>DSA tip for day {slotOf(progress, day)}</p>
+      <p>DSA tip for {nameOfDay(progress, day).toLowerCase()}</p>
       <h2>{tip.title}</h2>
       <p>{tip.text}</p>
     </section>
@@ -96,13 +101,14 @@ function Streak({ day }) {
   const progress = useProgress();
   const { current, best } = streak(progress);
   const today = rawToday(progress);
-  const text = today < 1 ? 'It starts when you finish day 1.'
+  const unit = unitOf(progress);
+  const text = today < 1 ? `It starts when you finish ${unit} 1.`
     : DAYS[day].kind === 'rest' ? 'Today is a rest day, so your streak is safe.'
       : progress.days[day]?.done ? 'Today is counted.'
         : current ? 'Mark today done to keep it going.' : 'Mark today done to start one.';
   return (
     <section className="card streak" data-tour="streak">
-      <h3><b>{progress.ready ? current : '–'}</b> {current === 1 ? 'day' : 'days'} in a row</h3>
+      <h3><b>{progress.ready ? current : '–'}</b> {current === 1 ? unit : `${unit}s`} in a row</h3>
       <div className="week">
         {weekOf(progress, day).ids.map((d) => {
           const slot = slotOf(progress, d);
@@ -110,27 +116,21 @@ function Streak({ day }) {
           const done = Boolean(progress.days[d]?.done);
           return (
             <a
-              key={d} href={dayLink(progress, d)} title={`Day ${slot}, ${DAYS[d].title}`} aria-label={`Day ${slot}, ${shortDate(date)}${done ? ', done' : ''}`}
-              className={`${done ? 'done ' : ''}${slot === today ? 'today ' : ''}${DAYS[d].kind === 'rest' ? 'rest' : ''}`}
+              key={d} href={dayLink(progress, d)} title={`${nameOfDay(progress, d)}, ${DAYS[d].title}`} aria-label={`${nameOfDay(progress, d)}, ${shortDate(date)}${done ? ', done' : ''}`}
+              className={`${done ? 'done ' : ''}${lessonsToday(progress).includes(d) && today > 0 ? 'today ' : ''}${DAYS[d].kind === 'rest' ? 'rest' : ''}`}
             >
               {date.toLocaleDateString('en-GB', { weekday: 'short' })}<i>{slot}</i>
             </a>
           );
         })}
       </div>
-      <p className="soft">{text}{best > current && ` Your best is ${plural(best, 'day')}.`}</p>
+      <p className="soft">{text}{best > current && ` Your best is ${plural(best, unit)}.`}</p>
     </section>
   );
 }
 
 /** The plan with every finished day first, so that the first unfinished one falls on today or, if today is done, on tomorrow. */
-function movedToToday(progress) {
-  const now = rawToday(progress);
-  const isPast = (id) => slotOf(progress, id) < now;
-  const finished = orderOf(progress).filter((id) => progress.days[id]?.done || (DAYS[id].kind === 'rest' && isPast(id)));
-  const todayDone = progress.days[todayOf(progress)]?.done;
-  return continueWith(progress, isoOf(addDays(new Date(), (todayDone ? 1 : 0) - finished.length)), finished);
-}
+const movedToToday = (progress) => continueWith(progress, nextFreeDate(progress), finishedLessons(progress));
 
 function Contests() {
   const progress = useProgress();
@@ -163,13 +163,12 @@ function CatchUp() {
   const missed = missedDays(progress);
   if (!progress.ready || !missed.length) return null;
   const moved = movedToToday(progress);
-  const end = addDays(new Date(`${moved.startDate}T00:00`), LAST_DAY - 1);
   return (
     <section className="card catchup">
-      <h3>{plural(missed.length, 'day')} to catch up</h3>
-      <p>Start with <a href={dayLink(progress, missed[0])}>day {slotOf(progress, missed[0])}, {DAYS[missed[0]].title}</a>.</p>
-      <p className="soft">Or move your unfinished days so that they continue from {progress.days[todayOf(progress)]?.done ? 'tomorrow' : 'today'}. The plan then ends on {shortDate(end)}.</p>
-      <button className="btn" onClick={() => savePlan(moved)}>Move unfinished days</button>
+      <h3>{plural(missed.length, unitOf(progress))} to catch up</h3>
+      <p>Start with <a href={dayLink(progress, missed[0])}>{nameOfDay(progress, missed[0]).toLowerCase()}, {DAYS[missed[0]].title}</a>.</p>
+      <p className="soft">Or move your unfinished {unitOf(progress)}s so that they continue from {progress.days[todayOf(progress)]?.done ? 'tomorrow' : 'today'}. The plan then ends on {shortDate(endOf(moved))}.</p>
+      <button className="btn" onClick={() => savePlan(moved)}>Move unfinished {unitOf(progress)}s</button>
     </section>
   );
 }
@@ -179,7 +178,7 @@ function Patterns() {
   return (
     <section className="patterns">
       <h2>Your patterns</h2>
-      <p className="soft">Problems solved in each pattern, in the order you will learn them. <a href="#/plan">Change the order</a></p>
+      <p className="soft">Problems solved in each pattern, in the order you will learn them. <a href="#/plan/order">Change the order</a></p>
       <Paged items={byPattern(progress)} size={12} label="Patterns">{(shown) => <div className="cards">
         {shown.map((p) => (
           <a key={p.key} href={dayLink(progress, p.day)} className="card pattern">
@@ -198,7 +197,7 @@ export default function HomePage() {
   const items = todoOf(progress, day);
   const left = items.filter((item) => !item.done);
   const due = dueProblems(progress).length;
-  const next = idAt(progress, slotOf(progress, day) + 1);
+  const next = slotOf(progress, day) < lessonsIn(progress) && idAt(progress, slotOf(progress, day) + 1);
   return (
     <>
       <Hero day={day} left={left} />
@@ -228,7 +227,7 @@ export default function HomePage() {
               {next && (
                 <section className="card">
                   <h3><Icon name="next" />Up next</h3>
-                  <p><a href={dayLink(progress, next)}>Day {slotOf(progress, next)}, {DAYS[next].title}</a></p>
+                  <p><a href={dayLink(progress, next)}>{nameOfDay(progress, next)}, {DAYS[next].title}</a></p>
                   <p className="soft">{shortDate(dateOf(progress, next))}</p>
                 </section>
               )}

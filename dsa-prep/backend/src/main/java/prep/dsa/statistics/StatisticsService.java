@@ -14,6 +14,7 @@ import prep.dsa.account.AccountService;
 class StatisticsService {
 
     static final int DAYS = 30;
+    private static final int MAX_LISTED = 1000;
 
     private final StatisticsRepository repository;
     private final ServerHealth health;
@@ -34,6 +35,11 @@ class StatisticsService {
                 repository.countActiveSince(today), repository.countActiveSince(weekStart), repository.countActiveSince(first),
                 repository.countSolvedProblems(), repository.countFinishedDays());
         return new Statistics(usage, listDays(first, today), health.read(repository.getDatabaseSize()));
+    }
+
+    List<Statistics.User> listUsers(int userId) {
+        accounts.requireOwner(userId);
+        return repository.findNewestUsers(MAX_LISTED);
     }
 
     /** Every day is in the list, also those on which nothing happened. */

@@ -19,5 +19,8 @@ record Statistics(Usage usage, List<Day> days, Server server) {
     record Server(long diskTotal, long diskFree, Long memoryTotal, Long memoryFree, Double load, int processors,
                   Long startedAt, long siteStartedAt, long databaseSize, boolean hasBackups, Backup lastBackup) {}
 
+    /** One account. lastVisit is null for someone who has not come back since visits are counted. */
+    record User(int id, String email, long joinedAt, LocalDate lastVisit, int problemsSolved, int daysFinished) {}
+
     record Backup(long madeAt, long size) {}
 }

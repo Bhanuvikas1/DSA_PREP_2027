@@ -6,13 +6,14 @@ import { contestProblems } from '../judge/problems.js';
 import { showArguments, showValue } from '../judge/run.js';
 import { DAYS, PATTERNS, dayLink, slotOf } from '../plan.js';
 import { latestProgress, update, useProgress } from '../progress.js';
+import Answer from './Answer.jsx';
 import Banner from './Banner.jsx';
 import CodeEditor from './CodeEditor.jsx';
 import { CommonMistakes } from './MistakeLog.jsx';
 import Explain, { Locked } from './Explain.jsx';
 import MistakeNote from './MistakeNote.jsx';
 import { Paged } from './Pager.jsx';
-import { Box, JavaCode, Prose } from './Text.jsx';
+import { Box, Prose } from './Text.jsx';
 
 const LEVELS = { E: 'Easy', M: 'Medium', H: 'Hard' };
 
@@ -112,7 +113,7 @@ function Problem({ contest, index, attempt }) {
           <div className="box">
             {attempt.points[index] < MAX_POINTS[index] && <MistakeNote id={id} />}
             <Explain id={id} />
-            <Locked id={id} title="Solution"><Prose text={p.sol} /><JavaCode code={p.java} /></Locked>
+            <Locked id={id} title="Solution"><Prose text={p.sol} /><Answer id={`${contest.key}-${index + 1}`} /></Locked>
           </div>
         )}
       </div>

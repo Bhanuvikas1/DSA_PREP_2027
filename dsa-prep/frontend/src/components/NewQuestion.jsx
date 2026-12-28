@@ -1,8 +1,9 @@
 import { lessons } from '../plan.js';
+import Answer from './Answer.jsx';
 import { Locked } from './Explain.jsx';
 import LazyWorkspace from './LazyWorkspace.jsx';
 import ProblemRow from './ProblemRow.jsx';
-import { Box, Fold, JavaCode, Prose } from './Text.jsx';
+import { Box, Fold, Prose } from './Text.jsx';
 
 export default function NewQuestion({ topicDay }) {
   const x = lessons[topicDay];
@@ -19,7 +20,7 @@ export default function NewQuestion({ topicDay }) {
       </div>
       {x.hint.split('\n').map((h, i) => <Fold key={i} title={`Hint ${i + 1}`}><Prose text={h.replace(/^- /, '')} /></Fold>)}
       <ProblemRow id={`n${topicDay}`} hideLink />
-      <Locked id={`n${topicDay}`} title="Solution"><Prose text={x.sol} /><JavaCode code={x.java} /></Locked>
+      <Locked id={`n${topicDay}`} title="Solution"><Prose text={x.sol} /><Answer id={`n${topicDay}`} /></Locked>
       </div>
       <LazyWorkspace id={`n${topicDay}`} />
     </div>

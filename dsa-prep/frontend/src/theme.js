@@ -1,7 +1,7 @@
 // How the site looks: a mode and a colour, remembered in this browser.
 import { useState } from 'react';
 
-export const MODES = { auto: 'Same as my computer', light: 'Light', sepia: 'Sepia', dark: 'Dark' };
+export const MODES = { auto: 'Automatic', light: 'Light', sepia: 'Sepia', dark: 'Dark' };
 export const COLOURS = { ocean: 'Ocean', forest: 'Forest', plum: 'Plum' };
 const CHOICES = { mode: Object.keys(MODES), colour: Object.keys(COLOURS), size: ['small', 'medium', 'large'] };
 const DEFAULTS = { mode: 'auto', colour: 'ocean', size: 'medium' };

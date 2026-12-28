@@ -4,11 +4,30 @@ import Banner from './Banner.jsx';
 import Growth from './Growth.jsx';
 import Quiz from './Quiz.jsx';
 import Steps from './Steps.jsx';
-import { JavaCode } from './Text.jsx';
+import { Code } from './Text.jsx';
 import Visual from './Visual.jsx';
 import Words from './Words.jsx';
 
 const Picture = ({ children }) => <div className="picture"><p>{children}</p></div>;
+
+const SIGNS = [
+  ['a = 5', 'Put 5 into the box a. One = means "becomes".'],
+  ['a == 5', 'A question: is a equal to 5? != asks: is it different?'],
+  ['length(a)', 'How many items the array or text a has. For lists, sets and maps we write size(a).'],
+  ['for i from 0 to 3', 'Do the steps below with i = 0, 1, 2 and 3. The last number is included.'],
+  ['a[2 to 5]', 'The part from position 2 to position 5. Both ends are included.'],
+  ['none', 'Nothing. Other names for it are null, nil or None.'],
+  ['new map', 'An empty hash map. In the same way: new list, new set, new stack, new queue.'],
+  ['count[x] or 0', 'What the map has stored for x, or 0 if x is not in it.'],
+  ['new min-heap', 'A heap with the smallest item on top. A max-heap has the largest on top.'],
+  ['floor(7 / 2)', 'Divide and round down, so this is 3.'],
+  ['7 % 2', 'What is left after dividing, so this is 1.'],
+  ["c - 'a'", 'The place of the letter c in the alphabet: 0 for a, 1 for b, up to 25 for z.'],
+  ['infinity', 'Larger than every number. In real code, use a very large number.'],
+  ['2^n', '2 times 2 times 2, n times.'],
+  ['a AND b, a OR b, a XOR b', 'Work on the single bits of two numbers. The lesson on bits explains them.'],
+  ['bit i of x', 'Is the bit at place i of x a 1 or a 0? In "x with bit i on", that bit is 1.'],
+];
 
 const PAGES = [
   ['What is DSA?', (
@@ -29,7 +48,7 @@ const PAGES = [
         { say: 'ages[2] means: the box at position 2. The computer goes there in one step, even if there are a million boxes.', rows: [['ages', '12^0 7^1 *30^2 9^3']] },
         { say: 'ages[1] = 8 puts a new number in the box at position 1. The 7 is gone.', rows: [['ages', '12^0 *8^1 30^2 9^3']] },
       ]} />
-      <JavaCode code={'// one box\nint age = 12;\n\n// a row of four boxes\nint[] ages = {12, 7, 30, 9};\n\n// change the second box\nages[1] = 8;'} />
+      <Code code={'// one box\nage = 12\n\n// a row of four boxes\nages = [12, 7, 30, 9]\n\n// change the second box\nages[1] = 8'} />
       <Quiz turn={2} quiz={{ ask: 'An array has 4 boxes. What is the position of the last one?', options: ['3', '4', '1'], why: 'Counting starts at 0, so the positions are 0, 1, 2 and 3. Position 4 does not exist, and using it is a very common mistake.' }} />
     </>
   )],
@@ -44,14 +63,14 @@ const PAGES = [
         { say: '30 is higher than 12. Remember 30.', rows: [['ages', '~12 ~7 *30 9'], ['vars', 'highest=30']] },
         { say: '9 is not higher. Everybody was asked, so the answer is 30.', rows: [['ages', '~12 ~7 ~30 *9'], ['vars', 'highest=30']] },
       ]} />
-      <JavaCode code={'int highest = ages[0];\n// go from one to the next\nfor (int i = 1; i < ages.length; i++) {\n    // is this one older? then remember it\n    if (ages[i] > highest) {\n        highest = ages[i];\n    }\n}'} />
+      <Code code={'highest = ages[0]\n// go from one to the next\nfor i from 1 to length(ages) - 1\n    // is this one older? then remember it\n    if ages[i] > highest\n        highest = ages[i]'} />
     </>
   )],
   ['Functions', (
     <>
       <h3>Give a list of steps a name</h3>
       <Picture>A coffee machine: you put in beans and water, press a button, and get coffee. You don&apos;t need to know what happens inside. A function is such a machine. It gets something, works, and gives something back.</Picture>
-      <JavaCode code={'static int twice(int x) {\n    return x + x;\n}\n\nint result = twice(5);  // 10'} />
+      <Code code={'function twice(x)\n    return x + x\n\nresult = twice(5)   // 10'} />
       <h3>A function may call itself</h3>
       <p>You stand in a queue and want to know your place. You ask the person before you. They don&apos;t know either, so they ask the person before them. The first one says &quot;1&quot;. Now each one adds 1 and passes the answer back. This is called <b>recursion</b>.</p>
       <Visual frames={[
@@ -60,7 +79,26 @@ const PAGES = [
         { say: 'Ann has nobody before her. She knows her place: 1. This is where the asking stops.', rows: [['queue', '*Ann^1 Ben^waits Cem^waits You^waits']] },
         { say: 'Ben adds 1 and says 2. Cem says 3. You are number 4.', rows: [['queue', '~Ann^1 ~Ben^2 ~Cem^3 *You^4']] },
       ]} />
-      <Quiz turn={0} quiz={{ ask: 'What happens if nobody is the first, so that the asking never stops?', options: ['The program stops with an error', 'The answer is 0', 'It becomes faster'], why: 'Each open question needs a little memory. When it is full, Java stops with a StackOverflowError. So every recursion needs a smallest case that answers at once.' }} />
+      <Quiz turn={0} quiz={{ ask: 'What happens if nobody is the first, so that the asking never stops?', options: ['The program stops with an error', 'The answer is 0', 'It becomes faster'], why: 'Each open question needs a little memory. When it is full, the program crashes. This is called a stack overflow. So every recursion needs a smallest case that answers at once.' }} />
+    </>
+  )],
+  ['How to read our code', (
+    <>
+      <h3>One way of writing, for every language</h3>
+      <p>The lessons use <b>pseudocode</b>. It is not a real language. It shows the steps in nearly plain English, so you can turn them into Java, Python, C#, C, C++ or any other language. Lines that are moved to the right belong to the line above them.</p>
+      <Code code={'function countBig(numbers, limit)\n    count = 0\n    for each x in numbers   // this is a note for you\n        if x > limit\n            count = count + 1\n    return count'} />
+      <dl className="lines signs">
+        {SIGNS.map(([sign, meaning]) => <div key={sign}><dt><code>{sign}</code></dt><dd>{meaning}</dd></div>)}
+      </dl>
+      <p>You don&apos;t have to learn this list. Come back when you see something new.</p>
+      <h3>From these steps to your language</h3>
+      <p>Two things differ between languages, and both can surprise you:</p>
+      <ul>
+        <li><b>The size of numbers.</b> In Java, C#, C and C++, a normal whole number ends at about 2 billion. When a sum can be larger, use a 64-bit number, such as <code>long</code>. Python has no limit.</li>
+        <li><b>Dividing whole numbers.</b> In Java, C#, C and C++, 7 / 2 gives 3. In Python it gives 3.5, and you write 7 // 2 to get 3.</li>
+      </ul>
+      <p>For the new questions and the contests, you can see our answer in Java, Python, C#, C and C++.</p>
+      <Quiz turn={0} quiz={{ ask: 'What does countBig([5, 1, 9], 4) return?', options: ['2', '3', '14'], why: '5 and 9 are larger than 4, so the counter goes up twice.' }} />
     </>
   )],
   ['Counting steps', (
@@ -68,7 +106,7 @@ const PAGES = [
       <h3>Fast means: few steps</h3>
       <p>Seconds are a bad measure, because every computer is different. So we count the steps. And we ask: <b>what happens when there are more items?</b></p>
       <Picture>There are n guests at a party. You greet each guest once: that is n greetings. If all guests shake hands with each other, it is much more. With 10 guests there are 45 handshakes. With 1,000 guests there are almost 500,000.</Picture>
-      <JavaCode code={'// n steps\nfor (int i = 0; i < n; i++) {\n    greet(i);\n}\n\n// n times n steps\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < n; j++) {\n        compare(i, j);\n    }\n}'} />
+      <Code code={'// n steps\nfor each guest in guests\n    greet(guest)\n\n// n times n steps\nfor each a in guests\n    for each b in guests\n        shakeHands(a, b)'} />
       <p>One loop over all items takes n steps. A loop inside a loop takes n × n. If there are ten times more items, the first takes 10 times longer, and the second takes 100 times longer.</p>
       <Quiz turn={2} quiz={{ ask: 'A program with a loop in a loop takes 1 second for 1,000 items. How long does it take for 10,000?', options: ['About 100 seconds', 'About 10 seconds', '1 second'], why: 'Ten times more items means 10 × 10 = 100 times more steps.' }} />
     </>
@@ -149,7 +187,7 @@ export default function StartPage({ page }) {
   const at = Math.min(PAGES.length, Math.max(1, page || 1)) - 1;
   return (
     <>
-      <Banner title="Start here"><p>New to all of this, or is it a long time ago? These nine short pages explain everything that the lessons need. They take about 30 minutes.</p></Banner>
+      <Banner title="Start here"><p>New to all of this, or is it a long time ago? These ten short pages explain everything that the lessons need. They take about 30 minutes.</p></Banner>
       <main className="band"><div className="in"><div className="concept">
         <Steps
           label="Pages of the introduction" at={at} pages={PAGES.map(([title], i) => ({ title, href: `#/start/${i + 1}` }))}

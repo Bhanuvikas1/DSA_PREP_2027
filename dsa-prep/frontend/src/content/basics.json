@@ -89,27 +89,27 @@
   ],
   "code": [
    [
-    "Set<Integer> seen = new HashSet<>()",
+    "seen = new set",
     "An empty memory of the numbers met so far."
    ],
    [
-    "for (int x : a)",
+    "for each x in a",
     "Take the numbers one by one. x is the current number."
    ],
    [
-    "if (!seen.add(x)) return true",
-    "add puts x in the set and also reports back. It says false when x was already there, which means we found a repeat."
+    "if x is in seen",
+    "Ask the set. If it has x already, we found a repeat."
    ],
    [
-    "return false",
-    "We looked at everything and no number came twice."
+    "seen.add(x)",
+    "x is new, so remember it for the numbers that come later."
    ],
    [
-    "int[] count = new int[26]",
+    "count = new array of 26 times 0",
     "For letters, a small array is enough: one counter for each letter from a to z."
    ],
    [
-    "s.charAt(i) - 'a'",
+    "s[i] - 'a'",
     "Turns a letter into a position: a becomes 0, b becomes 1, and so on."
    ]
   ],
@@ -161,9 +161,9 @@
   ],
   "mistakes": [
    [
-    "Comparing two Integer objects with ==",
+    "Comparing two texts the wrong way",
     "It checks if they are the same object, not the same number. It seems to work up to 127 and then fails",
-    "Use equals, or store them as int"
+    "Learn how your language compares texts by their letters. In Java it is equals"
    ],
    [
     "Adding the item before you ask",
@@ -173,7 +173,7 @@
    [
     "Joining text with + inside a loop",
     "Each + copies the whole text again, so a long loop becomes very slow",
-    "Use a StringBuilder"
+    "Collect the parts in a list or a builder, and join them once at the end"
    ]
   ],
   "uses": [
@@ -297,24 +297,24 @@
   ],
   "code": [
    [
-    "Map<Integer, Integer> at",
+    "at = new map",
     "A map from a number to its position. \"2 → 0\" means the number 2 is at position 0."
    ],
    [
-    "at.get(target - a[i])",
-    "Ask for the partner of the current number. The result is null if we have not seen it."
+    "j = at[target - a[i]]",
+    "Ask for the partner of the current number. The answer is none if we have not seen it."
    ],
    [
-    "if (j != null) return new int[]{j, i}",
+    "return [j, i]",
     "The partner is at j and the current number is at i."
    ],
    [
-    "at.put(a[i], i)",
+    "at[a[i]] = i",
     "Remember the current number for the ones that come later."
    ],
    [
-    "computeIfAbsent(key, k -> new ArrayList<>()).add(w)",
-    "Find the group for this key, make an empty one if there is none, and put the word in it."
+    "groups[key].add(w)",
+    "Put the word into the group of its key. The lines above make an empty group if there is none yet."
    ]
   ],
   "words": [
@@ -370,7 +370,7 @@
    ],
    [
     "Using a missing key as a number",
-    "map.get returns null when the key is missing, and turning null into an int crashes",
+    "When the key is missing, some languages give you nothing (null) and others crash",
     "Use getOrDefault or containsKey"
    ],
    [
@@ -504,23 +504,23 @@
   ],
   "code": [
    [
-    "count.merge(x, 1, Integer::sum)",
-    "Add 1 to the counter of x. If x has no counter yet, start it at 1."
+    "count[x] = (count[x] or 0) + 1",
+    "Add 1 to the counter of x. \"or 0\" means: if x has no counter yet, start at 0."
    ],
    [
-    "bucket.get(c).add(x)",
-    "Put number x on shelf c. \"Bucket\" is the usual name for such a shelf."
+    "bucket[count[x]].add(x)",
+    "Put number x on the shelf of its count. \"Bucket\" is the usual name for such a shelf."
    ],
    [
-    "for (int c = a.length; c > 0 && res.size() < k; c--)",
-    "Go down from the highest shelf and stop once we have k numbers."
+    "for c from length(a) down to 1",
+    "Go down from the highest shelf. The check below stops adding once we have k numbers."
    ],
    [
-    "if (set.contains(x - 1)) continue",
+    "if x - 1 is in set",
     "x is not the first of its run, so skip it."
    ],
    [
-    "while (set.contains(y + 1)) y++",
+    "while y + 1 is in set",
     "Walk up from the start for as long as the next number exists."
    ]
   ],
@@ -691,8 +691,8 @@
   ],
   "code": [
    [
-    "long[] p = new long[a.length + 1]",
-    "One place more than the array, for the 0 at the start. long, because sums can be bigger than an int."
+    "p = new array of length(a) + 1 times 0",
+    "One place more than the array, for the 0 at the start. In some languages you need a larger number type here, because sums can get big."
    ],
    [
     "p[i + 1] = p[i] + a[i]",
@@ -703,11 +703,11 @@
     "The sum of positions l to r."
    ],
    [
-    "seen.put(0L, 1)",
+    "seen[0] = 1",
     "Before we start, the total 0 was seen once. This lets a range begin at the very first number."
    ],
    [
-    "found += seen.getOrDefault(total - k, 0)",
+    "found = found + (seen[total - k] or 0)",
     "Each earlier total equal to total - k is the start of one range with sum k."
    ]
   ],
@@ -768,9 +768,9 @@
     "Decide once: prefix[i] is the sum of the first i items"
    ],
    [
-    "Using int for large totals",
-    "Many large numbers can go past the limit of an int and turn negative",
-    "Use long"
+    "Using a small number type for large totals",
+    "In many languages an int ends at about 2 billion. After that, the total turns negative",
+    "Use a 64-bit number, such as long. Python has no such limit"
    ]
   ],
   "uses": [
@@ -932,24 +932,28 @@
   ],
   "code": [
    [
-    "first.put(0, -1)",
+    "first[0] = -1",
     "Height 0 exists before we start, at the imaginary position -1."
    ],
    [
-    "balance += bits[i] == 1 ? 1 : -1",
+    "balance = balance + (1 if bits[i] == 1 else -1)",
     "One step up for a 1, one step down for a 0."
    ],
    [
-    "first.putIfAbsent(balance, i)",
-    "Store the position only if this height is new. It returns the old position if there was one."
+    "first[balance] = i",
+    "Store the position only if this height is new. We want the earliest one."
    ],
    [
-    "best = Math.max(best, i - j)",
-    "The part from j + 1 to i is balanced, and its length is i - j."
+    "best = max(best, i - first[balance])",
+    "The part after the first place with this height is balanced, and this is its length."
    ],
    [
-    "diff[q[0]] += q[2]; diff[q[1] + 1] -= q[2]",
-    "The value begins at the start of the range and stops just after its end."
+    "diff[q[0]] = diff[q[0]] + q[2]",
+    "The value begins at the start of the range."
+   ],
+   [
+    "diff[q[1] + 1] = diff[q[1] + 1] - q[2]",
+    "It stops just after the end of the range."
    ]
   ],
   "words": [
@@ -973,7 +977,7 @@
   },
   "approach": {
    "525": "Count each 0 as -1 and each 1 as +1. A part with equal zeros and ones has sum 0, so the running total is the same before and after it. Remember where each total first appeared. When it appears again, the distance is the length of a balanced part.",
-   "974": "If two running totals leave the same remainder when divided by k, the part between them is divisible by k. So count, for each remainder, how many earlier totals had it. In Java, a negative number can give a negative remainder, so add k to fix it.",
+   "974": "If two running totals leave the same remainder when divided by k, the part between them is divisible by k. So count, for each remainder, how many earlier totals had it. In many languages, a negative number gives a negative remainder, so add k to fix it.",
    "1109": "A booking adds seats to many flights in a row. Instead of changing each flight, write +seats at the first flight and -seats just after the last one. One running total at the end gives the seats of every flight."
   },
   "small": {
@@ -1006,7 +1010,7 @@
    ],
    [
     "Remainders of negative numbers",
-    "In Java, -3 % 5 gives -3, not 2, so equal remainders look different",
+    "In Java, C, C++ and C#, -3 % 5 gives -3, not 2, so equal remainders look different",
     "Add the divisor and take the remainder again"
    ]
   ],
@@ -1124,24 +1128,24 @@
   ],
   "code": [
    [
-    "int l = 0, r = sorted.length - 1",
-    "The two fingers: l on the first number and r on the last."
+    "r = length(sorted) - 1",
+    "The two fingers: l starts on the first number and r on the last."
    ],
    [
-    "while (l < r)",
+    "while l < r",
     "Go on as long as there are two different numbers."
    ],
    [
-    "if (sum < target) l++",
-    "Too small, so take a bigger number on the left."
+    "if sum < target",
+    "Too small, so l moves on to a bigger number."
    ],
    [
-    "else r--",
+    "r = r - 1",
     "Too big, so take a smaller number on the right."
    ],
    [
-    "s.charAt(l++)",
-    "Reads the letter at l and then moves l one step."
+    "if s[l] is not a letter or digit",
+    "For palindromes: skip spaces and commas."
    ]
   ],
   "words": [
@@ -1324,23 +1328,23 @@
   ],
   "code": [
    [
-    "Arrays.sort(a)",
+    "sort a",
     "Put the numbers in order. This costs less than the search itself."
    ],
    [
-    "a[i] <= 0",
+    "if a[i] > 0",
     "Once the smallest of the three is above 0, the sum can never be 0, so stop."
    ],
    [
-    "if (i > 0 && a[i] == a[i - 1]) continue",
+    "if i > 0 and a[i] == a[i - 1]",
     "The same first number as before, so skip it."
    ],
    [
-    "int l = i + 1, r = a.length - 1",
-    "The two fingers start on both ends of the part after i."
+    "l = i + 1",
+    "One finger starts right after i, and the other one at the end."
    ],
    [
-    "while (l < r && a[l] == a[l - 1]) l++",
+    "while l < r and a[l] == a[l - 1]",
     "After a match, jump over equal numbers."
    ]
   ],
@@ -1366,7 +1370,7 @@
   "approach": {
    "15": "Sort the numbers. For each number, search the rest for two numbers that bring the sum to 0, with one finger on each end. Skip equal neighbours, so that you do not report the same triplet twice.",
    "16": "This is the same walk, but you look for the nearest sum instead of an exact one. After each sum, check whether it is closer to the target than the best so far. Then move the left finger if the sum is too small, or the right one if it is too big.",
-   "18": "Fix two numbers with two loops, and find the other two with two fingers. Skip equal numbers at each of the four places. Add the numbers as long, because four large ints can overflow."
+   "18": "Fix two numbers with two loops, and find the other two with two fingers. Skip equal numbers at each of the four places. Add them as 64-bit numbers, because the sum of four large numbers may not fit in 32 bits."
   },
   "small": {
    "task": "Find three cards that add up to 0: -3, -1, 1, 2, 4.",
@@ -1508,23 +1512,23 @@
   ],
   "code": [
    [
-    "int low = 0, mid = 0, high = a.length - 1",
-    "low is where the next 0 goes, mid is the item we look at, high is where the next 2 goes."
+    "low = 0",
+    "low is where the next 0 goes, mid is the item we look at, and high is where the next 2 goes."
    ],
    [
-    "while (mid <= high)",
+    "while mid <= high",
     "Go on while there are unchecked items."
    ],
    [
-    "swap(a, low++, mid++)",
+    "swap a[low] and a[mid]",
     "Send the 0 left. Both markers move on."
    ],
    [
-    "swap(a, mid, high--)",
+    "swap a[mid] and a[high]",
     "Send the 2 right. mid stays, because the new item is unchecked."
    ],
    [
-    "if (leftMax <= rightMax) water += leftMax - h[l++]",
+    "water = water + leftMax - h[l]",
     "On the lower side, the water above this bar is the highest wall seen minus the bar."
    ]
   ],
@@ -1674,23 +1678,23 @@
   ],
   "code": [
    [
-    "for (int i = 0; i < k; i++) sum += a[i]",
-    "The sum of the first window."
+    "for i from 0 to k - 1",
+    "This loop adds up the first window."
    ],
    [
-    "sum += a[i] - a[i - k]",
+    "sum = sum + a[i] - a[i - k]",
     "a[i] comes in on the right, a[i - k] goes out on the left."
    ],
    [
-    "return (double) best / k",
-    "The average is the sum divided by k. (double) keeps the decimals."
+    "return best / k",
+    "The average is the sum divided by k. Keep the decimals."
    ],
    [
-    "int missing = p.length()",
+    "missing = length(p)",
     "How many letters of the pattern are not in the window yet."
    ],
    [
-    "if (need[...]-- > 0) missing--",
+    "if need[s[i] - 'a'] >= 0",
     "A letter that we still needed came in, so one less is missing."
    ]
   ],
@@ -1857,23 +1861,23 @@
   ],
   "code": [
    [
-    "for (int l = 0, r = 0; r < s.length(); r++)",
+    "for r from 0 to length(s) - 1",
     "r is the right end and moves in every round. l is the left end."
    ],
    [
-    "count[c]++",
+    "count[c] = count[c] + 1",
     "The new letter joins the window."
    ],
    [
-    "while (count[c] > 1) count[s.charAt(l++)]--",
+    "while count[c] > 1",
     "While the letter is there twice, the first letter leaves."
    ],
    [
-    "best = Math.max(best, r - l + 1)",
+    "best = max(best, r - l + 1)",
     "r - l + 1 is the number of items from l to r."
    ],
    [
-    "r - l + 1 - maxFreq > k",
+    "if r - l + 1 - maxFreq > k",
     "Everything except the most common letter must be changed. If that is more than k, the window is too long."
    ]
   ],
@@ -2049,23 +2053,23 @@
   ],
   "code": [
    [
-    "int best = Integer.MAX_VALUE",
+    "best = infinity",
     "Start with a huge number, so that any real length is better."
    ],
    [
-    "while (sum >= target)",
+    "while sum >= target",
     "While the window is good, record it and make it smaller."
    ],
    [
-    "sum -= a[l++]",
+    "sum = sum - a[l]",
     "The leftmost number leaves the window."
    ],
    [
-    "return best == Integer.MAX_VALUE ? 0 : best",
+    "return 0 if best == infinity else best",
     "If nothing was ever good, return 0."
    ],
    [
-    "if (++need[s.charAt(l++)] > 0) missing++",
+    "if need[s[l]] > 0",
     "A letter we need left the window, so it is missing again."
    ]
   ],
@@ -2240,19 +2244,19 @@
   ],
   "code": [
    [
-    "atMostDistinct(a, k) - atMostDistinct(a, k - 1)",
+    "return atMostDistinct(a, k) - atMostDistinct(a, k - 1)",
     "The subtraction from the class question."
    ],
    [
-    "while (count.size() > k)",
+    "while size(count) > k",
     "Too many different numbers, so shrink."
    ],
    [
-    "if (count.merge(a[l], -1, Integer::sum) == 0) count.remove(a[l])",
-    "One copy leaves. If none is left, delete the entry, because size() must count only real ones."
+    "remove a[l] from count",
+    "One copy leaves. If none is left, delete the entry, because size(count) must count only real ones."
    ],
    [
-    "total += r - l + 1",
+    "total = total + r - l + 1",
     "All parts that end at r and start at l or later."
    ]
   ],
@@ -2419,23 +2423,23 @@
   ],
   "code": [
    [
-    "Deque<Character> open = new ArrayDeque<>()",
-    "The pile. ArrayDeque is Java's fast choice for a stack."
+    "open = new stack",
+    "The pile. \"open\" holds the brackets that must still come."
    ],
    [
-    "if (c == '(') open.push(')')",
+    "open.push(')')",
     "Put the bracket we expect on top."
    ],
    [
-    "open.isEmpty() || open.pop() != c",
-    "Nothing was open, or the wrong bracket was. Check isEmpty first, because pop fails on an empty pile."
+    "else if open is empty or open.pop() != c",
+    "Nothing was open, or the wrong bracket was. Check for empty first, because pop fails on an empty pile."
    ],
    [
-    "return open.isEmpty()",
+    "return open is empty",
     "Everything that was opened must be closed."
    ],
    [
-    "new int[]{x, Math.min(x, st.peek()[1])}",
+    "min(x, st.top()[1])",
     "For Min Stack: store each value together with the smallest value up to that point."
    ]
   ],
@@ -2640,15 +2644,15 @@
   ],
   "code": [
    [
-    "Deque<Integer> st",
+    "st = new stack",
     "The waiting days. We store positions, because the answer is a distance."
    ],
    [
-    "while (!st.isEmpty() && t[st.peek()] < t[i])",
+    "while st is not empty and t[st.top()] < t[i]",
     "As long as the top day is colder than today."
    ],
    [
-    "int j = st.pop(); wait[j] = i - j",
+    "wait[j] = i - j",
     "Day j is answered: it waited i - j days."
    ],
    [
@@ -2656,7 +2660,7 @@
     "Today waits as well."
    ],
    [
-    "for (int i = 0; i < 2 * n; i++)",
+    "for i from 0 to 2 * n - 1",
     "For a circle, walk around twice. i % n brings you back to the start."
    ]
   ],
@@ -2856,19 +2860,19 @@
   ],
   "code": [
    [
-    "int cur = i == h.length ? 0 : h[i]",
+    "cur = 0 if i == length(h) else h[i]",
     "After the last bar, pretend that there is a bar of height 0."
    ],
    [
-    "while (!st.isEmpty() && h[st.peek()] >= cur)",
+    "while st is not empty and h[st.top()] >= cur",
     "The top bar is at least as high as the new one, so it is finished."
    ],
    [
-    "int left = st.isEmpty() ? -1 : st.peek()",
+    "left = -1 if st is empty else st.top()",
     "The nearest lower bar on the left, or -1 if there is none."
    ],
    [
-    "best = Math.max(best, height * (i - left - 1))",
+    "best = max(best, height * (i - left - 1))",
     "The area between the two borders."
    ]
   ],
@@ -2928,9 +2932,9 @@
     "Add a board of height 0 at the end"
    ],
    [
-    "Using int for a very large area",
+    "Using a small number type for a very large area",
     "Height times width can be too large",
-    "Check the limits, and use long if needed"
+    "Check the limits, and use a 64-bit number if needed"
    ]
   ],
   "uses": [
@@ -3046,19 +3050,19 @@
   ],
   "code": [
    [
-    "Deque<Integer> dq",
+    "dq = new queue",
     "A line that is open on both ends. It holds positions, so that we can see who has left the window."
    ],
    [
-    "if (dq.peekFirst() <= i - k) dq.pollFirst()",
+    "if dq is not empty and dq.first() <= i - k",
     "The front is too old, so remove it."
    ],
    [
-    "while (a[dq.peekLast()] <= a[i]) dq.pollLast()",
+    "while dq is not empty and a[dq.last()] <= a[i]",
     "Weaker candidates at the back have no chance any more."
    ],
    [
-    "if (i >= k - 1)",
+    "if i >= k - 1",
     "The first complete window ends at position k - 1."
    ]
   ],
@@ -3224,19 +3228,19 @@
   ],
   "code": [
    [
-    "int lo = 0, hi = a.length",
+    "hi = length(a)",
     "The range of possible answers. hi is one past the end, for the case that every number is too small."
    ],
    [
-    "int mid = lo + (hi - lo) / 2",
-    "The middle. Written like this, it cannot overflow as (lo + hi) can."
+    "mid = lo + floor((hi - lo) / 2)",
+    "The middle. Written like this, it never gets larger than hi. In some languages (lo + hi) can become too big for a number."
    ],
    [
-    "if (a[mid] >= x) hi = mid",
+    "if a[mid] >= x",
     "Good enough, so look further left but keep mid."
    ],
    [
-    "else lo = mid + 1",
+    "lo = mid + 1",
     "Too small, so mid is out."
    ]
   ],
@@ -3294,7 +3298,7 @@
    ],
    [
     "Adding lo + hi for very large positions",
-    "The sum can be too large for an int",
+    "The sum can be too large for a 32-bit number",
     "Write lo + (hi - lo) / 2"
    ]
   ],
@@ -3391,19 +3395,19 @@
   ],
   "code": [
    [
-    "if (a[mid] == x) return mid",
+    "if a[mid] == x",
     "We are lucky, it is the middle."
    ],
    [
-    "if (a[lo] <= a[mid])",
+    "if a[lo] <= a[mid]",
     "The left half is in order. \"<=\" also covers the case that lo and mid are the same."
    ],
    [
-    "if (a[lo] <= x && x < a[mid]) hi = mid - 1",
+    "if a[lo] <= x and x < a[mid]",
     "The target is inside the ordered left half."
    ],
    [
-    "if (a[mid] <= a[hi]) hi = mid",
+    "if a[mid] <= a[hi]",
     "To find the smallest value: mid is already in the second part, so the smallest is here or further left."
    ]
   ],
@@ -3579,19 +3583,19 @@
   ],
   "code": [
    [
-    "int lo = 1, hi = max pile",
+    "hi = max(piles)",
     "The lowest and highest speed that make sense. Faster than the largest pile brings nothing."
    ],
    [
-    "if (canFinish(piles, hours, mid)) hi = mid",
+    "if canFinish(piles, hours, mid)",
     "This speed works, so the answer is this or slower."
    ],
    [
-    "else lo = mid + 1",
+    "lo = mid + 1",
     "Too slow, so go faster."
    ],
    [
-    "(p + speed - 1L) / speed",
+    "floor((p + speed - 1) / speed)",
     "Divides and rounds up. 7 bananas at speed 4 need 2 hours, not 1."
    ]
   ],
@@ -3773,19 +3777,19 @@
   ],
   "code": [
    [
-    "lo = Math.max(lo, x); hi += x",
-    "lo becomes the largest number, hi the total."
+    "lo = max(lo, x)",
+    "lo becomes the largest number, and hi becomes the total."
    ],
    [
-    "if (partsNeeded(a, mid) <= k) hi = mid",
+    "if partsNeeded(a, mid) <= k",
     "The limit works, so try a lower one."
    ],
    [
-    "if (sum + x > limit) { parts++; sum = 0; }",
+    "if sum + x > limit",
     "The number does not fit any more, so open a new part."
    ],
    [
-    "times.floorEntry(t)",
+    "times[lo - 1][1]",
     "For the time store: the newest entry that is not later than t."
    ]
   ],
@@ -3810,7 +3814,7 @@
   },
   "approach": {
    "410": "Guess the largest allowed sum. Walk through the numbers and open a new part whenever the next one does not fit. If you need at most k parts, the guess works, so try a lower one. The first guess that works is the answer.",
-   "981": "For each key, keep its values sorted by time. A question asks for the newest value that is not later than time t. That is a binary search. Java's TreeMap has it built in as floorEntry.",
+   "981": "For each key, keep its values sorted by time. A question asks for the newest value that is not later than time t. That is a binary search.",
    "4": "Imagine both arrays cut into a left and a right side, so that the left sides together hold half of all numbers. The cut is right when no number on the left is larger than one on the right. Search the cut in the shorter array by halving. The cut in the other array follows from it."
   },
   "small": {
@@ -3948,7 +3952,7 @@
   ],
   "code": [
    [
-    "ListNode next = cur.next",
+    "next = cur.next",
     "Save the rest of the list first."
    ],
    [
@@ -3956,7 +3960,7 @@
     "Turn the arrow around."
    ],
    [
-    "prev = cur; cur = next",
+    "prev = cur",
     "Both fingers move one step."
    ],
    [
@@ -3964,11 +3968,11 @@
     "cur has run past the end, so prev is the last node, and that is the new first one."
    ],
    [
-    "while (fast != null && fast.next != null)",
+    "while fast is not none and fast.next is not none",
     "fast takes two steps, so check that both exist."
    ],
    [
-    "if (slow == fast) return true",
+    "if slow == fast",
     "In a circle the fast one catches up with the slow one, as on a running track."
    ]
   ],
@@ -4031,8 +4035,8 @@
    ],
    [
     "Following next at the end of the list",
-    "null.next crashes",
-    "Check that fast and fast.next are not null"
+    "After the last node there is nothing, and asking nothing for its next node crashes",
+    "Check that fast and fast.next are not none"
    ]
   ],
   "uses": [
@@ -4120,11 +4124,11 @@
   ],
   "code": [
    [
-    "ListNode dummy = new ListNode(0, head)",
+    "dummy = new ListNode(0, head)",
     "A helper node before the first one. Its value does not matter."
    ],
    [
-    "for (int i = 0; i <= n; i++) front = front.next",
+    "repeat n + 1 times",
     "Creates a gap of n + 1 nodes."
    ],
    [
@@ -4191,7 +4195,7 @@
    [
     "Forgetting to end the list",
     "The last node still points somewhere and makes a loop",
-    "Set the last next to null"
+    "Set the last next to none"
    ]
   ],
   "uses": [
@@ -4303,12 +4307,12 @@
   ],
   "code": [
    [
-    "class Node { int key, val; Node prev, next; }",
+    "has key, val, prev, next",
     "A node knows its key, its value and both neighbours."
    ],
    [
-    "head and tail",
-    "Two helper nodes at the ends, so that every real node has two neighbours."
+    "head = new Node()",
+    "Two helper nodes, head and tail, stand at the ends, so that every real node has two neighbours."
    ],
    [
     "unlink(n)",
@@ -4319,7 +4323,7 @@
     "Puts n directly after head, the place for the newest."
    ],
    [
-    "map.remove(tail.prev.key)",
+    "remove tail.prev.key from map",
     "tail.prev is the oldest. Its key tells us which map entry to delete."
    ]
   ],
@@ -4523,23 +4527,23 @@
   ],
   "code": [
    [
-    "if (hi - lo < 2) return 0",
+    "if hi - lo < 2",
     "One item or none is already sorted."
    ],
    [
-    "int mid = (lo + hi) >>> 1",
-    "The middle. >>> 1 divides by 2 and is safe for large numbers."
+    "mid = floor((lo + hi) / 2)",
+    "The middle."
    ],
    [
-    "sort(...lo, mid) + sort(...mid, hi)",
-    "Sort both halves first."
+    "inv = sort(a, tmp, lo, mid) + sort(a, tmp, mid, hi)",
+    "Sort both halves first, and add up what they counted."
    ],
    [
-    "if (j == hi || i < mid && a[i] <= a[j])",
+    "if j == hi or i < mid and a[i] <= a[j]",
     "Take from the left if the right is empty, or if the left item is not larger."
    ],
    [
-    "inv += mid - i",
+    "inv = inv + mid - i",
     "When a right item goes first, it jumps over all left items that remain. That is the number of pairs in the wrong order."
    ]
   ],
@@ -4701,23 +4705,23 @@
   ],
   "code": [
    [
-    "int target = a.length - k",
+    "target = length(a) - k",
     "The kth largest stands at this position in sorted order."
    ],
    [
-    "a[lo + rnd.nextInt(hi - lo + 1)]",
+    "p = a[random(lo, hi)]",
     "A random item between lo and hi."
    ],
    [
-    "if (a[i] < p) swap(a, lt++, i++)",
+    "swap a[lt] and a[i]",
     "Smaller than the pivot, so it goes to the left zone."
    ],
    [
-    "else if (a[i] > p) swap(a, i, gt--)",
+    "swap a[i] and a[gt]",
     "Larger, so it goes right. i stays, because the new item is unchecked."
    ],
    [
-    "if (target < lt) hi = lt - 1",
+    "hi = lt - 1",
     "The place we want is in the left zone. Forget the rest."
    ]
   ],
@@ -4855,23 +4859,23 @@
   ],
   "code": [
    [
-    "n == null ? 0 : ...",
+    "return 0 if n is none",
     "An empty place has depth 0. This is the stop."
    ],
    [
-    "1 + Math.max(maxDepth(n.left), maxDepth(n.right))",
+    "1 + max(maxDepth(n.left), maxDepth(n.right))",
     "Ask both children, take the larger answer, and add 1 for this node."
    ],
    [
-    "TreeNode left = invert(n.left)",
+    "left = invert(n.left)",
     "Save the left result first, because the next line overwrites n.left."
    ],
    [
-    "best[0] = Math.max(best[0], l + r)",
+    "best = max(best, l + r)",
     "The longest path that turns at this node uses both sides."
    ],
    [
-    "return 1 + Math.max(l, r)",
+    "return 1 + max(l, r)",
     "But the parent can only continue one side, so return the longer one."
    ]
   ],
@@ -4894,7 +4898,7 @@
    "options": [
     "0",
     "1",
-    "null"
+    "Nothing at all"
    ],
    "why": "An empty place adds no level. So a leaf gets 1 + 0 = 1, which is right."
   },
@@ -4926,7 +4930,7 @@
    [
     "Forgetting the empty tree",
     "The program reads a node that does not exist",
-    "First line: if the node is null, return 0"
+    "First line: if the node is none, return 0"
    ],
    [
     "Trying to follow every call in your head",
@@ -5056,19 +5060,19 @@
   ],
   "code": [
    [
-    "Queue<TreeNode> q = new ArrayDeque<>()",
+    "q = new queue",
     "The waiting line: add at the back, take from the front."
    ],
    [
-    "for (int i = q.size(); i > 0; i--)",
+    "repeat size(q) times",
     "The size is read once, at the start of the level. So the new children do not count."
    ],
    [
-    "TreeNode n = q.poll()",
+    "n = q.removeFirst()",
     "Take the next node from the front."
    ],
    [
-    "if (n.left != null) q.add(n.left)",
+    "if n.left is not none",
     "Only real children join the line."
    ]
   ],
@@ -5125,12 +5129,12 @@
    ],
    [
     "Putting empty children in the queue",
-    "ArrayDeque does not accept null and crashes",
+    "The queue then holds places without a node, and reading their value crashes",
     "Add a child only if it exists"
    ],
    [
     "Forgetting the empty tree",
-    "The queue starts with null",
+    "The queue starts with nothing in it but an empty place",
     "Return an empty list at once"
    ]
   ],
@@ -5235,23 +5239,23 @@
   ],
   "code": [
    [
-    "int l = Math.max(0, branch(n.left, best))",
+    "l = max(0, branch(n.left))",
     "The best road from the left, or 0 if it would only hurt."
    ],
    [
-    "best[0] = Math.max(best[0], l + n.val + r)",
+    "best = max(best, l + n.val + r)",
     "The record: a path that turns around at this node."
    ],
    [
-    "return n.val + Math.max(l, r)",
+    "return n.val + max(l, r)",
     "What the parent can use: one side only."
    ],
    [
-    "if (n == null || n == p || n == q) return n",
+    "if n is none or n == p or n == q",
     "For the common ancestor: report p or q as soon as you find it."
    ],
    [
-    "if (l != null && r != null) return n",
+    "if l is not none and r is not none",
     "One was found on each side, so the two sides meet here."
    ]
   ],
@@ -5434,15 +5438,15 @@
     "On the right, it is the new lower limit."
    ],
    [
-    "Integer low, Integer high",
-    "Integer can be null, which means \"no limit yet\"."
+    "if low is not none and n.val <= low",
+    "A limit can be none, which means \"no limit yet\". Then there is nothing to check."
    ],
    [
-    "while (n != null) { st.push(n); n = n.left; }",
+    "while n is not none",
     "Go as far left as possible. That is the smallest value. The pile remembers the way back."
    ],
    [
-    "if (--k == 0) return n.val",
+    "if k == 0",
     "The kth value that we visit is the kth smallest."
    ]
   ],
@@ -5494,9 +5498,9 @@
     "Pass down a lower and an upper limit"
    ],
    [
-    "Using the smallest int as a limit",
+    "Using the smallest possible number as a limit",
     "The tree may contain this value",
-    "Use long, or null for \"no limit\""
+    "Use none for \"no limit\""
    ],
    [
     "Saying \"O(log n)\" without a condition",
@@ -5609,19 +5613,19 @@
   ],
   "code": [
    [
-    "if (n == null) { sb.append(\"# \"); return; }",
+    "parts.add(\"#\")",
     "Note the empty place, and this branch ends."
    ],
    [
-    "write(n.left, sb); write(n.right, sb)",
+    "write(n.left, parts)",
     "First everything on the left, then everything on the right."
    ],
    [
-    "String s = it.next()",
-    "Take the next part of the text. All calls share the same reader, so nobody reads a part twice."
+    "s = parts.removeFirst()",
+    "Take the next part from the front. All calls share the same list, so nobody reads a part twice."
    ],
    [
-    "at.get(root.val)",
+    "i = at[root.val]",
     "When building from two orders: find the root in the in-order list. Left of it are the nodes of the left side."
    ]
   ],
@@ -5640,7 +5644,7 @@
    "options": [
     "Without it, two different trees could give the same text",
     "To make the text longer",
-    "Java needs it"
+    "The computer needs it"
    ],
    "why": "\"1 2\" does not say whether 2 is on the left or on the right."
   },
@@ -5763,11 +5767,11 @@
   ],
   "code": [
    [
-    "Node[] next = new Node[26]",
-    "For each letter one possible next step. null means there is none."
+    "next = new array of 26 times none",
+    "For each letter one possible next step. none means there is none."
    ],
    [
-    "boolean end",
+    "end = false",
     "Does a word end at this node?"
    ],
    [
@@ -5775,11 +5779,11 @@
     "The step for this letter is missing, so make it."
    ],
    [
-    "if ((n = n.next[c - 'a']) == null) return false",
-    "Take the step. If it does not exist, no word starts like this."
+    "if n is none",
+    "If the step does not exist, no word starts like this."
    ],
    [
-    "for (Node child : n.next)",
+    "for each child in n.next",
     "A dot can be any letter, so try every step."
    ]
   ],
@@ -5832,7 +5836,7 @@
    ],
    [
     "Not checking if the next letter exists",
-    "You follow null and crash",
+    "You follow a step that does not exist, and crash",
     "If there is no child, return false"
    ],
    [
@@ -5933,23 +5937,23 @@
   ],
   "code": [
    [
-    "PriorityQueue<Integer> heap",
-    "In Java this is a heap with the smallest number on top."
+    "heap = new min-heap",
+    "A heap with the smallest number on top."
    ],
    [
-    "heap.offer(x)",
+    "heap.add(x)",
     "Put x in."
    ],
    [
-    "if (heap.size() > k) heap.poll()",
+    "if size(heap) > k",
     "One too many, so the smallest leaves."
    ],
    [
-    "return heap.peek()",
+    "return heap.top()",
     "Look at the top without taking it out."
    ],
    [
-    "new PriorityQueue<>(Comparator.reverseOrder())",
+    "heap = new max-heap",
     "The same, but with the largest on top."
    ]
   ],
@@ -5964,7 +5968,7 @@
    ],
    [
     "Priority queue",
-    "Java's name for a heap."
+    "Another name for a heap. In Java, C# and C++ the ready-made heap has this name."
    ]
   ],
   "quiz": {
@@ -6012,7 +6016,7 @@
    [
     "Writing b - a to compare",
     "For very large numbers the result is wrong",
-    "Use Integer.compare(b, a)"
+    "Compare the two with less-than, or use the compare function of your language"
    ]
   ],
   "uses": [
@@ -6165,19 +6169,19 @@
   ],
   "code": [
    [
-    "(a, b) -> Integer.compare(a.val, b.val)",
+    "heap = new heap, smallest item.val on top",
     "Tells the heap how to compare two nodes: by their value."
    ],
    [
-    "for (ListNode l : lists) if (l != null) heap.offer(l)",
+    "if l is not none",
     "The front of each list that is not empty."
    ],
    [
-    "ListNode n = heap.poll()",
+    "n = heap.pop()",
     "The smallest of all fronts."
    ],
    [
-    "if (n.next != null) heap.offer(n.next)",
+    "if n.next is not none",
     "The next one of the same list becomes a candidate."
    ]
   ],
@@ -6235,7 +6239,7 @@
    ],
    [
     "Empty lists",
-    "null in the heap crashes",
+    "A list without nodes has no first node, and comparing nothing crashes",
     "Add a list only if it has an item"
    ]
   ],
@@ -6356,23 +6360,23 @@
   ],
   "code": [
    [
-    "lower = new PriorityQueue<>(Comparator.reverseOrder())",
+    "lower = new max-heap",
     "The smaller half, with its largest number on top."
    ],
    [
-    "upper.offer(lower.poll())",
+    "upper.add(lower.pop())",
     "The largest of the small half moves to the large half."
    ],
    [
-    "if (upper.size() > lower.size()) lower.offer(upper.poll())",
+    "if size(upper) > size(lower)",
     "Keep the left side equal or one larger."
    ],
    [
-    "((long) lower.peek() + upper.peek()) / 2.0",
-    "The average of both tops. long avoids overflow."
+    "(lower.top() + upper.top()) / 2",
+    "The average of both tops."
    ],
    [
-    "held",
+    "held = none",
     "For rearranging letters: the letter that was just used has to wait one round."
    ]
   ],
@@ -6525,19 +6529,19 @@
   ],
   "code": [
    [
-    "Arrays.sort(a, (x, y) -> Integer.compare(x[0], y[0]))",
-    "Sort by the start. compare is safe, while x[0] - y[0] can overflow."
+    "sort a by item[0]",
+    "Sort by the start. item stands for one interval, and item[0] is its first number."
    ],
    [
-    "if (last == null || cur[0] > last[1])",
+    "if last is none or cur[0] > last[1]",
     "There is no block yet, or there is a gap. So start a new block."
    ],
    [
-    "last[1] = Math.max(last[1], cur[1])",
+    "last[1] = max(last[1], cur[1])",
     "The block ends at the later of the two ends."
    ],
    [
-    "while (i < a.length && a[i][1] < lo)",
+    "while i < length(a) and a[i][1] < lo",
     "For inserting: these end before the new one starts, so copy them."
    ]
   ],
@@ -6724,19 +6728,19 @@
   ],
   "code": [
    [
-    "Integer.compare(x[1], y[1])",
+    "sort a by item[1]",
     "Sort by the end, not by the start."
    ],
    [
-    "if (iv[0] >= end) { kept++; end = iv[1]; }",
+    "if iv[0] >= end",
     "It starts after the last one ended, so take it."
    ],
    [
-    "return a.length - kept",
+    "return length(a) - kept",
     "What we could not keep must be removed."
    ],
    [
-    "while (ends[j] < starts[i]) j++",
+    "while ends[j] < starts[i]",
     "For groups: all intervals that ended before this start are finished."
    ]
   ],
@@ -6899,19 +6903,19 @@
   ],
   "code": [
    [
-    "if (i > reach) return false",
+    "if i > reach",
     "We stand on a place that nobody can reach."
    ],
    [
-    "reach = Math.max(reach, i + a[i])",
+    "reach = max(reach, i + a[i])",
     "The furthest place so far, with this stone included."
    ],
    [
-    "if (i == waveEnd) { jumps++; waveEnd = furthest; }",
+    "if i == waveEnd",
     "The wave is over. One more jump brings us to the end of the next wave."
    ],
    [
-    "i < a.length - 1",
+    "for i from 0 to length(a) - 2",
     "Stop before the last stone, because from there no jump is needed."
    ]
   ],
@@ -7073,23 +7077,23 @@
   ],
   "code": [
    [
-    "int gain = gas[i] - cost[i]",
+    "gain = gas[i] - cost[i]",
     "What you get here minus what the way to the next station costs."
    ],
    [
-    "if (tank < 0) { start = i + 1; tank = 0; }",
+    "if tank < 0",
     "Breakdown. The next station is the new start."
    ],
    [
-    "return total >= 0 ? start : -1",
+    "return start if total >= 0 else -1",
     "The total decides if there is a solution at all."
    ],
    [
-    "last[s.charAt(i) - 'a'] = i",
+    "last[s[i] - 'a'] = i",
     "For labels: the last position where each letter appears."
    ],
    [
-    "if (i == end)",
+    "if i == end",
     "We reached the last position of all letters in this part, so cut here."
    ]
   ],
@@ -7273,11 +7277,11 @@
   ],
   "code": [
    [
-    "res.add(new ArrayList<>(path))",
-    "Save a copy. Without \"new\", all results would be the same list, and empty at the end."
+    "res.add(copy of path)",
+    "Save a copy. Without the copy, all results would be the same list, and empty at the end."
    ],
    [
-    "for (int i = start; i < a.length; i++)",
+    "for i from start to length(a) - 1",
     "Only items from start on, so that each group appears once."
    ],
    [
@@ -7289,11 +7293,11 @@
     "Explore everything that is possible with it."
    ],
    [
-    "path.remove(path.size() - 1)",
+    "path.removeLast()",
     "Undo the choice."
    ],
    [
-    "if (i > start && a[i] == a[i - 1]) continue",
+    "if i > start and a[i] == a[i - 1]",
     "An equal item was already tried in this place, so skip it."
    ]
   ],
@@ -7308,7 +7312,7 @@
    ]
   ],
   "quiz": {
-   "ask": "Why do we save new ArrayList<>(path) and not path?",
+   "ask": "Why do we save a copy of path and not path itself?",
    "options": [
     "path keeps changing, and we need it as it is now",
     "A list cannot be stored twice",
@@ -7341,7 +7345,7 @@
    [
     "Storing the list itself instead of a copy",
     "You change it later, and all answers end up empty",
-    "Add new ArrayList<>(path)"
+    "Add a copy of the path"
    ],
    [
     "Not taking the item back",
@@ -7455,23 +7459,23 @@
   ],
   "code": [
    [
-    "if (path.size() == a.length)",
+    "if size(path) == length(a)",
     "All places are filled, so save the order."
    ],
    [
-    "if (used[i]) continue",
+    "if used[i]",
     "This item is already seated."
    ],
    [
-    "used[i] = true; path.add(a[i])",
+    "used[i] = true",
     "Seat the item."
    ],
    [
-    "path.remove(...); used[i] = false",
+    "path.removeLast()",
     "Let it stand up again. Undo both changes."
    ],
    [
-    "combine(sorted, i, need - sorted[i], ...)",
+    "combine(sorted, i, need - sorted[i], path, res)",
     "For sums: passing i, not i + 1, allows the same number again."
    ]
   ],
@@ -7626,19 +7630,19 @@
   ],
   "code": [
    [
-    "if (r == n) return 1",
+    "if r == n",
     "All rows are filled: one solution."
    ],
    [
-    "if (col[c] || down[r - c + n] || up[r + c]) continue",
+    "if col[c] or down[r - c + n] or up[r + c]",
     "Column or diagonal is taken. + n avoids a negative index."
    ],
    [
-    "col[c] = down[...] = up[...] = true",
-    "Place the queen: block its column and both diagonals."
+    "col[c] = true",
+    "Place the queen: these three lines block its column and both diagonals."
    ],
    [
-    "... = false",
+    "col[c] = false",
     "Take the queen away again."
    ],
    [
@@ -7805,15 +7809,15 @@
   ],
   "code": [
    [
-    "DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}",
+    "DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]]",
     "The four directions: down, up, right, left."
    ],
    [
-    "if (g[r][c] == '1') { islands++; sink(g, r, c); }",
+    "if g[r][c] == '1'",
     "New land: count it, then colour the whole island."
    ],
    [
-    "r < 0 || c < 0 || r == g.length || c == g[0].length",
+    "if r < 0 or c < 0 or r == length(g) or c == length(g[0])",
     "Is the neighbour outside the map? Check this first, or the program crashes."
    ],
    [
@@ -7821,7 +7825,7 @@
     "Colouring here means turning land into water, so nobody visits it again."
    ],
    [
-    "todo.push(new int[]{r, c})",
+    "todo.push([r, c])",
     "Remember to look at this cell's neighbours too."
    ]
   ],
@@ -7971,11 +7975,11 @@
   ],
   "code": [
    [
-    "dist[r][c] = g[r][c] == source ? 0 : -1",
+    "dist[r][c] = 0 if g[r][c] == source else -1",
     "0 for each source, -1 for \"not reached yet\"."
    ],
    [
-    "if (g[r][c] == source) q.add(...)",
+    "if g[r][c] == source",
     "All sources are in the queue before the search begins."
    ],
    [
@@ -8133,11 +8137,11 @@
   ],
   "code": [
    [
-    "if (copies.containsKey(n)) return copies.get(n)",
+    "if n is in copies",
     "This node was copied before, so use that copy."
    ],
    [
-    "copies.put(n, copy)",
+    "copies[n] = copy",
     "Store the copy before you visit the neighbours. Otherwise a circle would never end."
    ],
    [
@@ -8344,19 +8348,19 @@
   ],
   "code": [
    [
-    "next.get(p[1]).add(p[0]); open[p[0]]++",
-    "p[0] needs p[1]. So p[1] leads to p[0], and p[0] has one more open requirement."
+    "next[p[1]].add(p[0])",
+    "p[0] needs p[1]. So p[1] leads to p[0], and the next line gives p[0] one more open requirement."
    ],
    [
-    "if (open[i] == 0) ready.add(i)",
+    "if open[i] == 0",
     "Nothing has to come before this one."
    ],
    [
-    "if (--open[m] == 0) ready.add(m)",
+    "if open[m] == 0",
     "One requirement less. If that was the last one, the task is possible."
    ],
    [
-    "return done == n ? res : new int[0]",
+    "return res if done == n else []",
     "If something is left, there was a circle."
    ]
   ],
@@ -8568,7 +8572,7 @@
     "Everyone points to themselves at the start."
    ],
    [
-    "while (parent[x] != x)",
+    "while parent[x] != x",
     "Go up until someone is their own speaker."
    ],
    [
@@ -8576,11 +8580,11 @@
     "A shortcut: point to the grandparent on the way."
    ],
    [
-    "if (a == b) return false",
+    "if a == b",
     "Same speaker, so they were connected already. This link closes a circle."
    ],
    [
-    "if (size[a] < size[b])",
+    "if size[a] < size[b]",
     "Swap them, so that the smaller group joins the larger one."
    ]
   ],
@@ -8742,19 +8746,19 @@
   ],
   "code": [
    [
-    "owner.putIfAbsent(mail, i)",
-    "Remember account i for this email, unless someone had it already. It returns the earlier account."
+    "owner[mail] = i",
+    "Remember account i for this email. If someone had it already, the lines above join the two instead."
    ],
    [
-    "parent[find(parent, i)] = find(parent, first)",
+    "parent[find(parent, i)] = find(parent, owner[mail])",
     "Join both groups by connecting their speakers."
    ],
    [
-    "computeIfAbsent(find(parent, i), k -> new TreeSet<>()).add(mail)",
-    "Put the email into the set of its group. A TreeSet keeps it sorted."
+    "mails[g].add(mail)",
+    "Put the email into the list of its group."
    ],
    [
-    "x = p[x] = p[p[x]]",
+    "p[x] = p[p[x]]",
     "Go up, and shorten the way at the same time."
    ]
   ],
@@ -8934,23 +8938,23 @@
   ],
   "code": [
    [
-    "Arrays.fill(dist, Integer.MAX_VALUE)",
+    "dist = new array of n times infinity",
     "\"Endless\": not reached yet."
    ],
    [
-    "pq.offer(new int[]{0, src})",
+    "pq.add([0, src])",
     "The heap holds pairs: distance and place."
    ],
    [
-    "if (d > dist[u]) continue",
+    "if d > dist[u]",
     "This entry is outdated. A shorter way is known."
    ],
    [
-    "int nd = d + e[1]",
+    "nd = d + e[1]",
     "The distance through this place."
    ],
    [
-    "if (nd < dist[e[0]])",
+    "if nd < dist[e[0]]",
     "Shorter than before, so write it down and put it in the heap."
    ]
   ],
@@ -9100,23 +9104,23 @@
   ],
   "code": [
    [
-    "for (int i = 0; i <= stops; i++)",
+    "repeat stops + 1 times",
     "1 stop means 2 flights, so stops + 1 rounds."
    ],
    [
-    "int[] next = dist.clone()",
+    "next = copy of dist",
     "Read from the old prices and write to the new ones."
    ],
    [
-    "if (dist[f[0]] < INF)",
+    "if dist[f[0]] < infinity",
     "Only fly from cities that you can already reach."
    ],
    [
-    "if (!in[i] && (u < 0 || best[i] < best[u])) u = i",
+    "if not joined[i] and (u < 0 or best[i] < best[u])",
     "Prim: the nearest point that is not connected yet."
    ],
    [
-    "best[i] = Math.min(best[i], distance to u)",
+    "best[i] = min(best[i], abs(p[u][0] - p[i][0]) + abs(p[u][1] - p[i][1]))",
     "The new point may be nearer to the others."
    ]
   ],
@@ -9315,23 +9319,23 @@
   ],
   "code": [
    [
-    "Set<String> seen",
+    "seen = new set of [start]",
     "All states we have met."
    ],
    [
-    "for (int i = q.size(); i > 0; i--)",
+    "repeat size(q) times",
     "One whole level, so one more move."
    ],
    [
-    "if (cur.equals(goal)) return steps",
+    "if cur == goal",
     "Found it for the first time, so this is the shortest way."
    ],
    [
-    "if (seen.add(next)) q.add(next)",
-    "add says true only for new states. Mark them now, not later."
+    "if next is not in seen",
+    "Only new states join the queue. Mark them now, not later."
    ],
    [
-    "for (char x = 'a'; x <= 'z'; x++)",
+    "for x from 'a' to 'z'",
     "Try all 26 letters in this place. That is quicker than comparing with every word."
    ]
   ],
@@ -9506,23 +9510,23 @@
   ],
   "code": [
    [
-    "if (memo[i] != null) return memo[i]",
+    "if memo[i] is not none",
     "We solved this question before, so use the answer."
    ],
    [
-    "int skip = ...(i - 1)",
+    "skip = robTopDown(a, i - 1, memo)",
     "Leave this house."
    ],
    [
-    "int take = ...(i - 2) + a[i - 1]",
+    "take = robTopDown(a, i - 2, memo) + a[i - 1]",
     "Take it, and add the best up to two houses before."
    ],
    [
-    "return memo[i] = Math.max(skip, take)",
-    "Store the better one and return it."
+    "memo[i] = max(skip, take)",
+    "Store the better one. The next line returns it."
    ],
    [
-    "before = best; best = next",
+    "before = best",
     "Only the last two answers are needed, so two variables are enough."
    ]
   ],
@@ -9706,7 +9710,7 @@
   ],
   "code": [
    [
-    "Arrays.fill(dp, amount + 1)",
+    "dp = new array of amount + 1 times amount + 1",
     "\"Impossible\": more coins than can ever be needed."
    ],
    [
@@ -9714,15 +9718,15 @@
     "Nothing to pay needs no coins."
    ],
    [
-    "if (c <= x)",
+    "if c <= x",
     "A coin that is larger than the amount cannot be the last one."
    ],
    [
-    "dp[x] = Math.min(dp[x], dp[x - c] + 1)",
+    "dp[x] = min(dp[x], dp[x - c] + 1)",
     "The rest plus this one coin, if that is better."
    ],
    [
-    "dp[i] = dp[j] && words.contains(s.substring(j, i))",
+    "if dp[j] and s[j to i - 1] is in words",
     "Words: the first i letters work if the first j do and the piece after them is a word."
    ]
   ],
@@ -9774,7 +9778,7 @@
     "Try every last coin"
    ],
    [
-    "Using the largest int for \"impossible\"",
+    "Using the largest possible number for \"impossible\"",
     "Adding 1 makes it negative",
     "Use amount + 1 as \"impossible\""
    ],
@@ -9901,23 +9905,23 @@
   ],
   "code": [
    [
-    "int i = Arrays.binarySearch(tails, 0, size, x)",
-    "Find the place of x among the ends."
+    "if tails[mid] >= x",
+    "A binary search finds the first end that is not smaller than x. That is the place where x belongs."
    ],
    [
-    "if (i < 0) i = -(i + 1)",
-    "Java returns a negative number if x is not there. This turns it into the place where x belongs."
+    "tails[lo] = x",
+    "x replaces that end. The selection of this length now ends lower, which is better for later numbers."
    ],
    [
-    "if (i == size) size++",
+    "if lo == size(tails)",
     "x is larger than all ends, so the longest selection grows."
    ],
    [
-    "here = Math.max(a[i], here + a[i])",
+    "here = max(a[i], here + a[i])",
     "For the largest sum: go on with the old part, or start fresh here."
    ],
    [
-    "lo = Math.min(x, Math.min(p, q))",
+    "lo = min(x, min(p, q))",
     "For products, keep the smallest too: a negative number times a negative one becomes large."
    ]
   ],
@@ -10055,19 +10059,19 @@
   ],
   "code": [
    [
-    "int[] dp = new int[cols]",
-    "One row is enough, because each cell needs only the row above and the cell on its left."
+    "dp = new array of cols times 1",
+    "One row is enough, because each cell needs only the row above and the cell on its left. It starts with 1: one way to every cell of the first row."
    ],
    [
-    "Arrays.fill(dp, 1)",
-    "The first row: one way to every cell."
+    "repeat rows - 1 times",
+    "Each round moves one row down."
    ],
    [
-    "dp[c] += dp[c - 1]",
+    "dp[c] = dp[c] + dp[c - 1]",
     "dp[c] still holds the value from above. Add the left one to it."
    ],
    [
-    "Math.min(dp[c + 1], dp[c]) + row[c]",
+    "min(dp[c + 1], dp[c]) + row[c]",
     "The cheaper way to get here, plus the cost of this cell."
    ]
   ],
@@ -10209,11 +10213,11 @@
   ],
   "code": [
    [
-    "new int[s.length() + 1][t.length() + 1]",
+    "dp = new table of length(s) + 1 by length(t) + 1, all 0",
     "+ 1 for the empty beginnings."
    ],
    [
-    "s.charAt(i - 1) == t.charAt(j - 1)",
+    "s[i - 1] == t[j - 1]",
     "Row i belongs to letter i - 1, because row 0 is the empty word."
    ],
    [
@@ -10221,11 +10225,11 @@
     "Diagonal: both letters are used."
    ],
    [
-    "Math.max(dp[i - 1][j], dp[i][j - 1])",
+    "max(dp[i - 1][j], dp[i][j - 1])",
     "Leave out one of the two letters."
    ],
    [
-    "Math.min(replace, Math.min(delete, insert))",
+    "min(replace, min(delete, insert))",
     "For edit distance: the cheapest of the three possible changes."
    ]
   ],
@@ -10392,7 +10396,7 @@
   ],
   "code": [
    [
-    "if (sum % 2 != 0) return false",
+    "if total % 2 != 0",
     "An odd total cannot be split into two equal halves."
    ],
    [
@@ -10400,15 +10404,15 @@
     "The sum 0 is always possible: take nothing."
    ],
    [
-    "for (int s = sum / 2; s >= x; s--)",
+    "for s from half down to x",
     "From large to small, so that each item is used once."
    ],
    [
-    "dp[s] = dp[s] || dp[s - x]",
+    "dp[s] = dp[s] or dp[s - x]",
     "Possible before, or possible with this item."
    ],
    [
-    "dp[s] += dp[s - x]",
+    "dp[s] = dp[s] + dp[s - x]",
     "The same idea when you count the ways."
    ]
   ],
@@ -10620,11 +10624,11 @@
   ],
   "code": [
    [
-    "int hold = Integer.MIN_VALUE / 2",
-    "\"Impossible\" at the start, because we own nothing. Divided by 2, so that adding cannot overflow."
+    "hold = -infinity",
+    "\"Impossible\" at the start, because we own nothing."
    ],
    [
-    "newHold = Math.max(hold, free - p)",
+    "newHold = max(hold, free - p)",
     "Keep the share, or buy it today."
    ],
    [
@@ -10632,11 +10636,11 @@
     "Sell today."
    ],
    [
-    "newFree = Math.max(free, sold)",
+    "newFree = max(free, sold)",
     "Stay free, or the waiting day after a sale is over."
    ],
    [
-    "lowest = Math.min(lowest, p)",
+    "lowest = min(lowest, p)",
     "With one trade only: remember the lowest price so far."
    ]
   ],
@@ -10817,15 +10821,15 @@
   ],
   "code": [
    [
-    "centre < 2 * s.length() - 1",
+    "for centre from 0 to 2 * length(s) - 2",
     "n letters plus n - 1 gaps give 2n - 1 middles."
    ],
    [
-    "int l = centre / 2, r = l + centre % 2",
+    "r = l + centre % 2",
     "For a letter, l and r are the same. For a gap, they are neighbours."
    ],
    [
-    "while (l >= 0 && r < s.length() && equal) { l--; r++; }",
+    "while l >= 0 and r < length(s) and s[l] == s[r]",
     "Grow on both sides."
    ],
    [
@@ -10984,11 +10988,11 @@
   ],
   "code": [
    [
-    "return new int[2]",
+    "return [0, 0]",
     "An empty place reports (0, 0)."
    ],
    [
-    "skip = Math.max(l[0], l[1]) + Math.max(r[0], r[1])",
+    "skip = max(l[0], l[1]) + max(r[0], r[1])",
     "Leave this house, so each child may choose its better number."
    ],
    [
@@ -10996,11 +11000,11 @@
     "Take it, so both children must be left out."
    ],
    [
-    "(mask >> i & 1) == 0",
+    "(bit i of mask) == 0",
     "Is item i still free?"
    ],
    [
-    "mask | 1 << i",
+    "mask with bit i on",
     "The same selection, with item i added."
    ]
   ],
@@ -11057,7 +11061,7 @@
    ],
    [
     "Forgetting brackets with bits",
-    "mask & 1 << i == 0 is read wrongly by Java",
+    "Many languages read mask & 1 << i == 0 in the wrong order",
     "Write (mask & (1 << i)) == 0"
    ]
   ],
@@ -11102,11 +11106,11 @@
     "All pairs become 0, and only the single one is left."
    ],
    [
-    "n & (n - 1) removes the lowest 1.",
+    "n AND (n - 1) removes the lowest 1.",
     "Subtracting 1 turns that 1 off and all zeros behind it on. AND keeps only what is on in both."
    ],
    [
-    "n >> 1 removes the last bit.",
+    "Halving n, written n >> 1, removes the last bit.",
     "It is the same as dividing by 2."
    ]
   ],
@@ -11199,19 +11203,19 @@
   ],
   "code": [
    [
-    "x ^= v",
+    "x = x XOR v",
     "Press the switches of v."
    ],
    [
-    "n &= n - 1",
+    "n = n AND (n - 1)",
     "Turn off the lowest 1. The number of rounds is the number of ones."
    ],
    [
-    "bits[i >> 1] + (i & 1)",
+    "bits[i] = bits[floor(i / 2)] + (i AND 1)",
     "i without its last bit is a smaller number that we have already counted. Add the last bit."
    ],
    [
-    "lo >>= 1; hi >>= 1",
+    "lo = floor(lo / 2)",
     "Remove the last bit of both until they are equal. What is left is the common front part."
    ]
   ],
@@ -11242,7 +11246,7 @@
    "136": "XOR all numbers. Every pair cancels out, because x ^ x = 0. The number without a partner is left.",
    "338": "The number i has the same ones as i / 2, plus its last bit. i / 2 is smaller, so its count is already known. Fill the list from small to large.",
    "201": "When you count from the lower to the upper number, the last bits change all the time, so AND makes them 0. Only the common front part stays. Shift both to the right until they are equal, and then shift back.",
-   "191": "n & (n - 1) removes the lowest 1. Count how often you can do this until the number is 0."
+   "191": "n AND (n - 1) removes the lowest 1. Count how often you can do this until the number is 0."
   },
   "small": {
    "task": "Gloves lie in a box, and each has the number of its pair: 5, 3, 5. Which glove has no partner?",
@@ -11264,13 +11268,13 @@
   "mistakes": [
    [
     "Forgetting brackets",
-    "a & b == 0 is read as a & (b == 0)",
+    "In many languages a & b == 0 is read as a & (b == 0)",
     "Write (a & b) == 0"
    ],
    [
     "Dividing negative numbers in a loop",
     "The loop never ends or stops too early",
-    "Use >>> to shift"
+    "Use an unsigned shift, or look at exactly 32 bits"
    ],
    [
     "Using XOR when items come three times",
@@ -11354,23 +11358,23 @@
   ],
   "code": [
    [
-    "for (int c = r + 1; c < n; c++)",
+    "for c from r + 1 to n - 1",
     "Only cells to the right of the diagonal."
    ],
    [
-    "int t = m[r][c]; m[r][c] = m[c][r]; m[c][r] = t",
-    "Swap two cells. t holds one value in the meantime."
+    "swap m[r][c] and m[c][r]",
+    "Swap a cell with its mirror image on the other side of the diagonal."
    ],
    [
-    "for (int l = 0, r = n - 1; l < r; l++, r--)",
+    "swap row[l] and row[r]",
     "Turn a row around with a finger on each end."
    ],
    [
-    "top++",
+    "top = top + 1",
     "The top row is read, so the border moves down."
    ],
    [
-    "if (top <= bottom)",
+    "if top <= bottom",
     "Is there still a row for the way back?"
    ]
   ],
@@ -11553,23 +11557,23 @@
   ],
   "code": [
    [
-    "int home = Math.abs(x) - 1",
+    "home = abs(x) - 1",
     "The place of this value. abs removes a minus sign."
    ],
    [
-    "if (a[home] < 0) out.add(home + 1)",
+    "if a[home] < 0",
     "The place is marked, so the value was here before."
    ],
    [
-    "else a[home] = -a[home]",
+    "a[home] = -a[home]",
     "Mark the place."
    ],
    [
-    "while (a[i] > 0 && a[i] <= n && a[a[i] - 1] != a[i])",
+    "while a[i] > 0 and a[i] <= n and a[a[i] - 1] != a[i]",
     "Swap as long as this value has a home and is not there yet."
    ],
    [
-    "if (a[i] != i + 1) return i + 1",
+    "if a[i] != i + 1",
     "The first place with the wrong value."
    ]
   ],
@@ -11584,7 +11588,7 @@
    ]
   ],
   "quiz": {
-   "ask": "Why do we use Math.abs when we read a value?",
+   "ask": "Why do we remove the minus sign with abs when we read a value?",
    "options": [
     "It may be negative because its place was marked",
     "Because numbers can be negative in the input",
@@ -11618,7 +11622,7 @@
    [
     "Reading a number that already has a minus",
     "You get a negative position and crash",
-    "Use Math.abs"
+    "Use abs, which removes the sign"
    ],
    [
     "Forgetting that places start at 0",
@@ -11752,11 +11756,11 @@
   ],
   "code": [
    [
-    "b == 0 ? a : gcd(b, a % b)",
+    "return a if b == 0 else gcd(b, a % b)",
     "If b is 0, a is the answer. Otherwise go on with the rest."
    ],
    [
-    "if ((n & 1) == 1) result = result * x % mod",
+    "if (n AND 1) == 1",
     "Odd exponent: take one factor into the result."
    ],
    [
@@ -11764,12 +11768,12 @@
     "Square the base. % mod keeps the number small."
    ],
    [
-    "n >>= 1",
+    "n = floor(n / 2)",
     "Halve the exponent."
    ],
    [
-    "for (long m = (long) p * p; m < n; m += p)",
-    "Cross out the multiples of p. long avoids overflow."
+    "m = p * p",
+    "Start crossing out at p times p. Smaller multiples were crossed out before."
    ]
   ],
   "words": [
@@ -11796,7 +11800,7 @@
    "why": "Halving 1,000 again and again takes about 10 steps, because 2¹⁰ = 1,024."
   },
   "approach": {
-   "50": "Do not multiply n times. Square the base and halve the exponent. When the exponent is odd, multiply one base into the result. For a negative exponent, use 1 / x. Store n as long, because the smallest int has no positive partner.",
+   "50": "Do not multiply n times. Square the base and halve the exponent. When the exponent is odd, multiply one base into the result. For a negative exponent, use 1 / x. Store n as a 64-bit number, because the smallest 32-bit number has no positive partner.",
    "204": "Make a list of all numbers below n. Go from 2 upwards. A number that is not crossed out is prime. Count it, and cross out its multiples, starting with its square.",
    "29": "Subtracting the divisor one by one is too slow. Double it as long as it fits: 3, 6, 12, 24. Subtract the largest one and add how many divisors it contains. Then repeat with the rest."
   },
@@ -11824,8 +11828,8 @@
     "Store it in a variable"
    ],
    [
-    "Turning the smallest int around",
-    "Its positive number does not fit in an int",
+    "Turning the smallest 32-bit number around",
+    "Its positive partner does not fit in 32 bits",
     "Change to long first"
    ],
    [
@@ -11952,19 +11956,19 @@
   ],
   "code": [
    [
-    "int[] fail",
+    "fail = new array of length(p) times 0",
     "For each place of the pattern: the length of the longest beginning that also ends there."
    ],
    [
-    "while (k > 0 && letters differ) k = fail[k - 1]",
+    "while k > 0 and text[i] != p[k]",
     "Go to the next shorter beginning that can still fit."
    ],
    [
-    "if (text.charAt(i) == p.charAt(k)) k++",
+    "if text[i] == p[k]",
     "One more letter fits."
    ],
    [
-    "if (k == p.length()) return i - k + 1",
+    "if k == length(p)",
     "The whole pattern fits. This is where it began."
    ]
   ],
@@ -12131,23 +12135,23 @@
   ],
   "code": [
    [
-    "if (at.putIfAbsent(x, items.size()) != null) return false",
-    "x is already there. Otherwise its position is the end of the list."
+    "at[x] = size(items)",
+    "x goes to the end of the list, so this will be its position."
    ],
    [
-    "Integer i = at.remove(x)",
-    "Take x out of the map and get its position."
+    "i = at[x]",
+    "Look up the position of x."
    ],
    [
-    "int last = items.remove(items.size() - 1)",
+    "last = items.removeLast()",
     "Cut off the last item."
    ],
    [
-    "if (last != x) { items.set(i, last); at.put(last, i); }",
+    "items[i] = last",
     "Fill the gap, and note the new position."
    ],
    [
-    "items.get(random.nextInt(items.size()))",
+    "items[random(0, size(items) - 1)]",
     "A random position, so every item has the same chance."
    ]
   ],
@@ -12204,8 +12208,8 @@
     "Swap with the last one first"
    ],
    [
-    "Removing by value but giving an int",
-    "Java takes it as a position",
+    "Mixing up a value and a position",
+    "Lists often have two ways to remove: by value and by position. With numbers it is easy to take the wrong one",
     "Remove by position, always the last one"
    ]
   ],
@@ -12330,15 +12334,15 @@
   ],
   "code": [
    [
-    "i & -i",
+    "i AND -i",
     "The lowest 1 bit of i. For 6 (110) it is 2."
    ],
    [
-    "for (; i < tree.length; i += i & -i) tree[i] += change",
-    "All blocks that contain place i."
+    "tree[i] = tree[i] + change",
+    "Change every block that contains place i."
    ],
    [
-    "for (; i > 0; i -= i & -i) total += tree[i]",
+    "total = total + tree[i]",
     "Add up blocks from i down to the beginning."
    ],
    [
@@ -12375,7 +12379,7 @@
   },
   "approach": {
    "315": "Go from right to left. Everything you have seen so far stands on the right. Ask how many of these numbers are smaller, and then add the current one. The Fenwick tree counts by rank, so both take log n steps.",
-   "493": "You want pairs where an earlier number is more than twice a later one. Before you add a number, count the earlier ones that are larger than twice its value. Use long for the doubling. Merge sort can count them too, while it joins two halves."
+   "493": "You want pairs where an earlier number is more than twice a later one. Before you add a number, count the earlier ones that are larger than twice its value. Use a 64-bit number for the doubling. Merge sort can count them too, while it joins two halves."
   },
   "small": {
    "task": "Eight days of sales. Day 3 is corrected by +5. Which team leaders must know, and how do you get the total of days 1 to 6?",
@@ -12525,23 +12529,23 @@
   ],
   "code": [
    [
-    "number[u] = low[u] = ++clock[0]",
+    "low[u] = clock",
     "A new place gets the next number. At first it knows only itself."
    ],
    [
-    "if (e[1] == from) continue",
+    "if e[1] == cameBy",
     "Skip the connection we came along. We compare its number, because there may be two between the same places."
    ],
    [
-    "if (number[v] > 0) low[u] = Math.min(low[u], number[v])",
+    "if number[v] > 0",
     "v was visited before, so here is a way back."
    ],
    [
-    "low[u] = Math.min(low[u], low[v])",
+    "low[u] = min(low[u], low[v])",
     "What v can reach, u can reach too."
    ],
    [
-    "if (low[v] > number[u])",
+    "if low[v] > number[u]",
     "No way back around, so the connection is critical."
    ]
   ],

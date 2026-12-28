@@ -1,6 +1,6 @@
 # 100-day interview prep
 
-A local website with your whole plan: 100 days of DSA lessons in Java, 67 new questions, LeetCode problems with approaches, 29 contests, and 14 system design sessions. It has a code editor for Java, Python, C#, C and C++. Your progress is saved in MySQL on your computer.
+A local website with your whole plan: 100 days of DSA lessons in simple words and pseudocode, 67 new questions with answers in five languages, LeetCode problems with approaches, 29 contests, and 14 system design sessions. It has a code editor for Java, Python, C#, C and C++. Your progress is saved in MySQL on your computer.
 
 ## Start it
 

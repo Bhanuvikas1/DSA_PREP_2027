@@ -1,7 +1,7 @@
 [
  {
-  "title": "Compare with equals, not ==",
-  "text": "For String and Integer objects, == asks if they are the same object. It even seems to work for small numbers, because Java reuses Integer objects from -128 to 127. Use equals every time."
+  "title": "Same value or same object?",
+  "text": "Comparing two texts can mean two things: is it the same object, or do they have the same letters? You nearly always want the letters. In Java that is equals. In Python, C# and C++ it is ==, and in C it is strcmp."
  },
  {
   "title": "Say the brute force first",
@@ -16,8 +16,8 @@
   "text": "Put the sum 0 in the map before the loop starts. Without it, you miss every range that begins at the first element. This is the most common bug with prefix sums."
  },
  {
-  "title": "Java's % can be negative",
-  "text": "In Java, -3 % 5 is -3 and not 2. When you use a remainder as a key or an index, write Math.floorMod(x, k), or the same remainder will have two names."
+  "title": "Remainders can be negative",
+  "text": "In Java, C, C++ and C#, -3 % 5 is -3 and not 2. When you use a remainder as a key or an index, write ((x % k) + k) % k, or the same remainder will have two names. Python gives you 2 already."
  },
  {
   "title": "Two loops do not always mean O(n²)",
@@ -53,7 +53,7 @@
  },
  {
   "title": "Expensive steps can average out",
-  "text": "An ArrayList sometimes copies everything when it grows. But the size grows by half each time, so all the copies together stay O(n). That is why add costs O(1) on average."
+  "text": "A growing list sometimes copies everything when it grows. But the size grows by a fixed share each time, so all the copies together stay O(n). That is why add costs O(1) on average."
  },
  {
   "title": "Test the edges every time",
@@ -76,8 +76,8 @@
   "text": "Largest Rectangle is only \"next smaller to the left\" and \"next smaller to the right\". When a hard problem scares you, look for the medium ones inside it."
  },
  {
-  "title": "Use ArrayDeque for stacks and queues",
-  "text": "Stack locks on every call, and LinkedList creates an object for every item. ArrayDeque does both jobs faster. Just remember that it does not accept null."
+  "title": "Never take from the front of a list",
+  "text": "When you remove the first item of a normal list, all others move up, and that is O(n). For a queue, use a real queue: deque in Python, ArrayDeque in Java, Queue in C# and queue in C++."
  },
  {
   "title": "Find the repeated work",
@@ -89,7 +89,7 @@
  },
  {
   "title": "Use lo + (hi - lo) / 2",
-  "text": "The sum lo + hi can overflow an int. Write the safe form every time, so your hands do it under pressure and you have one thing less to explain."
+  "text": "The sum lo + hi can overflow a 32-bit number. Write the safe form every time, so your hands do it under pressure and you have one thing less to explain."
  },
  {
   "title": "One half is always sorted",
@@ -105,7 +105,7 @@
  },
  {
   "title": "Count the recursion as memory",
-  "text": "A recursion that goes n levels deep uses O(n) memory, even if you create no arrays. In Java, a depth of some tens of thousands can crash with a StackOverflowError."
+  "text": "A recursion that goes n levels deep uses O(n) memory, even if you create no arrays. A depth of some tens of thousands crashes in most languages, and Python stops at about 1,000 unless you raise the limit."
  },
  {
   "title": "Shrink the input that fails",
@@ -125,15 +125,15 @@
  },
  {
   "title": "Know what the library does",
-  "text": "Arrays.sort on ints and Collections.sort on objects use different algorithms. Only the second keeps equal items in order. Interviewers like to ask why."
+  "text": "A stable sort keeps equal items in their old order. Merge sort does, and quicksort usually does not. Find out which kind your language uses, because interviewers like to ask."
  },
  {
   "title": "Choose the pivot at random",
   "text": "A fixed pivot makes quickselect O(n²) on sorted input, and sorted input is common. One line with a random index removes that weakness."
  },
  {
-  "title": "TreeMap finds the nearest key",
-  "text": "When you need the closest smaller or larger key, a HashMap cannot help. TreeMap has floorKey, ceilingKey, lowerKey and higherKey, all in O(log n)."
+  "title": "A sorted map finds the nearest key",
+  "text": "When you need the closest smaller or larger key, a hash map cannot help. A sorted map finds it in O(log n). It is TreeMap in Java and map in C++. In Python, use bisect on a sorted list."
  },
  {
   "title": "Test against the brute force",
@@ -161,11 +161,11 @@
  },
  {
   "title": "Don't build strings with + in a loop",
-  "text": "Each + copies the whole text so far, so n steps cost O(n²). Use a StringBuilder, and call toString once at the end."
+  "text": "In many languages each + copies the whole text so far, so n steps cost O(n²). Collect the parts in a list or a builder, and join them once at the end."
  },
  {
   "title": "Start from a safe first value",
-  "text": "If all numbers can be negative, starting the best value at 0 gives a wrong answer. Start with the first element, or with Integer.MIN_VALUE if you never subtract from it."
+  "text": "If all numbers can be negative, starting the best value at 0 gives a wrong answer. Start with the first element, or with minus infinity."
  },
  {
   "title": "Choose the structure by the question",
@@ -176,8 +176,8 @@
   "text": "To find the k largest, keep a min-heap of size k and throw out the smallest. It uses less memory and works when the data never ends."
  },
  {
-  "title": "Comparators should not subtract",
-  "text": "Writing a - b in a comparator can overflow and sort wrongly. Use Integer.compare(a, b). It is a small habit that shows experience."
+  "title": "Compare, don't subtract",
+  "text": "When you write your own compare function for sorting, a - b can overflow and sort wrongly. Compare with less-than, or use the ready-made compare function. It is a small habit that shows experience."
  },
  {
   "title": "Let every number pass both heaps",
@@ -217,7 +217,7 @@
  },
  {
   "title": "Don't change a map while you loop over it",
-  "text": "Removing a key inside a for-each loop throws ConcurrentModificationException. Use the iterator's remove, removeIf, or collect the keys first and remove them later."
+  "text": "Removing items from a map while you loop over it crashes or skips items in most languages. Collect the keys first and remove them after the loop."
  },
  {
   "title": "Undo exactly what you did",
@@ -225,7 +225,7 @@
  },
  {
   "title": "Make the conflict check O(1)",
-  "text": "For queens, use one boolean array for the columns and one for each direction of diagonal: r - c and r + c. A check that scans the board makes every step slower."
+  "text": "For queens, use one array of true and false for the columns and one for each direction of diagonal: r - c and r + c. A check that scans the board makes every step slower."
  },
  {
   "title": "A grid is a graph",
@@ -273,7 +273,7 @@
  },
  {
   "title": "Use a record as a map key",
-  "text": "A Java record gets correct equals and hashCode methods for free, so new Cell(2, 3) works as a key. An int[] does not, because arrays are compared by identity."
+  "text": "Rows and columns together make a good key, if your language compares them by value: a tuple in Python, a record in Java, a pair in C++. An array often does not work. A simple way that works everywhere is one number: row × columns + column."
  },
  {
   "title": "Shortest does not always mean BFS",
@@ -325,11 +325,11 @@
  },
  {
   "title": "Put brackets around bit operations",
-  "text": "In Java, == binds more tightly than &. So x & 1 == 0 does not even compile. Write (x & 1) == 0."
+  "text": "In Java, C, C++ and C#, == binds more tightly than &. So x & 1 == 0 does not mean what you think. Write (x & 1) == 0."
  },
  {
   "title": "Copy the list before you save it",
-  "text": "If you add your working list to the results, every result points to the same object and ends up empty. Add new ArrayList<>(path) instead."
+  "text": "If you add your working list to the results, every result points to the same object and ends up empty. Add a copy instead."
  },
  {
   "title": "Turn \"best\" into \"possible\"",
@@ -389,7 +389,7 @@
  },
  {
   "title": "Read the operation, choose the structure",
-  "text": "Smallest again and again: heap. Seen before: hash set. Most recent: stack. Nearest key: TreeMap. Same group: union-find. By prefix: trie."
+  "text": "Smallest again and again: heap. Seen before: hash set. Most recent: stack. Nearest key: sorted map. Same group: union-find. By prefix: trie."
  },
  {
   "title": "Four checks before you say done",

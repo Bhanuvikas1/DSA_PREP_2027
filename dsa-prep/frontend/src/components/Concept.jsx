@@ -4,7 +4,7 @@ import { useLook } from '../theme.js';
 import Growth from './Growth.jsx';
 import Quiz from './Quiz.jsx';
 import Steps from './Steps.jsx';
-import { Fold, Inline, JavaCode, Prose } from './Text.jsx';
+import { Code, Fold, Inline, Prose } from './Text.jsx';
 import Visual from './Visual.jsx';
 import Words from './Words.jsx';
 
@@ -43,11 +43,11 @@ function pagesOf(day) {
     ['Watch it work', <><h3>Click through an example</h3><Visual frames={b.show} /></>],
     ['The code', (
       <>
-        <h3>The same steps in Java</h3>
-        <JavaCode code={x.code} />
+        <h3>The same steps, written down exactly</h3>
+        <p className="soft">This is pseudocode: plain steps that you can turn into any language. <a href="#/start/5">How to read it</a>.</p>
+        <Code code={x.code} />
         <h3>What the lines do</h3>
         <dl className="lines">{b.code.map(([line, meaning]) => <div key={line}><dt><code>{line}</code></dt><dd>{meaning}</dd></div>)}</dl>
-        {x.refresh && <Fold title="New to Java again? Type this out once"><JavaCode code={x.refresh} /></Fold>}
       </>
     )],
     ['Time and space', (
@@ -57,7 +57,7 @@ function pagesOf(day) {
         {b.growth && <Growth columns={[['The slow way', b.growth[0]], ['This way', b.growth[1]]]} />}
         <h3>How much memory does it need?</h3>
         <p><b className="cost">{b.space[0]}</b> {b.space[1]}</p>
-        <p className="soft">Is a sign like O(n) new to you? <a href="#/start/6">Read what it means</a>, in simple words.</p>
+        <p className="soft">Is a sign like O(n) new to you? <a href="#/start/7">Read what it means</a>, in simple words.</p>
       </>
     )],
     ['Mistakes', (
@@ -95,7 +95,7 @@ function pagesOf(day) {
           <Fold title="Another worked example"><Prose text={x.walk} /></Fold>
           <Fold title="Variations you may meet"><Prose text={x.vary} /></Fold>
           <Fold title="When to use something else"><Prose text={x.when} /></Fold>
-          <Fold title="Java tips"><Prose text={d.java} /></Fold>
+          <Fold title="Tips for writing the code"><Prose text={d.tip} /></Fold>
           <Fold title="A question an interviewer may ask"><Prose text={d.check} /><Fold title="Show the answer"><Prose text={x.ans} /></Fold></Fold>
         </div>
       </>

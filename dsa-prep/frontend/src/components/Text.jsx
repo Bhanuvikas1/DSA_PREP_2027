@@ -1,8 +1,8 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
-// Shows 10^5 and 2^n as real powers. A spaced a ^ b is Java's XOR and stays as written.
+// Shows 10^5 and 2^n as real powers. A spaced a ^ b is the XOR sign of many languages and stays as written.
 const powers = (text) => text.split(/(?<=[\w)])\^(\d+|[a-z]\b)/g).map((part, i) => (i % 2 ? <sup key={i}>{part}</sup> : part));
 export const Inline = ({ text }) => text.split(/`([^`]+)`/g).map((part, i) => (i % 2 ? <code key={i}>{part}</code> : <Fragment key={i}>{powers(part)}</Fragment>));
 
@@ -41,16 +41,28 @@ export const Rich = ({ children }) => (
   </Markdown>
 );
 
-const TOKEN = /(\/\/.*|\b(?:static|final|private|class|record|void|int|long|boolean|char|double|new|return|if|else|for|while|continue|break|switch|case|default|null|true|false|this|var)\b)/g;
+const words = (list) => new RegExp(`((?:^|(?<=\\s))//.*|"(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)+'|\\b(?:${list.trim().split(/\s+/).join('|')})\\b)`, 'gm');
+const SHARED = 'static class struct void int long boolean bool char double new return if else for while continue break switch case default null true false this const public private readonly sizeof typedef';
+const TOKENS = {
+  pseudo: words('function return if else for each from to down while repeat times continue break and or not in is new of none true false infinity class has when created with swap sort by copy into starting at remove set all'),
+  java: words(`${SHARED} final record import var`),
+  csharp: words(`${SHARED} using string foreach in out ref params get set var`),
+  c: words(`${SHARED} NULL unsigned`),
+  cpp: words(`${SHARED} auto nullptr vector string unordered_map unordered_set using`),
+  python: /(#.*|"(?:[^"\\\n]|\\.)*"|\b(?:def|class|return|if|elif|else|for|while|continue|break|and|or|not|in|is|None|True|False|import|from|nonlocal|lambda|del|self)\b)/gm,
+};
+const kindOf = (token) => (/^(\/\/|#)/.test(token) ? 'comment' : /^["']/.test(token) ? 'text' : 'keyword');
 
-export function JavaCode({ code }) {
-  const [label, setLabel] = useState('Copy code');
+/** Code with colours and a copy button. Without a language, it is the pseudocode of the lessons. */
+export function Code({ code, language = 'pseudo' }) {
+  const [label, setLabel] = useState('Copy');
+  useEffect(() => { setLabel('Copy'); }, [code]);
   const copy = () => navigator.clipboard.writeText(code).then(() => setLabel('Copied'), () => setLabel('Select the code to copy it'));
   return (
-    <div>
+    <div className="code">
       <button className="link" onClick={copy}>{label}</button>
       <pre tabIndex={0}>
-        {code.split(TOKEN).map((t, i) => (i % 2 ? <span key={i} className={t.startsWith('//') ? 'comment' : 'keyword'}>{t}</span> : t))}
+        {code.trimEnd().split(TOKENS[language]).map((t, i) => (i % 2 ? <span key={i} className={kindOf(t)}>{t}</span> : t))}
       </pre>
     </div>
   );

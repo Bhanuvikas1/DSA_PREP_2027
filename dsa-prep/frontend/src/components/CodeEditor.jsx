@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDraft } from '../drafts.js';
 import { LANGUAGES, starterOf } from '../judge/languages.js';
 import { readArguments, runProgram, runTests, showArgument } from '../judge/run.js';
+import { useLanguage } from '../language.js';
 import { itemOf, update, useProgress } from '../progress.js';
 import CodeArea from './CodeArea.jsx';
 import { NotSaved } from './Notes.jsx';
@@ -22,14 +23,6 @@ function useLanguages() {
   const look = () => fetch('/api/languages').then((r) => r.json()).then((list) => setFound(Object.fromEntries(list.map((l) => [l.id, l])))).catch(() => {});
   useEffect(() => { look(); }, []);
   return [found, look];
-}
-
-function useLanguage() {
-  const [language, setLanguage] = useState(() => {
-    const last = localStorage.getItem('language');
-    return LANGUAGES[last] ? last : 'java';
-  });
-  return [language, (next) => { localStorage.setItem('language', next); setLanguage(next); }];
 }
 
 const Missing = ({ language, onCheck }) => {

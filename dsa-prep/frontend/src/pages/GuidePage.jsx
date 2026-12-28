@@ -93,7 +93,7 @@ export default function GuidePage({ path, feature }) {
   ];
   return (
     <>
-      <Banner
+      <Banner tone="sun"
         title="Site guide" tabs={tabs} tabsLabel="Chapters of the guide"
         side={<button className="btn go" disabled={!progress.ready} onClick={startTour}><Icon name="play" />Start the tour</button>}
       >

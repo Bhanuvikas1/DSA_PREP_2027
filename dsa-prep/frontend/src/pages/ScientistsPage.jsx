@@ -10,7 +10,7 @@ function AllMonths() {
   const now = scientistOf();
   return (
     <>
-      <Banner title="Twelve months, twelve scientists">
+      <Banner tone="pink" title="Twelve months, twelve scientists">
         <p>Each month has its own colours, its own drawing and one person whose ideas you use here every day. The site changes on the first day of the month.</p>
       </Banner>
       <main className="band">

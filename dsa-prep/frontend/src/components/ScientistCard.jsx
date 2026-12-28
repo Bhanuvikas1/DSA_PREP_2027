@@ -7,10 +7,10 @@ export default function ScientistCard({ scientist }) {
     <section className="card scientist">
       <div className="face"><Portrait scientist={scientist} /></div>
       <div className="about">
-        <p>{scientist.month}</p>
+        <p>Scientist of {scientist.month}</p>
         <h2>{scientist.name}</h2>
         <p>{scientist.short}</p>
-        <a className="btn" href={scientistLink(scientist)}>Read the story</a>
+        <a href={scientistLink(scientist)}>Read the story</a>
       </div>
     </section>
   );

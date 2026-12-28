@@ -16,7 +16,7 @@ export const stopsOf = (progress, hasGroups = true) => {
       href: '#/', target: null, title: 'Welcome! Let us show you around',
       text: `This site prepares you for coding interviews, a little every day. The tour shows you every part in about four minutes. You can leave it at any time.`,
     },
-    { href: '#/', target: 'today', title: 'Your day starts here', text: 'Home always shows the topic of today. Press Start to begin. If you want to start later, choose another start date here.' },
+    { href: '#/', target: 'today', title: 'Your day starts here', text: 'Home always shows the topic of today. Press Start to begin. If you want to start later, choose another start date further down, next to the mountain.' },
     { href: '#/', target: 'numbers', title: 'See how far you are', text: 'Here you see the problems you have solved, your points, and the days you have finished.' },
     { href: '#/', target: 'todo', title: 'Follow the list', text: 'These are your tasks for today. Work from top to bottom, and mark the day as done at the end.' },
     { href: '#/', target: 'streak', title: 'Keep your streak', text: 'It counts the days in a row that you have finished. Rest days never break it. If you miss a day, finish it later and the streak is repaired.' },
@@ -40,7 +40,7 @@ export const stopsOf = (progress, hasGroups = true) => {
     { href: '#/community', target: 'banner', title: 'Problems from other learners', text: 'Solve questions that other users wrote, or add your own. The owner of the site checks each one before it appears.' },
     { href: '#/plan', target: 'banner', title: 'Make the plan fit your time', text: 'Choose how many days and hours you have, and the site picks the most important lessons for you. Under My order you can also learn another topic first.' },
     { href: '#/feedback', target: 'banner', title: 'Tell us what you think', text: 'Send us your ideas here. If a lesson or a problem has a mistake, use the button under it.' },
-    { href: '#/', target: 'menu', title: 'Everything is in the menu', text: 'You can also change the colours here. They follow the scientist of the month, who has a story to read. The site guide explains every part again, with pictures.' },
+    { href: '#/', target: 'menu', title: 'Everything is in the menu', text: 'Under You, you can also change the colours. They follow the scientist of the month, who has a story to read. The site guide explains every part again, with pictures.' },
   ];
 };
 

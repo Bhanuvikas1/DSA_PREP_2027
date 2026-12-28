@@ -88,7 +88,7 @@ export default function ProfilePage() {
   useEffect(() => { fetchProfile().then(setSaved, (error) => setProblem(error.message)); }, []);
   return (
     <>
-      <Banner title="My profile"><p>Show others how far you have come, with a link to your LeetCode profile.</p></Banner>
+      <Banner tone="pink" art="people" title="My profile"><p>Show others how far you have come, with a link to your LeetCode profile.</p></Banner>
       <main className="band"><div className="in accounts">
         {problem && <p className="warn">{problem}</p>}
         {saved?.isPublic && <Share key={saved.handle} handle={saved.handle} />}

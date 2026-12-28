@@ -68,7 +68,7 @@ export default function MessagesPage() {
   const { ownsSite } = useAccount();
   return (
     <>
-      <Banner title="Messages"><p>Feedback and reported mistakes. Only you, the owner of this site, can see this page.</p></Banner>
+      <Banner tone="sun" title="Messages"><p>Feedback and reported mistakes. Only you, the owner of this site, can see this page.</p></Banner>
       <main className="band"><div className="in messages">{ownsSite ? <List /> : <p className="card">This page is for the owner of the site.</p>}</div></main>
     </>
   );

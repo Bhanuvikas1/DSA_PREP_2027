@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LANGUAGES } from '../judge/languages.js';
-import { useLanguage } from '../language.js';
+import { useLanguage } from '../state/language.js';
 import { Code } from './Text.jsx';
 
 const NOTES = {

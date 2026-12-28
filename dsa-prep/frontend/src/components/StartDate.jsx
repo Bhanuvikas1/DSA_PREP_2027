@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { isoOf, longDate, parseDate } from '../plan.js';
-import { savePlan, useProgress } from '../progress.js';
-import { withStart } from '../schedule.js';
+import { isoOf, longDate, parseDate } from '../domain/plan.js';
+import { savePlan, useProgress } from '../state/progress.js';
+import { withStart } from '../domain/schedule.js';
 
 /** Moves day 1. A new date must be today or later, but a start date that has passed since then stays as it is. */
 export default function StartDate() {

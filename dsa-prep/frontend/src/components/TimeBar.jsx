@@ -1,5 +1,5 @@
-import { timeSplit } from '../plan.js';
-import { useProgress } from '../progress.js';
+import { timeSplit } from '../domain/plan.js';
+import { useProgress } from '../state/progress.js';
 
 export default function TimeBar({ day }) {
   const parts = timeSplit(useProgress(), day);

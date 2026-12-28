@@ -1,12 +1,16 @@
 import { useState } from 'react';
-import { PATTERNS, PROBLEMS, dayLink, dayOfProblem, rate } from '../plan.js';
-import { itemOf, removeProblem, update, useProgress } from '../progress.js';
+import { PATTERNS, PROBLEMS, dayLink, dayOfProblem, rate } from '../domain/plan.js';
+import { BUCKETS, bucketOf, daysUntilDue } from '../domain/revision.js';
+import { itemOf, removeProblem, update, useProgress } from '../state/progress.js';
+import Confidence from './Confidence.jsx';
 import Explain, { Locked } from './Explain.jsx';
 import Icon from './Icon.jsx';
 import LazyWorkspace from './LazyWorkspace.jsx';
 import MistakeNote from './MistakeNote.jsx';
 
 const RESULTS = [['solved', 'Solved'], ['hint', 'With hint'], ['stuck', 'Stuck']];
+
+const comesBack = (days) => (days < 1 ? 'due now' : days === 1 ? 'back tomorrow' : `back in ${days} days`);
 
 export function ProblemLink({ id }) {
   const progress = useProgress();
@@ -19,7 +23,7 @@ function Editor({ id }) {
   const [opened, setOpened] = useState(false);
   return (
     <details onToggle={(e) => { if (e.currentTarget.open) setOpened(true); }}>
-      <summary>Write code here</summary>
+      <summary>Write and test your code</summary>
       {opened && <LazyWorkspace id={id} />}
     </details>
   );
@@ -56,12 +60,9 @@ export default function ProblemRow({ id, hidePattern = false, hideLink = false }
           ))}
         </div>
         <span>Confidence, 1 to 5</span>
-        <div className="seg" role="group" aria-label={`Confidence for ${p.title}, 1 to 5`}>
-          {[1, 2, 3, 4, 5].map((c) => (
-            <button key={c} disabled={off} aria-label={`Confidence ${c}`} aria-pressed={result.confidence === c} onClick={() => set({ confidence: c })}>{c}</button>
-          ))}
-        </div>
+        <Confidence id={id} title={p.title} />
         {(result.status || result.confidence) && <button className="link" disabled={off} onClick={() => removeProblem(id)}>Clear</button>}
+        {result.status && bucketOf(result) && <p className="soft">In your {BUCKETS[bucketOf(result)].name} bucket, {comesBack(daysUntilDue(result))}.</p>}
       </div>
       {['hint', 'stuck'].includes(result.status) && <MistakeNote id={id} />}
     </section>

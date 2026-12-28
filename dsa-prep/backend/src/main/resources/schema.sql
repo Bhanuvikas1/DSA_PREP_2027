@@ -1,5 +1,5 @@
 -- Everything belongs to a user. On your own computer there is no login, and all rows belong to user 1.
--- An older version had no user_id. Upgrade.java adds it to tables that already exist.
+-- An older version had no user_id. SchemaUpgrade.java adds it to tables that already exist.
 -- All times are milliseconds since 1970 (UTC). To read one: FROM_UNIXTIME(rated_at / 1000)
 
 CREATE TABLE IF NOT EXISTS plan_settings (
@@ -115,4 +115,17 @@ CREATE TABLE IF NOT EXISTS logins (
     user_id    INT NOT NULL,
     expires_at BIGINT NOT NULL,
     KEY (user_id)
+) CHARACTER SET utf8mb4;
+
+-- Every submission: a program that ran against all tests of a problem. The newest ones of each problem are kept.
+CREATE TABLE IF NOT EXISTS submissions (
+    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id      INT NOT NULL,
+    problem_id   VARCHAR(8) NOT NULL,
+    language     VARCHAR(8) NOT NULL,
+    code         MEDIUMTEXT NOT NULL,
+    passed       SMALLINT NOT NULL,
+    total        SMALLINT NOT NULL,
+    submitted_at BIGINT NOT NULL,
+    KEY (user_id, problem_id, submitted_at)
 ) CHARACTER SET utf8mb4;

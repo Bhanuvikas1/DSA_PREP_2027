@@ -1,5 +1,5 @@
-import { PROBLEMS } from '../plan.js';
-import { useProgress } from '../progress.js';
+import { PROBLEMS } from '../domain/plan.js';
+import { useProgress } from '../state/progress.js';
 import ProblemRow from './ProblemRow.jsx';
 import Steps from './Steps.jsx';
 

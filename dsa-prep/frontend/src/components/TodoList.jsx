@@ -1,5 +1,5 @@
-import { dayLink, rate, todoOf } from '../plan.js';
-import { itemOf, removeProblem, tickTask, update, useProgress } from '../progress.js';
+import { dayLink, rate, todoOf } from '../domain/plan.js';
+import { itemOf, removeProblem, tickTask, update, useProgress } from '../state/progress.js';
 
 const RESULT = { hint: 'With hint', stuck: 'Stuck' };
 

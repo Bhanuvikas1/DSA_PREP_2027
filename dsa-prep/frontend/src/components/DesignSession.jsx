@@ -1,5 +1,5 @@
 import design from '../content/design.json';
-import { itemOf, update, useProgress } from '../progress.js';
+import { itemOf, update, useProgress } from '../state/progress.js';
 import Icon from './Icon.jsx';
 import Notes from './Notes.jsx';
 import Steps from './Steps.jsx';

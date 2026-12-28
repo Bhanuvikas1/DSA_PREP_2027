@@ -106,7 +106,7 @@ button { cursor: pointer; background: none; border: 0; }
 .bannerhd p { max-width: 68ch; color: var(--soft); }
 .banner h2 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; margin: 2px 0 8px; text-wrap: balance; }
 .banner label { display: block; margin: 12px 0 4px; font-weight: 600; }
-select, .banner input, .start input, .mistake input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+select, .banner input, .filters input, .start input, .mistake input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
 #q { width: min(420px, 80vw); }
 .tabs { display: flex; gap: 4px; margin-top: 20px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .tabs a { flex: none; padding: 11px 16px 10px; border-bottom: 3px solid transparent; font-weight: 600; color: var(--soft); text-decoration: none; }
@@ -513,3 +513,31 @@ sup { font-size: .72em; line-height: 0; }
 .accounts input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .accounts label.btn { position: relative; cursor: pointer; }
 .accounts label.btn:focus-within { outline: 2px solid var(--main); outline-offset: 2px; }
+
+/* Revision buckets and solved problems */
+.revrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.revrow a { font-weight: 600; }
+.revrow p, .revrow > span { font-size: 14px; color: var(--soft); }
+.revrow > span.due { color: var(--red); font-weight: 600; }
+.card > .revrow:only-child { padding: 0; border: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+.filters input { flex: 1 1 220px; max-width: 420px; }
+.filters span { font-size: 14px; color: var(--soft); }
+.solvedrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 20px; align-items: center; margin-bottom: 8px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: inherit; text-decoration: none; }
+.solvedrow:hover { border-color: var(--main); }
+.solvedrow span { font-size: 14px; color: var(--soft); }
+.saved-problem { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.saved-problem > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.programs { display: flex; flex-wrap: wrap; gap: 8px; max-height: 220px; overflow-y: auto; }
+.programs button { display: grid; gap: 2px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; text-align: left; font-size: 14px; color: var(--ink); }
+.programs button:hover { border-color: var(--main); }
+.programs button[aria-pressed=true] { border-color: var(--main); background: var(--pane); }
+.programs span { font-size: 13px; color: var(--soft); }
+.programs .good { color: var(--good); }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.accepted { display: grid; gap: 10px; justify-items: start; padding: 16px 18px; border-radius: 12px; background: var(--goodpane); }
+@media (min-width: 800px) {
+  .revrow { grid-template-columns: minmax(0, 1fr) 130px auto; }
+  .solvedrow { grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.4fr) 150px; }
+}
+@media (min-width: 1100px) { .saved-problem { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useDraft } from '../drafts.js';
+import { useDraft } from '../state/drafts.js';
 
 export const NotSaved = ({ retry }) => <p className="warn">This is not saved yet. <button className="link" onClick={retry}>Try again</button></p>;
 

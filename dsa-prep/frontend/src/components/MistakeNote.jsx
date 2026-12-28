@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import { useDraft } from '../drafts.js';
-import { CAUSES, mistakeOf } from '../extras.js';
-import { update, useProgress } from '../progress.js';
+import { useDraft } from '../state/drafts.js';
+import { CAUSES, mistakeOf } from '../domain/mistakes.js';
+import { update, useProgress } from '../state/progress.js';
 import { NotSaved } from './Notes.jsx';
 
 /** One line for the mistake log: what went wrong with a problem. */

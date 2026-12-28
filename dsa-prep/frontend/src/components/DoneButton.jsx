@@ -1,5 +1,5 @@
-import { slotOf, todayOf } from '../plan.js';
-import { itemOf, update, useProgress } from '../progress.js';
+import { slotOf, todayOf } from '../domain/plan.js';
+import { itemOf, update, useProgress } from '../state/progress.js';
 
 export default function DoneButton({ day }) {
   const progress = useProgress();

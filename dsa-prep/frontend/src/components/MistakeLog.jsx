@@ -1,6 +1,6 @@
-import { CAUSES, commonCauses, mistakesOf } from '../extras.js';
-import { shortDate } from '../plan.js';
-import { useProgress } from '../progress.js';
+import { CAUSES, commonCauses, mistakesOf } from '../domain/mistakes.js';
+import { shortDate } from '../domain/plan.js';
+import { useProgress } from '../state/progress.js';
 import { Paged } from './Pager.jsx';
 
 const times = (n) => (n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);

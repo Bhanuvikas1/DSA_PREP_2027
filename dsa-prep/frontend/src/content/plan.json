@@ -1,1393 +1,1393 @@
 {
  "days": {
   "1": {
-   "k": "study",
-   "p": "hash",
-   "t": "First step: Big-O and the hash set",
+   "kind": "study",
+   "pattern": "hash",
+   "title": "First step: Big-O and the hash set",
    "why": "Big-O counts how work grows with input size, so it tells you which ideas can pass before you write any code. A hash set trades memory for time: hashing turns a value into a bucket address, so asking 'have I seen this?' takes O(1) on average instead of a scan.",
    "spot": "The brute force compares every pair only to find a duplicate or a match. As a guide, n around 10^5 needs O(n log n) or better, n around 5,000 allows O(n²), and n up to about 20 hints at 2^n.",
    "check": "Why is a hash set lookup O(1) on average but not guaranteed, and what must be true for two equal values?",
-   "pr": [
+   "problems": [
     1929,
     217,
     242
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Get to know four things in your language: a growing list, a hash set, a hash map, and a loop over all items. You need them nearly every day."
   },
   "2": {
-   "k": "study",
-   "p": "hash",
-   "t": "Hash maps: look up the partner",
+   "kind": "study",
+   "pattern": "hash",
+   "title": "Hash maps: look up the partner",
    "why": "Fix one element and the element you need is fully determined, so the inner loop becomes a lookup. For grouping, build a key that is identical for all members of a group, and the map does the grouping for you.",
    "spot": "You need a pair with a given relation, or items that are 'the same' under some rule such as anagrams.",
    "check": "In Two Sum, why do you check for the complement before inserting the current number?",
-   "pr": [
+   "problems": [
     1,
     383,
     49
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Learn how your language says \"the value for this key, or 0 if there is none\". For lowercase letters, an array with 26 places is simpler than a map."
   },
   "3": {
-   "k": "study",
-   "p": "hash",
-   "t": "Counting, bucket sort and sequence starts",
+   "kind": "study",
+   "pattern": "hash",
+   "title": "Counting, bucket sort and sequence starts",
    "why": "A count can never exceed n, so counts can index an array, which sorts by frequency in O(n). For consecutive runs, only start counting at a number with no predecessor in the set, so each number is visited at most twice in total.",
    "spot": "You see 'top k frequent', or a request for O(n) where sorting looks necessary.",
    "check": "Longest Consecutive has a loop inside a loop. Prove that it is still O(n).",
-   "pr": [
+   "problems": [
     347,
     128
    ],
-   "st": [
+   "extraProblems": [
     451
    ],
    "tip": "The shelves are a list of lists with n + 1 places. In Longest Consecutive Sequence, loop over the set and not the array, or duplicates can bring back O(n²)."
   },
   "4": {
-   "k": "study",
-   "p": "prefix",
-   "t": "Prefix sums: any range in O(1)",
+   "kind": "study",
+   "pattern": "prefix",
+   "title": "Prefix sums: any range in O(1)",
    "why": "Store the running total before each index. Then the sum of i..j is P[j+1] - P[i], because everything before i cancels. Turned around: a range sums to k exactly when an earlier prefix equals P - k, which is a hash lookup.",
    "spot": "You see many range sum queries, or 'number of subarrays with sum k', especially with negative numbers where a sliding window fails.",
    "check": "Why does a sliding window break on Subarray Sum Equals K once values can be negative?",
-   "pr": [
+   "problems": [
     303,
     560,
     238
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Make the prefix array one longer than the input, with a 0 in front. Put the total 0 into the map before you start. Use a 64-bit number if sums can pass about 2.1 billion."
   },
   "5": {
-   "k": "study",
-   "p": "prefix",
-   "t": "Prefix remainders and difference arrays",
+   "kind": "study",
+   "pattern": "prefix",
+   "title": "Prefix remainders and difference arrays",
    "why": "Two prefixes with the same remainder mod k differ by a multiple of k, so equal states mark a valid subarray. A difference array is the inverse of a prefix sum: add at the start, subtract after the end, and one running sum applies every range update.",
    "spot": "You see 'divisible by k', 'equal number of 0s and 1s' (treat 0 as -1), or many range updates followed by one read.",
    "check": "Why store the first index for 'longest' but a count for 'how many'?",
-   "pr": [
+   "problems": [
     525,
     974
    ],
-   "st": [
+   "extraProblems": [
     1109
    ],
    "tip": "If your language gives negative remainders, fix them with ((x % k) + k) % k. For the longest length, store only the first position of each height."
   },
   "6": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "7": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Review and first timed set",
-   "min": 60,
-   "pr": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Review and first timed set",
+   "minutes": 60,
+   "problems": [
     36,
     454
    ],
-   "tags": [
+   "patterns": [
     "hash",
     "hash"
    ],
    "focus": "The goal is habit, not speed: talk out loud for the whole hour, even alone.",
-   "st": [],
-   "ap": {
+   "extraProblems": [],
+   "approaches": {
     "36": "Each digit may appear once in its row, column and box. Keep a set for each of them. For every cell, check if the digit is already in one of its three sets. If it is, the board is wrong. To find the box, count in threes: box number = (row / 3) × 3 + column / 3.",
     "454": "Four loops would take n⁴ steps. Split the problem in half. Store all sums of the first two arrays in a map, with how often each appears. Then, for each sum of the other two arrays, look up its negative, because together they must give 0. That is n² steps."
    }
   },
   "8": {
-   "k": "study",
-   "p": "twoptr",
-   "t": "Two pointers from both ends",
+   "kind": "study",
+   "pattern": "twoptr",
+   "title": "Two pointers from both ends",
    "why": "On sorted data, one comparison rules out a whole set of pairs. If the sum is too small, the left value cannot work with anything still in range, so drop it. Each step discards one element, giving O(n).",
    "spot": "The input is sorted, or symmetric like a palindrome, and you want a pair. Also when moving one side can provably never help.",
    "check": "In Container With Most Water, prove that moving the taller side can never improve the answer.",
-   "pr": [
+   "problems": [
     125,
     167,
     11
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Loop while l < r. Your language has functions for \"is this a letter or digit\" and \"make it lowercase\", so you don't need to build a new text."
   },
   "9": {
-   "k": "study",
-   "p": "twoptr",
-   "t": "3Sum: fix one, then two pointers",
+   "kind": "study",
+   "pattern": "twoptr",
+   "title": "3Sum: fix one, then two pointers",
    "why": "Sorting costs O(n log n) and unlocks two pointers for the remaining pair, so three nested loops fall to O(n²). Sorting also puts equal values together, which makes skipping duplicates easy.",
    "spot": "You need triplets or quadruplets with a target sum, and the original indices do not matter.",
    "check": "Where exactly do you skip duplicates in 3Sum, and why does skipping before using a value lose answers?",
-   "pr": [
+   "problems": [
     15,
     16
    ],
-   "st": [
+   "extraProblems": [
     18
    ],
    "tip": "Skip a repeated first number when i > 0 and a[i] equals a[i - 1]. Do the same for l after you found a match."
   },
   "10": {
-   "k": "study",
-   "p": "twoptr",
-   "t": "Partitioning and Trapping Rain Water",
+   "kind": "study",
+   "pattern": "twoptr",
+   "title": "Partitioning and Trapping Rain Water",
    "why": "In the Dutch flag method, regions keep an invariant: everything left of low is 0, everything right of high is 2. For trapped water, the lower side's max decides the level, so that side can be settled without knowing the other side exactly.",
    "spot": "You must rearrange in place with O(1) memory, or the answer at each position depends on the best to its left and right.",
    "check": "State the loop invariant for Sort Colors out loud, then show each branch keeps it true.",
-   "pr": [
+   "problems": [
     42
    ],
-   "st": [
+   "extraProblems": [
     75,
     283
    ],
    "tip": "Write a small swap helper. After swapping with high, do not advance mid, because the value that arrived has not been checked."
   },
   "11": {
-   "k": "study",
-   "p": "window",
-   "t": "Fixed-size sliding window",
+   "kind": "study",
+   "pattern": "window",
+   "title": "Fixed-size sliding window",
    "why": "Neighbouring windows share all but two elements. Add the one entering and remove the one leaving, and each move costs O(1) instead of O(k).",
    "spot": "You see 'every subarray of length k', or a permutation or anagram of a pattern inside a longer string.",
    "check": "How do you keep Permutation in String at O(1) per slide without comparing 26 counts?",
-   "pr": [
+   "problems": [
     643,
     1456,
     567
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Two arrays with 26 counters are enough at first: compare them in each step. Then try to keep a single number of missing letters."
   },
   "12": {
-   "k": "study",
-   "p": "window",
-   "t": "Growing window: longest valid",
+   "kind": "study",
+   "pattern": "window",
+   "title": "Growing window: longest valid",
    "why": "If a window is valid, every window inside it is too. So when the right side breaks the rule, moving the left side forward is enough, and it never has to go back. Each pointer moves at most n times.",
    "spot": "You see 'longest substring or subarray such that', and removing elements can only help validity.",
    "check": "In Character Replacement, why is it safe not to decrease maxFreq when the window shrinks?",
-   "pr": [
+   "problems": [
     3,
     424
    ],
-   "st": [
+   "extraProblems": [
     904
    ],
    "tip": "An array with 128 places can count all common characters. Update the answer after the shrinking loop, when the window is valid again."
   },
   "13": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "14": {
-   "k": "rest",
-   "t": "Rest day",
-   "pr": [],
-   "st": []
+   "kind": "rest",
+   "title": "Rest day",
+   "problems": [],
+   "extraProblems": []
   },
   "15": {
-   "k": "study",
-   "p": "window",
-   "t": "Shrinking window: shortest valid",
+   "kind": "study",
+   "pattern": "window",
+   "title": "Shrinking window: shortest valid",
    "why": "Here the logic flips: once a window is valid, larger ones are valid too, so shrink from the left while it stays valid and record the best each time. A counter of satisfied requirements makes the validity test O(1).",
    "spot": "You see 'minimum length subarray' or 'smallest substring containing'. Sums need non-negative numbers for this to hold.",
    "check": "Compare templates: where is the answer updated for 'longest' and where for 'shortest', and why?",
-   "pr": [
+   "problems": [
     209,
     76
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Store the best start and length, and cut the text once at the end."
   },
   "16": {
-   "k": "study",
-   "p": "window",
-   "t": "Counting windows: exactly k",
+   "kind": "study",
+   "pattern": "window",
+   "title": "Counting windows: exactly k",
    "why": "'Exactly k' is not monotonic, but 'at most k' is. So exactly(k) = atMost(k) - atMost(k - 1). For each right end, the number of valid subarrays ending there is right - left + 1.",
    "spot": "You must count subarrays with exactly k of something: odd numbers, distinct values, ones.",
    "check": "Why does right - left + 1 count every valid subarray exactly once?",
-   "pr": [
+   "problems": [
     1248,
     930
    ],
-   "st": [
+   "extraProblems": [
     992
    ],
    "tip": "Write one helper, atMost(a, k), and call it twice. Return 0 for negative k."
   },
   "17": {
-   "k": "study",
-   "p": "stack",
-   "t": "Stacks: the most recent open item",
+   "kind": "study",
+   "pattern": "stack",
+   "title": "Stacks: the most recent open item",
    "why": "A stack fits when the latest unfinished thing must be finished first. Nesting has exactly this shape. Storing extra state with each entry, such as the minimum so far, lets you answer questions about the whole stack in O(1).",
    "spot": "You see matching brackets, nested structure, undo, or evaluating expressions.",
    "check": "In Min Stack, why does saving the minimum at push time stay correct after any number of pops?",
-   "pr": [
+   "problems": [
     20,
     155,
     150
    ],
-   "st": [
+   "extraProblems": [
     71
    ],
    "tip": "A growing list is a fine stack: add at the end, look at the end, remove from the end. Always check that it is not empty first."
   },
   "18": {
-   "k": "study",
-   "p": "stack",
-   "t": "Monotonic stack: next greater element",
+   "kind": "study",
+   "pattern": "stack",
+   "title": "Monotonic stack: next greater element",
    "why": "Keep indices still waiting for an answer, with values in decreasing order. A larger value answers everything smaller on top at once, and those can be dropped for good. Each index is pushed and popped once, so it is O(n).",
    "spot": "You see 'next greater', 'next warmer', 'days until', or the first element to the left or right that beats this one.",
    "check": "What does the stack contain at any moment, stated as an invariant?",
-   "pr": [
+   "problems": [
     496,
     739,
     503
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Store positions, not values, so distances are easy. For circular arrays, loop to 2n and use i % n."
   },
   "19": {
-   "k": "study",
-   "p": "stack",
-   "t": "Monotonic stack: spans and histogram",
+   "kind": "study",
+   "pattern": "stack",
+   "title": "Monotonic stack: spans and histogram",
    "why": "For each bar, the best rectangle using its full height runs to the first shorter bar on each side. When a bar is popped, both limits are known: the current index is the right limit and the new top is the left.",
    "spot": "You need the widest range in which an element is the minimum or maximum.",
    "check": "Draw the stack for heights 2,1,5,6,2,3 and explain the width formula at each pop.",
-   "pr": [
+   "problems": [
     84
    ],
-   "st": [
+   "extraProblems": [
     901
    ],
    "tip": "Add a bar of height 0 at the end to empty the stack. The width is i - left - 1, where left is the new top, or -1 when the stack is empty."
   },
   "20": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "21": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Review and mixed contest 1",
-   "min": 70,
-   "pr": [],
-   "tags": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Review and mixed contest 1",
+   "minutes": 70,
+   "problems": [],
+   "patterns": [
     "window",
     "stack"
    ],
    "focus": "Say your plan and its complexity before you type anything.",
-   "st": [
+   "extraProblems": [
     1004,
     394
    ],
-   "ap": {
+   "approaches": {
     "394": "Brackets inside brackets ask for a pile. At \"[\", put the text so far and the number on the pile, and start with an empty text. At \"]\", take them back and add the inner text that many times. The number can have more than one digit.",
     "1004": "You may flip k zeros, so look for the longest window with at most k zeros in it. Grow on the right. When there are too many zeros, move the left end until one zero is out. Remember the longest window."
    },
    "contest": 25
   },
   "22": {
-   "k": "study",
-   "p": "stack",
-   "t": "Monotonic deque and collision stacks",
+   "kind": "study",
+   "pattern": "stack",
+   "title": "Monotonic deque and collision stacks",
    "why": "For a sliding maximum, an older and smaller value can never win again, so remove it. The deque stays decreasing and its front is always the maximum. The front leaves only when it falls out of the window.",
    "spot": "You need the max or min of every window, or items that cancel each other as they meet.",
    "check": "Why is the deque O(n) overall when one step may remove many elements?",
-   "pr": [
+   "problems": [
     239
    ],
-   "st": [
+   "extraProblems": [
     735
    ],
    "tip": "You need a queue that is open on both ends, often called deque. Store positions in it, so you can see which ones are too old."
   },
   "23": {
-   "k": "study",
-   "p": "bsearch",
-   "t": "Binary search: get the boundaries right",
+   "kind": "study",
+   "pattern": "bsearch",
+   "title": "Binary search: get the boundaries right",
    "why": "Binary search finds the point where a condition flips from false to true. Keep the invariant that the answer lies inside [lo, hi], and make sure each step shrinks that range. Most bugs are a broken invariant.",
    "spot": "The data is sorted, or any yes/no test over positions flips only once.",
    "check": "With hi = mid and lo = mid + 1, why must mid round down?",
-   "pr": [
+   "problems": [
     704,
     35,
     34
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Write mid = lo + (hi - lo) / 2 and make sure it is rounded down to a whole number. Learn one form well: while lo < hi, with hi = mid or lo = mid + 1."
   },
   "24": {
-   "k": "study",
-   "p": "bsearch",
-   "t": "Rotated arrays",
+   "kind": "study",
+   "pattern": "bsearch",
+   "title": "Rotated arrays",
    "why": "Cut a rotated sorted array anywhere and at least one half is properly sorted. Check that half's ends to see if the target lies inside, then keep or discard it whole.",
    "spot": "The array was sorted, then rotated or otherwise shifted, and O(log n) is expected.",
    "check": "What goes wrong with duplicates, and what is the worst case then?",
-   "pr": [
+   "problems": [
     33,
     153
    ],
-   "st": [
+   "extraProblems": [
     162
    ],
    "tip": "Compare with a[hi] when looking for the minimum. It avoids a special case when the array is not rotated at all."
   },
   "25": {
-   "k": "study",
-   "p": "bsearch",
-   "t": "Binary search on the answer",
+   "kind": "study",
+   "pattern": "bsearch",
+   "title": "Binary search on the answer",
    "why": "If speed x works, every faster speed works too. That one-way flip means you can binary search the answer itself, using a simple O(n) check at each guess.",
    "spot": "You see 'minimum speed, capacity or days such that', or 'maximise the minimum'. Checking a guess is easy and finding it directly is hard.",
    "check": "How do you pick lo and hi so the answer is always inside the range?",
-   "pr": [
+   "problems": [
     875,
     1011
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Write the yes-or-no check as its own function. Round up with (a + b - 1) / b in whole numbers, and use 64-bit numbers for totals."
   },
   "26": {
-   "k": "study",
-   "p": "bsearch",
-   "t": "Harder answer search, and search in design",
+   "kind": "study",
+   "pattern": "bsearch",
+   "title": "Harder answer search, and search in design",
    "why": "Split Array is the same flip in disguise: a larger allowed sum never needs more parts. A greedy pass counts the parts for a guess, and that greedy is optimal because cutting later never hurts.",
    "spot": "You see 'minimise the largest', or values recorded in time order that you must query later.",
    "check": "Prove that the greedy check in Split Array uses the fewest parts for a given limit.",
-   "pr": [
+   "problems": [
     410
    ],
-   "st": [
+   "extraProblems": [
     981,
     4
    ],
    "tip": "Some languages have a sorted map that finds \"the latest at or before\". Know it, then write the binary search by hand as well."
   },
   "27": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "28": {
-   "k": "rest",
-   "t": "Rest day",
-   "pr": [],
-   "st": []
+   "kind": "rest",
+   "title": "Rest day",
+   "problems": [],
+   "extraProblems": []
   },
   "29": {
-   "k": "study",
-   "p": "list",
-   "t": "Linked lists: reversal, slow and fast",
+   "kind": "study",
+   "pattern": "list",
+   "title": "Linked lists: reversal, slow and fast",
    "why": "Reversal re-points one arrow at a time, holding the next node before you overwrite the link. With slow and fast pointers, the gap changes by one each step, so inside a cycle they must meet, and without one fast ends when slow is at the middle.",
    "spot": "You must work in place on a list, find the middle, or detect a cycle with O(1) memory.",
    "check": "Reorder List uses three ideas from today. Name them and the order.",
-   "pr": [
+   "problems": [
     206,
     876,
     141,
     143
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "The order for reversal: save next, turn the arrow, move prev, move cur. Before you read fast.next.next, check that fast and fast.next exist."
   },
   "30": {
-   "k": "study",
-   "p": "list",
-   "t": "Dummy heads and precise relinking",
+   "kind": "study",
+   "pattern": "list",
+   "title": "Dummy heads and precise relinking",
    "why": "A dummy node before the head means the head is no longer a special case. Keeping a fixed gap of n between two pointers puts the second one exactly where you need it when the first reaches the end.",
    "spot": "The head might change, or you need the nth node from the end, or you reverse only part of a list.",
    "check": "Why does the gap in Remove Nth Node need to be n + 1 when you start from the dummy?",
-   "pr": [
+   "problems": [
     21,
     19,
     92
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Start with a dummy node in front of the list, and return dummy.next. Draw the arrows on paper before writing any code."
   },
   "31": {
-   "k": "study",
-   "p": "list",
-   "t": "Composed structures: LRU cache",
+   "kind": "study",
+   "pattern": "list",
+   "title": "Composed structures: LRU cache",
    "why": "No single structure gives O(1) lookup and O(1) reordering. A map finds the node and a doubly linked list moves it, so together they do both. This 'combine two structures' idea appears in many design questions.",
    "spot": "You need O(1) get and put along with an order, such as recency.",
    "check": "Why must each list node store its key as well as its value?",
-   "pr": [
+   "problems": [
     146,
     138
    ],
-   "st": [
+   "extraProblems": [
     25
    ],
    "tip": "Build the list by hand, with a helper node at each end. Then mention the ready-made ordered map of your language, if it has one."
   },
   "32": {
-   "k": "study",
-   "p": "sort",
-   "t": "Merge sort and divide and conquer",
+   "kind": "study",
+   "pattern": "sort",
+   "title": "Merge sort and divide and conquer",
    "why": "Split in half, solve each, and combine in O(n). There are log n levels with O(n) work each, giving O(n log n). Merging works because the smallest remaining item is always at one of the two fronts.",
    "spot": "You must sort a list without random access, or count relations between a left part and a right part.",
    "check": "When does stability matter, and which sorting methods are stable?",
-   "pr": [
+   "problems": [
     912,
     148
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Use one helper array for all merges and not a new one in each call. Know if the sort of your language keeps equal items in order."
   },
   "33": {
-   "k": "study",
-   "p": "sort",
-   "t": "Quickselect: the kth element",
+   "kind": "study",
+   "pattern": "sort",
+   "title": "Quickselect: the kth element",
    "why": "Partitioning puts the pivot in its final position. Only one side can contain the kth item, so you recurse into one side. With random pivots the expected work is n + n/2 + n/4 and so on, which is O(n).",
    "spot": "You need the kth largest or the k closest, and full order is not required.",
    "check": "Compare sorting, a heap of size k, and quickselect. When would you pick each?",
-   "pr": [
+   "problems": [
     215,
     973
    ],
-   "st": [
+   "extraProblems": [
     179
    ],
    "tip": "Pick the pivot at random. Split into three zones, since many equal values can otherwise cause O(n²)."
   },
   "34": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "35": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Review and timed set",
-   "min": 50,
-   "pr": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Review and timed set",
+   "minutes": 50,
+   "problems": [
     74,
     2
    ],
-   "tags": [
+   "patterns": [
     "bsearch",
     "list"
    ],
    "focus": "Write code in a plain editor with no autocomplete, then trace one example by hand.",
-   "st": [],
-   "ap": {
+   "extraProblems": [],
+   "approaches": {
     "2": "Add as you do on paper: digit by digit, with a carry. The lists start with the last digit, so you can begin at once. Attach each new digit to a list that starts with a dummy node. At the end, do not forget a carry that is left.",
     "74": "Each row goes on where the row before ended, so the table is one long sorted list. Search it by halving. Position i is in row i / columns and in column i % columns."
    }
   },
   "36": {
-   "k": "study",
-   "p": "tree",
-   "t": "Tree DFS: trust the recursion",
+   "kind": "study",
+   "pattern": "tree",
+   "title": "Tree DFS: trust the recursion",
    "why": "A tree is a root plus two smaller trees, so solve the children and combine. Decide what a call returns for its subtree, and the code follows. For diameter, what you return (height) differs from what you record (longest path).",
    "spot": "The answer for a node depends only on answers from its subtrees.",
    "check": "What is the space cost of DFS on a balanced tree and on a chain-shaped tree?",
-   "pr": [
+   "problems": [
     104,
     226,
     100,
     543
    ],
-   "st": [
+   "extraProblems": [
     110
    ],
    "tip": "Write the smallest case first: if the node is none, return 0. The running best can live outside the function, so that all calls share it."
   },
   "37": {
-   "k": "study",
-   "p": "tree",
-   "t": "Level-order traversal",
+   "kind": "study",
+   "pattern": "tree",
+   "title": "Level-order traversal",
    "why": "A queue processes nodes in order of distance from the root. Reading the queue's size before each round marks exactly one level, so you can answer level questions.",
    "spot": "You see 'level by level', 'right side view', 'minimum depth', or nearest anything in a tree.",
    "check": "How would you get the right side view with DFS instead?",
-   "pr": [
+   "problems": [
     102,
     199
    ],
-   "st": [
+   "extraProblems": [
     103
    ],
    "tip": "Use a real queue. Read its size once at the start of each level, before you add children."
   },
   "38": {
-   "k": "study",
-   "p": "tree",
-   "t": "Paths and information flowing up",
+   "kind": "study",
+   "pattern": "tree",
+   "title": "Paths and information flowing up",
    "why": "A path can bend at only one node. At each node, record the best path that bends there, but return only the best single branch, because a parent can extend only one side. LCA uses the same upward flow: the first node that hears from both sides is the answer.",
    "spot": "You see 'any path in the tree', or a question about how two nodes relate.",
    "check": "In Maximum Path Sum, what do you return and what do you record? Why are they different?",
-   "pr": [
+   "problems": [
     236,
     124
    ],
-   "st": [
+   "extraProblems": [
     437
    ],
    "tip": "Replace a negative branch by 0. Start the best at minus infinity, because all values may be negative."
   },
   "39": {
-   "k": "study",
-   "p": "tree",
-   "t": "Binary search trees",
+   "kind": "study",
+   "pattern": "tree",
+   "title": "Binary search trees",
    "why": "Everything in the left subtree is smaller and everything in the right is larger, so in-order traversal is sorted. Validity is about ranges passed down from ancestors, not just comparing a node with its children.",
    "spot": "You are given a BST and asked for order, a kth value, or validation.",
    "check": "Give a tree where every node passes the child check but the tree is not a BST.",
-   "pr": [
+   "problems": [
     98,
     230
    ],
-   "st": [
+   "extraProblems": [
     235
    ],
    "tip": "Pass \"no limit\" as none, so that no real value can clash with it. Practise the in-order walk with your own stack too."
   },
   "40": {
-   "k": "study",
-   "p": "tree",
-   "t": "Build and serialise trees",
+   "kind": "study",
+   "pattern": "tree",
+   "title": "Build and serialise trees",
    "why": "Preorder gives the root first, and in-order tells you which values sit on its left. Together they fix the tree. When serialising, marking the empty places makes a single preorder enough, because the shape is then explicit.",
    "spot": "You must rebuild a structure from traversals, or save it and load it.",
    "check": "Why are preorder and postorder together not enough for a unique tree?",
-   "pr": [
+   "problems": [
     297
    ],
-   "st": [
+   "extraProblems": [
     105
    ],
    "tip": "Store the position of each in-order value in a map, for O(1) splits. When you read the text back, all calls must share the same reading position."
   },
   "41": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "42": {
-   "k": "rest",
-   "t": "Rest day",
-   "pr": [],
-   "st": []
+   "kind": "rest",
+   "title": "Rest day",
+   "problems": [],
+   "extraProblems": []
   },
   "43": {
-   "k": "study",
-   "p": "trie",
-   "t": "Tries: share the prefixes",
+   "kind": "study",
+   "pattern": "trie",
+   "title": "Tries: share the prefixes",
    "why": "Words with the same start share the same path, so a lookup costs the length of the word, not the size of the dictionary. A wildcard means trying every child at that position, which is a small DFS.",
    "spot": "You see 'starts with', autocomplete, a dictionary of words, or many words searched in a grid.",
    "check": "When is a trie better than a hash set of words, and when is it a waste?",
-   "pr": [
+   "problems": [
     208,
     211
    ],
-   "st": [
+   "extraProblems": [
     212
    ],
    "tip": "A node holds its next steps and a mark for \"a word ends here\". Use an array with 26 places for lowercase letters, or a map for any other alphabet."
   },
   "44": {
-   "k": "study",
-   "p": "heap",
-   "t": "Heaps: keep the best k",
+   "kind": "study",
+   "pattern": "heap",
+   "title": "Heaps: keep the best k",
    "why": "A heap keeps only the extreme item in place, which is cheaper than full order: O(log n) to add or remove. For the k largest, a min-heap of size k works because its root is the weakest one kept, the one to replace.",
    "spot": "You see 'kth largest', 'always take the biggest next', or data that keeps arriving.",
    "check": "Why does finding the k largest use a min-heap and not a max-heap?",
-   "pr": [
+   "problems": [
     703,
     1046,
     621
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Find out if the ready-made heap of your language has the smallest or the largest on top. Storing negative numbers turns it around."
   },
   "45": {
-   "k": "study",
-   "p": "heap",
-   "t": "K-way merge",
+   "kind": "study",
+   "pattern": "heap",
+   "title": "K-way merge",
    "why": "With k sorted sources, the next smallest item must be at one of the k fronts. A heap of those fronts finds it in O(log k), so merging N items costs O(N log k).",
    "spot": "You have several sorted lists or a matrix with sorted rows, and need the combined order or the first k.",
    "check": "In K Pairs with Smallest Sums, how do you avoid adding the same pair twice?",
-   "pr": [
+   "problems": [
     23
    ],
-   "st": [
+   "extraProblems": [
     373,
     378
    ],
    "tip": "Put pairs into the heap, with the value to compare first. Check that a list is not empty before you add its first node."
   },
   "46": {
-   "k": "study",
-   "p": "heap",
-   "t": "Two heaps and greedy with a heap",
+   "kind": "study",
+   "pattern": "heap",
+   "title": "Two heaps and greedy with a heap",
    "why": "Keep the lower half in a max-heap and the upper half in a min-heap. Their roots are the middle values, so the median is always ready. Balance keeps their sizes within one of each other.",
    "spot": "You need a running median, or must repeatedly take the most frequent item under a spacing rule.",
    "check": "Why move every new number through the first heap instead of placing it directly?",
-   "pr": [
+   "problems": [
     295
    ],
-   "st": [
+   "extraProblems": [
     767
    ],
    "tip": "Add to one heap, move its top to the other, then balance the sizes. Divide by 2.0, not 2, so that you keep the decimals."
   },
   "47": {
-   "k": "study",
-   "p": "interval",
-   "t": "Intervals: sort by start",
+   "kind": "study",
+   "pattern": "interval",
+   "title": "Intervals: sort by start",
    "why": "After sorting by start, only the last merged interval can overlap the next one, because everything earlier ended before it. One comparison per interval is enough.",
    "spot": "The input is a set of ranges or meetings and you need to merge, insert or detect overlap.",
    "check": "Write the overlap test for two intervals in one line, and say if touching ends count.",
-   "pr": [
+   "problems": [
     56,
     57
    ],
-   "st": [
+   "extraProblems": [
     986
    ],
    "tip": "Learn how to sort by the first number of a pair in your language. You will need it often."
   },
   "48": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "49": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Halfway: mixed contest 2",
-   "min": 70,
-   "pr": [],
-   "tags": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Halfway: mixed contest 2",
+   "minutes": 70,
+   "problems": [],
+   "patterns": [
     "tree",
     "heap"
    ],
    "focus": "This is the halfway check. Look at your weak patterns afterwards and decide what the next Sunday must fix.",
-   "st": [
+   "extraProblems": [
     662,
     692
    ],
-   "ap": {
+   "approaches": {
     "662": "Give each node a number, as if the tree had no gaps: the children of i are 2i and 2i + 1. The width of a level is its last number minus its first, plus 1. Subtract the first number in every level, or the numbers become too large.",
     "692": "Count the words. Keep a heap with the k best ones and the weakest of them on top, so that it can leave when a better one comes. With equal counts, the word that comes later in the alphabet is weaker."
    },
    "contest": 26
   },
   "50": {
-   "k": "study",
-   "p": "interval",
-   "t": "Intervals: sort by end, and sweep",
+   "kind": "study",
+   "pattern": "interval",
+   "title": "Intervals: sort by end, and sweep",
    "why": "To keep the most intervals, always take the one that ends first, since it leaves the most room and can replace any other first choice. To find the peak overlap, treat starts as +1 and ends as -1 and track the running total.",
    "spot": "You see 'remove the fewest', 'most non-overlapping', or 'how many rooms or groups'.",
    "check": "Give the exchange argument for choosing the earliest end.",
-   "pr": [
+   "problems": [
     435,
     2406
    ],
-   "st": [
+   "extraProblems": [
     452
    ],
    "tip": "For groups, a min-heap of end times works. Two sorted arrays of starts and ends work as well. Decide what happens when an end and a start are equal."
   },
   "51": {
-   "k": "study",
-   "p": "greedy",
-   "t": "Greedy: furthest reach",
+   "kind": "study",
+   "pattern": "greedy",
+   "title": "Greedy: furthest reach",
    "why": "You need not know which jump to take, only how far you can get. Reach never shrinks, so one number sums up all earlier choices. For fewest jumps, each jump covers a whole range, like a BFS level.",
    "spot": "You see 'can you reach', or 'fewest steps', where a single running best holds everything that matters.",
    "check": "Explain Jump Game II as a BFS. What are the levels?",
-   "pr": [
+   "problems": [
     55,
     45
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "In Jump Game II, stop the loop at n - 2 so that you do not count an extra jump at the end."
   },
   "52": {
-   "k": "study",
-   "p": "greedy",
-   "t": "Greedy: prove it with exchange",
+   "kind": "study",
+   "pattern": "greedy",
+   "title": "Greedy: prove it with exchange",
    "why": "In Gas Station, if you start at s and fail at i, no station between s and i works either, because you reached each of them with zero or more fuel. So you can skip them all. Every greedy needs an argument like this.",
    "spot": "A local choice looks right. First hunt for a counterexample, then try to prove it. If a counterexample exists, think DP.",
    "check": "Pick one of today's problems and prove the greedy in three sentences.",
-   "pr": [
+   "problems": [
     134,
     763
    ],
-   "st": [
+   "extraProblems": [
     678
    ],
    "tip": "In Partition Labels, an array with the last position of each of the 26 letters is all you need."
   },
   "53": {
-   "k": "study",
-   "p": "backtrack",
-   "t": "Backtracking: include or skip",
+   "kind": "study",
+   "pattern": "backtrack",
+   "title": "Backtracking: include or skip",
    "why": "Every subset is a set of yes/no choices, so the search tree has 2^n leaves. One shared path is changed on the way down and restored on the way up, so memory stays O(n).",
    "spot": "You see 'return all', and n is small, about 20 or less.",
    "check": "In Subsets II, why is the duplicate test i > start and not i > 0?",
-   "pr": [
+   "problems": [
     78,
     90
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Save a copy of the path, not the path itself. Undo each choice right after the call comes back."
   },
   "54": {
-   "k": "study",
-   "p": "backtrack",
-   "t": "Permutations and combinations",
+   "kind": "study",
+   "pattern": "backtrack",
+   "title": "Permutations and combinations",
    "why": "The start index controls order. If order does not matter, only move forward from start, so each combination appears once. If it does matter, try every unused item. Reuse is allowed by passing i instead of i + 1.",
    "spot": "You must list arrangements, or combinations that hit a target.",
    "check": "State the running time for permutations, including the cost of copying results.",
-   "pr": [
+   "problems": [
     46,
     39
    ],
-   "st": [
+   "extraProblems": [
     40
    ],
    "tip": "Use an array of true and false for permutations. Sort the candidates first, and stop as soon as one is larger than what is left."
   },
   "55": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "56": {
-   "k": "rest",
-   "t": "Rest day",
-   "pr": [],
-   "st": []
+   "kind": "rest",
+   "title": "Rest day",
+   "problems": [],
+   "extraProblems": []
   },
   "57": {
-   "k": "study",
-   "p": "backtrack",
-   "t": "Backtracking under constraints",
+   "kind": "study",
+   "pattern": "backtrack",
+   "title": "Backtracking under constraints",
    "why": "Speed comes from cutting branches early. In N-Queens, a queen's row, column and two diagonals each have a fixed id, so checking a square takes O(1). In a grid, mark a cell while it is on the path and restore it after.",
    "spot": "You place items under rules, or trace a word through a grid.",
    "check": "Why must Word Search restore the cell, when Number of Islands need not?",
-   "pr": [
+   "problems": [
     79,
     131
    ],
-   "st": [
+   "extraProblems": [
     51
    ],
    "tip": "The numbers of the diagonals are r - c + n and r + c. In a letter grid, mark a cell with '#' and put the letter back afterwards."
   },
   "58": {
-   "k": "study",
-   "p": "graph",
-   "t": "Grids are graphs: flood fill",
+   "kind": "study",
+   "pattern": "graph",
+   "title": "Grids are graphs: flood fill",
    "why": "Each cell is a node with up to four neighbours. Starting a search at every unvisited land cell visits each component once, so the number of starts is the number of islands. Total work is O(rows × cols).",
    "spot": "You see a grid with regions, islands, or areas to fill or count.",
    "check": "When do you mark a cell as visited in BFS: when adding or when removing? What breaks otherwise?",
-   "pr": [
+   "problems": [
     200,
     695
    ],
-   "st": [
+   "extraProblems": [
     733
    ],
    "tip": "Keep the four directions in a small table, so you write the neighbour check only once. Know the version with your own stack, because deep recursion can crash."
   },
   "59": {
-   "k": "study",
-   "p": "graph",
-   "t": "Multi-source BFS",
+   "kind": "study",
+   "pattern": "graph",
+   "title": "Multi-source BFS",
    "why": "BFS reaches nodes in order of distance when every edge costs the same. Put all sources in the queue at distance 0 and it is as if one extra node links to them all, so each cell gets the distance to its nearest source in one pass.",
    "spot": "You see 'nearest', 'minutes until everything is', or a spread from many places at once.",
    "check": "In 01 Matrix, why start from the zeros and not from the ones?",
-   "pr": [
+   "problems": [
     994,
     542
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Store a cell as one number, r * cols + c, or as a pair. Count what remains, so you can return -1 when some cells are never reached."
   },
   "60": {
-   "k": "study",
-   "p": "graph",
-   "t": "Cloning, and searching backwards",
+   "kind": "study",
+   "pattern": "graph",
+   "title": "Cloning, and searching backwards",
    "why": "A map from original to copy is both the visited set and the way to handle cycles. Pacific Atlantic is easier in reverse: rather than ask where each cell drains, climb from each ocean and intersect the two results.",
    "spot": "The graph has cycles, or many starts share a few goals, so reversing the search saves work.",
    "check": "Compare the cost of searching from every cell with searching from the two oceans.",
-   "pr": [
+   "problems": [
     133,
     417
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Keep a map from each node to its copy. Put the copy into the map before you visit the neighbours, or a circle will run for ever."
   },
   "61": {
-   "k": "study",
-   "p": "graph",
-   "t": "Topological order",
+   "kind": "study",
+   "pattern": "graph",
+   "title": "Topological order",
    "why": "A node with no unmet requirements can safely go first. Remove it and others become free. If you run out of free nodes too early, the rest contain a cycle, so the same method detects cycles.",
    "spot": "You see prerequisites, build order, or 'can all tasks be finished'.",
    "check": "Why does a plain visited set fail to detect cycles in a directed graph?",
-   "pr": [
+   "problems": [
     207,
     210
    ],
-   "st": [
+   "extraProblems": [
     2115
    ],
    "tip": "You need a list of followers for each task, a counter of open requirements, and a queue. Also learn the version with recursion and three states."
   },
   "62": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "63": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Review and timed set",
-   "min": 50,
-   "pr": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Review and timed set",
+   "minutes": 50,
+   "problems": [
     130,
     17
    ],
-   "tags": [
+   "patterns": [
     "graph",
     "backtrack"
    ],
    "focus": "Ask yourself two clarifying questions per problem before you start.",
-   "st": [],
-   "ap": {
+   "extraProblems": [],
+   "approaches": {
     "17": "Each digit stands for a few letters. Choose a letter for the first digit, go on with the next digit, and then come back and try the next letter. When all digits are used, save the word. For an empty input, return an empty list.",
     "130": "An area is not surrounded if it touches the border. So start at every O on the border and mark everything connected to it. These are safe. All other O cells are surrounded, so turn them into X."
    }
   },
   "64": {
-   "k": "study",
-   "p": "uf",
-   "t": "Union-find: are these connected?",
+   "kind": "study",
+   "pattern": "uf",
+   "title": "Union-find: are these connected?",
    "why": "Each group has one representative. Path compression flattens the tree on each find, and joining the smaller to the larger keeps it shallow, so operations are almost constant. An edge that joins two nodes already in one group closes a cycle.",
    "spot": "Connections arrive one at a time, or you only need to know who is grouped with whom, not the path.",
    "check": "When is union-find better than DFS, and what can it not do?",
-   "pr": [
+   "problems": [
     547,
     684
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Write a small class with parent and size. Let union return false when both are already in the same group."
   },
   "65": {
-   "k": "study",
-   "p": "uf",
-   "t": "Union-find on real entities",
+   "kind": "study",
+   "pattern": "uf",
+   "title": "Union-find on real entities",
    "why": "The items need not be numbers: map emails or variables to ids, then join. For equations, process all the equalities first so the groups are complete, then test each inequality against them.",
    "spot": "You must merge records that share something, or check that a set of equal and not-equal facts is consistent.",
    "check": "What is the total cost of Accounts Merge, including sorting?",
-   "pr": [
+   "problems": [
     990,
     721
    ],
-   "st": [
+   "extraProblems": [
     1319
    ],
    "tip": "Use a map from each email to the first account that has it. Sort the emails at the end if the output must be sorted."
   },
   "66": {
-   "k": "study",
-   "p": "path",
-   "t": "Dijkstra: weighted shortest path",
+   "kind": "study",
+   "pattern": "path",
+   "title": "Dijkstra: weighted shortest path",
    "why": "The closest unsettled node is final, because any other route to it would pass through something already farther away. This needs non-negative weights. The 'cost' can also be the largest step on the path, as long as it never decreases.",
    "spot": "You see travel times, weighted edges, or 'minimise the maximum effort'.",
    "check": "Show a small graph with one negative edge where Dijkstra gives a wrong answer.",
-   "pr": [
+   "problems": [
     743,
     1631
    ],
-   "st": [
+   "extraProblems": [
     778
    ],
    "tip": "Put (distance, node) into the heap. You can't change an item inside it, so add the node again, and skip old entries when they come out."
   },
   "67": {
-   "k": "study",
-   "p": "path",
-   "t": "Limited steps and spanning trees",
+   "kind": "study",
+   "pattern": "path",
+   "title": "Limited steps and spanning trees",
    "why": "Bellman-Ford after i rounds knows the best cost using at most i edges, which is just what a stop limit asks for. A minimum spanning tree grows by its cheapest outgoing edge, because the cheapest edge across any cut is always safe.",
    "spot": "You see 'at most k stops', or 'connect all points at minimum cost'.",
    "check": "Why does plain Dijkstra with a single best distance per node fail when stops are limited?",
-   "pr": [
+   "problems": [
     787,
     1584
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Copy the array of distances in each round. Without the copy, one round could use several flights."
   },
   "68": {
-   "k": "study",
-   "p": "path",
-   "t": "BFS over states",
+   "kind": "study",
+   "pattern": "path",
+   "title": "BFS over states",
    "why": "A node can be anything: a word, a lock position, a board. If each move costs one, BFS over states finds the fewest moves. The work is mostly defining the state and its neighbours well.",
    "spot": "You see 'minimum number of moves' to change one configuration into another.",
    "check": "How does searching from both ends cut the work in Word Ladder?",
-   "pr": [
+   "problems": [
     127
    ],
-   "st": [
+   "extraProblems": [
     752
    ],
    "tip": "To change one letter, turn the word into a list of letters and join it again. Mark a state as seen when you add it to the queue."
   },
   "69": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "70": {
-   "k": "rest",
-   "t": "Rest day",
-   "pr": [],
-   "st": []
+   "kind": "rest",
+   "title": "Rest day",
+   "problems": [],
+   "extraProblems": []
   },
   "71": {
-   "k": "study",
-   "p": "dp1",
-   "t": "DP starts here: recursion plus memory",
+   "kind": "study",
+   "pattern": "dp1",
+   "title": "DP starts here: recursion plus memory",
    "why": "DP is recursion where the same subproblem comes up again, so you store it. Work in four steps: say in words what dp[i] means, write the recurrence, set the base cases, choose the order. Then reduce memory if only a few earlier values are used.",
    "spot": "You count ways or find a best value through a chain of choices, and the brute force repeats itself.",
    "check": "For House Robber, say what dp[i] means in one exact sentence.",
-   "pr": [
+   "problems": [
     198,
     213
    ],
-   "st": [
+   "extraProblems": [
     70
    ],
    "tip": "Start with recursion and a table of answers, where none means \"not solved yet\". Turn it into a loop once it is right."
   },
   "72": {
-   "k": "study",
-   "p": "dp1",
-   "t": "Unbounded choices: coins and words",
+   "kind": "study",
+   "pattern": "dp1",
+   "title": "Unbounded choices: coins and words",
    "why": "Look at the last step. The final coin is one of the options, and what remains is a smaller version of the same problem. Try every last step and keep the best. Greedy fails here, since the largest coin may block a better mix.",
    "spot": "You see 'fewest items to make a total', or 'can this be split into allowed pieces'.",
    "check": "Give a coin set where greedy fails for Coin Change.",
-   "pr": [
+   "problems": [
     322,
     139
    ],
-   "st": [
+   "extraProblems": [
     279
    ],
    "tip": "Fill with amount + 1 and not with the largest number, so that adding 1 can't overflow. Put the words in a hash set."
   },
   "73": {
-   "k": "study",
-   "p": "dp1",
-   "t": "Subsequences: LIS and max product",
+   "kind": "study",
+   "pattern": "dp1",
+   "title": "Subsequences: LIS and max product",
    "why": "Define dp[i] as the best answer that ends exactly at i, so the next item knows what it extends. LIS drops to O(n log n) by keeping the smallest possible tail for each length. For products, track the minimum too, as a negative can turn it into the maximum.",
    "spot": "You see 'longest increasing', or 'best subarray ending here'.",
    "check": "The tails array is not itself a valid LIS. Why is its length still right?",
-   "pr": [
+   "problems": [
     300,
     152
    ],
-   "st": [
+   "extraProblems": [
     53
    ],
    "tip": "Know what the ready-made binary search of your language returns when the value is missing. Write the O(n²) version first, then the faster one."
   },
   "74": {
-   "k": "study",
-   "p": "dp2",
-   "t": "Grid DP",
+   "kind": "study",
+   "pattern": "dp2",
+   "title": "Grid DP",
    "why": "Moving only right and down means each cell depends on two cells already computed. Row order is therefore a valid order, and one row of memory is enough.",
    "spot": "You see a grid with restricted moves, asking for the number of paths or the cheapest path.",
    "check": "If all four directions were allowed, why would this DP fail, and what would you use?",
-   "pr": [
+   "problems": [
     62,
     64
    ],
-   "st": [
+   "extraProblems": [
     221
    ],
    "tip": "One row is enough, updated from left to right. Before you write, the cell holds the value from above, and the cell on its left is already new."
   },
   "75": {
-   "k": "study",
-   "p": "dp2",
-   "t": "Two-string DP",
+   "kind": "study",
+   "pattern": "dp2",
+   "title": "Two-string DP",
    "why": "Let dp[i][j] cover the first i characters of one string and the first j of the other. The last characters either match, or you drop one of them. Those few cases cover everything, so the table of size m × n solves it.",
    "spot": "You compare or transform two strings or sequences.",
    "check": "In Edit Distance, which neighbouring cell is insert, which is delete, and which is replace?",
-   "pr": [
+   "problems": [
     1143,
     72
    ],
-   "st": [
+   "extraProblems": [
     115
    ],
    "tip": "Make the table one larger than each word, so that the empty word is row 0 and column 0. Row i then belongs to letter i - 1."
   },
   "76": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "77": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Review and mixed contest 3",
-   "min": 70,
-   "pr": [],
-   "tags": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Review and mixed contest 3",
+   "minutes": 70,
+   "problems": [],
+   "patterns": [
     "dp1",
     "path"
    ],
    "focus": "From here on, use the clock as in an interview: a plan within 5 minutes, and code after 10.",
-   "st": [
+   "extraProblems": [
     91,
     1091
    ],
-   "ap": {
+   "approaches": {
     "91": "Look at the end of the text. The last digit alone is a letter if it is not 0. The last two digits are a letter if they are from 10 to 26. So the number of ways is the ways without the last digit, plus the ways without the last two.",
     "1091": "All steps cost the same, so BFS finds the shortest way. Go out from the top left corner in all eight directions, level by level. Count the cells, so the start counts as 1. First check that the start and the end are open."
    },
    "contest": 27
   },
   "78": {
-   "k": "study",
-   "p": "dp2",
-   "t": "Knapsack: take it or leave it",
+   "kind": "study",
+   "pattern": "dp2",
+   "title": "Knapsack: take it or leave it",
    "why": "Each item is either in or out, so the state is the item index and the capacity left. With one row, going downwards uses each item once and going upwards allows reuse. That loop direction is the whole difference.",
    "spot": "You see 'can a subset reach this sum', 'count ways to reach a target', or a limited budget.",
    "check": "For Coin Change II, why must coins be the outer loop?",
-   "pr": [
+   "problems": [
     416,
     494
    ],
-   "st": [
+   "extraProblems": [
     518
    ],
    "tip": "Go through the sums from large to small. Target Sum becomes a subset sum of (total + target) / 2. Check first that this is a whole number."
   },
   "79": {
-   "k": "study",
-   "p": "dp2",
-   "t": "State machines: the stock family",
+   "kind": "study",
+   "pattern": "dp2",
+   "title": "State machines: the stock family",
    "why": "On any day you are in one of a few states: holding, not holding, or cooling down. Write each state's best value from yesterday's states. Once you draw the arrows, the code is a few lines.",
    "spot": "What you may do today depends on a mode, such as holding a share or being in cooldown.",
    "check": "Draw the states and arrows for the cooldown problem from memory.",
-   "pr": [
+   "problems": [
     121,
     309
    ],
-   "st": [
+   "extraProblems": [
     122,
     714
    ],
    "tip": "Three variables are enough. Calculate today's three values before you overwrite yesterday's."
   },
   "80": {
-   "k": "study",
-   "p": "dp2",
-   "t": "Interval DP and palindromes",
+   "kind": "study",
+   "pattern": "dp2",
+   "title": "Interval DP and palindromes",
    "why": "The answer for i..j is built from shorter ranges inside it, so fill the table by length. In Burst Balloons, choose the last balloon to burst, not the first, so that the two sides stay independent.",
    "spot": "You pick a split point or a last action inside a range, or you deal with palindromic substrings.",
    "check": "Why does picking the first balloon to burst fail to give independent subproblems?",
-   "pr": [
+   "problems": [
     5,
     647
    ],
-   "st": [
+   "extraProblems": [
     312
    ],
    "tip": "Loop over the length first, then over the start. For palindromes, growing from 2n - 1 centres is shorter to write and needs no table."
   },
   "81": {
-   "k": "study",
-   "p": "dp2",
-   "t": "DP on trees and bitmasks",
+   "kind": "study",
+   "pattern": "dp2",
+   "title": "DP on trees and bitmasks",
    "why": "On trees, return a small set of answers per node, such as best with it and best without it. When a state is 'which items are used' and n is about 20 or less, one number can store the set, with one bit per item.",
    "spot": "You make choices on a tree where neighbours conflict, or assign a small number of items to groups.",
    "check": "How many states does the bitmask solution have, and how much work is done per state?",
-   "pr": [
+   "problems": [
     337,
     698
    ],
-   "st": [],
+   "extraProblems": [],
    "tip": "Return two answers for each node: without it and with it. For small sets, test a bit with (mask >> i) & 1 and set it with mask | (1 << i)."
   },
   "82": {
-   "k": "study",
-   "p": "bits",
-   "t": "Bit manipulation",
+   "kind": "study",
+   "pattern": "bits",
+   "title": "Bit manipulation",
    "why": "XOR cancels equal values and ignores order, so only the unpaired one is left. n AND (n - 1) clears the lowest set bit, so counting bits takes one step per set bit. The count for i builds on the count for half of i.",
    "spot": "You see 'every element appears twice except one', powers of two, or a demand for O(1) memory.",
    "check": "Why does the common binary prefix of two numbers give the AND of the whole range?",
-   "pr": [
+   "problems": [
     136,
     338,
     201
    ],
-   "st": [
+   "extraProblems": [
     191
    ],
    "tip": "Put brackets around bit operations, because many languages apply == first. Be careful with negative numbers when you shift to the right."
   },
   "83": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "84": {
-   "k": "rest",
-   "t": "Rest day",
-   "pr": [],
-   "st": []
+   "kind": "rest",
+   "title": "Rest day",
+   "problems": [],
+   "extraProblems": []
   },
   "85": {
-   "k": "study",
-   "p": "matrix",
-   "t": "Matrix handling, and a pass over all templates",
+   "kind": "study",
+   "pattern": "matrix",
+   "title": "Matrix handling, and a pass over all templates",
    "why": "Rotating by 90 degrees is a transpose followed by reversing each row, which turns an awkward index puzzle into two easy steps. Spiral order is four shrinking borders, and the care is all in stopping at the right time.",
    "spot": "The task is mostly about careful indexing, not a clever idea. Interviewers use these to test clean code.",
    "check": "Write from memory: lower-bound search, sliding window, BFS, topological sort, union-find. Which one was slow?",
-   "pr": [
+   "problems": [
     48,
     54
    ],
-   "st": [
+   "extraProblems": [
     307
    ],
    "tip": "After the top row and the right column, check that rows and columns remain before you go back. Say the edge cases before you code."
   },
   "86": {
-   "k": "study",
-   "p": "hash",
-   "t": "The array as its own hash table",
+   "kind": "study",
+   "pattern": "hash",
+   "title": "The array as its own hash table",
    "why": "When the values run from 1 to n, each value is also a valid position. So you can record \"seen\" inside the array itself, by making a number negative or by moving each value to its home, and use no extra memory.",
    "spot": "The values run from 1 to n, and the question asks for O(1) extra space, or for something missing or doubled.",
    "check": "Placing values uses a while loop inside a for loop. Why is it still O(n)?",
-   "pr": [
+   "problems": [
     442,
     287
    ],
-   "st": [
+   "extraProblems": [
     41
    ],
    "tip": "Read marked values without their sign. In a swap, store the home position in a variable before you change a[i]."
   },
   "87": {
-   "k": "study",
-   "p": "math",
-   "t": "Maths toolkit: gcd, fast power and primes",
+   "kind": "study",
+   "pattern": "math",
+   "title": "Maths toolkit: gcd, fast power and primes",
    "why": "Euclid shrinks a pair of numbers very quickly, squaring reaches a huge exponent in a few steps, and a sieve finds all primes at once by crossing out multiples. Each one replaces a long loop with a short one.",
    "spot": "The input is one or two huge numbers instead of an array, or you see \"modulo 1,000,000,007\", \"every k-th\" or \"divisible by\".",
    "check": "Why can the sieve start crossing out at p × p instead of 2 × p?",
-   "pr": [
+   "problems": [
     50,
     204
    ],
-   "st": [
+   "extraProblems": [
     29
    ],
    "tip": "Change to a 64-bit number before you multiply, not after. For a negative exponent, do it before you turn the sign around."
   },
   "88": {
-   "k": "study",
-   "p": "string",
-   "t": "String matching: KMP and rolling hash",
+   "kind": "study",
+   "pattern": "string",
+   "title": "String matching: KMP and rolling hash",
    "why": "After a mismatch you already know the letters you have just matched. KMP uses the longest beginning that is also an ending to continue without moving back. A rolling hash updates the number for a window in O(1) when it moves by one.",
    "spot": "You search for one string inside another, compare many windows of the same length, or meet a string built from repeated blocks.",
    "check": "KMP has a while loop inside its for loop. Why is the search still O(n)?",
-   "pr": [
+   "problems": [
     28,
     187
    ],
-   "st": [
+   "extraProblems": [
     1392
    ],
    "tip": "Every language can find a text inside a text, but interviewers may ask you to write it. Cutting out pieces copies letters, so compare in place."
   },
   "89": {
-   "k": "study",
-   "p": "design",
-   "t": "Design a structure: random picks in O(1)",
+   "kind": "study",
+   "pattern": "design",
+   "title": "Design a structure: random picks in O(1)",
    "why": "An array gives you any position at once, and a hash map finds any value at once. Together they cover each other's weak side. Removing is a swap with the last item, so nothing has to shift.",
    "spot": "You are asked for a class with several methods, each in O(1) or O(log n), often with a random pick.",
    "check": "In remove, why do you check whether the item is already the last one?",
-   "pr": [
+   "problems": [
     380,
     528
    ],
-   "st": [
+   "extraProblems": [
     460
    ],
    "tip": "Remove from the end of the list only, because removing from the middle is O(n)."
   },
   "90": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "91": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Review and mixed contest 4",
-   "min": 70,
-   "pr": [],
-   "tags": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Review and mixed contest 4",
+   "minutes": 70,
+   "problems": [],
+   "patterns": [
     "prefix",
     "graph"
    ],
    "focus": "Say your plan and its cost before you type. If you have no plan after 10 minutes, say the brute force and improve it.",
-   "st": [
+   "extraProblems": [
     523,
     785
    ],
-   "ap": {
+   "approaches": {
     "523": "If two running totals leave the same remainder when divided by k, the part between them is divisible by k. Remember where each remainder first appeared. When it appears again at least two places later, the answer is true. Start with remainder 0 at position -1.",
     "785": "Paint neighbours in two different colours. Start anywhere and give each neighbour the other colour. If a neighbour already has your colour, it cannot work. Start again in every part that has no colour yet."
    },
    "contest": 28
   },
   "92": {
-   "k": "study",
-   "p": "matrix",
-   "t": "Fenwick trees: sums that can change",
+   "kind": "study",
+   "pattern": "matrix",
+   "title": "Fenwick trees: sums that can change",
    "why": "Each slot stores the sum of a block whose length is the lowest 1 bit of its index. A prefix needs one block per 1 bit, so both a change and a sum take O(log n).",
    "spot": "You need range sums while values change, or you count earlier items that are smaller or larger than the current one.",
    "check": "Why does a prefix sum over 100,000 items need at most 17 steps?",
-   "pr": [
+   "problems": [
     315
    ],
-   "st": [
+   "extraProblems": [
     493
    ],
    "tip": "i & -i gives the lowest 1 bit in most languages. Positions start at 1, since position 0 would loop for ever."
   },
   "93": {
-   "k": "study",
-   "p": "graph",
-   "t": "Bridges: links a network cannot lose",
+   "kind": "study",
+   "pattern": "graph",
+   "title": "Bridges: links a network cannot lose",
    "why": "One DFS numbers the nodes and works out the earliest node each subtree can climb back to. If a subtree cannot climb past its own link, that link is the only way in, so losing it splits the network.",
    "spot": "You are asked for critical links, single points of failure, or what breaks when one connection is removed.",
    "check": "What does it mean when low[v] equals the number of u, and why is that link not a bridge?",
-   "pr": [
+   "problems": [
     1192
    ],
-   "st": [
+   "extraProblems": [
     1568
    ],
    "tip": "Pass the link number, not the parent node, so that two links between the same nodes are handled correctly."
   },
   "94": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Full mock interview 1",
-   "min": 45,
-   "pr": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Full mock interview 1",
+   "minutes": 45,
+   "problems": [
     1249,
     863
    ],
-   "tags": [
+   "patterns": [
     "stack",
     "graph"
    ],
    "focus": "Do it with a friend or a mock platform if you can. Otherwise record yourself and listen back.",
-   "st": [],
-   "ap": {
+   "extraProblems": [],
+   "approaches": {
     "863": "In a tree you can only go down, but here you must also go up. So first store the parent of each node. Then go out from the target in rings: left, right and parent. After k rings, the nodes you reached are the answer.",
     "1249": "Put the position of each \"(\" on a pile. A \")\" takes one off. If the pile is empty, this \")\" has no partner, so mark it. At the end, the positions left on the pile have no partner either. Build the text without all marked ones."
    }
   },
   "95": {
-   "k": "weak",
-   "p": "mock",
-   "t": "Fix your weakest patterns",
-   "pr": [],
-   "st": []
+   "kind": "weak",
+   "pattern": "mock",
+   "title": "Fix your weakest patterns",
+   "problems": [],
+   "extraProblems": []
   },
   "96": {
-   "k": "mock",
-   "p": "mock",
-   "t": "Full mock interview 2",
-   "min": 60,
-   "pr": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "Full mock interview 2",
+   "minutes": 60,
+   "problems": [
     227,
     329
    ],
-   "tags": [
+   "patterns": [
     "stack",
     "graph"
    ],
    "focus": "One medium and one hard. If the hard one stalls, still state a brute force and improve it out loud.",
-   "st": [],
-   "ap": {
+   "extraProblems": [],
+   "approaches": {
     "227": "Multiplication comes before addition, so do not add at once. Keep a pile of parts. For + and -, put the number with its sign on it. For * and /, take the top, calculate, and put the result back. At the end, add up the pile.",
     "329": "From each cell you can go to a larger neighbour. The longest way from a cell is 1 plus the longest way from its best neighbour. Store every answer, so that you calculate each cell once. You can never run in circles, because the numbers always grow."
    }
   },
   "97": {
-   "k": "sd",
-   "t": "System design",
-   "pr": [],
-   "st": []
+   "kind": "sd",
+   "title": "System design",
+   "problems": [],
+   "extraProblems": []
   },
   "98": {
-   "k": "rest",
-   "t": "Rest day",
-   "pr": [],
-   "st": []
+   "kind": "rest",
+   "title": "Rest day",
+   "problems": [],
+   "extraProblems": []
   },
   "99": {
-   "k": "mock",
-   "p": "mock",
-   "t": "The final contest",
-   "min": 70,
-   "pr": [],
-   "tags": [
+   "kind": "mock",
+   "pattern": "mock",
+   "title": "The final contest",
+   "minutes": 70,
+   "problems": [],
+   "patterns": [
     "stack",
     "dp1"
    ],
    "focus": "This is your last rehearsal. Do it at the time of day you expect to be interviewed, and talk through every step.",
-   "st": [
+   "extraProblems": [
     636,
     1235
    ],
-   "ap": {
+   "approaches": {
     "636": "Only the function on top of the pile is running. At every line of the log, add the time since the last line to the function on top. A start puts a new one on the pile, and an end takes it off. An end counts its own second too, so add 1.",
     "1235": "Sort the jobs by their end. For each job, compare two plans: leave it and keep the best so far, or take it and add the best of all jobs that end before it starts. Binary search finds the last of those jobs."
    },
    "contest": 29
   },
   "100": {
-   "k": "light",
-   "p": "twoptr",
-   "t": "Light day: stories and templates",
-   "pr": [
+   "kind": "light",
+   "pattern": "twoptr",
+   "title": "Light day: stories and templates",
+   "problems": [
     680
    ],
-   "st": [],
-   "ap": {
+   "extraProblems": [],
+   "approaches": {
     "680": "Compare from both ends. At the first pair that differs, one of the two letters must go. So check two cases: without the left one, or without the right one. If either rest is a palindrome, the answer is true."
    }
   }
@@ -2451,339 +2451,339 @@
  },
  "questions": {
   "1": {
-   "t": "First Full Toolbox",
-   "d": "E",
-   "m": 15
+   "title": "First Full Toolbox",
+   "difficulty": "E",
+   "minutes": 15
   },
   "2": {
-   "t": "Mixed Colour Pairs",
-   "d": "M",
-   "m": 20
+   "title": "Mixed Colour Pairs",
+   "difficulty": "M",
+   "minutes": 20
   },
   "3": {
-   "t": "Double Session Streak",
-   "d": "M",
-   "m": 20
+   "title": "Double Session Streak",
+   "difficulty": "M",
+   "minutes": 20
   },
   "4": {
-   "t": "Fair Trading Stretches",
-   "d": "M",
-   "m": 20
+   "title": "Fair Trading Stretches",
+   "difficulty": "M",
+   "minutes": 20
   },
   "5": {
-   "t": "Even Coats",
-   "d": "M",
-   "m": 25
+   "title": "Even Coats",
+   "difficulty": "M",
+   "minutes": 25
   },
   "8": {
-   "t": "Tables for One or Two",
-   "d": "M",
-   "m": 20
+   "title": "Tables for One or Two",
+   "difficulty": "M",
+   "minutes": 20
   },
   "9": {
-   "t": "Welded Rods",
-   "d": "M",
-   "m": 25
+   "title": "Welded Rods",
+   "difficulty": "M",
+   "minutes": 25
   },
   "10": {
-   "t": "Rain with a Drain",
-   "d": "M",
-   "m": 25
+   "title": "Rain with a Drain",
+   "difficulty": "M",
+   "minutes": 25
   },
   "11": {
-   "t": "Every Second Night Half Price",
-   "d": "M",
-   "m": 20
+   "title": "Every Second Night Half Price",
+   "difficulty": "M",
+   "minutes": 20
   },
   "12": {
-   "t": "One Favourite Artist",
-   "d": "M",
-   "m": 20
+   "title": "One Favourite Artist",
+   "difficulty": "M",
+   "minutes": 20
   },
   "15": {
-   "t": "Enough Matching Pairs",
-   "d": "M",
-   "m": 25
+   "title": "Enough Matching Pairs",
+   "difficulty": "M",
+   "minutes": 25
   },
   "16": {
-   "t": "Exactly k Dips",
-   "d": "M",
-   "m": 25
+   "title": "Exactly k Dips",
+   "difficulty": "M",
+   "minutes": 25
   },
   "17": {
-   "t": "Ledger with Drafts",
-   "d": "M",
-   "m": 25
+   "title": "Ledger with Drafts",
+   "difficulty": "M",
+   "minutes": 25
   },
   "18": {
-   "t": "Rooftop Relay",
-   "d": "M",
-   "m": 25
+   "title": "Rooftop Relay",
+   "difficulty": "M",
+   "minutes": 25
   },
   "19": {
-   "t": "Banner Space",
-   "d": "H",
-   "m": 30
+   "title": "Banner Space",
+   "difficulty": "H",
+   "minutes": 30
   },
   "22": {
-   "t": "Ripe, Then Rotten",
-   "d": "M",
-   "m": 25
+   "title": "Ripe, Then Rotten",
+   "difficulty": "M",
+   "minutes": 25
   },
   "23": {
-   "t": "Counting the Big Batches",
-   "d": "M",
-   "m": 25
+   "title": "Counting the Big Batches",
+   "difficulty": "M",
+   "minutes": 25
   },
   "24": {
-   "t": "Close to Target Temperature",
-   "d": "M",
-   "m": 25
+   "title": "Close to Target Temperature",
+   "difficulty": "M",
+   "minutes": 25
   },
   "25": {
-   "t": "Marathon Edits",
-   "d": "M",
-   "m": 25
+   "title": "Marathon Edits",
+   "difficulty": "M",
+   "minutes": 25
   },
   "26": {
-   "t": "Moving Day Trucks",
-   "d": "M",
-   "m": 25
+   "title": "Moving Day Trucks",
+   "difficulty": "M",
+   "minutes": 25
   },
   "29": {
-   "t": "There and Back",
-   "d": "M",
-   "m": 20
+   "title": "There and Back",
+   "difficulty": "M",
+   "minutes": 20
   },
   "30": {
-   "t": "Encore First",
-   "d": "M",
-   "m": 20
+   "title": "Encore First",
+   "difficulty": "M",
+   "minutes": 20
   },
   "31": {
-   "t": "Pinned Tabs",
-   "d": "M",
-   "m": 30
+   "title": "Pinned Tabs",
+   "difficulty": "M",
+   "minutes": 30
   },
   "32": {
-   "t": "Regret Score",
-   "d": "H",
-   "m": 35
+   "title": "Regret Score",
+   "difficulty": "H",
+   "minutes": 35
   },
   "33": {
-   "t": "Levelling the Pay Scale",
-   "d": "M",
-   "m": 30
+   "title": "Levelling the Pay Scale",
+   "difficulty": "M",
+   "minutes": 30
   },
   "36": {
-   "t": "Tilted Mobiles",
-   "d": "E",
-   "m": 20
+   "title": "Tilted Mobiles",
+   "difficulty": "E",
+   "minutes": 20
   },
   "37": {
-   "t": "Awkward Neighbours",
-   "d": "M",
-   "m": 20
+   "title": "Awkward Neighbours",
+   "difficulty": "M",
+   "minutes": 20
   },
   "38": {
-   "t": "Alternating Trail",
-   "d": "M",
-   "m": 25
+   "title": "Alternating Trail",
+   "difficulty": "M",
+   "minutes": 25
   },
   "39": {
-   "t": "First Free Seat Numbers",
-   "d": "M",
-   "m": 25
+   "title": "First Free Seat Numbers",
+   "difficulty": "M",
+   "minutes": 25
   },
   "40": {
-   "t": "Blueprint Recovery",
-   "d": "M",
-   "m": 30
+   "title": "Blueprint Recovery",
+   "difficulty": "M",
+   "minutes": 30
   },
   "43": {
-   "t": "Most Specific Rule",
-   "d": "M",
-   "m": 30
+   "title": "Most Specific Rule",
+   "difficulty": "M",
+   "minutes": 30
   },
   "44": {
-   "t": "Fading Tips",
-   "d": "M",
-   "m": 30
+   "title": "Fading Tips",
+   "difficulty": "M",
+   "minutes": 30
   },
   "45": {
-   "t": "Quorum",
-   "d": "M",
-   "m": 25
+   "title": "Quorum",
+   "difficulty": "M",
+   "minutes": 25
   },
   "46": {
-   "t": "Fair Share Meter",
-   "d": "H",
-   "m": 30
+   "title": "Fair Share Meter",
+   "difficulty": "H",
+   "minutes": 30
   },
   "47": {
-   "t": "Room for a Workshop",
-   "d": "M",
-   "m": 25
+   "title": "Room for a Workshop",
+   "difficulty": "M",
+   "minutes": 25
   },
   "50": {
-   "t": "Rush Hour Length",
-   "d": "M",
-   "m": 25
+   "title": "Rush Hour Length",
+   "difficulty": "M",
+   "minutes": 25
   },
   "51": {
-   "t": "One Super Jump",
-   "d": "M",
-   "m": 25
+   "title": "One Super Jump",
+   "difficulty": "M",
+   "minutes": 25
   },
   "52": {
-   "t": "Speakers' Corner",
-   "d": "M",
-   "m": 30
+   "title": "Speakers' Corner",
+   "difficulty": "M",
+   "minutes": 30
   },
   "53": {
-   "t": "Lunchbox Choices",
-   "d": "M",
-   "m": 30
+   "title": "Lunchbox Choices",
+   "difficulty": "M",
+   "minutes": 30
   },
   "54": {
-   "t": "Peaceful Photo",
-   "d": "M",
-   "m": 25
+   "title": "Peaceful Photo",
+   "difficulty": "M",
+   "minutes": 25
   },
   "57": {
-   "t": "Lamp in Every Row",
-   "d": "M",
-   "m": 30
+   "title": "Lamp in Every Row",
+   "difficulty": "M",
+   "minutes": 30
   },
   "58": {
-   "t": "Bridge Candidates",
-   "d": "M",
-   "m": 30
+   "title": "Bridge Candidates",
+   "difficulty": "M",
+   "minutes": 30
   },
   "59": {
-   "t": "Where They Meet",
-   "d": "M",
-   "m": 30
+   "title": "Where They Meet",
+   "difficulty": "M",
+   "minutes": 30
   },
   "60": {
-   "t": "Two Exits",
-   "d": "M",
-   "m": 25
+   "title": "Two Exits",
+   "difficulty": "M",
+   "minutes": 25
   },
   "61": {
-   "t": "No Room for Delay",
-   "d": "H",
-   "m": 35
+   "title": "No Room for Delay",
+   "difficulty": "H",
+   "minutes": 35
   },
   "64": {
-   "t": "Half the Village",
-   "d": "M",
-   "m": 25
+   "title": "Half the Village",
+   "difficulty": "M",
+   "minutes": 25
   },
   "65": {
-   "t": "One Shopper, Many Cards",
-   "d": "M",
-   "m": 30
+   "title": "One Shopper, Many Cards",
+   "difficulty": "M",
+   "minutes": 30
   },
   "66": {
-   "t": "Ferry Timetable",
-   "d": "M",
-   "m": 30
+   "title": "Ferry Timetable",
+   "difficulty": "M",
+   "minutes": 30
   },
   "67": {
-   "t": "Toll Passes",
-   "d": "H",
-   "m": 35
+   "title": "Toll Passes",
+   "difficulty": "H",
+   "minutes": 35
   },
   "68": {
-   "t": "Broken Calculator Keys",
-   "d": "M",
-   "m": 30
+   "title": "Broken Calculator Keys",
+   "difficulty": "M",
+   "minutes": 30
   },
   "71": {
-   "t": "Training Blocks",
-   "d": "M",
-   "m": 30
+   "title": "Training Blocks",
+   "difficulty": "M",
+   "minutes": 30
   },
   "72": {
-   "t": "No Two Alike Tiles",
-   "d": "M",
-   "m": 30
+   "title": "No Two Alike Tiles",
+   "difficulty": "M",
+   "minutes": 30
   },
   "73": {
-   "t": "Steady Climb",
-   "d": "M",
-   "m": 25
+   "title": "Steady Climb",
+   "difficulty": "M",
+   "minutes": 25
   },
   "74": {
-   "t": "One Free Gate",
-   "d": "M",
-   "m": 25
+   "title": "One Free Gate",
+   "difficulty": "M",
+   "minutes": 25
   },
   "75": {
-   "t": "Smudged Handwriting",
-   "d": "M",
-   "m": 30
+   "title": "Smudged Handwriting",
+   "difficulty": "M",
+   "minutes": 30
   },
   "78": {
-   "t": "Birthday Voucher",
-   "d": "M",
-   "m": 30
+   "title": "Birthday Voucher",
+   "difficulty": "M",
+   "minutes": 30
   },
   "79": {
-   "t": "Food Truck Between Two Towns",
-   "d": "M",
-   "m": 25
+   "title": "Food Truck Between Two Towns",
+   "difficulty": "M",
+   "minutes": 25
   },
   "80": {
-   "t": "Zipping Beads",
-   "d": "H",
-   "m": 35
+   "title": "Zipping Beads",
+   "difficulty": "H",
+   "minutes": 35
   },
   "81": {
-   "t": "Hiking Partners",
-   "d": "H",
-   "m": 35
+   "title": "Hiking Partners",
+   "difficulty": "H",
+   "minutes": 35
   },
   "82": {
-   "t": "Matching Light Panels",
-   "d": "M",
-   "m": 20
+   "title": "Matching Light Panels",
+   "difficulty": "M",
+   "minutes": 20
   },
   "85": {
-   "t": "Alternating Spiral Tickets",
-   "d": "H",
-   "m": 35
+   "title": "Alternating Spiral Tickets",
+   "difficulty": "H",
+   "minutes": 35
   },
   "86": {
-   "t": "Lockers and Hammers",
-   "d": "M",
-   "m": 25
+   "title": "Lockers and Hammers",
+   "difficulty": "M",
+   "minutes": 25
   },
   "87": {
-   "t": "The Lonely Flash",
-   "d": "M",
-   "m": 25
+   "title": "The Lonely Flash",
+   "difficulty": "M",
+   "minutes": 25
   },
   "88": {
-   "t": "Beads on a Ring",
-   "d": "M",
-   "m": 25
+   "title": "Beads on a Ring",
+   "difficulty": "M",
+   "minutes": 25
   },
   "89": {
-   "t": "Fair Shuffle",
-   "d": "M",
-   "m": 30
+   "title": "Fair Shuffle",
+   "difficulty": "M",
+   "minutes": 30
   },
   "92": {
-   "t": "Close Overtakes",
-   "d": "M",
-   "m": 30
+   "title": "Close Overtakes",
+   "difficulty": "M",
+   "minutes": 30
   },
   "93": {
-   "t": "The Worst Road to Lose",
-   "d": "M",
-   "m": 30
+   "title": "The Worst Road to Lose",
+   "difficulty": "M",
+   "minutes": 30
   }
  }
 }

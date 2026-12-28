@@ -5,8 +5,8 @@ const FIELDS = {
   newName: { label: 'Name', autoComplete: 'username', note: '3 to 30 letters or digits. It does not have to be your real name.' },
   password: { label: 'Password', type: 'password', autoComplete: 'current-password' },
   newPassword: { label: 'New password', type: 'password', autoComplete: 'new-password', note: 'At least 10 characters.' },
-  recovery: { label: 'Recovery code', autoComplete: 'off' },
-  code: { label: 'Invitation code', autoComplete: 'off', note: 'You get it from the person who runs this site.' },
+  recoveryCode: { label: 'Recovery code', autoComplete: 'off' },
+  invitationCode: { label: 'Invitation code', autoComplete: 'off', note: 'You get it from the person who runs this site.' },
 };
 
 /** A form for account questions. `send` gets the values and may throw an error with a message for the user. */

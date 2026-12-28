@@ -1,6 +1,6 @@
-import { DAYS, basics, dayLink, lessons } from '../plan.js';
-import { itemOf, tickTask, useProgress } from '../progress.js';
-import { useLook } from '../theme.js';
+import { DAYS, basics, dayLink, lessons } from '../domain/plan.js';
+import { itemOf, tickTask, useProgress } from '../state/progress.js';
+import { useLook } from '../state/theme.js';
 import Growth from './Growth.jsx';
 import Quiz from './Quiz.jsx';
 import Steps from './Steps.jsx';

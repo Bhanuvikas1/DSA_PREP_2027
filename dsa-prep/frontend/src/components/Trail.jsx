@@ -1,5 +1,5 @@
-import { DAYS, LAST_DAY, dateOf, idAt, rawToday, shortDate, slotOf, todayOf } from '../plan.js';
-import { useProgress } from '../progress.js';
+import { DAYS, LAST_DAY, dateOf, idAt, rawToday, shortDate, slotOf, todayOf } from '../domain/plan.js';
+import { useProgress } from '../state/progress.js';
 
 const SLOTS = Array.from({ length: LAST_DAY }, (_, i) => i + 1);
 const TOP = 92, BOTTOM = 432, CENTRE = 390, TURNS = 6;
@@ -57,9 +57,9 @@ export default function Trail() {
         const [cx, cy] = STOPS[slot - 1];
         return (
           <a key={slot} href={`#/day/${slot}`} tabIndex={-1}>
-            <title>{`Day ${slot}, ${shortDate(dateOf(progress, id))}: ${DAYS[id].t}${done ? ', done' : ''}`}</title>
+            <title>{`Day ${slot}, ${shortDate(dateOf(progress, id))}: ${DAYS[id].title}${done ? ', done' : ''}`}</title>
             <circle className="hit" cx={cx} cy={cy} r="10" />
-            <circle className={done ? 'stop done' : 'stop'} cx={cx} cy={cy} r={DAYS[id].k === 'rest' ? 3 : 5} />
+            <circle className={done ? 'stop done' : 'stop'} cx={cx} cy={cy} r={DAYS[id].kind === 'rest' ? 3 : 5} />
           </a>
         );
       })}

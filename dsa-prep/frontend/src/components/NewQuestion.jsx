@@ -1,4 +1,4 @@
-import { lessons } from '../plan.js';
+import { lessons } from '../domain/plan.js';
 import Answer from './Answer.jsx';
 import { Locked } from './Explain.jsx';
 import LazyWorkspace from './LazyWorkspace.jsx';

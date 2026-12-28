@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { isExplained } from '../plan.js';
-import { itemOf, update, useProgress } from '../progress.js';
+import { isExplained } from '../domain/plan.js';
+import { itemOf, update, useProgress } from '../state/progress.js';
 import Notes from './Notes.jsx';
 import { Fold } from './Text.jsx';
 
-/** Asks the user to explain their solution. It stays open while a solved problem has no explanation. */
-export default function Explain({ id }) {
+/** Asks the user to explain their solution. It stays open while a solved problem has no explanation, or from the start with `alwaysOpen`. */
+export default function Explain({ id, alwaysOpen = false }) {
   const progress = useProgress();
   const explained = isExplained(progress, id);
   const [isOpen, setOpen] = useState(null); // null until the user opens or closes it
-  const open = isOpen ?? (!explained && Boolean(progress.problems[id]?.status));
+  const open = isOpen ?? (alwaysOpen || (!explained && Boolean(progress.problems[id]?.status)));
   return (
     <details open={open} onToggle={(e) => { if (e.currentTarget.open !== open) setOpen(e.currentTarget.open); }}>
       <summary>{explained ? 'Your explanation' : 'Explain your solution in your own words'}</summary>

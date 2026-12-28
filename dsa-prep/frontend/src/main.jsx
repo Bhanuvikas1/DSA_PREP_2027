@@ -4,7 +4,7 @@ import '@fontsource-variable/figtree';
 import '@fontsource-variable/bricolage-grotesque';
 import './styles.css';
 import App from './App.jsx';
-import { showSavedLook } from './theme.js';
+import { showSavedLook } from './state/theme.js';
 
 showSavedLook();
 createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>);

@@ -1,24 +1,25 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
-import { loadAccount, useAccount } from './account.js';
-import AccountPage from './components/AccountPage.jsx';
-import AllDaysPage from './components/AllDaysPage.jsx';
-import ContestsPage from './components/ContestsPage.jsx';
-import DayPage from './components/DayPage.jsx';
-import DesignPage from './components/DesignPage.jsx';
-import HomePage from './components/HomePage.jsx';
-import PlanPage from './components/PlanPage.jsx';
-import PrivacyPage from './components/PrivacyPage.jsx';
-import RevisionPage from './components/RevisionPage.jsx';
+import { loadAccount, useAccount } from './state/account.js';
+import AccountPage from './pages/AccountPage.jsx';
+import AllDaysPage from './pages/AllDaysPage.jsx';
+import ContestsPage from './pages/ContestsPage.jsx';
+import DayPage from './pages/DayPage.jsx';
+import DesignPage from './pages/DesignPage.jsx';
+import HomePage from './pages/HomePage.jsx';
+import PlanPage from './pages/PlanPage.jsx';
+import PrivacyPage from './pages/PrivacyPage.jsx';
+import RevisionPage from './pages/RevisionPage.jsx';
 import Sidebar from './components/Sidebar.jsx';
-import StartPage from './components/StartPage.jsx';
-import WelcomePage from './components/WelcomePage.jsx';
-import { CONTESTS } from './extras.js';
-import { LAST_DAY, idAt, slotOf, todayOf } from './plan.js';
-import { load, useProgress } from './progress.js';
+import StartPage from './pages/StartPage.jsx';
+import WelcomePage from './pages/WelcomePage.jsx';
+import { CONTESTS } from './domain/contests.js';
+import { LAST_DAY, idAt, slotOf, todayOf } from './domain/plan.js';
+import { load, useProgress } from './state/progress.js';
 
 // These need the code editor or a lot of text, so they load when they are opened.
-const ContestPage = lazy(() => import('./components/ContestPage.jsx'));
-const DrillPage = lazy(() => import('./components/DrillPage.jsx'));
+const ContestPage = lazy(() => import('./pages/ContestPage.jsx'));
+const DrillPage = lazy(() => import('./pages/DrillPage.jsx'));
+const SolvedPage = lazy(() => import('./pages/SolvedPage.jsx'));
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -48,7 +49,7 @@ function Site({ path }) {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, privacy: <PrivacyPage /> };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, privacy: <PrivacyPage /> };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
@@ -62,9 +63,9 @@ function Site({ path }) {
 
 export default function App() {
   const path = useHash();
-  const { phase, login, name } = useAccount();
+  const { phase, loginRequired, name } = useAccount();
   useEffect(() => { loadAccount(); }, []);
   if (phase === 'loading') return null;
-  if (login && !name) return path === 'privacy' ? <PrivacyPage /> : <WelcomePage form={path} />;
+  if (loginRequired && !name) return path === 'privacy' ? <PrivacyPage /> : <WelcomePage form={path} />;
   return <Site path={path} />; // also when the server did not answer, because the pages then offer to try again
 }

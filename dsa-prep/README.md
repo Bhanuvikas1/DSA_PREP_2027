@@ -17,11 +17,12 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 ## Find your way around
 
 - **Home** shows the topics of the week, the current day on the trail to day 100, your problems solved, the to-do list, a DSA tip for the day, your streak and your progress in each pattern. You can also change the start date there, to today or later.
-- **Start here** explains the basics from zero in nine short pages: arrays, loops, functions, and what time and space complexity mean.
+- **Start here** explains the basics from zero in ten short pages: arrays, loops, functions, and what time and space complexity mean.
 - **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab explains the idea in ten short pages: an everyday picture, a tiny example by hand, the steps and why they always work, an example to click through, the code line by line, time and space in plain words, common mistakes, where to use it, a question, and the details for interviews.
 - **Contests** has one contest for each of the 24 topics, four that mix topics, and a final one. Each has an easy, a medium and a hard problem and lasts 70 minutes. You can take each contest once. It opens when 80% of its topics are done, counting every concept, problem and new question. A day that you marked done counts as a whole. Topic contests are extra and never affect your streak.
 - **Guess the pattern** gives you five short problems a day. You only name the pattern.
-- **Revision** lists the problems to solve again, and shows your weak patterns. Its second tab is your mistake log, with your most common mistakes.
+- **Revision** lists the problems that are due today, and shows your weak patterns. Every rated problem is in one of two buckets: **Revisit** for confidence 3 or less, which comes back every 3 days, and **Confident** for 4 or 5, which comes back every 10 days. The last tab is your mistake log.
+- **Solved problems** keeps every problem you solved, with your own explanation and all the code you submitted. You can search it and filter it by pattern.
 - **System design** has the 14 sessions. Each starts with a simple explanation and links to videos and articles.
 - **All days** has a calendar of the whole plan and a search.
 - **My order** lets you move whole topics or swap single days. Your progress stays with each topic, and you can always go back to the recommended order.
@@ -30,7 +31,7 @@ Under every problem there is a box to explain your solution in your own words. T
 
 At the bottom of the menu you can choose a light, sepia or dark theme and one of three colours.
 
-**Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best run in the 70 minutes counts. Every problem solved in the plan adds 10 points.
+**Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best submission in the 70 minutes counts. Every problem solved in the plan adds 10 points.
 
 The streak counts study days in a row that you marked done. Rest days do not break it, and today only counts once it is done.
 
@@ -38,7 +39,9 @@ When you start the site like this, only your own computer can open it, and there
 
 ## Write and run code
 
-The new questions and the contest problems have an editor with tests. LeetCode's own tests are not included, so for a LeetCode problem you write a whole program with your own examples. Your code is saved for each problem and language.
+Every problem has an editor. **Run examples** runs the first three tests. **Submit** runs all of them, including a large one that checks the speed, and saves the program under **Solved problems**. The newest 20 submissions of each problem are kept, and accepted ones stay the longest.
+
+The LeetCode problems use the same function names as LeetCode, so you can copy your solution there. The tests are our own, because LeetCode keeps its tests to itself, so submit there as well for the final check. Four problems have no tests (133, 138, 297 and 528), and one new question (day 89). There you write a whole program with your own examples.
 
 The code runs on your own computer, with the compilers you have. The language list shows which ones are missing. On Windows you can add them in a terminal:
 
@@ -80,6 +83,35 @@ Open **Backup** in the menu and choose **Download my progress**. The same page l
 ```
 mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
 ```
+
+## Work on the code
+
+| Folder | What it holds |
+| --- | --- |
+| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
+| `frontend/src/pages`, `components` | React. A page for each address, and the parts they share. |
+| `frontend/src/domain` | The rules, without React: the calendar, contests, points and revision |
+| `frontend/src/state`, `api` | Saved progress in the browser, and the only code that calls the server |
+| `frontend/src/judge` | The code editor's languages, test data and checking of answers |
+| `frontend/src/content` | All texts and tests as JSON |
+
+Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `frontend`. None of them needs MySQL. After a change in `frontend`, run `npm run build`, which puts the site into the backend.
+
+**The API** is under `/api/v1`. Errors have the form of RFC 9457, with a message in `detail`.
+
+| Request | What it does |
+| --- | --- |
+| `GET /progress` | Everything the user has saved |
+| `PUT /study-plan` | Saves the start date and the order |
+| `PUT /study-days/{day}`, `PUT /study-days/{day}/tasks` | Saves a day and its to-do list |
+| `PUT` or `DELETE /problem-results/{problemId}` | Saves or clears a result and the confidence |
+| `PUT /explanations/{problemId}`, `PUT /mistakes/{problemId}` | Saves what the user wrote about a problem |
+| `PUT /code-drafts/{draftId}` | Saves the text of an editor |
+| `GET /submissions?problemId=`, `POST /submissions` | Lists submitted programs, or adds one |
+| `PUT /design-sessions/{session}`, `PUT /contest-attempts/{contest}`, `PUT /drill-answers/{cardId}` | Saves these three |
+| `GET /languages`, `POST /code-runs` | Lists the installed languages, or runs a program |
+| `GET` or `POST /account`, `PUT /account/password`, `POST /account/password-reset`, `POST /account/deletion` | Accounts, on the internet only |
+| `POST` or `DELETE /session` | Logs in or out |
 
 ## Put it on the internet
 

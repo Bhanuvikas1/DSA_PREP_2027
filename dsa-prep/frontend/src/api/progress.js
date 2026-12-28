@@ -18,7 +18,7 @@ export const KINDS = Object.keys(RESOURCES);
 export async function fetchProgress() {
   const { studyPlan, submissionSummaries, ...items } = await api.get('progress');
   return {
-    startDate: studyPlan.startDate, order: studyPlan.order, submissions: submissionSummaries,
+    ...studyPlan, submissions: submissionSummaries,
     ...Object.fromEntries(KINDS.map((kind) => [kind, items[RESOURCES[kind][0]]])),
   };
 }

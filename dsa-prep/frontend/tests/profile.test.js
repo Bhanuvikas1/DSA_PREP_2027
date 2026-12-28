@@ -18,7 +18,7 @@ it('makes an address from a name', () => {
 });
 
 describe('resultsOf', () => {
-  const nothing = { startDate: '2027-01-04', order: null, finishedDays: [], solvedProblems: [], contestPoints: {} };
+  const nothing = { startDate: '2027-01-04', planDays: 100, dailyMinutes: 120, order: null, finishedDays: [], solvedProblems: [], contestPoints: {} };
 
   it('counts like Home does', () => {
     const results = resultsOf({ ...nothing, finishedDays: [1, 2, 4], solvedProblems: ['217', 'n1', 'c1-2'], contestPoints: { 1: [20, 30, 25] } });

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DAYS } from '../src/domain/plan.js';
 import { aboutTarget } from '../src/domain/targets.js';
 
-const progress = { startDate: '2027-01-04', order: null, problems: {}, days: {} };
+const progress = { startDate: '2027-01-04', planDays: 100, dailyMinutes: 120, order: null, problems: {}, days: {} };
 
 describe('what a report is about', () => {
   it('names the lesson and links to its page', () => {

@@ -17,9 +17,9 @@ export const profilePath = (handle) => `#/u/${handle}`;
 const each = (ids, value) => Object.fromEntries(ids.map((id) => [id, value]));
 
 /** The results on a public page, worked out with the same rules as on Home. */
-export function resultsOf({ startDate, order, finishedDays, solvedProblems, contestPoints }) {
+export function resultsOf({ startDate, planDays, dailyMinutes, order, finishedDays, solvedProblems, contestPoints }) {
   const progress = {
-    startDate, order, words: {}, tasks: {},
+    startDate, planDays, dailyMinutes, order, words: {}, tasks: {},
     days: each(finishedDays, { done: true }),
     problems: each(solvedProblems, { status: 'solved' }),
     contests: Object.fromEntries(Object.entries(contestPoints).map(([number, points]) => [number, { startedAt: 0, finishedAt: 1, points }])),

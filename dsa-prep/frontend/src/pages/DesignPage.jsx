@@ -1,5 +1,5 @@
 import design from '../content/design.json';
-import { dateOf, dayLink, dayOfSession, shortDate } from '../domain/plan.js';
+import { dateOf, dayLink, dayOfSession, isExtra, shortDate } from '../domain/plan.js';
 import { itemOf, useProgress } from '../state/progress.js';
 import Banner from '../components/Banner.jsx';
 import { Paged } from '../components/Pager.jsx';
@@ -13,7 +13,7 @@ export default function DesignPage() {
   return (
     <>
       <Banner title="System design">
-        <p>Fourteen 2-hour sessions, one a week, from fundamentals to timed mocks. Each one starts with a simple explanation and has videos and articles to go with it. {guide.missed}</p>
+        <p>Fourteen sessions of two hours, from fundamentals to timed mocks. Each one starts with a simple explanation and has videos and articles to go with it. {guide.missed}</p>
       </Banner>
       <main className="band"><div className="in">
         <Paged items={sessions} size={7} label="Sessions" nameOf={(i) => (i ? 'Sessions 8 to 14' : 'Sessions 1 to 7')}>{(shown) => shown.map((s) => {
@@ -21,7 +21,7 @@ export default function DesignPage() {
           const mine = itemOf(progress, 'design', s.n);
           return (
             <a className="row" key={s.n} href={dayLink(progress, day)}>
-              <b>{s.n}</b><span>{shortDate(dateOf(progress, day))}</span><b>{s.design}</b>
+              <b>{s.n}</b><span>{isExtra(progress, day) ? 'Extra' : shortDate(dateOf(progress, day))}</span><b>{s.design}</b>
               <span>{s.topic}. {LABEL[mine.status]}{mine.score !== null && `, ${mine.score} out of 10`}</span>
             </a>
           );

@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import {
-  DAYS, LAST_DAY, blocksOf, dateOf, dayMonth, orderWarnings, rawToday, slotOf, weeksOf, withBlocks,
+  DAYS, blocksOf, dateOf, dayMonth, finishedLessons, orderWarnings, rawToday, slotName, slotOf, unitOf, weeksOf, withBlocks,
 } from '../domain/plan.js';
 import { savePlan, useProgress } from '../state/progress.js';
-import { orderOf, planOf } from '../domain/schedule.js';
+import { lessonsIn, orderOf, planOf, recommendedPlan } from '../domain/schedule.js';
 import Banner from '../components/Banner.jsx';
+import PlanSetup from '../components/PlanSetup.jsx';
 import { Paged } from '../components/Pager.jsx';
 
-const LAST_FREE = LAST_DAY - 2; // the final mock and the light day close the plan
+const FIXED_AT_END = 2; // the final contest and the light day close the plan
 
 function Topics({ plan, firstSlot, change }) {
   const [dragged, setDragged] = useState(null);
@@ -19,7 +20,7 @@ function Topics({ plan, firstSlot, change }) {
   };
   const daysText = (ids) => {
     const slots = ids.map((id) => slotOf(plan, id));
-    return slots.length === 1 ? `Day ${slots[0]}` : `Days ${slots[0]} to ${slots[slots.length - 1]}`;
+    return slots.length === 1 ? slotName(plan, slots[0]) : `${slotName(plan, slots[0]).replace(' ', 's ')} to ${slots[slots.length - 1]}`;
   };
   return (
     <ol className="blocks">
@@ -57,7 +58,7 @@ function Days({ plan, done, firstSlot, change }) {
   return (
     <>
       <p className="picked" role="status">
-        {picked === null ? 'Choose a day to move it.' : `Now choose the day to swap with "${DAYS[picked].title}". Choose it again to cancel.`}
+        {picked === null ? `Choose a ${unitOf(plan)} to move it.` : `Now choose the ${unitOf(plan)} to swap with "${DAYS[picked].title}". Choose it again to cancel.`}
       </p>
       <Paged items={weeksOf(plan)} size={5} label="Weeks" nameOf={(i) => `Weeks ${i * 5 + 1} to ${i * 5 + 5}`}>{(shown) => shown.map((week) => (
         <section className="weekrow" key={week.number}>
@@ -65,7 +66,7 @@ function Days({ plan, done, firstSlot, change }) {
           <div>
             {week.ids.map((id) => {
               const slot = slotOf(plan, id);
-              const fixed = slot < firstSlot || slot > LAST_FREE;
+              const fixed = slot < firstSlot || slot > lessonsIn(plan) - FIXED_AT_END;
               return (
                 <button
                   key={id} disabled={fixed} aria-pressed={picked === id} draggable={!fixed}
@@ -85,52 +86,66 @@ function Days({ plan, done, firstSlot, change }) {
   );
 }
 
-export default function PlanPage() {
+function Order() {
   const progress = useProgress();
   const [draft, setDraft] = useState(null); // { order }, until it is saved. A null order is the recommended one.
   const [byDay, setByDay] = useState(false);
   const plan = draft ? { ...progress, order: draft.order } : progress;
   const firstSlot = Math.max(1, rawToday(progress));
-  const change = (order) => setDraft({ order: planOf(progress.startDate, order).order });
+  const usual = recommendedPlan(progress, finishedLessons(progress));
+  const isOwn = JSON.stringify(orderOf(plan)) !== JSON.stringify(orderOf(usual));
+  const change = (order) => setDraft({ order: planOf(progress, order).order });
   const warnings = orderWarnings(plan);
-  const save = async () => { if (await savePlan({ startDate: progress.startDate, order: draft.order })) setDraft(null); };
+  const save = async () => { if (await savePlan({ ...progress, order: draft.order })) setDraft(null); };
   const View = byDay ? Days : Topics;
   return (
-    <>
-      <Banner title="My order">
-        <p>Learn the topics in the order you want. Your results, notes and explanations stay with each topic when it moves.</p>
-      </Banner>
-      <main className="band"><div className={byDay ? 'in planpage bydays' : 'in planpage'}>
-        <div>
-          <div className="seg" role="group" aria-label="What to move">
-            <button aria-pressed={!byDay} onClick={() => setByDay(false)}>Whole topics</button>
-            <button aria-pressed={byDay} onClick={() => setByDay(true)}>Single days</button>
-          </div>
-          <p className="lead">
-            {byDay
-              ? 'Swap any two days, for example to get a rest day on a different date.'
-              : 'Drag a topic, or use Up and Down. System design, mocks and rest days keep their dates.'}
-          </p>
-          {progress.ready && <View plan={plan} firstSlot={firstSlot} change={change} done={(id) => Boolean(progress.days[id]?.done)} />}
+    <div className={byDay ? 'in planpage bydays' : 'in planpage'}>
+      <div>
+        <div className="seg" role="group" aria-label="What to move">
+          <button aria-pressed={!byDay} onClick={() => setByDay(false)}>Whole topics</button>
+          <button aria-pressed={byDay} onClick={() => setByDay(true)}>Single {unitOf(progress)}s</button>
         </div>
-        <aside className="ordersave">
-          <h2>{draft ? 'Not saved yet' : plan.order ? 'You use your own order' : 'You use the recommended order'}</h2>
-          {draft && (
-            <div className="nav">
-              <button className="btn go" onClick={save}>Save this order</button>
-              <button className="btn" onClick={() => setDraft(null)}>Cancel</button>
-            </div>
-          )}
-          {plan.order && <button className="link" onClick={() => setDraft({ order: null })}>Go back to the recommended order</button>}
-          {warnings.length > 0 && (
-            <>
-              <h3>Before you save, check this</h3>
-              <ul>{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
-              <p className="soft">You can still use this order.</p>
-            </>
-          )}
-        </aside>
-      </div></main>
+        <p className="lead">
+          {byDay
+            ? `Swap any two ${unitOf(progress)}s, for example to get a rest day on a different date.`
+            : 'Drag a topic, or use Up and Down. System design, mocks and rest days keep their dates.'}
+        </p>
+        {progress.ready && <View plan={plan} firstSlot={firstSlot} change={change} done={(id) => Boolean(progress.days[id]?.done)} />}
+      </div>
+      <aside className="ordersave">
+        <h2>{draft ? 'Not saved yet' : isOwn ? 'You use your own order' : 'You use the recommended order'}</h2>
+        {draft && (
+          <div className="nav">
+            <button className="btn go" onClick={save}>Save this order</button>
+            <button className="btn" onClick={() => setDraft(null)}>Cancel</button>
+          </div>
+        )}
+        {isOwn && <button className="link" onClick={() => setDraft({ order: usual.order })}>Go back to the recommended order</button>}
+        {warnings.length > 0 && (
+          <>
+            <h3>Before you save, check this</h3>
+            <ul>{warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+            <p className="soft">You can still use this order.</p>
+          </>
+        )}
+      </aside>
+    </div>
+  );
+}
+
+/** How much time the user has, and in which order they learn. */
+export default function PlanPage({ tab }) {
+  const isOrder = tab === 'order';
+  const progress = useProgress();
+  return (
+    <>
+      <Banner
+        title="My plan" tabsLabel="My plan"
+        tabs={[{ href: '#/plan', label: 'My time', open: !isOrder }, { href: '#/plan/order', label: 'My order', open: isOrder }]}
+      >
+        <p>{isOrder ? 'Learn the topics in the order you want.' : 'Tell us how much time you have, and we build the plan for it.'} Your results, notes and explanations always stay.</p>
+      </Banner>
+      <main className="band">{progress.ready && (isOrder ? <Order /> : <PlanSetup />)}</main>
     </>
   );
 }

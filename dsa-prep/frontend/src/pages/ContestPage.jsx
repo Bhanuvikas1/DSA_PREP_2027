@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { CONTEST_MINUTES, MAX_POINTS, OPEN_AT, attemptOf, contestLink, contestPhase, contestProblem, modulesOf, pointsFor, readiness, withPoints } from '../domain/contests.js';
 import { contestProblems } from '../judge/problems.js';
 import { showArguments, showValue } from '../judge/run.js';
-import { DAYS, PATTERNS, dayLink, slotOf } from '../domain/plan.js';
+import { DAYS, PATTERNS, dayLink, nameOfDay, slotOf } from '../domain/plan.js';
 import { latestProgress, update, useProgress } from '../state/progress.js';
 import Answer from '../components/Answer.jsx';
 import Banner from '../components/Banner.jsx';
@@ -49,7 +49,7 @@ function NotOpenYet({ contest }) {
       <h3>Do these next</h3>
       <Paged items={open} size={6} label="Days to finish">
         {(shown) => shown.map((d) => (
-          <a className="row short" key={d.id} href={dayLink(progress, d.id)}><span>Day {slotOf(progress, d.id)}</span><b>{DAYS[d.id].title}</b><span>{d.done} of {d.total} done</span></a>
+          <a className="row short" key={d.id} href={dayLink(progress, d.id)}><span>{nameOfDay(progress, d.id)}</span><b>{DAYS[d.id].title}</b><span>{d.done} of {d.total} done</span></a>
         ))}
       </Paged>
     </section>

@@ -1,14 +1,14 @@
-// The 100-day plan and the rules for scores, revision and dates. No React in here.
-// A plan day is known by its id, 1 to 100, which is its place in the recommended order. Saved progress uses the id.
-// Its slot is its place in the user's own order, and decides the number and the date on screen. See schedule.js.
+// The plan and the rules for scores, revision and dates. No React in here.
+// A lesson, or plan day, is known by its id, 1 to 100, which is its place in the full plan. Saved progress uses the id.
+// Its slot is its place in the user's own plan, and decides the number and the date on screen. See schedule.js.
 import basics from '../content/basics.json';
 import plan from '../content/plan.json';
 import lessons from '../content/lessons.json';
 import tips from '../content/tips.json';
-import { orderOf, slotsOf } from './schedule.js';
+import { DAYS } from './content.js';
+import { extrasOf, firstDayOf, lastDayOf, lessonsIn, lessonsOf, lessonsOn, orderOf, paceOf, slotsOf } from './schedule.js';
 
-export { basics, lessons };
-export const DAYS = plan.days;
+export { DAYS, basics, lessons };
 export const QUESTIONS = plan.questions; // by the id of the topic day
 export const LAST_DAY = 100;
 const DAY_NUMBERS = Array.from({ length: LAST_DAY }, (_, i) => i + 1);
@@ -42,15 +42,28 @@ function topicsOf(ids) {
   return text[0].toUpperCase() + text.slice(1);
 }
 
-/** The weeks of a plan, each with its number, title and the ids of its days. */
+/** The weeks of a plan, each with its number, title and the ids of the lessons that begin in it. */
 export function weeksOf(progress) {
-  const order = orderOf(progress);
-  return Array.from({ length: Math.ceil(LAST_DAY / 7) }, (_, i) => {
-    const ids = order.slice(i * 7, i * 7 + 7);
-    return { number: i + 1, title: topicsOf(ids), ids };
+  const weeks = [];
+  lessonsOf(progress).forEach((id, i) => {
+    const week = Math.floor(firstDayOf(progress, i + 1) / 7);
+    (weeks[week] ??= []).push(id);
   });
+  return Array.from(weeks, (ids = [], i) => ({ number: i + 1, title: topicsOf(ids), ids }));
 }
-export const weekOf = (progress, id) => weeksOf(progress)[Math.floor((slotOf(progress, id) - 1) / 7)];
+/** The week of a lesson, or undefined for an extra one. */
+export const weekOf = (progress, id) => weeksOf(progress).find((week) => week.ids.includes(id));
+
+/** Extra lessons did not fit into the time of the user. They have no date and are not missed. */
+export const isExtra = (progress, id) => slotOf(progress, id) > lessonsIn(progress);
+/** With one lesson a day, a lesson is called a day. */
+export const unitOf = (progress) => (paceOf(progress) === 1 ? 'day' : 'lesson');
+/** The name of the lesson at a slot, such as Day 5. */
+export function slotName(progress, slot) {
+  if (slot > lessonsIn(progress)) return `Extra lesson ${slot - lessonsIn(progress)}`;
+  return `${unitOf(progress) === 'day' ? 'Day' : 'Lesson'} ${slot}`;
+}
+export const nameOfDay = (progress, id) => slotName(progress, slotOf(progress, id));
 
 export const slotOf = (progress, id) => slotsOf(progress)[id];
 export const idAt = (progress, slot) => orderOf(progress)[slot - 1];
@@ -78,6 +91,7 @@ for (const [topicDay, q] of Object.entries(QUESTIONS)) {
   };
 }
 const MAIN_PROBLEMS = Object.keys(PROBLEMS).filter((id) => PROBLEMS[id].topic || DAYS[PROBLEMS[id].day].problems.includes(Number(id)));
+const problemsIn = (progress) => MAIN_PROBLEMS.filter((id) => !isExtra(progress, PROBLEMS[id].topic ?? PROBLEMS[id].day));
 
 let asked = {};
 /** Which new question belongs to which day: the topic comes first, and its question on the next study or mock day. */
@@ -86,14 +100,20 @@ function questionsOf(progress) {
   if (asked.order === order) return asked;
   asked = { order, on: {}, from: {} };
   let waiting = null;
-  for (const id of order) {
+  const place = (ids) => ids.forEach((id, i) => {
     const { kind } = DAYS[id];
-    if (waiting && (kind === 'study' || (kind === 'mock' && !order.slice(order.indexOf(id)).some((d) => DAYS[d].kind === 'study')))) {
+    if (waiting && (kind === 'study' || (kind === 'mock' && !ids.slice(i).some((d) => DAYS[d].kind === 'study')))) {
       asked.on[id] = waiting;
       asked.from[waiting] = id;
       waiting = null;
     }
     if (kind === 'study') waiting = id;
+  });
+  place(lessonsOf(progress));
+  place(extrasOf(progress));
+  if (waiting) { // no lesson follows, so the question comes on the day of the topic itself
+    asked.on[waiting] ??= waiting;
+    asked.from[waiting] = waiting;
   }
   return asked;
 }
@@ -111,14 +131,31 @@ export const addDays = (date, n) => new Date(date.getFullYear(), date.getMonth()
 const utcDay = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5;
 export const daysBetween = (a, b) => utcDay(b) - utcDay(a);
 export const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-export const dateOf = (progress, id) => addDays(parseDate(progress.startDate), slotOf(progress, id) - 1);
-export const longDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-export const shortDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-export const dayMonth = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-/** The slot of today. Below 1 before the plan starts, and above 100 after it ends. */
-export const rawToday = (progress) => daysBetween(parseDate(progress.startDate), new Date()) + 1;
-/** The id of today's day. */
-export const todayOf = (progress) => idAt(progress, Math.min(LAST_DAY, Math.max(1, rawToday(progress))));
+/** The date on which a lesson begins, or null for an extra lesson. */
+export const dateOf = (progress, id) => (isExtra(progress, id) ? null : addDays(parseDate(progress.startDate), firstDayOf(progress, slotOf(progress, id))));
+/** The last date of the plan. */
+export const endOf = (progress) => addDays(parseDate(progress.startDate), lastDayOf(progress, lessonsIn(progress)));
+const NO_DATE = 'any time';
+export const longDate = (d) => d?.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) ?? NO_DATE;
+export const shortDate = (d) => d?.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) ?? NO_DATE;
+export const dayMonth = (d) => d?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) ?? NO_DATE;
+/** Days since the start of the plan. Negative before it starts. */
+export const daysSinceStart = (progress) => daysBetween(parseDate(progress.startDate), new Date());
+/** The slot of the first lesson of today. Below 1 before the plan starts, and above its last slot after it ends. */
+export const rawToday = (progress) => lessonsOn(progress, daysSinceStart(progress))[0];
+export const hasEnded = (progress) => rawToday(progress) > lessonsIn(progress);
+
+/** The ids of today's lessons: one or more, and the first or the last lesson when the plan has not started or is over. */
+export function lessonsToday(progress) {
+  const inPlan = (slot) => Math.min(lessonsIn(progress), Math.max(1, slot));
+  const [first, last] = lessonsOn(progress, Math.max(0, daysSinceStart(progress))).map(inPlan);
+  return orderOf(progress).slice(first - 1, last);
+}
+/** The id of the lesson to work on today: the first one that is not finished. */
+export function todayOf(progress) {
+  const ids = lessonsToday(progress);
+  return ids.find((id) => DAYS[id].kind !== 'rest' && !progress.days[id]?.done) ?? ids[ids.length - 1];
+}
 
 // Scores and revision
 export const isRated = (r) => Boolean(r && (r.status || r.confidence));
@@ -160,14 +197,15 @@ const isSolved = (progress, id) => ['solved', 'hint'].includes(progress.problems
 export const isExplained = (progress, id) => (progress.words[id]?.text ?? '').trim().length >= 40;
 
 export function totals(progress) {
-  const work = DAY_NUMBERS.filter((d) => DAYS[d].kind !== 'rest');
+  const work = lessonsOf(progress).filter((d) => DAYS[d].kind !== 'rest');
+  const problems = problemsIn(progress);
   const isDone = (d) => Boolean(progress.days[d]?.done);
   return {
     studyDays: work.length,
     daysDone: work.filter(isDone).length,
-    problems: MAIN_PROBLEMS.length,
-    solved: MAIN_PROBLEMS.filter((id) => isSolved(progress, id)).length,
-    explained: MAIN_PROBLEMS.filter((id) => isExplained(progress, id)).length,
+    problems: problems.length,
+    solved: problems.filter((id) => isSolved(progress, id)).length,
+    explained: problems.filter((id) => isExplained(progress, id)).length,
   };
 }
 
@@ -176,37 +214,47 @@ export const tipOf = (day) => tips[day - 1];
 
 /** Problems solved in each pattern, in the order the plan teaches them. */
 export const byPattern = (progress) => Object.entries(PATTERNS).map(([key, name]) => {
-  const ids = MAIN_PROBLEMS.filter((id) => PROBLEMS[id].pattern === key);
+  const ids = problemsIn(progress).filter((id) => PROBLEMS[id].pattern === key);
   const day = orderOf(progress).find((d) => DAYS[d].kind === 'study' && DAYS[d].pattern === key);
   return { key, name, day, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
-}).sort((a, b) => slotOf(progress, a.day) - slotOf(progress, b.day));
+}).filter((p) => p.total).sort((a, b) => slotOf(progress, a.day) - slotOf(progress, b.day));
 
 /** Problems solved at each difficulty. */
 export const byDifficulty = (progress) => Object.values(DIFFICULTY).map(([name]) => {
-  const ids = MAIN_PROBLEMS.filter((id) => PROBLEMS[id].difficulty === name);
+  const ids = problemsIn(progress).filter((id) => PROBLEMS[id].difficulty === name);
   return { name, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
 });
 
-/** Study days done in a row. Rest days are skipped, and today cannot break the current streak until it is over. */
+/** Lessons done in a row. Rest days are skipped, and today cannot break the current streak until it is over. */
 export function streak(progress) {
-  const today = rawToday(progress);
+  const [today, lastToday] = lessonsOn(progress, daysSinceStart(progress));
   let current = 0, best = 0, run = 0;
-  for (const day of orderOf(progress)) {
+  for (const day of lessonsOf(progress)) {
     if (DAYS[day].kind === 'rest') continue;
     const slot = slotOf(progress, day);
     const done = Boolean(progress.days[day]?.done);
+    if (!done && today < lastToday && slot >= today && slot <= lastToday) continue; // another lesson of today can already be done
     run = done ? run + 1 : 0;
     best = Math.max(best, run);
-    if (slot < today || (slot === today && done)) current = run;
+    if (slot < today || (slot <= lastToday && done)) current = run;
   }
   return { current, best };
 }
 
 /** The first days before today that are not done yet. */
-export const missedDays = (progress) => orderOf(progress)
+export const missedDays = (progress) => lessonsOf(progress)
   .filter((d) => slotOf(progress, d) < rawToday(progress) && DAYS[d].kind !== 'rest' && !progress.days[d]?.done);
 
-/** How the two hours split up, as [minutes, label]. */
+/** What stays when the plan changes: the lessons that are done, and the rest days that have passed. */
+export const finishedLessons = (progress) => orderOf(progress)
+  .filter((id) => progress.days[id]?.done || (DAYS[id].kind === 'rest' && slotOf(progress, id) < rawToday(progress)));
+/** The date from which unfinished lessons can continue: tomorrow once today is done, and the start date before the plan begins. */
+export function nextFreeDate(progress) {
+  if (daysSinceStart(progress) < 0) return parseDate(progress.startDate);
+  return addDays(new Date(), progress.days[todayOf(progress)]?.done ? 1 : 0);
+}
+
+/** How the two hours of a lesson split up, as [minutes, label]. */
 export function timeSplit(progress, day) {
   const d = DAYS[day];
   const topicDay = questionOn(progress, day);
@@ -294,14 +342,15 @@ const DAY_NEEDS = { 92: ['prefix'], 86: ['list'] };
 
 /** Sentences about topics that come before something they build on. */
 export function orderWarnings(progress) {
-  const order = orderOf(progress);
+  const order = lessonsOf(progress);
+  const patterns = new Set(order.map((id) => DAYS[id].pattern));
   const firstOf = {};
   const warnings = new Set();
   order.forEach((id, i) => {
     const d = DAYS[id];
     if (d.kind !== 'study') return;
     for (const need of [...(NEEDS[d.pattern] ?? []), ...(DAY_NEEDS[id] ?? [])]) {
-      if (!(need in firstOf)) warnings.add(`"${DAY_NEEDS[id] ? d.title : PATTERNS[d.pattern]}" uses "${PATTERNS[need]}", which comes later in your order.`);
+      if (!(need in firstOf) && patterns.has(need)) warnings.add(`"${DAY_NEEDS[id] ? d.title : PATTERNS[d.pattern]}" uses "${PATTERNS[need]}", which comes later in your order.`);
     }
     const missing = order.slice(i + 1).find((later) => later < id && DAYS[later].kind === 'study' && DAYS[later].pattern === d.pattern);
     if (missing) warnings.add(`"${d.title}" builds on "${DAYS[missing].title}", which comes later in your order.`);
@@ -313,7 +362,7 @@ export function orderWarnings(progress) {
 /** The topics still ahead, as runs of days with the same pattern. Each is { key, name, ids }. */
 export function blocksOf(progress, firstSlot) {
   const blocks = [];
-  for (const id of orderOf(progress).slice(firstSlot - 1)) {
+  for (const id of lessonsOf(progress).slice(firstSlot - 1)) {
     if (DAYS[id].kind !== 'study') continue;
     const { pattern: p } = DAYS[id];
     if (blocks[blocks.length - 1]?.p !== p) blocks.push({ p, name: PATTERNS[p], ids: [] });
@@ -325,5 +374,5 @@ export function blocksOf(progress, firstSlot) {
 /** The order after the topics ahead are rearranged. System design, mocks and rest days keep their places. */
 export function withBlocks(progress, firstSlot, blocks) {
   const ids = blocks.flatMap((b) => b.ids);
-  return orderOf(progress).map((id, i) => (i >= firstSlot - 1 && DAYS[id].kind === 'study' ? ids.shift() : id));
+  return orderOf(progress).map((id, i) => (i >= firstSlot - 1 && i < lessonsIn(progress) && DAYS[id].kind === 'study' ? ids.shift() : id));
 }

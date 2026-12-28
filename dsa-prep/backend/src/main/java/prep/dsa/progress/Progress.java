@@ -30,10 +30,20 @@ record Progress(StudyPlan studyPlan,
 
     private static final int MAX_NOTE = 10_000;
 
-    /** order lists the days of the plan by date, or is null for the recommended order. */
-    record StudyPlan(@NotNull LocalDate startDate, List<Integer> order) {
+    /**
+     * The time that the user has, and the order of all lessons, or null for the recommended one. The page works out how many lessons fit.
+     * The two numbers are missing in progress files from before users could choose them.
+     */
+    record StudyPlan(@NotNull LocalDate startDate, @Min(1) @Max(1000) Integer planDays, @Min(30) @Max(480) Integer dailyMinutes,
+                     List<Integer> order) {
 
         static final int DAYS = 100;
+        private static final int DEFAULT_MINUTES = 120;
+
+        StudyPlan {
+            planDays = planDays == null ? DAYS : planDays;
+            dailyMinutes = dailyMinutes == null ? DEFAULT_MINUTES : dailyMinutes;
+        }
 
         @JsonIgnore
         @AssertTrue(message = "must hold each day of the plan once")

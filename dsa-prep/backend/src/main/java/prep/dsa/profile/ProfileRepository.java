@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 class ProfileRepository {
 
-    private record Owner(int userId, String name, String leetcode, LocalDate startDate) {}
+    private record Owner(int userId, String name, String leetcode, LocalDate startDate, int planDays, int dailyMinutes) {}
 
     private final JdbcClient jdbc;
 
@@ -43,7 +43,7 @@ class ProfileRepository {
     /** Empty when there is no such page, or when its user has switched it off. A contest appears once it is over. */
     Optional<PublicProfile> findPublic(String handle, long contestsStartedBefore) {
         return jdbc.sql("""
-                SELECT profiles.user_id, name, leetcode, start_date FROM profiles
+                SELECT profiles.user_id, name, leetcode, start_date, plan_days, daily_minutes FROM profiles
                 JOIN plan_settings ON plan_settings.user_id = profiles.user_id
                 WHERE handle = ? AND is_public""").param(handle).query(Owner.class).optional().map(owner -> {
             Map<Integer, List<Integer>> contests = new HashMap<>();
@@ -52,7 +52,7 @@ class ProfileRepository {
                     WHERE user_id = ? AND (finished_at IS NOT NULL OR started_at < ?)""")
                     .params(owner.userId(), contestsStartedBefore)
                     .query(rs -> { contests.put(rs.getInt("contest_no"), numbers(rs.getString("points"))); });
-            return new PublicProfile(owner.name(), owner.leetcode(), owner.startDate(),
+            return new PublicProfile(owner.name(), owner.leetcode(), owner.startDate(), owner.planDays(), owner.dailyMinutes(),
                     jdbc.sql("SELECT days FROM plan_order WHERE user_id = ?").param(owner.userId())
                             .query(String.class).optional().map(ProfileRepository::numbers).orElse(null),
                     jdbc.sql("SELECT day FROM study_days WHERE user_id = ? AND done ORDER BY day").param(owner.userId())

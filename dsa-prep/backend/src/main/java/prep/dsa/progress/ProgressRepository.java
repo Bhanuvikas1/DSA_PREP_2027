@@ -34,11 +34,12 @@ class ProgressRepository {
     }
 
     Progress load(int userId) {
-        LocalDate start = jdbc.sql("SELECT start_date FROM plan_settings WHERE user_id = ?").param(userId)
-                .query(LocalDate.class).optional().orElse(DEFAULT_START);
-
         List<Integer> order = jdbc.sql("SELECT days FROM plan_order WHERE user_id = ?").param(userId)
                 .query(String.class).optional().map(ProgressRepository::split).orElse(null);
+        StudyPlan plan = jdbc.sql("SELECT start_date, plan_days, daily_minutes FROM plan_settings WHERE user_id = ?").param(userId)
+                .query((rs, row) -> new StudyPlan(rs.getObject("start_date", LocalDate.class), rs.getInt("plan_days"),
+                        rs.getInt("daily_minutes"), order))
+                .optional().orElse(new StudyPlan(DEFAULT_START, null, null, order));
 
         Map<Integer, StudyDay> days = new HashMap<>();
         jdbc.sql("SELECT day, done, done_at, note FROM study_days WHERE user_id = ?").param(userId).query(rs -> {
@@ -102,12 +103,13 @@ class ProgressRepository {
                     new SubmissionSummary(rs.getInt("total"), rs.getInt("accepted"), rs.getLong("last_at")));
         });
 
-        return new Progress(new StudyPlan(start, order), days, tasks, problems, explanations, mistakes, drafts, submissions, design,
+        return new Progress(plan, days, tasks, problems, explanations, mistakes, drafts, submissions, design,
                 contests, drill);
     }
 
-    void saveStartDate(int userId, LocalDate startDate) {
-        jdbc.sql("REPLACE INTO plan_settings (user_id, start_date) VALUES (?, ?)").params(userId, startDate).update();
+    void savePlanSettings(int userId, StudyPlan plan) {
+        jdbc.sql("REPLACE INTO plan_settings (user_id, start_date, plan_days, daily_minutes) VALUES (?, ?, ?, ?)")
+                .params(userId, plan.startDate(), plan.planDays(), plan.dailyMinutes()).update();
     }
 
     void saveOrder(int userId, List<Integer> order) {

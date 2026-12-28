@@ -1,7 +1,8 @@
 // The site guide: every feature of the site, in chapters. No React in here.
 import { CONTEST_MINUTES, MAX_POINTS, OPEN_AT, POINTS_PER_PROBLEM } from './contests.js';
 import { CARDS_A_DAY } from './drill.js';
-import { LAST_DAY, dayLink, todayOf } from './plan.js';
+import { dayLink, todayOf } from './plan.js';
+import { lessonsIn } from './schedule.js';
 import { BUCKETS } from './revision.js';
 
 const FIRST_LESSON = 1; // the day whose lesson and problems the links open
@@ -19,13 +20,13 @@ export function chaptersOf(progress) {
       features: [
         {
           id: 'home', title: 'Home', alt: 'Home with the topic of day 10, the mountain and the progress',
-          text: `Home shows the topic of today and how far you have come. The mountain has ${LAST_DAY} stops, one for each day.`,
+          text: `Home shows the topic of today and how far you have come. The mountain has ${lessonsIn(progress)} stops, one for each lesson of your plan.`,
           steps: ['Press Start. It opens the first thing on your list.', 'Do you want to begin later? Choose another start date. It can be today or any later day.'],
           href: '#/', link: 'Open Home',
         },
         {
           id: 'todo', title: 'To-do list', alt: 'A list of four tasks with the minutes for each',
-          text: 'Every day has a short list with the time each task needs. Together they take about two hours.',
+          text: 'Every lesson has a short list with the time each task needs. Together they take about two hours.',
           steps: ['Work from top to bottom. The next task is highlighted.', 'Click a task to open it. Tick the box when you are done.', 'At the end, press Mark today done.'],
           tip: 'Submitting a correct solution ticks its box for you.', href: '#/', link: 'See today\u2019s list',
         },
@@ -44,7 +45,7 @@ export function chaptersOf(progress) {
           text: 'Home has a new tip about data structures and algorithms every day. It takes ten seconds to read.', steps: [], href: '#/', link: 'Read today\u2019s tip',
         },
         {
-          id: 'days', title: `All ${LAST_DAY} days`, alt: 'The calendar with the weeks of the plan',
+          id: 'days', title: 'All days', alt: 'The calendar with the weeks of the plan',
           text: 'The whole plan on one page, week by week. Finished days are green, and today has a border.',
           steps: ['Click any day to open it. You may look ahead or go back.', 'Search for a topic or a problem, such as graph or 560.'], href: '#/days', link: 'See all days',
         },
@@ -166,10 +167,16 @@ export function chaptersOf(progress) {
       path: 'yours', title: 'Make it yours', intro: 'Change the plan and the look so that they fit you.',
       features: [
         {
+          id: 'time', title: 'A plan for your time', alt: 'The choices for days and hours, and the plan that comes out',
+          text: 'Do you have 30 days, or only one hour a day? The site picks the most important lessons that fit into your time.',
+          steps: ['Open My plan. Choose your days, or the date of your interview.', 'Choose how much time you have a day.', 'Look at the new plan on the side, and save it.'],
+          tip: 'You can change it at any time. Finished lessons always stay.', href: '#/plan', link: 'Choose your time',
+        },
+        {
           id: 'order', title: 'My order', alt: 'The list of topics, with buttons to move them',
           text: 'You can learn the topics in another order. Your results stay with each topic when it moves.',
           steps: ['Drag a topic, or use Up and Down.', 'To swap two days, choose Single days.', 'Press Save this order. The site warns you when a topic needs another one first.'],
-          tip: 'Go back to the recommended order at any time.', href: '#/plan', link: 'Change the order',
+          tip: 'Go back to the recommended order at any time.', href: '#/plan/order', link: 'Change the order',
         },
         {
           id: 'look', title: 'Colours and dark mode', alt: 'The site in dark green',

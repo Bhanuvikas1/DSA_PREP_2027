@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { isoOf, longDate, parseDate } from '../domain/plan.js';
+import { isoOf, longDate, parseDate, slotName } from '../domain/plan.js';
 import { savePlan, useProgress } from '../state/progress.js';
-import { withStart } from '../domain/schedule.js';
+import { planPart, withStart } from '../domain/schedule.js';
 
 /** Moves day 1. A new date must be today or later, but a start date that has passed since then stays as it is. */
 export default function StartDate() {
@@ -13,7 +13,7 @@ export default function StartDate() {
   const changed = date !== progress.startDate;
   const isPast = changed && date !== '' && date < today;
   const save = () => {
-    setUndo({ startDate: progress.startDate, order: progress.order });
+    setUndo(planPart(progress));
     savePlan(withStart(progress, date));
     setDraft(null);
   };
@@ -28,7 +28,7 @@ export default function StartDate() {
       <p id="startnote" role="status">
         {isPast && 'Choose today or a later date.'}
         {undo && !changed && (
-          <>Day 1 is now {longDate(parseDate(progress.startDate))}. <button type="button" className="link" onClick={() => { savePlan(undo); setUndo(null); }}>Undo</button></>
+          <>{slotName(progress, 1)} is now {longDate(parseDate(progress.startDate))}. <button type="button" className="link" onClick={() => { savePlan(undo); setUndo(null); }}>Undo</button></>
         )}
       </p>
     </form>

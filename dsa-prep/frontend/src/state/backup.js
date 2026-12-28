@@ -1,6 +1,7 @@
 // Saves all progress to a file, and loads such a file again.
 import { fetchAbout, putAbout } from '../api/site.js';
 import { KINDS, fetchSubmissions, postSubmission, putItem, putPlan } from '../api/progress.js';
+import { planPart } from '../domain/schedule.js';
 import { currentAccount } from './account.js';
 import { latestProgress, load } from './progress.js';
 
@@ -9,8 +10,8 @@ const AT_ONCE = 6;
 export async function download() {
   const submissions = await fetchSubmissions();
   const about = currentAccount().ownsSite ? await fetchAbout() : undefined;
-  const { startDate, order, ...rest } = latestProgress();
-  const data = { app: 'dsa-prep', version: 1, startDate, order, ...Object.fromEntries(KINDS.map((k) => [k, rest[k]])), submissions, about };
+  const progress = latestProgress();
+  const data = { app: 'dsa-prep', version: 1, ...planPart(progress), ...Object.fromEntries(KINDS.map((k) => [k, progress[k]])), submissions, about };
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
   link.download = `dsa-prep-${new Date().toISOString().slice(0, 10)}.json`;
@@ -28,7 +29,7 @@ export async function readFile(file) {
   }
   if (data?.app !== 'dsa-prep' || data.version !== 1) throw new Error('This is not a progress file of this site.');
   return [
-    () => putPlan({ startDate: data.startDate, order: data.order }),
+    () => putPlan(planPart(data)),
     ...KINDS.flatMap((kind) => Object.entries(data[kind] ?? {}).map(([id, value]) => () => putItem(kind, id, value))),
     ...(data.submissions ?? []).map(({ id, ...submission }) => () => postSubmission(submission)), // it gets a new id
     ...(data.about && currentAccount().ownsSite ? [() => putAbout(data.about)] : []),

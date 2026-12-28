@@ -26,7 +26,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 - **System design** has the 14 sessions. Each starts with a simple explanation and links to videos and articles.
 - **Feedback** and the **Report a mistake** button under every lesson and problem send a message to the owner of the site. **Messages** lists them, for the owner only.
 - **Statistics** shows the owner how many people use the site, a list of the accounts with their progress, and how the server is doing: disk, memory, load, the size of the database and the newest backup.
-- **Site guide** lists everything the site offers. It also starts a tour of ten steps on the real pages, which opens by itself for someone new.
+- **Site guide** explains every feature with a picture. Its texts are in `domain/guide.js`, and its pictures and their sizes in `guide/`. It also starts a tour on the real pages, which opens by itself for someone new.
 - **About me** is the owner's page, which the owner edits right there.
 - **All days** has a calendar of the whole plan and a search.
 - **My order** lets you move whole topics or swap single days. Your progress stays with each topic, and you can always go back to the recommended order.

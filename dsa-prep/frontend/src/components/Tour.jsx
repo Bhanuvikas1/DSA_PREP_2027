@@ -36,19 +36,25 @@ function Stop({ stops, number, path }) {
   useEffect(() => { if (window.location.hash !== href) window.location.replace(href); }, [href]);
 
   useEffect(() => {
-    const element = target && findTarget(target);
+    let element = null;
     const measure = () => {
+      if (target && !element?.isConnected) {
+        element = findTarget(target);
+        if (element) window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - SPACE_ABOVE);
+      }
       const light = element?.isConnected ? lightAround(element) : null;
       const { offsetWidth: width, offsetHeight: height } = card.current;
       setPlace({ light, card: placeCard(light, { width, height }, { width: document.documentElement.clientWidth, height: window.innerHeight }) });
     };
-    if (element) window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - SPACE_ABOVE);
     measure();
+    const parts = new MutationObserver(() => { if (target && !element?.isConnected) measure(); }); // some pages load when they are opened
+    parts.observe(document.body, { childList: true, subtree: true });
     const sizes = new ResizeObserver(measure); // the page can still grow, for example when a font arrives
     sizes.observe(document.body);
     window.addEventListener('scroll', measure);
     window.addEventListener('resize', measure);
     return () => {
+      parts.disconnect();
       sizes.disconnect();
       window.removeEventListener('scroll', measure);
       window.removeEventListener('resize', measure);
@@ -70,6 +76,7 @@ function Stop({ stops, number, path }) {
       {light && <div className="light" style={{ left: light.left, top: light.top, width: light.right - light.left, height: light.bottom - light.top }} />}
       <section ref={card} className="card" style={place ? place.card : { opacity: 0 }}>
         <div aria-live="polite">
+          <div className="meter"><i style={{ width: `${((number + 1) / stops.length) * 100}%` }} /></div>
           <p className="sm">Step {number + 1} of {stops.length}</p>
           <h2 id="tourtitle">{title}</h2>
           <p id="tourtext">{text}</p>

@@ -7,7 +7,6 @@ import ContestsPage from './pages/ContestsPage.jsx';
 import DayPage from './pages/DayPage.jsx';
 import DesignPage from './pages/DesignPage.jsx';
 import FeedbackPage from './pages/FeedbackPage.jsx';
-import GuidePage from './pages/GuidePage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import MessagesPage from './pages/MessagesPage.jsx';
 import PlanPage from './pages/PlanPage.jsx';
@@ -24,6 +23,7 @@ import { load, useProgress } from './state/progress.js';
 // These need the code editor or a lot of text, so they load when they are opened.
 const ContestPage = lazy(() => import('./pages/ContestPage.jsx'));
 const DrillPage = lazy(() => import('./pages/DrillPage.jsx'));
+const GuidePage = lazy(() => import('./pages/GuidePage.jsx'));
 const StatisticsPage = lazy(() => import('./pages/StatisticsPage.jsx'));
 const SolvedPage = lazy(() => import('./pages/SolvedPage.jsx'));
 
@@ -43,7 +43,7 @@ function Site({ path }) {
   const day = Number(number);
   const [, contestNumber, problem] = /^contest\/(\d+)(?:\/(\d))?$/.exec(path) ?? [];
   const contest = CONTESTS[contestNumber - 1];
-  const [first, second] = path.split('/');
+  const [first, second, third] = path.split('/');
 
   useEffect(() => {
     load();
@@ -55,7 +55,7 @@ function Site({ path }) {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;

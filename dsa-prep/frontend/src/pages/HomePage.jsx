@@ -60,7 +60,7 @@ function Numbers() {
   const points = pointsOf(progress);
   const show = (n) => (progress.ready ? n : '–');
   return (
-    <section className="numbers" aria-label="Your progress">
+    <section className="numbers" data-tour="numbers" aria-label="Your progress">
       <div className="card wide">
         <h2 id="solved"><b>{show(solved)}</b> of {problems} problems solved</h2>
         <div className="meter big" role="progressbar" aria-labelledby="solved" aria-valuemin={0} aria-valuemax={problems} aria-valuenow={solved}>
@@ -101,7 +101,7 @@ function Streak({ day }) {
       : progress.days[day]?.done ? 'Today is counted.'
         : current ? 'Mark today done to keep it going.' : 'Mark today done to start one.';
   return (
-    <section className="card streak">
+    <section className="card streak" data-tour="streak">
       <h3><b>{progress.ready ? current : '–'}</b> {current === 1 ? 'day' : 'days'} in a row</h3>
       <div className="week">
         {weekOf(progress, day).ids.map((d) => {
@@ -167,7 +167,7 @@ function CatchUp() {
   return (
     <section className="card catchup">
       <h3>{plural(missed.length, 'day')} to catch up</h3>
-      <p>Start with <a href={dayLink(progress, missed[0])}>day {slotOf(progress, missed[0])}, {DAYS[missed[0]].t}</a>.</p>
+      <p>Start with <a href={dayLink(progress, missed[0])}>day {slotOf(progress, missed[0])}, {DAYS[missed[0]].title}</a>.</p>
       <p className="soft">Or move your unfinished days so that they continue from {progress.days[todayOf(progress)]?.done ? 'tomorrow' : 'today'}. The plan then ends on {shortDate(end)}.</p>
       <button className="btn" onClick={() => savePlan(moved)}>Move unfinished days</button>
     </section>

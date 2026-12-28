@@ -1,6 +1,6 @@
-# 90-day interview prep
+# 100-day interview prep
 
-A local website with your whole plan: 90 days of DSA lessons in Java, 61 new questions, LeetCode problems with approaches, and 13 system design sessions. Your progress is saved in MySQL on your computer.
+A local website with your whole plan: 100 days of DSA lessons in Java, 67 new questions, LeetCode problems with approaches, and 14 system design sessions. Your progress is saved in MySQL on your computer.
 
 ## Start it
 
@@ -16,10 +16,10 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 
 ## Find your way around
 
-- **Home** shows your problems solved, the current day, its to-do list and your streak.
+- **Home** shows the current day on the trail to day 100, your problems solved, the to-do list, a tip for the day, your streak and your progress in each pattern.
 - **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab is a reading view with its own contents list, text size and page colour.
 - **Revision** lists the problems to solve again, and shows your weak patterns.
-- **All days** has the map of the whole plan, a search, and the start date.
+- **All days** has a calendar of the whole plan, a search, and the start date.
 
 The streak counts study days in a row that you marked done. Rest days do not break it, and today only counts once it is done.
 

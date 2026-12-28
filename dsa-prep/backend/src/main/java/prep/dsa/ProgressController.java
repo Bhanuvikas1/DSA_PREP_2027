@@ -58,7 +58,7 @@ class ProgressController {
     @PutMapping("/days/{day}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void saveDay(@PathVariable int day, @RequestBody Day body) {
-        require(day >= 1 && day <= 90, "day must be 1 to 90");
+        require(day >= 1 && day <= 100, "day must be 1 to 100");
         requireNote(body.note());
         repository.saveDay(day, body);
     }
@@ -66,7 +66,7 @@ class ProgressController {
     @PutMapping("/tasks/{day}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void saveTasks(@PathVariable int day, @RequestBody Tasks body) {
-        require(day >= 1 && day <= 90, "day must be 1 to 90");
+        require(day >= 1 && day <= 100, "day must be 1 to 100");
         List<String> done = body.done();
         require(done != null && done.size() <= 10
                 && done.stream().allMatch(name -> name != null && name.matches("[a-z]{1,12}")), "tasks are not valid");
@@ -92,7 +92,7 @@ class ProgressController {
     @PutMapping("/design/{session}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void saveDesign(@PathVariable int session, @RequestBody Design body) {
-        require(session >= 1 && session <= 13, "session must be 1 to 13");
+        require(session >= 1 && session <= 14, "session must be 1 to 14");
         require(body.status() != null && SESSION_STATES.contains(body.status()), "unknown status");
         require(body.score() == null || (body.score() >= 0 && body.score() <= 10), "score must be 0 to 10");
         List<Integer> checks = body.checks();

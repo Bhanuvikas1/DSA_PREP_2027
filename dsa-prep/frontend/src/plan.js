@@ -1,11 +1,12 @@
-// The 90-day plan and the rules for scores, revision and dates. No React in here.
+// The 100-day plan and the rules for scores, revision and dates. No React in here.
 import plan from './content/plan.json';
 import lessons from './content/lessons.json';
+import tips from './content/tips.json';
 
 export { lessons };
 export const DAYS = plan.days;
 export const QUESTIONS = plan.questions; // by topic day; `ask` is the day it is asked on
-export const LAST_DAY = 90;
+export const LAST_DAY = 100;
 export const DAY_NUMBERS = Array.from({ length: LAST_DAY }, (_, i) => i + 1);
 
 export const PATTERNS = {
@@ -15,19 +16,15 @@ export const PATTERNS = {
   interval: 'Intervals', greedy: 'Greedy', backtrack: 'Backtracking', graph: 'Graph search',
   uf: 'Union-find', path: 'Shortest paths and MST', dp1: 'DP on one sequence',
   dp2: 'DP on grids, strings and states', bits: 'Bit manipulation', matrix: 'Matrix and range updates',
+  math: 'Maths and number theory', string: 'String matching', design: 'Data structure design',
 };
 
-const RED = ['#e6261f', '#fff'], BLUE = ['#0a5cff', '#fff'], GREEN = ['#00a05a', '#111'],
-  YELLOW = ['#ffb400', '#111'], PURPLE = ['#9a4fd0', '#fff'];
 export const WEEKS = [
-  ['Restart, hashing, prefix sums', RED], ['Two pointers, sliding window', RED], ['Windows, stacks', RED],
-  ['Deques, binary search', BLUE], ['Linked lists, sorting', BLUE], ['Trees', GREEN],
-  ['Tries, heaps, intervals', GREEN], ['Intervals, greedy, backtracking', YELLOW], ['Backtracking, graphs', YELLOW],
-  ['Union-find, shortest paths', YELLOW], ['DP: one sequence, grids, strings', PURPLE],
-  ['DP: knapsack, states, intervals', PURPLE], ['Mocks and final polish', PURPLE],
-].map(([title, [color, text]], i) => ({
-  title, style: { '--c': color, '--t': text }, days: DAY_NUMBERS.slice(i * 7, i * 7 + 7),
-}));
+  'Restart, hashing, prefix sums', 'Two pointers, sliding window', 'Windows, stacks', 'Deques, binary search',
+  'Linked lists, sorting', 'Trees', 'Tries, heaps, intervals', 'Intervals, greedy, backtracking', 'Backtracking, graphs',
+  'Union-find, shortest paths', 'DP: one sequence, grids, strings', 'DP: knapsack, states, intervals',
+  'Matrix, maths, strings, design', 'Fenwick trees, bridges, mocks', 'Final rehearsal',
+].map((title, i) => ({ title, days: DAY_NUMBERS.slice(i * 7, i * 7 + 7) }));
 export const weekOf = (day) => WEEKS[Math.ceil(day / 7) - 1];
 
 const DIFFICULTY = { E: ['Easy', 12], M: ['Medium', 28], H: ['Hard', 45] };
@@ -67,7 +64,7 @@ const daysBetween = (a, b) => utcDay(b) - utcDay(a);
 export const dateOf = (progress, day) => addDays(parseDate(progress.startDate), day - 1);
 export const longDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 export const shortDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-/** Below 1 before the plan starts, and above 90 after it ends. */
+/** Below 1 before the plan starts, and above 100 after it ends. */
 export const rawToday = (progress) => daysBetween(parseDate(progress.startDate), new Date()) + 1;
 export const todayOf = (progress) => Math.min(LAST_DAY, Math.max(1, rawToday(progress)));
 
@@ -129,6 +126,16 @@ export function totals(progress) {
     behind: work.filter((d) => d < rawToday(progress) && !isDone(d)).length,
   };
 }
+
+/** The tip for a day, as { title, text }. */
+export const tipOf = (day) => tips[day - 1];
+
+/** Problems solved in each pattern, in the order the plan teaches them. */
+export const byPattern = (progress) => Object.entries(PATTERNS).map(([key, name]) => {
+  const ids = MAIN_PROBLEMS.filter((id) => PROBLEMS[id].pattern === key);
+  const day = DAY_NUMBERS.find((d) => DAYS[d].p === key);
+  return { key, name, day, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
+}).sort((a, b) => a.day - b.day);
 
 /** Problems solved at each difficulty. */
 export const byDifficulty = (progress) => Object.values(DIFFICULTY).map(([name]) => {

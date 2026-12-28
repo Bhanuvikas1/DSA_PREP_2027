@@ -1,7 +1,8 @@
 import {
-  DAYS, LAST_DAY, PATTERNS, QUESTIONS, QUESTION_ON, dateOf, longDate, sessionOf, todayOf, weakest, weekOf,
+  DAYS, LAST_DAY, PATTERNS, QUESTIONS, QUESTION_ON, dateOf, longDate, sessionOf, todayOf, weakest,
 } from '../plan.js';
 import { itemOf, tickTask, update, useProgress } from '../progress.js';
+import Banner from './Banner.jsx';
 import DesignSession from './DesignSession.jsx';
 import DoneButton from './DoneButton.jsx';
 import NewQuestion from './NewQuestion.jsx';
@@ -136,23 +137,23 @@ export default function DayPage({ day, tab }) {
   const tabs = tabsOf(day);
   const [open, , content] = tabs.find(([path]) => path === tab) ?? tabs[0];
   return (
-    <div className="day" style={weekOf(day).style}>
-      <div className="dayhd">
-        <div>
-          <p>Day {day}, {longDate(dateOf(progress, day))}</p>
-          <h2>{d.t}</h2>
-          {d.k === 'study' && <p>{PATTERNS[d.p]}</p>}
-        </div>
-        <div className="nav">
-          {day > 1 && <a className="btn" href={`#/day/${day - 1}`}>Back</a>}
-          {day !== today && <a className="btn" href={`#/day/${today}`}>Today</a>}
-          {day < LAST_DAY && <a className="btn" href={`#/day/${day + 1}`}>Next</a>}
-        </div>
-      </div>
-      <nav className="tabs" aria-label={`Day ${day}`}>
-        {tabs.map(([path, label]) => <a key={path} href={`#/day/${day}/${path}`} aria-current={path === open ? 'page' : undefined}>{label}</a>)}
-      </nav>
-      <div key={`${day}/${open}`}>{content}</div>
-    </div>
+    <>
+      <Banner
+        title={d.t} kicker={`Day ${day}, ${longDate(dateOf(progress, day))}`}
+        tabs={tabs.map(([path, label]) => ({ href: `#/day/${day}/${path}`, label, open: path === open }))} tabsLabel={`Day ${day}`}
+        side={(
+          <div className="nav">
+            {day > 1 && <a className="btn" href={`#/day/${day - 1}`}>Back</a>}
+            {day !== today && <a className="btn" href={`#/day/${today}`}>Today</a>}
+            {day < LAST_DAY && <a className="btn" href={`#/day/${day + 1}`}>Next</a>}
+          </div>
+        )}
+      >
+        {d.k === 'study' && <p>{PATTERNS[d.p]}</p>}
+      </Banner>
+      <main className={open === 'concept' ? 'reading' : 'band'} key={`${day}/${open}`}>
+        {open === 'concept' ? content : <div className="in">{content}</div>}
+      </main>
+    </>
   );
 }

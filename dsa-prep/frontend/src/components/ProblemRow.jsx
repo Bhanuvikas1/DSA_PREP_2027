@@ -20,7 +20,7 @@ export default function ProblemRow({ id, hidePattern = false }) {
     <div className="prob">
       <div>
         <ProblemLink id={id} /><br />
-        <small>{p.difficulty}, about {p.minutes} min, {hidePattern && !result.status ? 'pattern hidden' : PATTERNS[p.pattern].toLowerCase()}</small>
+        <small><b className={`level ${p.difficulty}`}>{p.difficulty}</b> About {p.minutes} min, {hidePattern && !result.status ? 'pattern hidden' : PATTERNS[p.pattern].toLowerCase()}</small>
       </div>
       <div className="ctl">
         <div className="seg" role="group" aria-label={`Result for ${p.title}`}>

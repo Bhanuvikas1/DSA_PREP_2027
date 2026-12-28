@@ -24,7 +24,7 @@ function Header({ page }) {
   return (
     <header className="head">
       <div className="in">
-        <h1><a href="#/">90-day interview prep</a></h1>
+        <h1><a href="#/">100-day interview prep</a></h1>
         <nav className="pages" aria-label="Pages">
           {pages.map(([path, label]) => <a key={label} href={`#/${path}`} aria-current={page === path ? 'page' : undefined}>{label}</a>)}
         </nav>
@@ -56,7 +56,7 @@ export default function App() {
   return (
     <>
       <Header page={dayPath ?? path} />
-      <main className="band"><div className="in">{page}</div></main>
+      {page}
     </>
   );
 }

@@ -205,8 +205,8 @@
    "n": 13,
    "topic": "Timed mock 3",
    "design": "Local delivery inventory",
-   "goal": "Give a calm, complete interview, and leave with a one-page revision sheet.",
-   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–5 | Set up a timer and recording |\n| 5–50 | Mock interview on the practice question |\n| 50–55 | Break |\n| 55–70 | Skim the recording and score yourself |\n| 70–90 | Compare with the [local delivery write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff) |\n| 90–115 | Write one page: the framework, your five best trade-offs and your three most common mistakes |\n| 115–120 | Compare your 13 scores and choose what to practise next |",
+   "goal": "Give a calm, complete interview, and start a one-page revision sheet.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–5 | Set up a timer and recording |\n| 5–50 | Mock interview on the practice question |\n| 50–55 | Break |\n| 55–70 | Skim the recording and score yourself |\n| 70–90 | Compare with the [local delivery write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff) |\n| 90–115 | Write one page: the framework, your five best trade-offs and your three most common mistakes |\n| 115–120 | Compare your scores so far and choose what to practise next |",
    "question": "Design a service that shows which items can be delivered within an hour, and takes 10 million orders a day.",
    "tradeoff": "fast, slightly stale stock counts for browsing against exact counts for ordering.",
    "checks": [
@@ -214,6 +214,22 @@
     "An order with several items succeeds or fails as a whole",
     "Availability lookups meet a 100 ms target",
     "I estimated reads per second and used the result",
+    "I scored 8 or more"
+   ]
+  },
+  {
+   "n": 14,
+   "topic": "Timed mock 4: final rehearsal",
+   "design": "Post search",
+   "goal": "Run one last full interview, on a problem where the index is the hard part, and finish your revision sheet.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–10 | Read your one-page revision sheet from Session 13 once, then put it away |\n| 10–55 | Mock interview on the practice question, recorded |\n| 55–60 | Break |\n| 60–75 | Watch the recording and score yourself |\n| 75–100 | Compare with the [post search write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search) |\n| 100–115 | Add what you missed to your revision sheet |\n| 115–120 | Stop here. Read only the sheet before a real interview |",
+   "question": "Design keyword search over the posts of a social network. Users sort results by newest or by most liked. New posts must be findable within a minute, and there are 10,000 searches, 10,000 new posts and 100,000 likes a second.",
+   "tradeoff": "updating the search index on every like against updating it only now and then and correcting the top results when they are read.",
+   "checks": [
+    "I explained why scanning all posts is too slow, and drew an inverted index",
+    "A search answers in under 500 ms, and I said where the time goes",
+    "Likes do not cause 100,000 index updates a second",
+    "I handled a search with two words",
     "I scored 8 or more"
    ]
   }

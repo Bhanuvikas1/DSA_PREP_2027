@@ -1,0 +1,402 @@
+[
+ {
+  "title": "Start badly, but start",
+  "text": "A year away makes the first days feel slow. That is rust, not lost ability. Finish today's list even if it is untidy, because showing up tomorrow matters more than a perfect today."
+ },
+ {
+  "title": "Say the brute force first",
+  "text": "In every problem, state the simplest solution and its cost before you improve it. It proves you understood the question and gives you something to fall back on."
+ },
+ {
+  "title": "Read the limits before the story",
+  "text": "The largest n tells you the target. Around 100,000 means O(n log n) or better, around 5,000 allows O(n²), and around 20 points to trying every subset."
+ },
+ {
+  "title": "Code without the editor's help",
+  "text": "Interviews often use a plain editor. Turn off autocomplete for one problem a day, so that HashMap, ArrayDeque and PriorityQueue methods come from memory."
+ },
+ {
+  "title": "Stop after 20 minutes of no ideas",
+  "text": "If you have nothing new to try, read one hint and carry on by yourself. An hour of staring teaches less than a hint you then have to use."
+ },
+ {
+  "title": "Design out loud",
+  "text": "System design is graded on what you say. Talk through today's design as if someone were in the room, and give a reason for every box you draw."
+ },
+ {
+  "title": "Review the mistake, not the answer",
+  "text": "After a timed set, write one line: which clue did I miss? That line is worth more than the correct code, because the clue will come back in another problem."
+ },
+ {
+  "title": "Ask what makes a pointer move",
+  "text": "With two pointers, never move one by feel. Say why the skipped pairs cannot be the answer. If you can't say it, the approach may be wrong."
+ },
+ {
+  "title": "Dry run before you press Run",
+  "text": "Walk through your code by hand with a small input. In an interview you may not be able to run it, and finding your own bug earns real credit."
+ },
+ {
+  "title": "Name variables for a reader",
+  "text": "Use left, right and best instead of a, b and c. Your interviewer reads along while you type, and clear names save you from explaining them."
+ },
+ {
+  "title": "Learn one template per pattern",
+  "text": "You don't need to memorise solutions. You need one skeleton per pattern that you can write in five minutes, and the skill to bend it."
+ },
+ {
+  "title": "State the invariant",
+  "text": "Say what is always true about your window, such as \"it never has a repeated letter\". Most off-by-one bugs appear when that sentence is unclear."
+ },
+ {
+  "title": "Ask who uses it before how it works",
+  "text": "Open a design interview with the two or three things users must be able to do. Everything you draw later should serve one of them."
+ },
+ {
+  "title": "Rest is part of the plan",
+  "text": "Sleep is when your memory settles what you practised. Take the whole day off and don't try to catch up. You will solve faster tomorrow."
+ },
+ {
+  "title": "Test the edges every time",
+  "text": "Before you say you are done, try four inputs: empty, one element, all the same, and the largest size. It takes a minute and catches most bugs."
+ },
+ {
+  "title": "\"Exactly k\" is two easier questions",
+  "text": "When exactly k is hard to count, count at most k and subtract at most k - 1. Turning a hard question into two easy ones works far beyond windows."
+ },
+ {
+  "title": "Ask one question before you code",
+  "text": "\"Can there be duplicates?\" or \"Is the input sorted?\" can change the whole solution. A good question also shows how you work with a team."
+ },
+ {
+  "title": "Do today's task before you scroll",
+  "text": "Decide a fixed place and time for your two hours. A habit tied to a time needs no willpower, and that matters after a full day at the office."
+ },
+ {
+  "title": "Hard problems are easy ones stacked up",
+  "text": "Largest Rectangle is only \"next smaller to the left\" and \"next smaller to the right\". When a hard problem scares you, look for the medium ones inside it."
+ },
+ {
+  "title": "Numbers should change your design",
+  "text": "Only estimate what helps you decide. If 10,000 requests a second means one machine is not enough, say so and act on it. Otherwise skip the sum."
+ },
+ {
+  "title": "Compare today with week one",
+  "text": "Pick a problem from your first week and solve it again. Seeing how much faster you are is the best motivation there is."
+ },
+ {
+  "title": "Know your worst case",
+  "text": "After you give an average cost, add the worst case and when it happens. It takes one sentence and separates careful engineers from lucky ones."
+ },
+ {
+  "title": "Use lo + (hi - lo) / 2",
+  "text": "The sum lo + hi can overflow an int. Write the safe form every time, so your hands do it under pressure and you have one thing less to explain."
+ },
+ {
+  "title": "Think aloud, even alone",
+  "text": "Silence is the most common way to fail with a correct solution. Practise by saying what you are thinking while you solve today's problems."
+ },
+ {
+  "title": "Search the answer, not the array",
+  "text": "If you can check a guess quickly, and every larger guess also works, then binary search on the answer. \"Smallest speed\" and \"least capacity\" are the clues."
+ },
+ {
+  "title": "Write the loop's promise",
+  "text": "In binary search, decide what lo and hi mean before you write the loop. Keep that meaning true on every line, and the +1 and -1 choices make themselves."
+ },
+ {
+  "title": "A trade-off needs two sides",
+  "text": "Never say only \"I'd use a cache\". Say what it gives you, what it costs, and when you would not use it. That sentence is what seniors are paid for."
+ },
+ {
+  "title": "Look back over four weeks",
+  "text": "You have practised for a month. Open your Revision page tomorrow and look at which patterns score lowest. Today, do nothing at all."
+ },
+ {
+  "title": "Draw the pointers",
+  "text": "For linked lists, draw boxes and arrows before each line of code. Save the next node first, then change the link. Nearly every list bug breaks that order."
+ },
+ {
+  "title": "A dummy head removes special cases",
+  "text": "When the first node might change, put a fake node before it. Your code becomes one case instead of three, and simpler code is easier to defend."
+ },
+ {
+  "title": "Practise the classics until they bore you",
+  "text": "LRU Cache is one of the best-known interview questions. Be able to write it from an empty file in 20 minutes, without looking anything up."
+ },
+ {
+  "title": "Know what the library does",
+  "text": "Arrays.sort on ints and Collections.sort on objects use different algorithms. Only the second keeps equal items in order. Interviewers like to ask why."
+ },
+ {
+  "title": "Recall beats rereading",
+  "text": "Close the page and write what you remember. Struggling to recall is what makes it stick, while rereading only makes it feel familiar."
+ },
+ {
+  "title": "Keep the first design simple",
+  "text": "Draw the version that works for a hundred users, then fix its first bottleneck. Starting with ten services hides whether you know why each one exists."
+ },
+ {
+  "title": "Explain it to a beginner",
+  "text": "Pick one concept from this week and explain it in three plain sentences. If you need jargon, you have found what to review."
+ },
+ {
+  "title": "Trust the recursion",
+  "text": "Assume the call on each child already returns the right answer. Your only job is to combine the two answers and handle the empty tree."
+ },
+ {
+  "title": "Choose BFS for nearest",
+  "text": "When a question says shortest, nearest or level, and every step costs the same, think of a queue first. DFS finds a way, but BFS finds the shortest one."
+ },
+ {
+  "title": "What you return can differ from what you want",
+  "text": "In tree problems, a node often returns one value to its parent while it updates a separate best answer. Keep the two apart and hard trees become medium."
+ },
+ {
+  "title": "In-order means sorted",
+  "text": "Reading a binary search tree in order gives sorted values. If a problem gives you a BST and you haven't used that, you have missed the clue."
+ },
+ {
+  "title": "Keep a mistake list",
+  "text": "Write down each bug you make twice. You probably have about five of your own. Read your list before every mock interview."
+ },
+ {
+  "title": "Say what fails",
+  "text": "In a design, point at each box and ask what happens when it dies. Raising failure before the interviewer does is a strong senior signal."
+ },
+ {
+  "title": "Protect your evenings off",
+  "text": "One full day without study keeps the other six honest. Tell the people around you which hours are for study, so rest days stay free too."
+ },
+ {
+  "title": "Choose the structure by the question",
+  "text": "You ask for the smallest often: heap. You ask \"seen before?\": hash set. You ask by prefix: trie. Name the operation first and the structure follows."
+ },
+ {
+  "title": "Keep k, not n",
+  "text": "To find the k largest, keep a min-heap of size k and throw out the smallest. It uses less memory and works when the data never ends."
+ },
+ {
+  "title": "Comparators should not subtract",
+  "text": "Writing a - b in a comparator can overflow and sort wrongly. Use Integer.compare(a, b). It is a small habit that shows experience."
+ },
+ {
+  "title": "Start your applications early",
+  "text": "Hearing back and scheduling can take weeks. Update your resume this week, so that interviews land after your final mocks and not in the middle of the plan."
+ },
+ {
+  "title": "Sort first, then ask",
+  "text": "If the order of the input doesn't matter, imagine it sorted. Many interval and greedy problems become one pass once you do."
+ },
+ {
+  "title": "Drive the interview",
+  "text": "Don't wait to be asked what comes next. Say \"I've covered the main flow, now I'd like to look at the hot spot\". Leading is part of the senior bar."
+ },
+ {
+  "title": "You are halfway",
+  "text": "Look at what you could not do on day 1. Then choose the one pattern you avoid, and give it your first 20 minutes this week."
+ },
+ {
+  "title": "Rate yourself honestly",
+  "text": "A 5 that should be a 3 hides a weakness until the interview finds it. Honest ratings are what make your revision list work."
+ },
+ {
+  "title": "Greedy needs a reason",
+  "text": "Before you code a greedy idea, try to break it with a small example. If you can't break it, say in one sentence why swapping two choices never helps."
+ },
+ {
+  "title": "Ask for a referral",
+  "text": "A referral from someone inside can help your application get read. List five people you have worked with, and write to one of them today."
+ },
+ {
+  "title": "Backtracking is choose, explore, undo",
+  "text": "Those three lines are the whole template. If your answers look mixed up, you probably forgot to undo, or saved the list without copying it."
+ },
+ {
+  "title": "Prune early",
+  "text": "Check whether a choice can still work before you go deeper, not after. Say out loud which branches you cut, because that is the point of the question."
+ },
+ {
+  "title": "Study one design deeply",
+  "text": "It is better to explain one system down to its hot keys and failures than ten systems by their boxes. Depth is what the last 15 minutes test."
+ },
+ {
+  "title": "Eight weeks done",
+  "text": "You have built a habit most people never build. Take today off completely, and notice that you now want to come back. That is the real progress."
+ },
+ {
+  "title": "Mark when you add, not when you remove",
+  "text": "In BFS, mark a node as visited when it enters the queue. If you wait until it leaves, the same node can enter many times."
+ },
+ {
+  "title": "A grid is a graph",
+  "text": "Cells are nodes and neighbours are links. Write a directions array once and reuse it, and half of all grid problems become the same problem."
+ },
+ {
+  "title": "Search from the other end",
+  "text": "If many starts lead to one goal, start from the goal. Reversing the direction can turn many searches into a single one."
+ },
+ {
+  "title": "Take care of your body",
+  "text": "Long sitting makes thinking slower. Stand up between problems, drink water, and take a ten-minute walk before a hard one."
+ },
+ {
+  "title": "Cycles hide in \"depends on\"",
+  "text": "Courses, builds and tasks with requirements are all topological sort. If the finished count is smaller than n, there is a cycle."
+ },
+ {
+  "title": "Admit what you don't know",
+  "text": "In an interview, \"I haven't used that, but I would expect it to work like this\" is a strong answer. Guessing with confidence is a weak one."
+ },
+ {
+  "title": "Do one mock with a person",
+  "text": "Solving alone doesn't prepare you for being watched. Ask a friend or colleague for 45 minutes this week. The first time is always the hardest."
+ },
+ {
+  "title": "Union-find in 15 lines",
+  "text": "Practise writing find with path compression until it takes three minutes. Then your interview time goes to the problem, not the tool."
+ },
+ {
+  "title": "Give your code a last read",
+  "text": "Before you say \"done\", read it from top to bottom once. Look for wrong variable names, missing returns and loop limits. This saves offers."
+ },
+ {
+  "title": "Weights change the tool",
+  "text": "If all steps cost the same, use BFS. If costs differ but are never negative, use Dijkstra. If costs can be negative, use Bellman-Ford. Say which and why."
+ },
+ {
+  "title": "Prepare your questions for them",
+  "text": "You will be asked if you have questions. Bring two real ones, such as how the team decides what to build. It is part of the impression you leave."
+ },
+ {
+  "title": "Define the state first",
+  "text": "In hard searches, ask what fully describes where you are: a position, plus keys, fuel or stops left. Once the state is right, the code is ordinary BFS."
+ },
+ {
+  "title": "Redraw from memory",
+  "text": "Close the write-up and draw the system again on a blank page. What you can't place is what you haven't understood yet."
+ },
+ {
+  "title": "Ten weeks in",
+  "text": "Being tired now is normal. Rest properly today. If work is heavy next week, do only the concept and one problem a day, and keep the streak."
+ },
+ {
+  "title": "Dynamic programming is careful recursion",
+  "text": "Write the plain recursion first and add a memo. The table version is an optional last step, not where you begin."
+ },
+ {
+  "title": "Say the state as a sentence",
+  "text": "\"best(i) is the most money from the first i houses.\" If you can't say it in one sentence, don't write code yet."
+ },
+ {
+  "title": "Print the small table",
+  "text": "When a DP answer is wrong, write out the table for a tiny input and check it by hand. The first wrong cell shows you the bug."
+ },
+ {
+  "title": "Try your real interview hour",
+  "text": "Do today's session at the time you would like to be interviewed. You will learn when you think best, and you can ask for that slot."
+ },
+ {
+  "title": "Two strings usually mean a grid",
+  "text": "With two strings, let one be the rows and the other the columns. Each cell asks one question: do these two letters match?"
+ },
+ {
+  "title": "Compare storage by its access",
+  "text": "Don't pick a database by name. Say how you will read, how you will write and how much, and the choice explains itself."
+ },
+ {
+  "title": "Time yourself for real",
+  "text": "From now on, use 45 minutes for two medium problems and stop when time is up. Learning to finish is a separate skill from learning to solve."
+ },
+ {
+  "title": "Count the choices",
+  "text": "In each DP step, ask how many choices you have: take or leave, buy or wait, cut here or there. The answer is the shape of your formula."
+ },
+ {
+  "title": "Draw the states",
+  "text": "For the stock problems, draw circles for \"holding\" and \"not holding\", with arrows for buy and sell. The code is the drawing written down."
+ },
+ {
+  "title": "Save space last",
+  "text": "Get the correct table first. Then mention that one row is enough. Offering the improvement is often as good as writing it."
+ },
+ {
+  "title": "Write your six stories",
+  "text": "Behavioural rounds matter as much as code. Prepare a conflict, a failure, a hard decision, a project you led, a missed deadline and feedback you used."
+ },
+ {
+  "title": "Use numbers in your stories",
+  "text": "\"Reduced page load from 4 seconds to 1\" beats \"improved performance\". Look up real numbers from your past work while you still can."
+ },
+ {
+  "title": "Tell the interviewer your plan",
+  "text": "Say \"I'll spend five minutes on requirements, then draw the main flow\". A visible plan calms you down and makes you easy to follow."
+ },
+ {
+  "title": "Two weeks to go",
+  "text": "You have done twelve weeks. Nothing you skip today will change the result, but being rested will. Close the laptop."
+ },
+ {
+  "title": "Templates should be automatic",
+  "text": "Write binary search, BFS, topological sort and union-find from an empty file today. Any that takes over five minutes goes on this week's list."
+ },
+ {
+  "title": "Try constant space last",
+  "text": "First solve it with a set, then ask whether the array itself can hold the marks. Saying both versions shows that you know the trade."
+ },
+ {
+  "title": "Watch for overflow",
+  "text": "Two ints multiplied can pass 2 billion without any error. When you see a product, a sum over a large array, or a factorial, reach for long."
+ },
+ {
+  "title": "Offer the library, then the idea",
+  "text": "Say \"in real code I'd use indexOf, but let me write the search\". It shows judgment as well as knowledge."
+ },
+ {
+  "title": "List methods with their costs",
+  "text": "For a design-a-class question, write each method and its target cost first. The structures you need become obvious, and your interviewer sees your plan."
+ },
+ {
+  "title": "Listen for hints",
+  "text": "When the interviewer asks \"are you sure?\" or repeats a word, stop and think. Hints are help, not criticism, and using them well counts in your favour."
+ },
+ {
+  "title": "Recover in the open",
+  "text": "Everyone gets stuck. Say where you are stuck, what you have ruled out, and what you will try next. How you recover is part of the score."
+ },
+ {
+  "title": "Know when not to use it",
+  "text": "After you learn an advanced structure, name a simpler one that would do for most inputs. Choosing the simple tool is a senior habit."
+ },
+ {
+  "title": "Now revise more than you learn",
+  "text": "These are the last new topics. From here, going back to a pattern that scored 2 is worth more than any new problem."
+ },
+ {
+  "title": "Treat the mock as real",
+  "text": "Camera on, timer on, no notes, no pausing. The more it feels like the day, the less the day will surprise you."
+ },
+ {
+  "title": "Fix the weak, keep the strong",
+  "text": "Spend today on your two lowest patterns. Bringing a 2 up to a 4 helps you more than making a 4 perfect."
+ },
+ {
+  "title": "Use every minute of the hour",
+  "text": "If you finish early, test edge cases, mention improvements and tidy names. If you run out of time, explain the rest in words. Both earn points."
+ },
+ {
+  "title": "Your calm is part of the answer",
+  "text": "Before the interview begins, take three slow breaths and smile. Speak a little slower than feels natural. It gives you time to think."
+ },
+ {
+  "title": "Trust the work you did",
+  "text": "Fourteen weeks are behind you. Don't open a new topic today. Go outside, see people, and sleep early."
+ },
+ {
+  "title": "Check your setup the day before",
+  "text": "Test the camera, microphone, editor and link. Have water, paper and a pen ready. Problems you prevent don't use up your nerves."
+ },
+ {
+  "title": "You are ready to interview",
+  "text": "You don't need to know everything. You need to think clearly, talk while you work and stay kind to yourself when you get stuck. Keep solving two problems a day until your interviews are done."
+ }
+]

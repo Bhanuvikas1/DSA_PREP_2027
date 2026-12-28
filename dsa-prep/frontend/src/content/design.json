@@ -23,7 +23,45 @@
     "I compared 301 and 302 redirects",
     "I explained what happens to redirects when the cache is down"
    ],
-   "drillAnswers": "about 5,800 per second, 500 GB, about 29,000 per second."
+   "drillAnswers": "about 5,800 per second, 500 GB, about 29,000 per second.",
+   "simple": "A system design interview is a conversation about a big product. Nobody expects one correct answer. They want to see that you ask what is needed, make rough numbers, draw the main parts, and explain your choices. Think of planning a restaurant: first you ask how many guests come and what they eat, and only then do you decide how large the kitchen must be.",
+   "terms": [
+    [
+     "Functional requirement",
+     "What the product does, such as \"make a long link short\"."
+    ],
+    [
+     "Non-functional requirement",
+     "How well it must do it, such as \"opens in less than 200 ms\"."
+    ],
+    [
+     "Estimation",
+     "A rough calculation. 100 million requests a day is about 1,200 per second, because a day has about 86,400 seconds."
+    ],
+    [
+     "API",
+     "The list of questions that a program can ask your system."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design Bitly, step by step",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=iUU4O1sWtJA"
+    },
+    {
+     "title": "How to prepare for system design interviews",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=Ru54dxzCyD0"
+    }
+   ],
+   "read": [
+    {
+     "title": "Back-of-the-envelope estimation",
+     "by": "ByteByteGo",
+     "url": "https://bytebytego.com/courses/system-design-interview/back-of-the-envelope-estimation"
+    }
+   ]
   },
   {
    "n": 2,
@@ -39,6 +77,48 @@
     "A failed upload resumes without starting again",
     "I explained how a second device learns about a change",
     "I justified my database with an access pattern, not a brand name"
+   ],
+   "simple": "Data must live somewhere, and different data wants different homes. A small note about a file (name, owner, size) goes in a database, like a card in a library catalogue. The large file itself goes in object storage, like the books in the storeroom. An index is the sorted catalogue: without it, you must look at every card to find one.",
+   "terms": [
+    [
+     "Database",
+     "A program that stores data and answers questions about it."
+    ],
+    [
+     "Object storage",
+     "Cheap storage for large files, such as Amazon S3."
+    ],
+    [
+     "Index",
+     "A sorted helper list that finds rows without reading the whole table. It makes reading faster and writing a little slower."
+    ],
+    [
+     "Access pattern",
+     "The questions you will ask most often. They decide how you store the data."
+    ],
+    [
+     "Presigned URL",
+     "A link that allows someone to upload or download one file directly for a short time."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design Dropbox or Google Drive",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=_UZ1ngy-kOI"
+    },
+    {
+     "title": "Database indexing for interviews",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=BHCSL_ZifI0"
+    }
+   ],
+   "read": [
+    {
+     "title": "B-trees and database indexes, with moving pictures",
+     "by": "PlanetScale",
+     "url": "https://planetscale.com/blog/btrees-and-database-indexes"
+    }
    ]
   },
   {
@@ -55,6 +135,53 @@
     "I explained how the counters are split across nodes",
     "I handled one client sending far more traffic than the rest",
     "I chose between failing open and failing closed, and gave a reason"
+   ],
+   "simple": "You keep milk in the fridge, because the shop is far away. A cache is the fridge: a small, fast store close to you, with copies of things you often need. It has two problems. The milk can be old, which means the copy no longer matches the original. And the fridge is small, so something has to go when it is full.",
+   "terms": [
+    [
+     "Cache hit and miss",
+     "The data is in the cache, or it is not and you must ask the database."
+    ],
+    [
+     "TTL (time to live)",
+     "How long a copy may be used before it is thrown away."
+    ],
+    [
+     "Eviction",
+     "Removing something because the cache is full, often what was not used for the longest time."
+    ],
+    [
+     "Cache-aside",
+     "Look in the cache first. On a miss, read the database and put a copy in the cache."
+    ],
+    [
+     "Rate limiter",
+     "A doorman who allows each user only a certain number of requests in a period."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design a distributed rate limiter",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=MIJFyUPG4Z4"
+    },
+    {
+     "title": "Caching strategies in system design interviews",
+     "by": "Knowledge Thrusters",
+     "url": "https://www.youtube.com/watch?v=F9XFKpceyks"
+    }
+   ],
+   "read": [
+    {
+     "title": "Scaling your API with rate limiters",
+     "by": "Stripe",
+     "url": "https://stripe.com/blog/rate-limiters"
+    },
+    {
+     "title": "Caching best practices",
+     "by": "AWS",
+     "url": "https://aws.amazon.com/caching/best-practices/"
+    }
    ]
   },
   {
@@ -71,6 +198,44 @@
     "Adding a node moves only a small share of the keys",
     "I had a plan for one very hot key",
     "I named a query this design handles badly"
+   ],
+   "simple": "One phone book gets too heavy, so you split it: A to H, I to P, Q to Z. Each part is a shard on its own machine. The rule that decides which part a name belongs to is the partition key. Choose it badly and one part gets most of the work, while the others wait.",
+   "terms": [
+    [
+     "Sharding (partitioning)",
+     "Splitting data over several machines."
+    ],
+    [
+     "Partition key",
+     "The field that decides on which machine a row lives, such as the user id."
+    ],
+    [
+     "Hot spot",
+     "One machine that gets far more work than the others."
+    ],
+    [
+     "Consistent hashing",
+     "Machines and keys are placed on a ring. When a machine is added, only a small part of the keys has to move."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "What is consistent hashing and where is it used?",
+     "by": "Gaurav Sen",
+     "url": "https://www.youtube.com/watch?v=zaRkONvyGr8"
+    }
+   ],
+   "read": [
+    {
+     "title": "Database sharding, with moving pictures",
+     "by": "PlanetScale",
+     "url": "https://planetscale.com/blog/database-sharding"
+    },
+    {
+     "title": "Understanding database sharding",
+     "by": "DigitalOcean",
+     "url": "https://digitalocean.com/community/tutorials/understanding-database-sharding"
+    }
    ]
   },
   {
@@ -87,6 +252,52 @@
     "A held seat is released if payment never arrives",
     "I explained what a user sees when a replica lags",
     "I protected the system from the opening rush"
+   ],
+   "simple": "You keep copies of an important paper in two offices. If one office burns down, the other still has it. But when you change the paper, one copy is old for a moment. For a \"like\" counter that is fine. For the last ticket of a concert it is not, because two people could buy the same seat. So you decide for each feature how fresh the data must be.",
+   "terms": [
+    [
+     "Replication",
+     "Keeping copies of the same data on several machines."
+    ],
+    [
+     "Leader and follower",
+     "The leader takes the changes, and the followers copy them."
+    ],
+    [
+     "Strong consistency",
+     "Everyone sees the newest value at once."
+    ],
+    [
+     "Eventual consistency",
+     "The copies may differ for a moment, but they become equal soon."
+    ],
+    [
+     "CAP theorem",
+     "When the network between copies is broken, you must choose between a fresh answer and always answering."
+    ],
+    [
+     "Lock",
+     "A sign that says \"someone is working on this, please wait\"."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design Ticketmaster",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=fhdPyoO6aXI"
+    },
+    {
+     "title": "A friendly introduction to the CAP theorem",
+     "by": "YouTube",
+     "url": "https://www.youtube.com/watch?v=gkg-FAEXIkY"
+    }
+   ],
+   "read": [
+    {
+     "title": "Replication: multiple copies, one truth. The first half is enough for now",
+     "by": "Growing SWE",
+     "url": "https://growingswe.com/blog/replication"
+    }
    ]
   },
   {
@@ -103,6 +314,52 @@
     "Handling the same page twice does no harm",
     "Pages that keep failing go to a dead-letter queue",
     "I limited requests per domain and respected robots.txt"
+   ],
+   "simple": "In a busy restaurant, the waiter does not stand next to the cook. They put the order on a rail, and the cook takes the next one when ready. A queue is this rail. It keeps the work safe when many orders arrive at once. But if a cook drops a plate, the order is cooked again, so doing something twice must not cause harm.",
+   "terms": [
+    [
+     "Queue",
+     "A waiting line for work between two programs."
+    ],
+    [
+     "Producer and consumer",
+     "The one who puts work in the queue, and the one who takes it out."
+    ],
+    [
+     "Retry",
+     "Trying again after an error."
+    ],
+    [
+     "Idempotent",
+     "Doing it twice has the same effect as doing it once. Setting a price to 5 is, adding 5 is not."
+    ],
+    [
+     "At-least-once",
+     "Every message arrives, but some may arrive twice."
+    ],
+    [
+     "Dead letter queue",
+     "The place for messages that fail again and again."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design a web crawler",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=krsuaUp__pM"
+    },
+    {
+     "title": "Kafka deep dive",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=DU8o-OTeoCc"
+    }
+   ],
+   "read": [
+    {
+     "title": "What is a message queue?",
+     "by": "AWS",
+     "url": "https://aws.amazon.com/message-queue"
+    }
    ]
   },
   {
@@ -119,6 +376,39 @@
     "Paging stays stable while new posts arrive",
     "I handled one viral post being read by everyone",
     "I led both deep dives without a prompt"
+   ],
+   "simple": "You write a letter to 200 friends. Either you send 200 copies now, and everyone finds one in their letterbox. Or you hang one letter on your door, and everyone comes to look. The first is more work when you write, the second when they read. For a star with 50 million followers, sending copies is too much, so real systems mix both.",
+   "terms": [
+    [
+     "Fan-out",
+     "One event that causes many others, such as one post for many followers."
+    ],
+    [
+     "Fan-out on write",
+     "Put the post in every follower's feed when it is written. Reading is then fast."
+    ],
+    [
+     "Fan-out on read",
+     "Collect the posts when someone opens the feed. Writing is then cheap."
+    ],
+    [
+     "Precompute",
+     "Do the work early, so that the answer is ready."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design the Facebook news feed",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=Qj4-GruzyDU"
+    }
+   ],
+   "read": [
+    {
+     "title": "Design a news feed system",
+     "by": "ByteByteGo",
+     "url": "https://bytebytego.com/courses/system-design-interview/design-a-news-feed-system"
+    }
    ]
   },
   {
@@ -135,6 +425,39 @@
     "I explained message order and what happens to duplicates",
     "A dead connection is detected without waiting for a TCP timeout",
     "One user on two devices works"
+   ],
+   "simple": "Normal web pages work like letters: you ask, and an answer comes. A chat needs a phone call that stays open, so that the other side can speak at any time. The difficult questions are: on which server does your friend's line end, and where does a message wait when your friend is offline?",
+   "terms": [
+    [
+     "WebSocket",
+     "A connection that stays open, where both sides can send at any time."
+    ],
+    [
+     "Long polling",
+     "The app asks, and the server waits with its answer until there is news."
+    ],
+    [
+     "Presence",
+     "Knowing who is online now."
+    ],
+    [
+     "Acknowledgement",
+     "A short \"I got it\". Without it, the message is sent again."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design WhatsApp",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=cr6p0n0N-VA"
+    }
+   ],
+   "read": [
+    {
+     "title": "How Discord stores trillions of messages",
+     "by": "Discord",
+     "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+    }
    ]
   },
   {
@@ -151,6 +474,48 @@
     "Playback adapts to a slow connection",
     "I explained what the CDN stores and what it costs",
     "The user can see whether a video is processing or ready"
+   ],
+   "simple": "A film arrives as one huge file. Before anyone can watch it, it is cut into short pieces, and each piece is made in several qualities. While you watch, your player asks for the next piece in the quality that your connection can handle. Copies of the pieces lie in many cities, so that they do not have to travel far.",
+   "terms": [
+    [
+     "Transcoding",
+     "Turning a video into other sizes and formats."
+    ],
+    [
+     "Segment",
+     "A piece of a few seconds."
+    ],
+    [
+     "Adaptive bitrate",
+     "Changing the quality while you watch, depending on the connection."
+    ],
+    [
+     "CDN (content delivery network)",
+     "Servers in many places that keep copies close to the viewers."
+    ],
+    [
+     "Pipeline",
+     "Steps of work, one after another, some of them at the same time."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design YouTube",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=IUrQ5_g3XKs"
+    },
+    {
+     "title": "Building Netflix's new video pipeline, a talk",
+     "by": "At Scale",
+     "url": "https://atscaleconference.com/videos/building-netflixs-new-video-pipeline/"
+    }
+   ],
+   "read": [
+    {
+     "title": "What is HTTP live streaming?",
+     "by": "Cloudflare",
+     "url": "https://cloudflare.com/learning/video/what-is-http-live-streaming/"
+    }
    ]
   },
   {
@@ -167,6 +532,39 @@
     "A driver never has two active offers",
     "A driver who does not answer is skipped automatically",
     "I explained what happens to rides if the location store restarts"
+   ],
+   "simple": "You look for a taxi near you. Asking all taxis in the world where they are would take too long. So the map is cut into small cells, like a chessboard, and each taxi says in which cell it is. You look only in your cell and in the ones around it. When a taxi is found, nobody else may get it at the same moment.",
+   "terms": [
+    [
+     "Geospatial index",
+     "An index that answers \"what is near this point?\"."
+    ],
+    [
+     "Geohash and H3",
+     "Two ways to give each cell of the map a name."
+    ],
+    [
+     "Distributed lock",
+     "A sign that all servers respect, such as \"this driver is being asked right now\"."
+    ],
+    [
+     "Expiry",
+     "The lock disappears by itself after some seconds, in case the server that made it crashes."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design Uber",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=lsKU38RKQSo"
+    }
+   ],
+   "read": [
+    {
+     "title": "H3: Uber's hexagonal grid",
+     "by": "Uber",
+     "url": "https://www.uber.com/us/en/blog/h3/"
+    }
    ]
   },
   {
@@ -183,6 +581,39 @@
     "A burst of submissions waits in a queue and does not overload workers",
     "The leaderboard does not rescan every submission",
     "I raised a weakness in my own design"
+   ],
+   "simple": "Your site receives code from strangers and runs it. That is like letting unknown people cook in your kitchen. So each one gets their own small room with a timer, no phone and limited gas. A queue keeps the rooms from getting too full when a contest starts and everyone submits at once.",
+   "terms": [
+    [
+     "Sandbox",
+     "A closed room for a program, where it can harm nothing outside."
+    ],
+    [
+     "Container",
+     "A light, separated environment for one program."
+    ],
+    [
+     "Worker",
+     "A machine that takes the next job from a queue."
+    ],
+    [
+     "Polling",
+     "The page asks every second, \"is it ready?\"."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design LeetCode, an online judge",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=1xHADtekTNg"
+    }
+   ],
+   "read": [
+    {
+     "title": "Firecracker or gVisor: two ways to run code you do not trust",
+     "by": "Fly.io",
+     "url": "https://fly.io/learn/firecracker-vs-gvisor/"
+    }
    ]
   },
   {
@@ -199,14 +630,51 @@
     "One very popular ad does not overload a single partition",
     "Queries read pre-computed totals, not raw clicks",
     "I explained how to find and correct wrong totals"
+   ],
+   "simple": "Someone counts every person who enters a stadium with 50 gates, and the boss wants the number for every minute. You do not send each person to the boss. Each gate counts for itself and reports a number every minute. The hard part is to count nobody twice, and nobody too few, even if a gate stops for a moment.",
+   "terms": [
+    [
+     "Stream processing",
+     "Working on events while they arrive."
+    ],
+    [
+     "Aggregation",
+     "Making one number from many events, such as clicks per minute."
+    ],
+    [
+     "Window",
+     "The period that is counted together, for example one minute."
+    ],
+    [
+     "Exactly-once",
+     "The result looks as if each event was counted one time, even after errors."
+    ],
+    [
+     "Reconciliation",
+     "Counting again later from the raw data, to find mistakes."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design an ad click aggregator",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=Zcv_899yqhI"
+    }
+   ],
+   "read": [
+    {
+     "title": "Real-time exactly-once ad event processing",
+     "by": "Uber",
+     "url": "https://www.uber.com/us/en/blog/real-time-exactly-once-ad-event-processing/"
+    }
    ]
   },
   {
    "n": 13,
    "topic": "Timed mock 3",
    "design": "Local delivery inventory",
-   "goal": "Give a calm, complete interview, and leave with a one-page revision sheet.",
-   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–5 | Set up a timer and recording |\n| 5–50 | Mock interview on the practice question |\n| 50–55 | Break |\n| 55–70 | Skim the recording and score yourself |\n| 70–90 | Compare with the [local delivery write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff) |\n| 90–115 | Write one page: the framework, your five best trade-offs and your three most common mistakes |\n| 115–120 | Compare your 13 scores and choose what to practise next |",
+   "goal": "Give a calm, complete interview, and start a one-page revision sheet.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–5 | Set up a timer and recording |\n| 5–50 | Mock interview on the practice question |\n| 50–55 | Break |\n| 55–70 | Skim the recording and score yourself |\n| 70–90 | Compare with the [local delivery write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/gopuff) |\n| 90–115 | Write one page: the framework, your five best trade-offs and your three most common mistakes |\n| 115–120 | Compare your scores so far and choose what to practise next |",
    "question": "Design a service that shows which items can be delivered within an hour, and takes 10 million orders a day.",
    "tradeoff": "fast, slightly stale stock counts for browsing against exact counts for ordering.",
    "checks": [
@@ -215,6 +683,93 @@
     "Availability lookups meet a 100 ms target",
     "I estimated reads per second and used the result",
     "I scored 8 or more"
+   ],
+   "simple": "A customer wants milk in 20 minutes. You must know which shops nearby have it right now, and when two people order the last bottle, only one may get it. Looking is allowed to be a little out of date. Buying is not.",
+   "terms": [
+    [
+     "Inventory",
+     "How many pieces of each product each shop has."
+    ],
+    [
+     "Transaction",
+     "Several changes that happen together or not at all."
+    ],
+    [
+     "Race condition",
+     "Two people act at the same time, and the result depends on who is faster."
+    ],
+    [
+     "Reservation",
+     "The item is held for you for some minutes while you pay."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design a local delivery service like Gopuff",
+     "by": "YouTube",
+     "url": "https://www.youtube.com/watch?v=hJWmfPUuNCQ"
+    }
+   ],
+   "read": [
+    {
+     "title": "Building a source of truth for an inventory",
+     "by": "DoorDash",
+     "url": "https://careersatdoordash.com/blog/building-a-source-of-truth-for-a-digital-inventory-with-disparate-data-sources/"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "topic": "Timed mock 4: final rehearsal",
+   "design": "Post search",
+   "goal": "Run one last full interview, on a problem where the index is the hard part, and finish your revision sheet.",
+   "schedule": "| Minutes | What to do |\n| --- | --- |\n| 0–10 | Read your one-page revision sheet from Session 13 once, then put it away |\n| 10–55 | Mock interview on the practice question, recorded |\n| 55–60 | Break |\n| 60–75 | Watch the recording and score yourself |\n| 75–100 | Compare with the [post search write-up](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-post-search) |\n| 100–115 | Add what you missed to your revision sheet |\n| 115–120 | Stop here. Read only the sheet before a real interview |",
+   "question": "Design keyword search over the posts of a social network. Users sort results by newest or by most liked. New posts must be findable within a minute, and there are 10,000 searches, 10,000 new posts and 100,000 likes a second.",
+   "tradeoff": "updating the search index on every like against updating it only now and then and correcting the top results when they are read.",
+   "checks": [
+    "I explained why scanning all posts is too slow, and drew an inverted index",
+    "A search answers in under 500 ms, and I said where the time goes",
+    "Likes do not cause 100,000 index updates a second",
+    "I handled a search with two words",
+    "I scored 8 or more"
+   ],
+   "simple": "At the back of a cookbook you find \"garlic: pages 12, 40, 87\". You do not read the whole book to find garlic. A search system builds the same list for all posts: for each word, the posts that contain it. A search for two words takes both lists and keeps the posts that are on both.",
+   "terms": [
+    [
+     "Inverted index",
+     "For each word, a list of the documents that contain it."
+    ],
+    [
+     "Token",
+     "One word after cleaning, for example in lower case and without punctuation."
+    ],
+    [
+     "Ranking",
+     "Deciding which results come first."
+    ],
+    [
+     "Posting list",
+     "The list of documents that belongs to one word."
+    ]
+   ],
+   "watch": [
+    {
+     "title": "Design Facebook post search",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=l38XL9914fs"
+    },
+    {
+     "title": "Database indexing, with the part about inverted indexes",
+     "by": "Hello Interview",
+     "url": "https://www.youtube.com/watch?v=BHCSL_ZifI0"
+    }
+   ],
+   "read": [
+    {
+     "title": "How Discord indexes trillions of messages",
+     "by": "Discord",
+     "url": "https://discord.com/blog/how-discord-indexes-trillions-of-messages"
+    }
    ]
   }
  ]

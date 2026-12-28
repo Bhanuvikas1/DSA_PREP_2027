@@ -18,8 +18,23 @@ spring:
     init:
       mode: always
       encoding: UTF-8
+  # Browsers must not keep a copy of the site, or an old page can still show after an update.
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          no-store: true
 
-# Only this computer can open the site, because it has no login.
+# With these settings only this computer can open the site, and there is no login.
+# deploy/compose.yaml changes them for the site on the internet.
+site:
+  address: ""       # the name of the site on the internet, such as prep.example.com. It turns the login on.
+  sign-up-code: ""  # if set, only people who know it can create an account
+  runner: ""        # the address of the separate program that runs code in locked containers
+email:
+  api-url: https://api.resend.com/emails
+  api-key: ""       # without a key, emails are written to the log instead
+  from: ""          # such as DSA prep <hello@example.com>. The domain must be verified at the email service.
 server:
   address: 127.0.0.1
   port: 8090

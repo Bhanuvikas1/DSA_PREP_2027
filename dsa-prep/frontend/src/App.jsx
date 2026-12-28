@@ -1,12 +1,28 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
-import AllDaysPage from './components/AllDaysPage.jsx';
-import DayPage from './components/DayPage.jsx';
-import DesignPage from './components/DesignPage.jsx';
-import RevisionPage from './components/RevisionPage.jsx';
-import { LAST_DAY, parseDate, rawToday, todayOf, totals } from './plan.js';
-import { load, saveStart, useProgress } from './progress.js';
+import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
+import { loadAccount, useAccount } from './state/account.js';
+import AboutPage from './pages/AboutPage.jsx';
+import AccountPage from './pages/AccountPage.jsx';
+import AllDaysPage from './pages/AllDaysPage.jsx';
+import ContestsPage from './pages/ContestsPage.jsx';
+import DayPage from './pages/DayPage.jsx';
+import DesignPage from './pages/DesignPage.jsx';
+import FeedbackPage from './pages/FeedbackPage.jsx';
+import HomePage from './pages/HomePage.jsx';
+import MessagesPage from './pages/MessagesPage.jsx';
+import PlanPage from './pages/PlanPage.jsx';
+import PrivacyPage from './pages/PrivacyPage.jsx';
+import RevisionPage from './pages/RevisionPage.jsx';
+import Sidebar from './components/Sidebar.jsx';
+import StartPage from './pages/StartPage.jsx';
+import WelcomePage from './pages/WelcomePage.jsx';
+import { CONTESTS } from './domain/contests.js';
+import { LAST_DAY, idAt, slotOf, todayOf } from './domain/plan.js';
+import { load, useProgress } from './state/progress.js';
 
-const PAGES = [['', 'Today'], ['revision', 'Revision'], ['design', 'System design'], ['days', 'All days']];
+// These need the code editor or a lot of text, so they load when they are opened.
+const ContestPage = lazy(() => import('./pages/ContestPage.jsx'));
+const DrillPage = lazy(() => import('./pages/DrillPage.jsx'));
+const SolvedPage = lazy(() => import('./pages/SolvedPage.jsx'));
 
 function useHash() {
   const [hash, setHash] = useState(window.location.hash);
@@ -18,48 +34,13 @@ function useHash() {
   return hash.replace(/^#\/?/, '');
 }
 
-function Header({ page }) {
+function Site({ path }) {
   const progress = useProgress();
-  const { ready, startDate } = progress;
-  const t = totals(progress);
-  const now = rawToday(progress);
-  const wait = 1 - now;
-  const figures = [
-    wait > 0 ? [wait === 1 ? 'Tomorrow' : `In ${wait} days`, 'day 1 begins'] : [`Day ${Math.min(now, LAST_DAY)}`, `of ${LAST_DAY}`],
-    [ready ? `${t.daysDone} / ${t.studyDays}` : '–', 'study days done'],
-    [ready ? `${t.solved} / ${t.problems}` : '–', 'problems solved'],
-    [ready ? t.behind : '–', t.behind === 1 ? 'day behind' : 'days behind'],
-  ];
-  return (
-    <header className="head band">
-      <div className="in">
-        <div className="top">
-          <h1>90-day interview prep</h1>
-          <div className="start">
-            <label htmlFor="start">Day 1 is on</label>
-            <input type="date" id="start" disabled={!ready} value={startDate} onChange={(e) => e.target.value && saveStart(e.target.value)} />
-          </div>
-        </div>
-        <div className="figs">{figures.map(([value, label]) => <div key={label}><b>{value}</b>{label}</div>)}</div>
-        {parseDate(startDate).getDay() !== 1 && (
-          <p className="strong">Day 1 is not a Monday, so system design days no longer fall on Saturdays. Moving by whole weeks keeps them there.</p>
-        )}
-        <p role="status" className="strong">
-          {progress.message} {progress.phase === 'failed' && <button className="link" onClick={load}>Try again</button>}
-        </p>
-        <nav className="pages" aria-label="Pages">
-          {PAGES.map(([path, label]) => <a key={path} href={`#/${path}`} aria-current={page === path ? 'page' : undefined}>{label}</a>)}
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-export default function App() {
-  const progress = useProgress();
-  const path = useHash();
-  const day = Number(/^day\/(\d+)$/.exec(path)?.[1]);
-  const shownDay = day >= 1 && day <= LAST_DAY ? day : todayOf(progress);
+  const [, dayPath, number, tab, step] = /^(day\/(\d+))(?:\/(\w+))?(?:\/(\d+))?$/.exec(path) ?? [];
+  const day = Number(number);
+  const [, contestNumber, problem] = /^contest\/(\d+)(?:\/(\d))?$/.exec(path) ?? [];
+  const contest = CONTESTS[contestNumber - 1];
+  const [first, second] = path.split('/');
 
   useEffect(() => {
     load();
@@ -69,19 +50,25 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', back);
   }, []);
 
-  // A new page starts at its top. On a phone, a day starts below the map.
-  useLayoutEffect(() => {
-    const target = path.startsWith('day/') && document.querySelector('.day');
-    if (target && target.getBoundingClientRect().top + window.scrollY > window.innerHeight) target.scrollIntoView();
-    else if (path.startsWith('day/')) window.scrollTo(0, Math.min(window.scrollY, document.querySelector('main').offsetTop));
-    else window.scrollTo(0, 0);
-  }, [path]);
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage />, design: <DesignPage />, days: <AllDaysPage /> };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, messages: <MessagesPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
+  const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
+    : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
+      : pages[first] ?? <HomePage />;
   return (
-    <>
-      <Header page={path.startsWith('day/') ? (shownDay === todayOf(progress) ? '' : null) : path} />
-      <main className="band"><div className="in">{pages[path] ?? <DayPage day={shownDay} />}</div></main>
-    </>
+    <div className="app">
+      <Sidebar page={contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first} path={path} />
+      <div className="page"><Suspense fallback={<main className="band"><p className="in">Loading…</p></main>}>{page}</Suspense></div>
+    </div>
   );
+}
+
+export default function App() {
+  const path = useHash();
+  const { phase, loginRequired, email } = useAccount();
+  useEffect(() => { loadAccount(); }, []);
+  if (phase === 'loading') return null;
+  if (loginRequired && !email) return path === 'privacy' ? <PrivacyPage /> : path === 'about' ? <AboutPage /> : <WelcomePage form={path} />;
+  return <Site path={path} />; // also when the server did not answer, because the pages then offer to try again
 }

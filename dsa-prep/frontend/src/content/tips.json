@@ -1,0 +1,402 @@
+[
+ {
+  "title": "Same value or same object?",
+  "text": "Comparing two texts can mean two things: is it the same object, or do they have the same letters? You nearly always want the letters. In Java that is equals. In Python, C# and C++ it is ==, and in C it is strcmp."
+ },
+ {
+  "title": "Say the brute force first",
+  "text": "In every problem, state the simplest solution and its cost before you improve it. It proves you understood the question and gives you something to fall back on."
+ },
+ {
+  "title": "Read the limits before the story",
+  "text": "The largest n tells you the target. Around 100,000 means O(n log n) or better, around 5,000 allows O(n²), and around 20 points to trying every subset."
+ },
+ {
+  "title": "The empty prefix counts too",
+  "text": "Put the sum 0 in the map before the loop starts. Without it, you miss every range that begins at the first element. This is the most common bug with prefix sums."
+ },
+ {
+  "title": "Remainders can be negative",
+  "text": "In Java, C, C++ and C#, -3 % 5 is -3 and not 2. When you use a remainder as a key or an index, write ((x % k) + k) % k, or the same remainder will have two names. Python gives you 2 already."
+ },
+ {
+  "title": "Two loops do not always mean O(n²)",
+  "text": "Count the total work and not the loops. If the inner pointer only ever moves forwards, it makes at most n moves in the whole run, so the total is O(n)."
+ },
+ {
+  "title": "Collect clues, not solutions",
+  "text": "A clue points to a pattern. \"Sorted array and a pair\" means two pointers. \"Longest range with a rule\" means a window. After each problem, write down the words that should have told you."
+ },
+ {
+  "title": "Ask what makes a pointer move",
+  "text": "With two pointers, never move one by feel. Say why the skipped pairs cannot be the answer. If you can't say it, the approach may be wrong."
+ },
+ {
+  "title": "Dry run before you press Run",
+  "text": "Walk through your code by hand with a small input. In an interview you may not be able to run it, and finding your own bug earns real credit."
+ },
+ {
+  "title": "Say what each region holds",
+  "text": "When you partition an array, describe each part before you code: \"left of lo are only 0s, right of hi are only 2s\". Then each swap has one clear purpose."
+ },
+ {
+  "title": "Learn one template per pattern",
+  "text": "You don't need to memorise solutions. You need one skeleton per pattern that you can write in five minutes, and the skill to bend it."
+ },
+ {
+  "title": "State the invariant",
+  "text": "Say what is always true about your window, such as \"it never has a repeated letter\". Most off-by-one bugs appear when that sentence is unclear."
+ },
+ {
+  "title": "Sorting is almost free",
+  "text": "For 100,000 items, sorting takes about 1.7 million comparisons. If your loop is O(n log n) or slower anyway, sort first whenever order would help you."
+ },
+ {
+  "title": "Expensive steps can average out",
+  "text": "A growing list sometimes copies everything when it grows. But the size grows by a fixed share each time, so all the copies together stay O(n). That is why add costs O(1) on average."
+ },
+ {
+  "title": "Test the edges every time",
+  "text": "Before you say you are done, try four inputs: empty, one element, all the same, and the largest size. It takes a minute and catches most bugs."
+ },
+ {
+  "title": "\"Exactly k\" is two easier questions",
+  "text": "When exactly k is hard to count, count at most k and subtract at most k - 1. Turning a hard question into two easy ones works far beyond windows."
+ },
+ {
+  "title": "Ask one question before you code",
+  "text": "\"Can there be duplicates?\" or \"Is the input sorted?\" can change the whole solution. A good question also shows how you work with a team."
+ },
+ {
+  "title": "Keep indices on the stack",
+  "text": "With an index you can always look up the value, and you can also measure a distance. With only the value, you cannot. So push indices onto a monotonic stack by default."
+ },
+ {
+  "title": "Hard problems are easy ones stacked up",
+  "text": "Largest Rectangle is only \"next smaller to the left\" and \"next smaller to the right\". When a hard problem scares you, look for the medium ones inside it."
+ },
+ {
+  "title": "Never take from the front of a list",
+  "text": "When you remove the first item of a normal list, all others move up, and that is O(n). For a queue, use a real queue: deque in Python, ArrayDeque in Java, Queue in C# and queue in C++."
+ },
+ {
+  "title": "Find the repeated work",
+  "text": "Almost every speed-up starts with one question about the brute force: what does it compute again and again? Store that, and you usually have the better solution."
+ },
+ {
+  "title": "Know your worst case",
+  "text": "After you give an average cost, add the worst case and when it happens. It takes one sentence and separates careful engineers from lucky ones."
+ },
+ {
+  "title": "Use lo + (hi - lo) / 2",
+  "text": "The sum lo + hi can overflow a 32-bit number. Write the safe form every time, so your hands do it under pressure and you have one thing less to explain."
+ },
+ {
+  "title": "One half is always sorted",
+  "text": "In a rotated array, compare the middle with one end. That tells you which half is in normal order. Check that half first, because its two ends tell you exactly what it can contain."
+ },
+ {
+  "title": "Search the answer, not the array",
+  "text": "If you can check a guess quickly, and every larger guess also works, then binary search on the answer. \"Smallest speed\" and \"least capacity\" are the clues."
+ },
+ {
+  "title": "Write the loop's promise",
+  "text": "In binary search, decide what lo and hi mean before you write the loop. Keep that meaning true on every line, and the +1 and -1 choices make themselves."
+ },
+ {
+  "title": "Count the recursion as memory",
+  "text": "A recursion that goes n levels deep uses O(n) memory, even if you create no arrays. A depth of some tens of thousands crashes in most languages, and Python stops at about 1,000 unless you raise the limit."
+ },
+ {
+  "title": "Shrink the input that fails",
+  "text": "When your code fails on a large input, cut the input down until it is as small as possible and still fails. With three or four items, you can follow every variable by hand."
+ },
+ {
+  "title": "Draw the pointers",
+  "text": "For linked lists, draw boxes and arrows before each line of code. Save the next node first, then change the link. Nearly every list bug breaks that order."
+ },
+ {
+  "title": "A dummy head removes special cases",
+  "text": "When the first node might change, put a fake node before it. Your code becomes one case instead of three, and simpler code is easier to defend."
+ },
+ {
+  "title": "Practise the classics until they bore you",
+  "text": "LRU Cache is one of the best-known interview questions. Be able to write it from an empty file in 20 minutes, without looking anything up."
+ },
+ {
+  "title": "Know what the library does",
+  "text": "A stable sort keeps equal items in their old order. Merge sort does, and quicksort usually does not. Find out which kind your language uses, because interviewers like to ask."
+ },
+ {
+  "title": "Choose the pivot at random",
+  "text": "A fixed pivot makes quickselect O(n²) on sorted input, and sorted input is common. One line with a random index removes that weakness."
+ },
+ {
+  "title": "A sorted map finds the nearest key",
+  "text": "When you need the closest smaller or larger key, a hash map cannot help. A sorted map finds it in O(log n). It is TreeMap in Java and map in C++. In Python, use bisect on a sorted list."
+ },
+ {
+  "title": "Test against the brute force",
+  "text": "Write the slow version too, create small random inputs, and compare the answers. The first difference shows you a bug that you would hardly find by reading."
+ },
+ {
+  "title": "Trust the recursion",
+  "text": "Assume the call on each child already returns the right answer. Your only job is to combine the two answers and handle the empty tree."
+ },
+ {
+  "title": "Choose BFS for nearest",
+  "text": "When a question says shortest, nearest or level, and every step costs the same, think of a queue first. DFS finds a way, but BFS finds the shortest one."
+ },
+ {
+  "title": "What you return can differ from what you want",
+  "text": "In tree problems, a node often returns one value to its parent while it updates a separate best answer. Keep the two apart and hard trees become medium."
+ },
+ {
+  "title": "In-order means sorted",
+  "text": "Reading a binary search tree in order gives sorted values. If a problem gives you a BST and you haven't used that, you have missed the clue."
+ },
+ {
+  "title": "Mark the missing children",
+  "text": "A list of values does not fix the shape of a tree. As soon as you also write a mark for each empty child, preorder alone is enough to rebuild it."
+ },
+ {
+  "title": "Don't build strings with + in a loop",
+  "text": "In many languages each + copies the whole text so far, so n steps cost O(n²). Collect the parts in a list or a builder, and join them once at the end."
+ },
+ {
+  "title": "Start from a safe first value",
+  "text": "If all numbers can be negative, starting the best value at 0 gives a wrong answer. Start with the first element, or with minus infinity."
+ },
+ {
+  "title": "Choose the structure by the question",
+  "text": "You ask for the smallest often: heap. You ask \"seen before?\": hash set. You ask by prefix: trie. Name the operation first and the structure follows."
+ },
+ {
+  "title": "Keep k, not n",
+  "text": "To find the k largest, keep a min-heap of size k and throw out the smallest. It uses less memory and works when the data never ends."
+ },
+ {
+  "title": "Compare, don't subtract",
+  "text": "When you write your own compare function for sorting, a - b can overflow and sort wrongly. Compare with less-than, or use the ready-made compare function. It is a small habit that shows experience."
+ },
+ {
+  "title": "Let every number pass both heaps",
+  "text": "For a running median, add to one heap, move its top to the other, and then balance the sizes. That order keeps the two halves correct without any special cases."
+ },
+ {
+  "title": "Sort first, then ask",
+  "text": "If the order of the input doesn't matter, imagine it sorted. Many interval and greedy problems become one pass once you do."
+ },
+ {
+  "title": "Know your limits by heart",
+  "text": "About 100 million simple steps fit into one second. So O(n²) is fine up to about 10,000, O(n³) up to about 500, and 2^n up to about 25."
+ },
+ {
+  "title": "Window or prefix sum?",
+  "text": "If every number is positive, a larger range always has a larger sum, so a sliding window works. If negatives are allowed, that breaks, and you need prefix sums with a map."
+ },
+ {
+  "title": "Decide what happens at a tie",
+  "text": "If one interval ends at 5 and another starts at 5, do they overlap? Ask, and then handle ends before starts, or the other way round. Most interval bugs hide there."
+ },
+ {
+  "title": "Greedy needs a reason",
+  "text": "Before you code a greedy idea, try to break it with a small example. If you can't break it, say in one sentence why swapping two choices never helps."
+ },
+ {
+  "title": "Prove greedy by swapping",
+  "text": "Take any best solution and replace its first choice with yours. If the result is never worse, your choice is safe. That is the whole exchange argument."
+ },
+ {
+  "title": "Backtracking is choose, explore, undo",
+  "text": "Those three lines are the whole template. If your answers look mixed up, you probably forgot to undo, or saved the list without copying it."
+ },
+ {
+  "title": "Prune early",
+  "text": "Check whether a choice can still work before you go deeper, not after. Say out loud which branches you cut, because that is the point of the question."
+ },
+ {
+  "title": "Don't change a map while you loop over it",
+  "text": "Removing items from a map while you loop over it crashes or skips items in most languages. Collect the keys first and remove them after the loop."
+ },
+ {
+  "title": "Undo exactly what you did",
+  "text": "In backtracking, each change before the recursive call needs its opposite after it, in reverse order. If one is missing, later branches start with a dirty state."
+ },
+ {
+  "title": "Make the conflict check O(1)",
+  "text": "For queens, use one array of true and false for the columns and one for each direction of diagonal: r - c and r + c. A check that scans the board makes every step slower."
+ },
+ {
+  "title": "A grid is a graph",
+  "text": "Cells are nodes and neighbours are links. Write a directions array once and reuse it, and half of all grid problems become the same problem."
+ },
+ {
+  "title": "Mark when you add, not when you remove",
+  "text": "In BFS, mark a node as visited when it enters the queue. If you wait until it leaves, the same node can enter many times."
+ },
+ {
+  "title": "Search from the other end",
+  "text": "If many starts lead to one goal, start from the goal. Reversing the direction can turn many searches into a single one."
+ },
+ {
+  "title": "Cycles hide in \"depends on\"",
+  "text": "Courses, builds and tasks with requirements are all topological sort. If the finished count is smaller than n, there is a cycle."
+ },
+ {
+  "title": "Work backwards from the answer",
+  "text": "Ask what the last step of a finished solution looks like. The last coin, the last house or the last letter often gives you the recursion straight away."
+ },
+ {
+  "title": "Look for something that only goes one way",
+  "text": "If a larger guess always stays valid, use binary search. If a pointer never has to go back, use a window. Many fast solutions depend on one such fact."
+ },
+ {
+  "title": "Union-find in 15 lines",
+  "text": "Practise writing find with path compression until it takes three minutes. Then your interview time goes to the problem, not the tool."
+ },
+ {
+  "title": "Turn names into numbers",
+  "text": "Union-find works on 0 to n - 1. Give each email, word or cell its own number with a map, and then the same 15 lines solve them all. For a cell, use r * columns + c."
+ },
+ {
+  "title": "Weights change the tool",
+  "text": "If all steps cost the same, use BFS. If costs differ but are never negative, use Dijkstra. If costs can be negative, use Bellman-Ford. Say which and why."
+ },
+ {
+  "title": "Don't read what you have just written",
+  "text": "When you update in rounds, as in Bellman-Ford, read from a copy of the last round. Otherwise one round can take two steps, and the limit on stops is broken."
+ },
+ {
+  "title": "Define the state first",
+  "text": "In hard searches, ask what fully describes where you are: a position, plus keys, fuel or stops left. Once the state is right, the code is ordinary BFS."
+ },
+ {
+  "title": "Use a record as a map key",
+  "text": "Rows and columns together make a good key, if your language compares them by value: a tuple in Python, a record in Java, a pair in C++. An array often does not work. A simple way that works everywhere is one number: row × columns + column."
+ },
+ {
+  "title": "Shortest does not always mean BFS",
+  "text": "BFS finds the fewest steps. If the steps have different costs, the path with the fewest steps can be the most expensive. Then you need Dijkstra."
+ },
+ {
+  "title": "Dynamic programming is careful recursion",
+  "text": "Write the plain recursion first and add a memo. The table version is an optional last step, not where you begin."
+ },
+ {
+  "title": "Say the state as a sentence",
+  "text": "\"best(i) is the most money from the first i houses.\" If you can't say it in one sentence, don't write code yet."
+ },
+ {
+  "title": "Print the small table",
+  "text": "When a DP answer is wrong, write out the table for a tiny input and check it by hand. The first wrong cell shows you the bug."
+ },
+ {
+  "title": "Fill the first row and column with care",
+  "text": "In a grid DP, most errors sit in the first row and column. An extra row and column of zeros often removes those special cases."
+ },
+ {
+  "title": "Two strings usually mean a grid",
+  "text": "With two strings, let one be the rows and the other the columns. Each cell asks one question: do these two letters match?"
+ },
+ {
+  "title": "How to cost a recursion",
+  "text": "Multiply the number of different calls by the work in each one. Without a memo, count the branches: two calls at each of n levels make about 2^n."
+ },
+ {
+  "title": "Two passes are fine",
+  "text": "Two loops one after the other are still O(n). Don't force everything into one clever pass if two simple ones are easier to get right."
+ },
+ {
+  "title": "Count the choices",
+  "text": "In each DP step, ask how many choices you have: take or leave, buy or wait, cut here or there. The answer is the shape of your formula."
+ },
+ {
+  "title": "Draw the states",
+  "text": "For the stock problems, draw circles for \"holding\" and \"not holding\", with arrows for buy and sell. The code is the drawing written down."
+ },
+ {
+  "title": "Save space last",
+  "text": "Get the correct table first. Then mention that one row is enough. Offering the improvement is often as good as writing it."
+ },
+ {
+  "title": "Return both answers at once",
+  "text": "If a parent needs to know \"with this node\" and \"without it\", return both as a small array or a record. One walk is enough, and you need no memo."
+ },
+ {
+  "title": "Put brackets around bit operations",
+  "text": "In Java, C, C++ and C#, == binds more tightly than &. So x & 1 == 0 does not mean what you think. Write (x & 1) == 0."
+ },
+ {
+  "title": "Copy the list before you save it",
+  "text": "If you add your working list to the results, every result points to the same object and ends up empty. Add a copy instead."
+ },
+ {
+  "title": "Turn \"best\" into \"possible\"",
+  "text": "If the best value is hard to find, ask if a given value is possible. When that check is easy and the answers change only once, binary search does the rest."
+ },
+ {
+  "title": "Templates should be automatic",
+  "text": "Write binary search, BFS, topological sort and union-find from an empty file. Practise again any that takes over five minutes."
+ },
+ {
+  "title": "Try constant space last",
+  "text": "First solve it with a set, then ask whether the array itself can hold the marks. Saying both versions shows that you know the trade."
+ },
+ {
+  "title": "Watch for overflow",
+  "text": "Two ints multiplied can pass 2 billion without any error. When you see a product, a sum over a large array, or a factorial, reach for long."
+ },
+ {
+  "title": "Offer the library, then the idea",
+  "text": "Say \"in real code I'd use indexOf, but let me write the search\". It shows judgment as well as knowledge."
+ },
+ {
+  "title": "List methods with their costs",
+  "text": "For a design-a-class question, write each method and its target cost first. The structures you need become obvious, and your interviewer sees your plan."
+ },
+ {
+  "title": "Pay memory to save time",
+  "text": "Most fast solutions store something: a set, a prefix sum, a memo. Say what you store, how large it can get, and how much work it saves."
+ },
+ {
+  "title": "Reduce it to a problem you know",
+  "text": "Before you invent something new, ask what the problem would be if one rule disappeared. Often it becomes a classic, and the extra rule only changes one line."
+ },
+ {
+  "title": "Know when not to use it",
+  "text": "After you learn an advanced structure, name a simpler one that would do for most inputs. Choosing the simple tool is a senior habit."
+ },
+ {
+  "title": "A bridge is a link outside every cycle",
+  "text": "If a link lies on a cycle, there is another way round, so it can be removed. The low values of a DFS check exactly this, for all links in one walk."
+ },
+ {
+  "title": "Use the same five steps every time",
+  "text": "Restate the problem and its limits. Give the brute force and its cost. Find the repeated work. Code the better idea. Then test the edge cases."
+ },
+ {
+  "title": "Learn the patterns you mix up",
+  "text": "Write down pairs you confuse, such as window and prefix sum, or BFS and Dijkstra. For each pair, note the one fact that decides between them."
+ },
+ {
+  "title": "Give each function one job",
+  "text": "Put the check, the neighbours or the merge into a small helper. The main loop stays short, and you can test the helper with one example."
+ },
+ {
+  "title": "Sort to handle duplicates",
+  "text": "After sorting, equal values are neighbours, and one comparison with the previous item skips them. This is cleaner than putting all results into a set."
+ },
+ {
+  "title": "Read the operation, choose the structure",
+  "text": "Smallest again and again: heap. Seen before: hash set. Most recent: stack. Nearest key: sorted map. Same group: union-find. By prefix: trie."
+ },
+ {
+  "title": "Four checks before you say done",
+  "text": "Look at the loop limits, the empty input, a possible overflow, and whether you return the right variable. These four catch most mistakes in one minute."
+ },
+ {
+  "title": "Seven templates to know by heart",
+  "text": "Binary search, sliding window, BFS, topological sort, union-find, backtracking and a memo. If you can write each in five minutes, you can start almost any question."
+ }
+]

@@ -1,35 +1,14 @@
-import { useState } from 'react';
 import { DAYS, basics, dayLink, lessons } from '../plan.js';
 import { itemOf, tickTask, useProgress } from '../progress.js';
 import { useLook } from '../theme.js';
+import Growth from './Growth.jsx';
+import Quiz from './Quiz.jsx';
 import Steps from './Steps.jsx';
 import { Fold, Inline, JavaCode, Prose } from './Text.jsx';
 import Visual from './Visual.jsx';
+import Words from './Words.jsx';
 
-const Words = ({ words }) => (
-  <aside className="words">
-    <h4>Words you need</h4>
-    <dl>{words.map(([term, meaning]) => <div key={term}><dt>{term}</dt><dd><Inline text={meaning} /></dd></div>)}</dl>
-  </aside>
-);
-
-function Quiz({ quiz, day }) {
-  const [chosen, setChosen] = useState(null);
-  const turn = day % quiz.options.length; // the right answer comes first in the file, but not on screen
-  const options = [...quiz.options.slice(turn), ...quiz.options.slice(0, turn)];
-  const [right] = quiz.options;
-  return (
-    <section className="quiz">
-      <h4>{quiz.ask}</h4>
-      <div className="options">
-        {options.map((o) => (
-          <button key={o} className={chosen && (o === right ? 'right' : o === chosen ? 'wrong' : 'faded')} aria-pressed={o === chosen} disabled={chosen !== null} onClick={() => setChosen(o)}>{o}</button>
-        ))}
-      </div>
-      <div role="status">{chosen && <p><b>{chosen === right ? 'Right.' : 'Not quite.'}</b> {quiz.why}</p>}</div>
-    </section>
-  );
-}
+const CHECK = 8; // the page with the question, after which the reader can go to the problems
 
 function pagesOf(day) {
   const d = DAYS[day], x = lessons[day], b = basics[day];
@@ -43,12 +22,22 @@ function pagesOf(day) {
         <Words words={b.words} />
       </>
     )],
+    ['A tiny example', (
+      <>
+        <h3>Do it by hand first</h3>
+        <div className="picture"><p>{b.small.task}</p></div>
+        <ol className="whys plain">{b.small.steps.map((step) => <li key={step}><p>{step}</p></li>)}</ol>
+        <p className="soft">That is the whole idea. The next pages only write it down in a more exact way.</p>
+      </>
+    )],
     ['Step by step', (
       <>
-        <h3>What to do, and why</h3>
+        <h3>What to do, and the reason for it</h3>
         <ol className="whys">
           {b.steps.map(([what, why]) => <li key={what}><b><Inline text={what} /></b><p><Inline text={why} /></p></li>)}
         </ol>
+        <h3>Why does this always work?</h3>
+        <p><Inline text={b.why} /></p>
       </>
     )],
     ['Watch it work', <><h3>Click through an example</h3><Visual frames={b.show} /></>],
@@ -61,24 +50,46 @@ function pagesOf(day) {
         {x.refresh && <Fold title="New to Java again? Type this out once"><JavaCode code={x.refresh} /></Fold>}
       </>
     )],
-    ['Check yourself', (
+    ['Time and space', (
       <>
-        <h3>One question</h3>
-        <Quiz quiz={b.quiz} day={Number(day)} />
-        <h3>When should you think of this?</h3>
-        <Prose text={d.spot} />
-        <h3>Common mistakes</h3>
-        <Prose text={x.bugs} />
+        <h3>How long does it take?</h3>
+        <p><b className="cost">{b.time[0]}</b> {b.time[1]}</p>
+        {b.growth && <Growth columns={[['The slow way', b.growth[0]], ['This way', b.growth[1]]]} />}
+        <h3>How much memory does it need?</h3>
+        <p><b className="cost">{b.space[0]}</b> {b.space[1]}</p>
+        <p className="soft">Is a sign like O(n) new to you? <a href="#/start/6">Read what it means</a>, in simple words.</p>
       </>
     )],
+    ['Mistakes', (
+      <>
+        <h3>What people often do wrong</h3>
+        <ul className="mistakes">
+          {b.mistakes.map(([wrong, reason, right]) => (
+            <li key={wrong}><h4>{wrong}</h4><p>{reason}.</p><p className="fix"><b>Do this:</b> {right}.</p></li>
+          ))}
+        </ul>
+      </>
+    )],
+    ['Where to use it', (
+      <>
+        <h3>Problems you can solve with it</h3>
+        <dl className="kinds">{b.kinds.map(([kind, names]) => <div key={kind}><dt>{kind}</dt><dd>{names}</dd></div>)}</dl>
+        <h3>The clue in a question</h3>
+        <Prose text={d.spot} />
+        <h3>Where you meet it in real life</h3>
+        <ul>{b.uses.map((use) => <li key={use}>{use}</li>)}</ul>
+      </>
+    )],
+    ['Check yourself', <><h3>One question</h3><Quiz quiz={b.quiz} turn={Number(day)} /></>],
     ['For the interview', (
       <>
         <h3>Go deeper, when you are ready</h3>
         <p>You don&apos;t need this to solve today&apos;s problems. Open these parts when the idea feels easy, or before an interview.</p>
         <div className="folds">
           <Fold title="How to say it in an interview"><Prose text={x.say} /></Fold>
-          <Fold title="Time and memory"><Prose text={x.cost} /></Fold>
-          <Fold title="Why it is always correct"><Prose text={x.why} /></Fold>
+          <Fold title="More mistakes, in short"><Prose text={x.bugs} /></Fold>
+          <Fold title="Time and memory, for each problem"><Prose text={x.cost} /></Fold>
+          <Fold title="The full proof that it is correct"><Prose text={x.why} /></Fold>
           <Fold title="From the slow way to this idea, on today's problems"><Prose text={x.steps} /></Fold>
           <Fold title="The idea in more detail"><Prose text={x.idea} /></Fold>
           <Fold title="Another worked example"><Prose text={x.walk} /></Fold>
@@ -92,7 +103,7 @@ function pagesOf(day) {
   ];
 }
 
-/** A concept in six short pages, from an everyday picture to interview level. */
+/** A concept in ten short pages, from an everyday picture to interview level. */
 export default function Concept({ day, page }) {
   const progress = useProgress();
   const [size, setSize] = useLook('size');
@@ -118,7 +129,7 @@ export default function Concept({ day, page }) {
             <button key={name} aria-pressed={size === name} onClick={() => setSize(name)}>{text}</button>
           ))}
         </div>
-        {at === 4 && finishAs('btn')}
+        {at === CHECK && finishAs('btn')}
         {isRead && <button className="link" onClick={() => tickTask(day, 'concept', false)}>Mark as not read</button>}
       </div>
     </div>

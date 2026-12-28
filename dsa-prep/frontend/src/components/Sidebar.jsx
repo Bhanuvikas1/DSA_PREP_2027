@@ -5,7 +5,7 @@ import { COLOURS, MODES, useLook } from '../theme.js';
 import Icon from './Icon.jsx';
 
 const groups = (today) => [
-  ['Learn', [['', 'Home', 'home'], [today, 'Today', 'today'], ['days', 'All days', 'days'], ['design', 'System design', 'design']]],
+  ['Learn', [['', 'Home', 'home'], [today, 'Today', 'today'], ['start', 'Start here', 'start'], ['days', 'All days', 'days'], ['design', 'System design', 'design']]],
   ['Practise', [['contests', 'Contests', 'contests'], ['drill', 'Guess the pattern', 'drill'], ['revision', 'Revision', 'revision']]],
   ['Settings', [['plan', 'My order', 'plan']]],
 ];

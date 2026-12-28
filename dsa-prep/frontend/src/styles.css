@@ -131,7 +131,10 @@ select, .banner input, .start input, .mistake input { min-height: 44px; padding:
 .steps a[aria-current] { background: var(--tint); color: var(--main); }
 .steps a[aria-current] i { background: var(--main); color: var(--onmain); }
 .steps :focus-visible { outline-offset: -3px; }
-@media (max-width: 799px) { .steps a { flex: none; padding: 8px; } .steps a:not([aria-current]) span { display: none; } }
+.steps.many { justify-content: space-between; }
+.steps.many a { flex: none; padding: 8px; }
+.steps.many a:not([aria-current]) span { display: none; }
+@media (max-width: 799px) { .steps.many { gap: 0; } .steps.many a { padding: 4px 2px; } .steps.many a span { display: none; } .steps a { flex: none; padding: 8px; } .steps a:not([aria-current]) span { display: none; } }
 .stepnav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 18px; }
 
 /* Home */
@@ -338,6 +341,25 @@ td:first-child { white-space: nowrap; }
 .readtools { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 18px; }
 .quiz h4 { font-size: 1.05em; margin-bottom: .7em; }
 .quiz p { margin-top: 1em; }
+
+.picture + div { margin-top: 1.4em; }
+.whys.plain { margin: 1.4em 0; }
+.whys.plain li { align-items: center; }
+.whys.plain li::before { grid-row: auto; align-self: start; }
+.whys.plain p { color: inherit; }
+.cost { display: inline-block; margin-right: .3em; padding: 0 .6em; border-radius: 8px; background: var(--tint); color: var(--main); }
+.growth :is(th, td):not(:first-child) { white-space: normal; }
+.growth small { display: block; font-weight: 400; }
+.growth .slow { color: var(--red); font-weight: 600; }
+.reading .mistakes { list-style: none; max-width: none; padding: 0; gap: 1em; }
+.mistakes li { padding: 1em 1.2em; border: 1px solid var(--line); border-left: 5px solid var(--red); border-radius: 0 12px 12px 0; }
+.mistakes h4 { font-size: 1em; }
+.mistakes p { margin: .3em 0 0; }
+.mistakes .fix b { color: var(--good); }
+.kinds { display: grid; gap: .7em; }
+.kinds div { padding: .7em 1.1em; border-radius: 12px; background: var(--pane); }
+.kinds dt { font-weight: 700; }
+.kinds dd { color: var(--soft); }
 
 /* The example to click through */
 .stage { display: grid; gap: 16px; align-content: center; min-height: 230px; padding: 24px clamp(12px, 3vw, 28px); border-radius: 14px; background: var(--pane); line-height: 1.3; }

@@ -17,7 +17,8 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 ## Find your way around
 
 - **Home** shows the topics of the week, the current day on the trail to day 100, your problems solved, the to-do list, a DSA tip for the day, your streak and your progress in each pattern. You can also change the start date there, to today or later.
-- **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab explains the idea in six short pages: an everyday picture, the steps and the reason for each, an example to click through, the code line by line, a question, and the details for interviews.
+- **Start here** explains the basics from zero in nine short pages: arrays, loops, functions, and what time and space complexity mean.
+- **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab explains the idea in ten short pages: an everyday picture, a tiny example by hand, the steps and why they always work, an example to click through, the code line by line, time and space in plain words, common mistakes, where to use it, a question, and the details for interviews.
 - **Contests** has one contest for each of the 24 topics, four that mix topics, and a final one. Each has an easy, a medium and a hard problem and lasts 70 minutes. You can take each contest once. It opens when 80% of its topics are done, counting every concept, problem and new question. A day that you marked done counts as a whole. Topic contests are extra and never affect your streak.
 - **Guess the pattern** gives you five short problems a day. You only name the pattern.
 - **Revision** lists the problems to solve again, and shows your weak patterns. Its second tab is your mistake log, with your most common mistakes.

@@ -4,6 +4,7 @@ import Icon from './Icon.jsx';
 import Notes from './Notes.jsx';
 import Steps from './Steps.jsx';
 import { Box, Fold, Rich } from './Text.jsx';
+import Words from './Words.jsx';
 
 const STATES = [['not_started', 'Not started'], ['done', 'Done'], ['redo', 'Redo']];
 const targetOf = (n) => (n <= 6 ? 5 : n <= 10 ? 7 : 8);
@@ -31,10 +32,7 @@ export default function DesignSession({ number, page, linkOf }) {
       <>
         <h3>{s.topic}</h3>
         <div className="picture"><p>{s.simple}</p></div>
-        <aside className="words">
-          <h4>Words you need</h4>
-          <dl>{s.terms.map(([term, meaning]) => <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}</dl>
-        </aside>
+        <Words words={s.terms} />
         <Box title="Goal of this session"><p>{s.goal}</p></Box>
       </>
     )],

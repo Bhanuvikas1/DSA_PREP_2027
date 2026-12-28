@@ -41,6 +41,7 @@ function Hero({ day, left }) {
             )}
             {d.k !== 'rest' && !done && !left.length && <DoneButton day={day} />}
             <a className="btn" href={dayLink(progress, day)}>Open day {slotOf(progress, day)}</a>
+            {!totals(progress).daysDone && <a className="btn" href="#/start">New to DSA? Start here</a>}
           </div>
           <StartDate />
         </div>

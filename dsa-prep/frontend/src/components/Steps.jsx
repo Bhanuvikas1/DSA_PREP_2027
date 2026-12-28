@@ -5,9 +5,9 @@ export default function Steps({ pages, at, label, children, after }) {
   const before = pages[at - 1], next = pages[at + 1];
   return (
     <>
-      <nav className="steps" aria-label={label}>
+      <nav className={pages.length > 6 ? 'steps many' : 'steps'} aria-label={label}>
         {pages.map((p, i) => (
-          <a key={p.href} href={p.href} aria-current={i === at ? 'step' : undefined} className={p.done ? 'done' : undefined}>
+          <a key={p.href} href={p.href} title={p.title} aria-current={i === at ? 'step' : undefined} className={p.done ? 'done' : undefined}>
             <i>{p.done ? <Icon name="check" /> : i + 1}</i><span>{p.title}</span>
           </a>
         ))}

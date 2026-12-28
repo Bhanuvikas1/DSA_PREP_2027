@@ -140,7 +140,69 @@
    "1929": "Make a new array of double length. Each number has two places in it: its own position i, and position i + n, which is the same place in the second copy. One loop can fill both at once.",
    "217": "Walk through the numbers and put each one in a set. If a number is already in the set, you have met it before, so the answer is true. If you reach the end, all numbers are different.",
    "242": "Two words are anagrams when they use the same letters the same number of times. Count up for each letter of the first word and down for each letter of the second. If they match, everything cancels out and every counter ends at 0."
-  }
+  },
+  "small": {
+   "task": "Your sock drawer has a red, a blue, a green and another blue sock. Is there a pair?",
+   "steps": [
+    "Take the red sock. Your table is empty, so there is no match. Put it on the table.",
+    "Take the blue sock. Only red is on the table. Put blue there too.",
+    "Take the green sock. No match, so put it on the table.",
+    "Take the last sock. It is blue, and blue is already on the table. You have a pair, so stop."
+   ]
+  },
+  "why": "The set always holds exactly the items you have already seen. If an item is in it, there must be an earlier copy. If it is not in it, there is none. So the answer can never be wrong, and you never have to look back.",
+  "time": [
+   "O(n)",
+   "You touch each item once, and asking the set takes about one step. Ten times more items means ten times more work, not a hundred times more."
+  ],
+  "space": [
+   "O(n)",
+   "In the worst case every item is different, and then the set stores all of them. You pay with memory to save time."
+  ],
+  "mistakes": [
+   [
+    "Comparing two Integer objects with ==",
+    "It checks if they are the same object, not the same number. It seems to work up to 127 and then fails",
+    "Use equals, or store them as int"
+   ],
+   [
+    "Adding the item before you ask",
+    "The item then finds itself, and every list seems to have a duplicate",
+    "First ask, then add"
+   ],
+   [
+    "Joining text with + inside a loop",
+    "Each + copies the whole text again, so a long loop becomes very slow",
+    "Use a StringBuilder"
+   ]
+  ],
+  "uses": [
+   "Signing up on a website: \"this username is already taken\" is a question to a set or an index.",
+   "A mail program hides the same message when it arrives twice.",
+   "A web crawler remembers which pages it has already visited."
+  ],
+  "kinds": [
+   [
+    "\"Is there a duplicate?\"",
+    "Contains Duplicate"
+   ],
+   [
+    "\"Do these two contain the same letters?\"",
+    "Valid Anagram"
+   ],
+   [
+    "\"Have I seen this before?\"",
+    "Happy Number, finding a loop in a list of steps"
+   ],
+   [
+    "\"Which items are in both lists?\"",
+    "Intersection of Two Arrays"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "2": {
   "picture": "You have a 9 euro voucher and want to spend it exactly on two things. You pick up something for 2 euros. You do not try it with every other item in the shop. You already know what you need: something for 7. A hash map is an assistant who can tell you at once where the 7 euro item is.",
@@ -282,7 +344,68 @@
    "1": "For each number, the partner must be target - x. Look it up in a map of the numbers you have already passed. If it is there, return both positions. If not, store the current number with its position and go on.",
    "383": "The magazine is a box of letters, and each letter can be used once. Count the letters in the box. Then take out the letters of the note one by one. If a counter would go below 0, the box does not have enough of that letter.",
    "49": "Words that are anagrams become identical when you sort their letters: \"tea\" and \"eat\" both become \"aet\". Use the sorted word as a key in a map, and collect all words with the same key in one list."
-  }
+  },
+  "small": {
+   "task": "You want to spend exactly 10 euros on two of these: bread 3, cheese 6, jam 4, tea 7. Which two?",
+   "steps": [
+    "Bread costs 3, so you need something for 7. You have not seen a 7 yet. Write down \"3 is bread\".",
+    "Cheese costs 6, so you need a 4. Not seen yet. Write down \"6 is cheese\".",
+    "Jam costs 4, so you need a 6. Your note says that 6 is cheese. Done: cheese and jam."
+   ]
+  },
+  "why": "Every pair has a first and a second item. When you reach the second one, the first one is already in your notes. So you can't miss a pair, although you only ever look back.",
+  "time": [
+   "O(n)",
+   "For each item you do one small calculation and one lookup. The lookup takes about one step, however many notes there are."
+  ],
+  "space": [
+   "O(n)",
+   "You may have to write down every item before you find the pair."
+  ],
+  "mistakes": [
+   [
+    "Writing the item down before looking for its partner",
+    "With a target of 6, a single 3 finds itself and you get a false pair",
+    "First look, then store"
+   ],
+   [
+    "Using a missing key as a number",
+    "map.get returns null when the key is missing, and turning null into an int crashes",
+    "Use getOrDefault or containsKey"
+   ],
+   [
+    "Building a key such as \"1\" + \"11\" without a separator",
+    "It looks the same as \"11\" + \"1\", so different things share a key",
+    "Put a sign such as # between the parts"
+   ]
+  ],
+  "uses": [
+   "Contacts on your phone: you type a name and get the number at once.",
+   "A shop system finds a product and its price by the barcode.",
+   "A browser remembers your settings for each website by its address."
+  ],
+  "kinds": [
+   [
+    "\"Find two items that together give X\"",
+    "Two Sum"
+   ],
+   [
+    "\"Group things that belong together\"",
+    "Group Anagrams"
+   ],
+   [
+    "\"Do I have enough of each letter or part?\"",
+    "Ransom Note"
+   ],
+   [
+    "\"Find the first item that appears once\"",
+    "First Unique Character in a String"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "3": {
   "picture": "Think of sorting votes after an election. First you count how many votes each person got. Then you put each name on a shelf with that number: shelf 1, shelf 2, shelf 3. To find the winners, you just look at the highest shelf that is not empty. You never had to compare the names with each other.",
@@ -428,7 +551,64 @@
    "347": "Count each number. Put the numbers on shelves by their count, where shelf 5 holds everything that appeared 5 times. Read from the highest shelf down and take numbers until you have k. This avoids sorting, because counts never go above n.",
    "128": "Put all numbers in a set. A run can only start at a number whose left neighbour (x - 1) is missing. From each such start, count up while the next number exists. Every number is visited about twice at most, so this is O(n) even though there is a loop inside a loop.",
    "451": "Count each letter, put the letters on shelves by count, and read from the top shelf down. Write each letter as many times as its count, for example \"eee\" and then \"tt\"."
-  }
+  },
+  "small": {
+   "task": "Seven children voted for a pet: cat, dog, cat, fish, cat, dog, cat. Which two pets are the most popular?",
+   "steps": [
+    "Count the votes: cat 4, dog 2, fish 1.",
+    "Take empty shelves with the numbers 1 to 7. Put fish on shelf 1, dog on shelf 2 and cat on shelf 4.",
+    "Walk from shelf 7 down. The first pet you meet is cat, the second is dog. Done."
+   ]
+  },
+  "why": "Nothing can have more votes than there are voters, so shelves 1 to n are always enough. A higher shelf always means more votes, so walking down from the top meets the pets in the right order. No sorting is needed.",
+  "time": [
+   "O(n)",
+   "You count once, put each different value on a shelf once, and walk along the shelves once. These are three walks, and three walks still grow in step with n."
+  ],
+  "space": [
+   "O(n)",
+   "You need one counter for each different value and n shelves."
+  ],
+  "mistakes": [
+   [
+    "Making n shelves instead of n + 1",
+    "If all items are equal, the count is n, and shelf n does not exist",
+    "Create n + 1 shelves, because counting starts at 0"
+   ],
+   [
+    "Starting a run at every number",
+    "You walk along the same run again and again, and it becomes slow",
+    "Start only where the number before it is missing"
+   ],
+   [
+    "Sorting by count although shelves would do",
+    "It works but costs more than needed, and an interviewer will ask for better",
+    "Think of shelves when the count can't be larger than n"
+   ]
+  ],
+  "uses": [
+   "\"Trending now\" lists count how often each topic is mentioned.",
+   "A shop shows its best sellers.",
+   "Finding the longest series of days on which you did your exercise."
+  ],
+  "kinds": [
+   [
+    "\"The k most common items\"",
+    "Top K Frequent Elements"
+   ],
+   [
+    "\"The longest row of numbers that follow each other\"",
+    "Longest Consecutive Sequence"
+   ],
+   [
+    "\"Sort when the values are few or small\"",
+    "Sort Colors, Sort Characters By Frequency"
+   ]
+  ],
+  "growth": [
+   "nlog",
+   "n"
+  ]
  },
  "4": {
   "picture": "A car shows the total distance driven. To know how far you drove between two towns, you do not add up every street. You read the counter at both towns and subtract. Prefix sums are such a counter for an array.",
@@ -558,7 +738,68 @@
    "303": "Build the running totals once, when the object is created. Each question is then one subtraction: the total at the end of the range minus the total before its start.",
    "560": "Keep a running total and a map that counts how often each total appeared. At every number, a range with sum k ends here for each earlier total equal to total - k. Add that count. Start the map with total 0 seen once, so that ranges from the very beginning count too.",
    "238": "The answer for a position is (product of everything on its left) × (product of everything on its right). Walk from the left and store the left products. Then walk from the right with a running product and multiply it in. No division is needed, so zeros are no problem."
-  }
+  },
+  "small": {
+   "task": "You save money each day: 2, 5, 1, 4 euros. How much did you save on days 2 to 4?",
+   "steps": [
+    "Write the total after each day: 2, 7, 8, 12.",
+    "After day 4 you had 12. Before day 2 you had 2.",
+    "12 - 2 = 10. Check: 5 + 1 + 4 = 10."
+   ]
+  },
+  "why": "The total up to the end contains everything. The total before the start contains exactly the part you don't want. Take it away, and only the middle is left. This is true for every start and end.",
+  "time": [
+   "O(n), then O(1) for each question",
+   "One walk writes all totals. After that, a question is one subtraction, no matter how long the part is."
+  ],
+  "space": [
+   "O(n)",
+   "You store one total for each position."
+  ],
+  "mistakes": [
+   [
+    "Forgetting the 0 at the start",
+    "Parts that begin at the first item are then missed or wrong",
+    "Begin the totals with 0, and the map with \"sum 0 seen once\""
+   ],
+   [
+    "Mixing up \"before position i\" and \"up to position i\"",
+    "The result is wrong by one item",
+    "Decide once: prefix[i] is the sum of the first i items"
+   ],
+   [
+    "Using int for large totals",
+    "Many large numbers can go past the limit of an int and turn negative",
+    "Use long"
+   ]
+  ],
+  "uses": [
+   "A bank statement shows your balance after each payment. The difference between two balances is what happened in between.",
+   "The distance counter of a car.",
+   "A website's report: visitors between two dates."
+  ],
+  "kinds": [
+   [
+    "\"The sum between two positions, asked many times\"",
+    "Range Sum Query"
+   ],
+   [
+    "\"How many parts add up to exactly k?\"",
+    "Subarray Sum Equals K"
+   ],
+   [
+    "\"Everything except this item\"",
+    "Product of Array Except Self"
+   ],
+   [
+    "\"A point where both sides are equal\"",
+    "Find Pivot Index"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "5": {
   "picture": "Two friends climb the same stairs: one step up for each win, one step down for each loss. If you are on step 3 today and were on step 3 last week, you won and lost equally often in between. You do not need to look at the single games. The same height tells you everything.",
@@ -734,7 +975,64 @@
    "525": "Count each 0 as -1 and each 1 as +1. A part with equal zeros and ones has sum 0, so the running total is the same before and after it. Remember where each total first appeared. When it appears again, the distance is the length of a balanced part.",
    "974": "If two running totals leave the same remainder when divided by k, the part between them is divisible by k. So count, for each remainder, how many earlier totals had it. In Java, a negative number can give a negative remainder, so add k to fix it.",
    "1109": "A booking adds seats to many flights in a row. Instead of changing each flight, write +seats at the first flight and -seats just after the last one. One running total at the end gives the seats of every flight."
-  }
+  },
+  "small": {
+   "task": "You flip a coin: heads, tails, tails, heads, tails. What is the longest stretch with as many heads as tails?",
+   "steps": [
+    "Start on step 0. Go up for heads and down for tails: 1, 0, -1, 0, -1.",
+    "You were on step 0 at the start and again after flip 4. So flips 1 to 4 are balanced.",
+    "You were on step -1 after flip 3 and after flip 5. That is only 2 flips. The answer is 4."
+   ]
+  },
+  "why": "If you stand on the same step twice, all ups and downs in between must have cancelled each other. If the steps are different, they did not. So \"balanced\" and \"same step\" mean exactly the same.",
+  "time": [
+   "O(n)",
+   "One walk, and at each item one lookup: have I been on this step before?"
+  ],
+  "space": [
+   "O(n)",
+   "You remember the first time you stood on each step, and there can be up to n + 1 steps."
+  ],
+  "mistakes": [
+   [
+    "Replacing the first time with a later one",
+    "The stretch becomes shorter than the longest one",
+    "Store a step only when you see it for the first time"
+   ],
+   [
+    "Forgetting the starting step",
+    "A balanced stretch from the very beginning is missed",
+    "Store step 0 before the first item"
+   ],
+   [
+    "Remainders of negative numbers",
+    "In Java, -3 % 5 gives -3, not 2, so equal remainders look different",
+    "Add the divisor and take the remainder again"
+   ]
+  ],
+  "uses": [
+   "Goals for and against: when was the score last equal?",
+   "A bus: note only \"3 get on at stop 2, 3 get off at stop 6\", then walk once to know how full it was everywhere.",
+   "A hotel counts guests per night from arrivals and departures."
+  ],
+  "kinds": [
+   [
+    "\"As many of one kind as of the other\"",
+    "Contiguous Array"
+   ],
+   [
+    "\"The sum can be divided by k\"",
+    "Subarray Sums Divisible by K"
+   ],
+   [
+    "\"Add the same number to many ranges, then show the result\"",
+    "Corporate Flight Bookings, Car Pooling"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "8": {
   "picture": "You want two books whose thickness adds up to exactly fill a gap on the shelf. The books are sorted from thin to thick. Hold the thinnest and the thickest. Together too thick? Put the thickest away, it will not fit with any other either. Too thin? Put the thinnest away. Each check removes one book for good.",
@@ -869,7 +1167,68 @@
    "125": "Put one finger on each end of the text. Skip spaces and punctuation. Compare the two letters in lower case. If they differ, it is not a palindrome. If the fingers meet, it is.",
    "167": "The list is sorted. Add the smallest and the largest number. If the sum is too big, the largest one can never work, so move the right finger in. If it is too small, move the left finger in. The problem counts positions from 1, so add 1 to both.",
    "11": "The water between two lines is width × the lower line. Start with the widest pair. Moving in makes it narrower, so only a higher line can help. Moving the taller side cannot help, because the lower line still limits the water. So always move the lower side."
-  }
+  },
+  "small": {
+   "task": "Coins lie sorted on the table: 1, 2, 5, 10, 20. Which two make exactly 12?",
+   "steps": [
+    "One finger on 1, one on 20. Together 21, too much. Even with the smallest coin, 20 is too big. Forget 20.",
+    "1 and 10 make 11, too little. 10 is the largest coin left, so 1 can't work. Forget 1.",
+    "2 and 10 make 12. Done."
+   ]
+  },
+  "why": "Each time, you throw away only a coin that can't be part of any answer. If the largest is too much even with the smallest partner, it is too much with every partner. So the right pair is never thrown away.",
+  "time": [
+   "O(n)",
+   "Every step removes one item for good. With n items there can't be more than n steps."
+  ],
+  "space": [
+   "O(1)",
+   "You only need two fingers, however long the list is."
+  ],
+  "mistakes": [
+   [
+    "Using it on a list that is not sorted",
+    "\"Too much\" then says nothing about the other items",
+    "Sort first, or use a hash map"
+   ],
+   [
+    "Letting both fingers meet on one item",
+    "The item is used twice",
+    "Go on only while left < right"
+   ],
+   [
+    "Moving both fingers after a bad sum",
+    "You may skip the right pair",
+    "Move only the one that you can rule out"
+   ]
+  ],
+  "uses": [
+   "Mixing water: too hot, less of the hot one, and too cold, less of the cold one.",
+   "Checking if a word reads the same from both ends.",
+   "Pairing the heaviest and the lightest person for small boats."
+  ],
+  "kinds": [
+   [
+    "\"A pair in a sorted list\"",
+    "Two Sum II"
+   ],
+   [
+    "\"Is it the same from both sides?\"",
+    "Valid Palindrome"
+   ],
+   [
+    "\"The best pair of borders\"",
+    "Container With Most Water"
+   ],
+   [
+    "\"Pair large with small\"",
+    "Boats to Save People"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "9": {
   "picture": "Three friends must pay a bill that balances to zero. Fix one friend first: they owe 4. Now the other two must bring exactly 4 together. That is the two-book puzzle from the previous lesson. A new, bigger problem became an old one.",
@@ -1008,7 +1367,68 @@
    "15": "Sort the numbers. For each number, search the rest for two numbers that bring the sum to 0, with one finger on each end. Skip equal neighbours, so that you do not report the same triplet twice.",
    "16": "This is the same walk, but you look for the nearest sum instead of an exact one. After each sum, check whether it is closer to the target than the best so far. Then move the left finger if the sum is too small, or the right one if it is too big.",
    "18": "Fix two numbers with two loops, and find the other two with two fingers. Skip equal numbers at each of the four places. Add the numbers as long, because four large ints can overflow."
-  }
+  },
+  "small": {
+   "task": "Find three cards that add up to 0: -3, -1, 1, 2, 4.",
+   "steps": [
+    "Fix -3. The other two must add up to 3. Fingers on -1 and 4: that is 3. Found: -3, -1, 4.",
+    "Move both fingers: 1 and 2 make 3. Found: -3, 1, 2.",
+    "Fix -1. The others must make 1. The smallest two after it, 1 and 2, already make 3. Too much, so nothing more."
+   ]
+  },
+  "why": "You try each card once as the smallest of the three. For each one, the two-finger walk finds every pair that fits. So no group of three can escape, and skipping equal cards only removes repeats.",
+  "time": [
+   "O(n²)",
+   "For each of the n cards you do one walk over the rest. That is n walks of up to n steps."
+  ],
+  "space": [
+   "O(1)",
+   "Apart from the list of answers, you need one fixed card and two fingers. Sorting may use a little memory of its own."
+  ],
+  "mistakes": [
+   [
+    "Forgetting to sort",
+    "The two fingers only work on a sorted list",
+    "Sort first"
+   ],
+   [
+    "Not skipping equal numbers",
+    "The same three appear several times",
+    "Skip a number that is equal to the one before it"
+   ],
+   [
+    "Skipping when the next number is equal",
+    "You lose groups that need the same number twice, such as -1, -1, 2",
+    "Compare with the number before, not after"
+   ]
+  ],
+  "uses": [
+   "Choosing three products that fit a budget exactly.",
+   "Finding three payments that together explain a difference in the accounts.",
+   "Mixing three ingredients to a given weight."
+  ],
+  "kinds": [
+   [
+    "\"Three numbers with a given sum\"",
+    "3Sum"
+   ],
+   [
+    "\"Three numbers as close as possible to a sum\"",
+    "3Sum Closest"
+   ],
+   [
+    "\"Can these three lengths form a triangle?\"",
+    "Valid Triangle Number"
+   ],
+   [
+    "\"Four numbers with a given sum\"",
+    "4Sum, which fixes two"
+   ]
+  ],
+  "growth": [
+   "n3",
+   "n2"
+  ]
  },
  "10": {
   "picture": "You sort laundry into three piles: white on the left, coloured in the middle, dark on the right. You pick up one piece at a time and throw it to its side. You never need a second look, because the piles on both ends are already correct.",
@@ -1131,7 +1551,64 @@
    "42": "Water above a bar reaches up to the lower of the highest walls on both sides. Put a finger on each end and remember the highest wall seen from each side. The side with the lower wall is certain: something at least as high stands on the other side. Add its water, then move that finger.",
    "75": "Keep zeros on the left, twos on the right and ones between them. Look at one item at a time and swap it to its zone. After swapping a 2 to the right, look at the same place again, because the new item is unchecked.",
    "283": "Keep a marker for the next free place at the front. Walk through the array, and swap each number that is not zero to the marker. The zeros drift to the end, and the other numbers keep their order."
-  }
+  },
+  "small": {
+   "task": "It rains on walls of height 3, 0, 1, 2. How much water stays between them?",
+   "steps": [
+    "Look at the second place, height 0. The highest wall on its left is 3, on its right 2. Water rises to the lower one, 2. So 2 units stay.",
+    "The third place has height 1. Water rises to 2 again, so 1 unit stays.",
+    "The outer walls hold nothing. Together 3 units."
+   ]
+  },
+  "why": "Water runs away over the lower of the two sides. So only the lower side matters. If the left side is lower, you know the water level on the left at once, even if you have not seen everything on the right.",
+  "time": [
+   "O(n)",
+   "Two fingers walk towards each other. Each place is looked at once."
+  ],
+  "space": [
+   "O(1)",
+   "You remember only the highest wall on each side so far."
+  ],
+  "mistakes": [
+   [
+    "Using the higher wall",
+    "Water flows out over the lower one",
+    "Always take the smaller of the two maximums"
+   ],
+   [
+    "Working out the water before you update the maximum",
+    "You can get a negative amount",
+    "Update the maximum first"
+   ],
+   [
+    "Moving on after a swap with the right end in the three-pile sort",
+    "The new item has not been checked yet",
+    "Stay on the same place and look again"
+   ]
+  ],
+  "uses": [
+   "City planners work out where rain water collects.",
+   "Sorting post into three boxes in one go.",
+   "Moving all broken parts to one side of a belt."
+  ],
+  "kinds": [
+   [
+    "\"Sort into two or three groups without extra memory\"",
+    "Sort Colors, Move Zeroes"
+   ],
+   [
+    "\"What is held between two borders?\"",
+    "Trapping Rain Water"
+   ],
+   [
+    "\"Remove items without a second list\"",
+    "Remove Element"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "11": {
   "picture": "You look out of a train window. As the train moves one metre, one metre of new landscape appears on the right and one metre disappears on the left. Everything in between is still there. You do not have to look at the whole view again.",
@@ -1244,7 +1721,64 @@
    "643": "The highest average belongs to the window with the highest sum, because every window has the same size. Compute the first sum. Then slide: add the new number and subtract the old one. Divide the best sum by k at the end.",
    "1456": "Count the vowels in the first k letters. When the window moves, add 1 if the new letter is a vowel, and subtract 1 if the letter that leaves was one. Remember the highest count.",
    "567": "A permutation of the pattern has the same letters in any order. Slide a window as long as the pattern over the text, and count how many letters are still missing. When nothing is missing, the window is a permutation."
-  }
+  },
+  "small": {
+   "task": "You walked 4, 6, 2, 8, 5 km on five days. What is the best total for 3 days in a row?",
+   "steps": [
+    "Days 1 to 3: 4 + 6 + 2 = 12.",
+    "Move one day on: add 8, take away 4. Now 16.",
+    "Move on again: add 5, take away 6. Now 15. The best is 16."
+   ]
+  },
+  "why": "Two neighbouring windows differ in only two items: one comes in and one goes out. If you correct for these two, the sum is right again. And because you visit every window, the best one is among them.",
+  "time": [
+   "O(n)",
+   "Each move costs one plus and one minus, even if the window is 1,000 long."
+  ],
+  "space": [
+   "O(1)",
+   "You keep one running sum and the best one."
+  ],
+  "mistakes": [
+   [
+    "Adding the whole window again each time",
+    "It works but costs window size times n",
+    "Add the new item and take away the old one"
+   ],
+   [
+    "Taking away the wrong item",
+    "The sum is wrong from then on",
+    "The item that leaves is at position i - k"
+   ],
+   [
+    "Starting the best value at 0",
+    "With only negative numbers, the answer would be wrong",
+    "Start with the sum of the first window"
+   ]
+  ],
+  "uses": [
+   "\"Average of the last 7 days\" in a step counter or a weather report.",
+   "Network speed over the last 10 seconds.",
+   "A shop's best three months in a row."
+  ],
+  "kinds": [
+   [
+    "\"Exactly k items in a row\"",
+    "Maximum Average Subarray I"
+   ],
+   [
+    "\"How many vowels fit in a window of k?\"",
+    "Maximum Number of Vowels"
+   ],
+   [
+    "\"Does a mix of these letters appear in the text?\"",
+    "Permutation in String"
+   ]
+  ],
+  "growth": [
+   "nk",
+   "n"
+  ]
  },
  "12": {
   "picture": "You fill a train compartment with people who must all be different. Someone new gets on at the back. If that person is a double, people at the front must get off until the double is gone. The longest the compartment ever got is your answer.",
@@ -1366,7 +1900,64 @@
    "3": "Let one letter in on the right. If it is now in the window twice, let letters out on the left until it is there once. Then compare the length with the best.",
    "424": "To make all letters in a window equal, you change every letter except the most common one. So a window is fine if (length - count of the most common letter) is at most k. Grow the window, and move the left end when it needs too many changes.",
    "904": "Two baskets with one kind of fruit each means: the longest part with at most two different values. Count the kinds in the window. When there are three, let fruit out on the left until one kind is gone."
-  }
+  },
+  "small": {
+   "task": "You collect stickers from a strip: A, B, A, C, D. How long is the longest part without a double?",
+   "steps": [
+    "Take A, then B. All different, length 2.",
+    "Take A again. Now A is there twice, so cut from the left until it is not: B, A. Length 2.",
+    "Take C: B, A, C, length 3. Take D: B, A, C, D, length 4. The answer is 4."
+   ]
+  },
+  "why": "If a part has a double, every longer part around it has the double too. So it is safe to cut from the left and never go back. For each right end, you keep the longest part that is still allowed.",
+  "time": [
+   "O(n)",
+   "The right end moves n times. The left end also moves at most n times in total. Together that is at most 2n small steps."
+  ],
+  "space": [
+   "O(k)",
+   "You store what is in the window now. For letters that is at most the size of the alphabet."
+  ],
+  "mistakes": [
+   [
+    "Writing down the length before the window is allowed again",
+    "You count a bad window",
+    "Repair first, then measure"
+   ],
+   [
+    "Using if instead of while to cut",
+    "One cut may not be enough",
+    "Cut with while until it is allowed"
+   ],
+   [
+    "Using it for sums with negative numbers",
+    "Cutting can then make the sum larger, so the idea breaks",
+    "Use prefix sums there"
+   ]
+  ],
+  "uses": [
+   "The longest time a server ran with at most 3 errors.",
+   "Longest part of a playlist without the same artist twice.",
+   "Longest period in which you stayed under your budget."
+  ],
+  "kinds": [
+   [
+    "\"The longest part without repeats\"",
+    "Longest Substring Without Repeating Characters"
+   ],
+   [
+    "\"The longest part with at most k changes\"",
+    "Longest Repeating Character Replacement"
+   ],
+   [
+    "\"The longest part with at most k different items\"",
+    "Fruit Into Baskets"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "15": {
   "picture": "You want the shortest rope of coloured pieces that contains red, green and blue. Take pieces from the right until you have all three colours. Then cut off pieces from the left while all colours are still there. Write down the length, and go on.",
@@ -1500,7 +2091,64 @@
   "approach": {
    "209": "Add numbers on the right until the sum reaches the target. Then remove numbers on the left while the sum is still large enough, and write down the length each time. This works because all numbers are positive: adding always makes the sum larger and removing makes it smaller.",
    "76": "Count which letters you need. Grow the window until no letter is missing. Then cut from the left while nothing is missing, and remember the shortest window. When a needed letter leaves, grow again."
-  }
+  },
+  "small": {
+   "task": "You need at least 10 euros from neighbouring money boxes: 4, 3, 6, 9, 1. What is the smallest number of boxes?",
+   "steps": [
+    "Take 4, 3 and 6: that is 13, enough. 3 boxes.",
+    "Remove the 4: 9, not enough. So take the next box, 9: now 18.",
+    "Remove the 3: 15, still enough with 2 boxes. Remove the 6: 9, not enough. The last 1 gives 10: 2 boxes. The answer is 2."
+   ]
+  },
+  "why": "Once a part is good enough, making it longer can't help. So you only try to make it shorter. When it stops being good, no shorter part with this right end can work. So you miss nothing.",
+  "time": [
+   "O(n)",
+   "Each box is added once and removed at most once."
+  ],
+  "space": [
+   "O(1)",
+   "You keep the sum. For letters, you keep one small table of counts."
+  ],
+  "mistakes": [
+   [
+    "Measuring after you removed an item",
+    "The part may no longer be good enough",
+    "Measure first, then remove"
+   ],
+   [
+    "Returning the starting value when nothing works",
+    "You answer with a huge number instead of 0 or \"none\"",
+    "Check at the end if you found anything"
+   ],
+   [
+    "Cutting out the text for every candidate",
+    "Copying text takes time and adds up",
+    "Store start and length, and cut once at the end"
+   ]
+  ],
+  "uses": [
+   "The shortest time in which a shop sold 100 items.",
+   "The shortest part of a log file that contains all three errors.",
+   "The smallest piece of text that contains all your search words."
+  ],
+  "kinds": [
+   [
+    "\"The shortest part with a sum of at least X\"",
+    "Minimum Size Subarray Sum"
+   ],
+   [
+    "\"The shortest part that contains all of these\"",
+    "Minimum Window Substring"
+   ],
+   [
+    "\"The smallest number of items to remove from both ends\"",
+    "Minimum Operations to Reduce X to Zero"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "16": {
   "picture": "You ask in a class: how many children are exactly 10 years old? You only have two easy questions: how many are at most 10, and how many are at most 9? Subtract the second answer from the first. What remains is exactly 10.",
@@ -1631,7 +2279,64 @@
    "1248": "Count the parts with at most k odd numbers, then subtract those with at most k - 1. What remains has exactly k. For \"at most\", slide a window and add its length for every right end.",
    "930": "Do the same with the sum, because every 1 adds one. If the goal is 0, \"at most -1\" must return 0. Otherwise the window would shrink past its end.",
    "992": "Do the same with the number of different values. A map counts the values in the window, and an entry is deleted when its count reaches 0."
-  }
+  },
+  "small": {
+   "task": "How many parts of 1, 1, 0 contain exactly one 1?",
+   "steps": [
+    "Count the parts with at most one 1: (1), (1), (1, 0), (0). That is 4.",
+    "Count the parts with at most zero 1s: (0). That is 1.",
+    "4 - 1 = 3. They are (1), (1) and (1, 0)."
+   ]
+  },
+  "why": "\"At most 1\" contains the parts with none and the parts with one. Take away the parts with none, and exactly the parts with one are left. Nothing is counted twice.",
+  "time": [
+   "O(n)",
+   "You do the same simple walk twice. Two walks are still in step with n."
+  ],
+  "space": [
+   "O(1)",
+   "One counter is enough, or a small map when you count different items."
+  ],
+  "mistakes": [
+   [
+    "Adding 1 for each right end",
+    "For a right end there are many parts, one for each start",
+    "Add the length of the window, r - l + 1"
+   ],
+   [
+    "Trying to do \"exactly\" with one window",
+    "You don't know when to move the left end",
+    "Do \"at most k\" minus \"at most k - 1\""
+   ],
+   [
+    "Not thinking about k = 0",
+    "\"At most -1\" makes the walk go wrong",
+    "Return 0 when the limit is negative"
+   ]
+  ],
+  "uses": [
+   "How many age groups have exactly 18 as an age? Everyone up to 18, minus everyone up to 17.",
+   "A shop counts periods with exactly two complaints.",
+   "Tax rules: income in one band is income up to its end minus income up to its start."
+  ],
+  "kinds": [
+   [
+    "\"How many parts have exactly k ...?\"",
+    "Count Number of Nice Subarrays"
+   ],
+   [
+    "\"How many parts have the sum k?\" with only 0 and 1",
+    "Binary Subarrays With Sum"
+   ],
+   [
+    "\"How many parts have k different items?\"",
+    "Subarrays with K Different Integers"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "17": {
   "picture": "Think of a pile of plates. You put a new plate on top and you also take from the top. The last one in is the first one out. Brackets work the same way: the bracket you opened last must be closed first.",
@@ -1758,7 +2463,68 @@
    "155": "Store pairs: the value, and the smallest value in the pile at that moment. The top pair then always knows the minimum. When you remove the top, the pair below still has the correct minimum for the rest.",
    "150": "Numbers wait on a pile. An operator such as + always belongs to the two newest numbers. Take both, calculate, and put the result back. Be careful with - and /: the first one you take is the right-hand number.",
    "71": "Split the path at each \"/\". A normal name means \"go into this folder\", so push it. \"..\" means \"go back\", so pop one. \".\" and empty parts mean nothing. Join what is left on the pile."
-  }
+  },
+  "small": {
+   "task": "You put boxes inside each other: open big, open small, close small, close big. Is that correct?",
+   "steps": [
+    "Open big: put \"big\" on the pile. Open small: put \"small\" on top.",
+    "Close small: the top is \"small\". It fits, so take it off.",
+    "Close big: the top is now \"big\". It fits. The pile is empty, so everything is closed."
+   ]
+  },
+  "why": "The thing that you opened last must be closed first, because it is inside all the others. The top of the pile is always the thing opened last. So one look at the top is enough.",
+  "time": [
+   "O(n)",
+   "Each item goes on the pile once and comes off at most once."
+  ],
+  "space": [
+   "O(n)",
+   "If everything is only opened, all of it lies on the pile."
+  ],
+  "mistakes": [
+   [
+    "Taking from an empty pile",
+    "The program crashes when the text starts with a closing bracket",
+    "Check first if the pile is empty"
+   ],
+   [
+    "Forgetting the check at the end",
+    "\"((\" would count as correct",
+    "At the end, the pile must be empty"
+   ],
+   [
+    "Mixing up the order for minus and divide",
+    "5 - 3 becomes 3 - 5",
+    "The first one you take off is the right-hand number"
+   ]
+  ],
+  "uses": [
+   "\"Undo\" in a text editor takes back the last change first.",
+   "The back button of your browser.",
+   "A program that calls functions remembers where to go back to with a stack."
+  ],
+  "kinds": [
+   [
+    "\"Do the brackets match?\"",
+    "Valid Parentheses"
+   ],
+   [
+    "\"Work out an expression\"",
+    "Evaluate Reverse Polish Notation, Basic Calculator"
+   ],
+   [
+    "\"Undo or remove the latest\"",
+    "Backspace String Compare"
+   ],
+   [
+    "\"Something inside something\"",
+    "Decode String"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "18": {
   "picture": "People stand in a queue and each one wants to see the next taller person in front. Someone very tall arrives. Everybody who is shorter now has an answer and can stop waiting. Only people taller than the new one still wait.",
@@ -1917,7 +2683,64 @@
    "496": "Find the next greater value for every number of the large array with a waiting pile, and store it in a map. Then look up each number of the small array.",
    "739": "Keep the positions of days that still wait. When a warmer day comes, take off all colder days and write down how far away they are. Days that are left at the end keep the answer 0.",
    "503": "The array is a circle, so the next greater number can be at the beginning. Walk through it twice, using i % n. Only push positions in the first round, because the second round is just there to give answers."
-  }
+  },
+  "small": {
+   "task": "Four people stand in line: heights 5, 3, 4, 6. Who is the next taller person behind each one?",
+   "steps": [
+    "5 waits. 3 is smaller, so 3 waits too.",
+    "4 comes. It is taller than 3, so 3 gets the answer 4. It is not taller than 5, so 5 goes on waiting. 4 waits too.",
+    "6 comes. It is taller than 4 and 5. Both get the answer 6. Nobody is behind 6, so 6 has no answer."
+   ]
+  },
+  "why": "The people who wait stand from tall to small. If someone new is taller than the last one waiting, that is the first taller person they meet, because everyone before was smaller. So the answer is right the moment it is given.",
+  "time": [
+   "O(n)",
+   "There is a loop in a loop, but each person joins the waiting line once and leaves it once. That makes at most 2n steps."
+  ],
+  "space": [
+   "O(n)",
+   "If the heights only fall, everyone waits until the end."
+  ],
+  "mistakes": [
+   [
+    "Storing only the value",
+    "You can't tell how many days or places lie between",
+    "Store the position, and read the value from the array"
+   ],
+   [
+    "Using if instead of while",
+    "A tall person can answer several who wait",
+    "Take off with while"
+   ],
+   [
+    "Forgetting those without an answer",
+    "They keep a wrong value",
+    "Fill the result with -1 or 0 at the start"
+   ]
+  ],
+  "uses": [
+   "\"In how many days will it be warmer?\"",
+   "Share prices: when was the price last higher than today?",
+   "Which house blocks the view of your window?"
+  ],
+  "kinds": [
+   [
+    "\"The next larger or smaller item\"",
+    "Next Greater Element I"
+   ],
+   [
+    "\"How long until something larger?\"",
+    "Daily Temperatures"
+   ],
+   [
+    "\"Remove items to get the smallest number\"",
+    "Remove K Digits"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "19": {
   "picture": "You want to hang the largest possible poster in front of a skyline. The poster can be as high as a building only while no lower building stands in the way. So for each building, ask: how far left and right can I go before something lower stops me?",
@@ -2075,7 +2898,64 @@
   "approach": {
    "84": "Keep a pile of bars with rising height. When a lower bar comes, take off each higher bar. The new bar is its right border and the bar below it on the pile is its left border. Multiply height and width, and keep the largest area.",
    "901": "Keep pairs of (price, number of days). When today's price is at least as high as the top price, take the pair off and add its days to today. You never need to look at those days again, because today covers them."
-  }
+  },
+  "small": {
+   "task": "A fence has boards of height 2, 4, 3. What is the largest rectangle you can paint?",
+   "steps": [
+    "With height 2, all three boards are high enough: 2 × 3 = 6.",
+    "With height 4, only the second board works: 4 × 1 = 4.",
+    "With height 3, the second and third boards work: 3 × 2 = 6. The answer is 6."
+   ]
+  },
+  "why": "Every largest rectangle is as high as one of the boards, or you could make it higher. So it is enough to know for each board how far it can stretch. It stops at the first lower board on each side, and the pile gives you both.",
+  "time": [
+   "O(n)",
+   "Each board goes on the pile once and comes off once."
+  ],
+  "space": [
+   "O(n)",
+   "If the boards only get higher, all of them lie on the pile."
+  ],
+  "mistakes": [
+   [
+    "Measuring the width from the board itself",
+    "It may also stretch to the left over higher boards",
+    "Measure from the board that is now on top of the pile"
+   ],
+   [
+    "Forgetting the boards that are left at the end",
+    "The largest rectangle may be among them",
+    "Add a board of height 0 at the end"
+   ],
+   [
+    "Using int for a very large area",
+    "Height times width can be too large",
+    "Check the limits, and use long if needed"
+   ]
+  ],
+  "uses": [
+   "Finding the largest advertising space on a row of buildings.",
+   "Finding the largest free block in a seating plan.",
+   "Cutting the largest rectangle from a wooden board with an uneven edge."
+  ],
+  "kinds": [
+   [
+    "\"The largest rectangle under bars\"",
+    "Largest Rectangle in Histogram"
+   ],
+   [
+    "\"The largest rectangle of 1s in a grid\"",
+    "Maximal Rectangle"
+   ],
+   [
+    "\"For each item, in how many parts is it the smallest?\"",
+    "Sum of Subarray Minimums"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "22": {
   "picture": "A club shows a photo of its best player of the last 3 months. A new player arrives who is stronger than some others. Those others will never be on the photo any more: they are weaker and they will also leave earlier. So you can forget them at once.",
@@ -2204,7 +3084,64 @@
   "approach": {
    "239": "Keep positions of possible maximums in a line, with the largest in front. Remove the front when it is too old. When a new number comes, remove smaller ones from the back. The front is the maximum of the window.",
    "735": "Only one situation leads to a crash: the one on the pile moves right and the new one moves left. Compare their sizes. The smaller one breaks, and equal ones both break. The new one goes on fighting until it breaks or nobody is in its way."
-  }
+  },
+  "small": {
+   "task": "Temperatures: 20, 18, 23, 19. What is the highest of each 2 days in a row?",
+   "steps": [
+    "20 comes. 18 comes: it is lower, but it may matter later. Keep both. The highest is 20.",
+    "23 comes. 20 and 18 can never be the highest again, so forget both. The highest is 23.",
+    "19 comes and is kept. 23 is still in the window. The highest is 23."
+   ]
+  },
+  "why": "An older and smaller number has no chance any more: it leaves the window earlier than the new one, and it is smaller. So you can forget it for good. What is left is sorted from large to small, with the maximum in front.",
+  "time": [
+   "O(n)",
+   "Each number is added once and removed once, whatever the window size is."
+  ],
+  "space": [
+   "O(k)",
+   "At most the k items of one window are stored."
+  ],
+  "mistakes": [
+   [
+    "Storing values instead of positions",
+    "You don't know when the maximum has left the window",
+    "Store positions"
+   ],
+   [
+    "Forgetting to remove the front item",
+    "An old maximum stays for ever",
+    "If the front position is outside the window, remove it first"
+   ],
+   [
+    "Using a heap without cleaning it",
+    "Old values stay on top",
+    "Remove old ones from the top, or use this method"
+   ]
+  ],
+  "uses": [
+   "The highest share price of the last 30 days, shown for every day.",
+   "The slowest answer of a server in the last minute.",
+   "The strongest wind in the last 10 minutes."
+  ],
+  "kinds": [
+   [
+    "\"The largest item in each window\"",
+    "Sliding Window Maximum"
+   ],
+   [
+    "\"The longest part where highest and lowest are close\"",
+    "Longest Continuous Subarray With Absolute Diff"
+   ],
+   [
+    "\"Things that meet and destroy each other\"",
+    "Asteroid Collision"
+   ]
+  ],
+  "growth": [
+   "nk",
+   "n"
+  ]
  },
  "23": {
   "picture": "You look for a word in a paper dictionary. You open it in the middle. Is your word earlier or later? Then you throw away half of the book in your mind and open the middle of the rest. After 20 such steps you can search a million words.",
@@ -2326,7 +3263,68 @@
    "704": "Search for the first number that is at least the target. Then check: is that position inside the array, and is the number there the target? If yes, return the position, otherwise -1.",
    "35": "The place to insert a number is exactly the first position whose value is at least that number. So the lower bound is the answer, without any extra check.",
    "34": "The first copy is the lower bound of x. The last copy stands just before the first number that is greater than x. So run two searches, and subtract 1 from the second."
-  }
+  },
+  "small": {
+   "task": "I think of a number from 1 to 100. You guess, and I say \"higher\" or \"lower\".",
+   "steps": [
+    "You say 50. I say \"higher\". The numbers 1 to 50 are gone.",
+    "You say 75. I say \"lower\". Only 51 to 74 are left.",
+    "You always take the middle. After at most 7 guesses, only my number is left."
+   ]
+  },
+  "why": "Because the list is sorted, one look at the middle tells you something about a whole half. The half you throw away can't contain the answer. The part you keep always does, if it exists at all.",
+  "time": [
+   "O(log n)",
+   "Each step cuts the rest in half. A million items need about 20 steps, and a billion about 30."
+  ],
+  "space": [
+   "O(1)",
+   "You only remember the left and the right border."
+  ],
+  "mistakes": [
+   [
+    "A loop that never ends",
+    "With two items left, the border does not move",
+    "If you write lo = mid, round the middle up. Otherwise use lo = mid + 1"
+   ],
+   [
+    "Using it on a list that is not sorted",
+    "You throw away the wrong half",
+    "Sort first, or search one by one"
+   ],
+   [
+    "Adding lo + hi for very large positions",
+    "The sum can be too large for an int",
+    "Write lo + (hi - lo) / 2"
+   ]
+  ],
+  "uses": [
+   "Looking up a word in a paper dictionary.",
+   "Finding which program version brought a bug in: test the middle version.",
+   "A database finds a row with the help of a sorted index."
+  ],
+  "kinds": [
+   [
+    "\"Find an item in a sorted list\"",
+    "Binary Search"
+   ],
+   [
+    "\"Where would it be inserted?\"",
+    "Search Insert Position"
+   ],
+   [
+    "\"The first or last place of an item\"",
+    "Find First and Last Position"
+   ],
+   [
+    "\"The first bad version\"",
+    "First Bad Version"
+   ]
+  ],
+  "growth": [
+   "n",
+   "log"
+  ]
  },
  "24": {
   "picture": "Someone took a sorted row of books, cut it at one place, and put the second part in front. The row is not sorted any more. But if you look at the middle, one of the two sides is still in perfect order. That side can tell you if your book is in it.",
@@ -2432,7 +3430,64 @@
    "33": "Look at the middle. One half is always in normal order. Check if the target lies between the ends of that half. If it does, search there, otherwise search the other half. Each step removes half of the numbers.",
    "153": "Compare the middle with the last number. If the middle is larger, the cut is on its right, and so is the smallest number. If not, the smallest is the middle itself or on its left.",
    "162": "Look at the middle and its right neighbour. If the neighbour is higher, walk that way: the numbers go up now, and they must stop going up at some point, at the latest at the end. That point is a peak."
-  }
+  },
+  "small": {
+   "task": "Pages of a book were put back wrongly: 5, 6, 7, 1, 2, 3, 4. Where is page 2?",
+   "steps": [
+    "The middle is 1. The left side 5, 6, 7, 1 is broken. The right side 1, 2, 3, 4 is in order.",
+    "Page 2 lies between 1 and 4, so it must be on the right. Forget the left.",
+    "The rest is 2, 3, 4. Its middle is 3, and 2 comes before it. Found."
+   ]
+  },
+  "why": "There is only one break in the row. It can be in only one half, so the other half is in perfect order. In an ordered half, two looks (first and last) tell you for sure if your page is inside.",
+  "time": [
+   "O(log n)",
+   "You throw away half of the rest in each step, as in a normal binary search."
+  ],
+  "space": [
+   "O(1)",
+   "Two borders and a middle."
+  ],
+  "mistakes": [
+   [
+    "Forgetting \"equal\" when you compare the left border with the middle",
+    "With two items left, you choose the wrong half",
+    "Use <="
+   ],
+   [
+    "Comparing only with the middle",
+    "Smaller no longer always means left",
+    "First find the ordered half, then ask if the target is inside"
+   ],
+   [
+    "Equal numbers in the list",
+    "You may not see which half is in order",
+    "Then move both borders in by one. The worst case becomes O(n)"
+   ]
+  ],
+  "uses": [
+   "A log file that starts again from the beginning when it is full.",
+   "A weekly plan that starts on a Wednesday.",
+   "A round menu that was turned."
+  ],
+  "kinds": [
+   [
+    "\"Search in a sorted list that was rotated\"",
+    "Search in Rotated Sorted Array"
+   ],
+   [
+    "\"The smallest item of such a list\"",
+    "Find Minimum in Rotated Sorted Array"
+   ],
+   [
+    "\"Find a peak\"",
+    "Find Peak Element"
+   ]
+  ],
+  "growth": [
+   "n",
+   "log"
+  ]
  },
  "25": {
   "picture": "You guess how fast you must read to finish a book in 5 days. 10 pages a day? Too slow. 100 pages? Easily enough. If 100 is enough, 200 is enough too. So all speeds are \"no, no, no, yes, yes, yes\", and you look for the first yes.",
@@ -2562,7 +3617,60 @@
   "approach": {
    "875": "Do not calculate the speed, guess it. For a guess, add up the hours of all piles, rounded up. If it fits in the limit, try slower, otherwise faster. Halving the range finds the lowest speed that works.",
    "1011": "Guess the size of the ship. Load packages in order until the next one does not fit, then start a new day. Count the days. If there are few enough, try a smaller ship. The size must be at least the heaviest package, and at most everything together."
-  }
+  },
+  "small": {
+   "task": "You must read 3 chapters of 10, 20 and 30 pages in 4 evenings, with only one chapter per evening. What is the fewest pages per evening?",
+   "steps": [
+    "Try 30 pages: 1 + 1 + 1 = 3 evenings. It works.",
+    "Try 10 pages: 1 + 2 + 3 = 6 evenings. Too slow.",
+    "Try 15 pages: 1 + 2 + 2 = 5 evenings. Too slow. Try 20: 1 + 1 + 2 = 4. It works, and 19 gives 5. So the answer is 20."
+   ]
+  },
+  "why": "If a speed is enough, every higher speed is enough too. So the answers are first all \"no\" and then all \"yes\". There is exactly one place where they change, and halving finds it.",
+  "time": [
+   "O(n × log m)",
+   "m is the largest possible answer. You make about 30 guesses even for a billion, and each guess is one walk over the n items."
+  ],
+  "space": [
+   "O(1)",
+   "You only store the borders of the guess."
+  ],
+  "mistakes": [
+   [
+    "Starting the guesses at 0",
+    "You divide by zero, or test something that can't work",
+    "Start at the smallest value that makes sense"
+   ],
+   [
+    "Rounding down the hours",
+    "7 bananas at speed 5 take 2 hours, not 1",
+    "Round up: (pile + speed - 1) / speed"
+   ],
+   [
+    "Searching when \"yes\" and \"no\" are mixed",
+    "Halving then throws away good answers",
+    "First check that more is never worse"
+   ]
+  ],
+  "uses": [
+   "How many workers do we need at least to finish by Friday?",
+   "Which internet speed is just enough for this video?",
+   "How large must a lorry be to bring everything in 5 trips?"
+  ],
+  "kinds": [
+   [
+    "\"The smallest speed that is enough\"",
+    "Koko Eating Bananas"
+   ],
+   [
+    "\"The smallest capacity\"",
+    "Capacity To Ship Packages"
+   ],
+   [
+    "\"The largest distance that is still possible\"",
+    "Magnetic Force Between Two Balls"
+   ]
+  ]
  },
  "26": {
   "picture": "You split a long hike into 3 days and want the hardest day to be as easy as possible. So you ask: \"Is it possible if I never walk more than 20 km a day?\" You walk each day as far as the limit allows and count the days. Then you try a lower or higher limit.",
@@ -2704,7 +3812,60 @@
    "410": "Guess the largest allowed sum. Walk through the numbers and open a new part whenever the next one does not fit. If you need at most k parts, the guess works, so try a lower one. The first guess that works is the answer.",
    "981": "For each key, keep its values sorted by time. A question asks for the newest value that is not later than time t. That is a binary search. Java's TreeMap has it built in as floorEntry.",
    "4": "Imagine both arrays cut into a left and a right side, so that the left sides together hold half of all numbers. The cut is right when no number on the left is larger than one on the right. Search the cut in the shorter array by halving. The cut in the other array follows from it."
-  }
+  },
+  "small": {
+   "task": "Split the tasks 4, 3, 5 (hours, in this order) between 2 people. How long does the busier one work at least?",
+   "steps": [
+    "Is 6 hours possible? Person 1: 4 (4 + 3 is too much). Person 2: 3 (3 + 5 is too much). A third person is needed. No.",
+    "Is 8 hours possible? Person 1: 4 + 3 = 7. Person 2: 5. Yes.",
+    "Is 7 possible? The same split works. So the answer is 7."
+   ]
+  },
+  "why": "For a given limit, filling each person as full as possible needs the fewest people. If even that needs too many, the limit is too low. A higher limit never needs more people. So the answers go from \"no\" to \"yes\" once.",
+  "time": [
+   "O(n × log s)",
+   "s is the sum of all items. Each guess is one walk, and about 30 guesses are enough for a billion."
+  ],
+  "space": [
+   "O(1)",
+   "One running sum and one counter."
+  ],
+  "mistakes": [
+   [
+    "Starting below the largest item",
+    "The largest item fits nowhere, and the count is wrong",
+    "Start at the largest single item"
+   ],
+   [
+    "Counting the cuts and not the parts",
+    "You are off by one: 2 cuts make 3 parts",
+    "Start counting at 1"
+   ],
+   [
+    "Changing the order of the items",
+    "The parts must stay neighbours",
+    "Fill in the given order"
+   ]
+  ],
+  "uses": [
+   "Spreading book chapters over several translators.",
+   "Splitting a long journey into days.",
+   "Cutting a video into parts for several servers."
+  ],
+  "kinds": [
+   [
+    "\"Make the largest part as small as possible\"",
+    "Split Array Largest Sum"
+   ],
+   [
+    "\"Make the smallest distance as large as possible\"",
+    "Magnetic Force Between Two Balls"
+   ],
+   [
+    "\"The newest value before a given time\"",
+    "Time Based Key-Value Store"
+   ]
+  ]
  },
  "29": {
   "picture": "A linked list is a treasure hunt: each note tells you only where the next note is. You cannot jump to note 5, you must walk. And if you lose a note, you lose everything after it. So before you change a note, remember where it pointed.",
@@ -2839,7 +4000,60 @@
    "876": "Let one finger take one step and another take two. When the fast one reaches the end, the slow one is in the middle.",
    "141": "Let a slow and a fast finger run. If the list ends, there is no circle. If there is a circle, both run in it, and the gap between them shrinks by one each round, so they must meet.",
    "143": "The order should be first, last, second, second last, and so on. So find the middle, turn the second half around, and then take nodes from both halves in turn."
-  }
+  },
+  "small": {
+   "task": "Four children stand in a line, and each points to the child in front: A → B → C → D. Turn the line around.",
+   "steps": [
+    "A should point to nobody. But first remember who comes after A: it is B.",
+    "Go to B. Remember C. Now let B point to A.",
+    "Go to C. Remember D. Let C point to B. Then let D point to C. Now D is the first one."
+   ]
+  },
+  "why": "Before you turn an arrow, you save where it pointed. So the rest of the line is never lost. After each step, the part behind you is completely turned and the part before you is untouched. At the end, everything is turned.",
+  "time": [
+   "O(n)",
+   "You visit each node once and change one arrow there."
+  ],
+  "space": [
+   "O(1)",
+   "You need only three names: the one before, the current one and the next one."
+  ],
+  "mistakes": [
+   [
+    "Turning the arrow before saving the next node",
+    "The rest of the list is lost",
+    "Save next first"
+   ],
+   [
+    "Returning the old head",
+    "It is now the last node",
+    "Return prev, the last node you visited"
+   ],
+   [
+    "Following next at the end of the list",
+    "null.next crashes",
+    "Check that fast and fast.next are not null"
+   ]
+  ],
+  "uses": [
+   "A playlist, where each song knows the next one.",
+   "The history of your browser.",
+   "Two runners on a round track: the faster one always catches the slower one. That is how you find a loop."
+  ],
+  "kinds": [
+   [
+    "\"Turn a list around\"",
+    "Reverse Linked List"
+   ],
+   [
+    "\"Find the middle\" or \"is there a loop?\"",
+    "Middle of the Linked List, Linked List Cycle"
+   ],
+   [
+    "\"Compare the front with the back\"",
+    "Palindrome Linked List, Reorder List"
+   ]
+  ]
  },
  "30": {
   "picture": "A row of people hold hands. To take one person out, the person before must let go and grab the next hand. But the first person has nobody before them. So you place a helper in front of the row. Now everybody has someone before them, and there is no special case.",
@@ -2945,7 +4159,64 @@
    "21": "Start a new list with a dummy node. Compare the front nodes of both lists, attach the smaller one, and move on in that list. When one list is empty, attach the rest of the other one.",
    "19": "Keep two fingers n + 1 nodes apart, starting at a dummy. When the front one leaves the list, the back one stands just before the node to remove. Point over it.",
    "92": "Walk to the node just before the part. Then take the next nodes of the part one by one and move each to the front of the part. After r - l moves the part is reversed, and both ends are still connected."
-  }
+  },
+  "small": {
+   "task": "Remove the second wagon from the end: engine → A → B → C → D. Each wagon hangs on the one before.",
+   "steps": [
+    "Send a first walker 2 wagons ahead of you. Then walk at the same speed.",
+    "When the first walker is on the last wagon, D, you stand on B.",
+    "The wagon after you, C, is the second from the end. Hang D directly on B. C is out."
+   ]
+  },
+  "why": "The distance between the two walkers never changes. So when the first one is at the end, you are exactly the right distance from the end. The extra node in front makes sure that there is always a wagon before the one you remove.",
+  "time": [
+   "O(n)",
+   "One walk along the list."
+  ],
+  "space": [
+   "O(1)",
+   "Two walkers and one helper node."
+  ],
+  "mistakes": [
+   [
+    "Returning head at the end",
+    "The first node may have been removed",
+    "Return dummy.next"
+   ],
+   [
+    "Stopping on the node itself",
+    "You need the one before it to change the link",
+    "Start both walkers at the dummy node"
+   ],
+   [
+    "Forgetting to end the list",
+    "The last node still points somewhere and makes a loop",
+    "Set the last next to null"
+   ]
+  ],
+  "uses": [
+   "Taking one song out of a playlist.",
+   "Joining two sorted queues into one.",
+   "Taking a wagon out of a train."
+  ],
+  "kinds": [
+   [
+    "\"Join two sorted lists\"",
+    "Merge Two Sorted Lists"
+   ],
+   [
+    "\"Remove the nth node from the end\"",
+    "Remove Nth Node From End of List"
+   ],
+   [
+    "\"Turn only a part around\"",
+    "Reverse Linked List II"
+   ],
+   [
+    "\"Remove all nodes with this value\"",
+    "Remove Linked List Elements"
+   ]
+  ]
  },
  "31": {
   "picture": "Your desk has room for 3 folders. Whenever you use a folder, you put it on top of the pile. When a new one needs space, you put away the one at the bottom, because you have not used it for the longest time. You also need a list that tells you where each folder is, so you do not search the pile.",
@@ -3079,7 +4350,64 @@
    "146": "Use a map to find a node in one step, and a doubly linked list to know the order of use. Every read or write moves the node to the front. When the cache is full, remove the last node from the list and from the map.",
    "138": "Make a copy of each node and store in a map: original → copy. In a second walk, set the arrows of each copy: look up where the original points, and use the copy of that node.",
    "25": "Check first that k nodes are left. If not, leave them as they are. Reverse these k nodes, connect the part before and the part after, and go to the next group. A dummy node in front makes the first group easy."
-  }
+  },
+  "small": {
+   "task": "Your fridge has room for 2 drinks. You use: milk, juice, milk, water. What is thrown out?",
+   "steps": [
+    "Milk goes in, then juice. The fridge is full. Juice was used last.",
+    "You use milk again. Now juice is the one that you have not used for the longest time.",
+    "Water needs room, so juice goes out. Milk and water stay."
+   ]
+  },
+  "why": "The list is always sorted by last use, because every use moves the item to the front. So the last item is always the right one to remove. The map tells you where an item is, so you never have to search the list.",
+  "time": [
+   "O(1)",
+   "One lookup in the map and a few changed links, however large the cache is."
+  ],
+  "space": [
+   "O(c)",
+   "c is the number of items the cache may hold. Each one is stored in the map and in the list."
+  ],
+  "mistakes": [
+   [
+    "Removing an item only from the list",
+    "The map still knows it and returns something that is gone",
+    "Always change both"
+   ],
+   [
+    "Reading does not count as use",
+    "Items that you read often are thrown out",
+    "Move the item to the front in get as well"
+   ],
+   [
+    "A list with links in only one direction",
+    "You can't take out a node without its neighbour before it",
+    "Use links in both directions"
+   ]
+  ],
+  "uses": [
+   "Your browser keeps pictures of pages you visited lately.",
+   "\"Recent files\" in a program.",
+   "The memory of a computer keeps what was used last."
+  ],
+  "kinds": [
+   [
+    "\"Remember only the latest items\"",
+    "LRU Cache"
+   ],
+   [
+    "\"Copy something with links in all directions\"",
+    "Copy List with Random Pointer"
+   ],
+   [
+    "\"Throw out what is used least\"",
+    "LFU Cache"
+   ]
+  ],
+  "growth": [
+   "n",
+   "one"
+  ]
  },
  "32": {
   "picture": "You must sort a big pile of exam papers. You give half to a friend and keep half. Both sort their part. Then you put the two sorted piles next to each other and always take the smaller top paper. Your friend can do the same trick and split their pile again.",
@@ -3241,7 +4569,64 @@
   "approach": {
    "912": "Split the array in half, sort both halves the same way, and merge them by always taking the smaller front item. Use one helper array for all merges instead of a new one each time.",
    "148": "A linked list is good for merge sort, because merging needs only new arrows and no extra array. Find the middle with a slow and a fast finger, cut there, sort both halves, and merge them."
-  }
+  },
+  "small": {
+   "task": "Sort the cards 4, 1, 3, 2 with a friend.",
+   "steps": [
+    "Split them: you get 4, 1 and your friend gets 3, 2.",
+    "Each sorts two cards: 1, 4 and 2, 3.",
+    "Put them together: compare the first cards. 1 is smaller, then 2, then 3, then 4. Done."
+   ]
+  },
+  "why": "A single card is always sorted. When two sorted piles are merged, the smallest card of all must be on top of one of them. So you always take the right one. Small correct results make a large correct result.",
+  "time": [
+   "O(n log n)",
+   "You can halve n cards about log n times. On each level, every card is moved once."
+  ],
+  "space": [
+   "O(n)",
+   "Merging needs a second place for the cards. Linked lists only need a little memory for the calls."
+  ],
+  "mistakes": [
+   [
+    "No stop for one item",
+    "The function calls itself for ever",
+    "If there are 0 or 1 items, return at once"
+   ],
+   [
+    "Forgetting what is left of one pile",
+    "Items disappear",
+    "When one pile is empty, copy the rest of the other"
+   ],
+   [
+    "Using < when the values are equal",
+    "Equal items change their order",
+    "Use <= so that the left one goes first"
+   ]
+  ],
+  "uses": [
+   "Two sorted address lists become one.",
+   "Sorting a file that is too large for the memory: sort pieces, then merge them.",
+   "Two teachers sort half of the exams each."
+  ],
+  "kinds": [
+   [
+    "\"Sort in n log n\"",
+    "Sort an Array, Sort List"
+   ],
+   [
+    "\"Merge sorted things\"",
+    "Merge Sorted Array"
+   ],
+   [
+    "\"Count pairs in the wrong order\"",
+    "Reverse Pairs, Count of Smaller Numbers After Self"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "nlog"
+  ]
  },
  "33": {
   "picture": "You want to know who is the 3rd tallest in a crowd. You do not need to line everybody up by height. Pick one person, and ask taller people to go left and shorter ones to go right. If 5 people are on the left, the 3rd tallest is there, and the right side can go home.",
@@ -3359,7 +4744,64 @@
    "215": "In sorted order, the kth largest is at position n - k. Pick a random pivot, split into smaller, equal and larger, and go on only in the zone with that position. A heap that keeps the k largest numbers works as well.",
    "973": "The distance is √(x² + y²), but you can compare x² + y² directly, because the root does not change the order. Then split around a pivot until the k nearest points are in front.",
    "179": "Which goes first, 9 or 34? Compare the two ways to write them: 934 and 349. The larger one wins, so 9 goes first. Sort all numbers as text with this rule. If the result starts with 0, return just \"0\"."
-  }
+  },
+  "small": {
+   "task": "Which is the 2nd largest of 6, 2, 9, 4, 7?",
+   "steps": [
+    "Pick 6. Larger: 9, 7. Smaller: 2, 4.",
+    "Two numbers are larger, so the 2nd largest is one of them. Forget 6, 2 and 4.",
+    "Pick 9 from 9, 7. Nothing is larger, so 9 is first and 7 is second. The answer is 7."
+   ]
+  },
+  "why": "After you split, you know the exact place of the number you picked. All larger ones are on one side. So you can count on which side the wanted place lies, and the other side can be forgotten for sure.",
+  "time": [
+   "O(n) on average",
+   "The first round looks at all, the next at about half, then a quarter. n + n/2 + n/4 and so on is less than 2n. With very bad luck it is O(n²)."
+  ],
+  "space": [
+   "O(1)",
+   "You swap items inside the array."
+  ],
+  "mistakes": [
+   [
+    "Always picking the first item",
+    "A sorted list is then the worst case and becomes very slow",
+    "Pick a random one"
+   ],
+   [
+    "Mixing up \"2nd largest\" and position 2",
+    "You return the wrong item",
+    "In rising order, the kth largest is at position n - k"
+   ],
+   [
+    "Sorting both sides",
+    "You do the full work again",
+    "Go on with only one side"
+   ]
+  ],
+  "uses": [
+   "Finding the middle salary of a company without sorting all of them.",
+   "The 100 best results out of a million.",
+   "The 10 nearest shops."
+  ],
+  "kinds": [
+   [
+    "\"The kth largest or smallest\"",
+    "Kth Largest Element in an Array"
+   ],
+   [
+    "\"The k nearest\"",
+    "K Closest Points to Origin"
+   ],
+   [
+    "\"The middle value\"",
+    "Median problems, Wiggle Sort II"
+   ]
+  ],
+  "growth": [
+   "nlog",
+   "n"
+  ]
  },
  "36": {
   "picture": "A manager wants to know how many levels the company has below them. They do not count themselves. They ask each direct report: \"How many levels are below you?\" and add one to the larger answer. Each report asks their own people the same question. Someone with no reports simply says \"one\".",
@@ -3462,7 +4904,64 @@
    "100": "Two trees are the same if the values at the top are equal, the left sides are the same, and the right sides are the same. If both places are empty, that is fine. If only one is empty, they differ.",
    "543": "The longest path turns around at some node. There it uses the full depth of the left and of the right side. So calculate the depth as usual, and at each node also check if left + right is a new record.",
    "110": "Calculate the depth, but return -1 if something below is not balanced. A node is not balanced if one side already returned -1, or if the two depths differ by more than 1. This way one walk is enough."
-  }
+  },
+  "small": {
+   "task": "How many generations does this family have? Anna has two children, Ben and Cleo. Cleo has a child, Dan.",
+   "steps": [
+    "Ask Ben. He has no children, so he says 1.",
+    "Ask Cleo. She asks Dan. Dan says 1, so Cleo says 1 + 1 = 2.",
+    "Anna hears 1 and 2, takes the larger one and adds herself: 3."
+   ]
+  },
+  "why": "Each person only has to trust the answers of their children. A person without children answers correctly. So their parent is correct, and so on up to the top. This is why you don't have to follow the calls in your head.",
+  "time": [
+   "O(n)",
+   "Each node is asked once and does a small piece of work."
+  ],
+  "space": [
+   "O(h)",
+   "h is the height of the tree. The computer remembers one open question for each level. In a tree like a chain, that is n."
+  ],
+  "mistakes": [
+   [
+    "Forgetting the empty tree",
+    "The program reads a node that does not exist",
+    "First line: if the node is null, return 0"
+   ],
+   [
+    "Trying to follow every call in your head",
+    "You get lost after three levels",
+    "Ask: if my children give me the right answer, what do I return?"
+   ],
+   [
+    "Asking the same child twice",
+    "Each level doubles the work",
+    "Store the answer in a variable"
+   ]
+  ],
+  "uses": [
+   "The size of a folder is the size of its files plus the sizes of the folders in it.",
+   "How many levels does a company have?",
+   "A family tree."
+  ],
+  "kinds": [
+   [
+    "\"How deep or how large is it?\"",
+    "Maximum Depth of Binary Tree"
+   ],
+   [
+    "\"Are two trees equal, or mirrored?\"",
+    "Same Tree, Symmetric Tree"
+   ],
+   [
+    "\"Change every node\"",
+    "Invert Binary Tree"
+   ],
+   [
+    "\"The longest way in a tree\"",
+    "Diameter of Binary Tree"
+   ]
+  ]
  },
  "37": {
   "picture": "You are in a building and visit it floor by floor: first the whole top floor, then the whole floor below. At each door you write down which rooms below belong to it. This list is a queue: who is written down first is visited first.",
@@ -3600,7 +5099,64 @@
    "102": "Keep the nodes of the current level in a queue. Count them, take out exactly that many, write down their values, and put their children at the back for the next level.",
    "199": "From the right you see only the last node of each level. So walk level by level and write down the last value of each one.",
    "103": "Walk level by level as usual, and turn every second level around before you save it."
-  }
+  },
+  "small": {
+   "task": "You tell news to friends. You call Ann and Bob. Ann calls Cem, Bob calls Dora and Eli. Who hears it in which round?",
+   "steps": [
+    "The queue starts with you. Take you out, put Ann and Bob in. Round 1.",
+    "There are 2 in the queue, so handle exactly 2: Ann adds Cem, Bob adds Dora and Eli. Round 2.",
+    "There are 3 in the queue: Cem, Dora, Eli. They have nobody to call. Done."
+   ]
+  },
+  "why": "A queue is fair: first in, first out. All people of one round are in the queue before anyone of the next round. If you count how many there are at the start of a round, you know exactly where it ends.",
+  "time": [
+   "O(n)",
+   "Each node goes into the queue once and out once."
+  ],
+  "space": [
+   "O(w)",
+   "w is the widest level. In a full tree that is about half of all nodes."
+  ],
+  "mistakes": [
+   [
+    "Asking for the size of the queue again in the loop",
+    "It grows while you work, and the levels mix",
+    "Store the size before the loop"
+   ],
+   [
+    "Putting empty children in the queue",
+    "ArrayDeque does not accept null and crashes",
+    "Add a child only if it exists"
+   ],
+   [
+    "Forgetting the empty tree",
+    "The queue starts with null",
+    "Return an empty list at once"
+   ]
+  ],
+  "uses": [
+   "Spreading of news, floor by floor or friend by friend.",
+   "\"People you may know\" are friends of friends, two steps away.",
+   "A company chart, printed level by level."
+  ],
+  "kinds": [
+   [
+    "\"Level by level\"",
+    "Binary Tree Level Order Traversal"
+   ],
+   [
+    "\"What do you see from the right?\"",
+    "Binary Tree Right Side View"
+   ],
+   [
+    "\"The nearest leaf\"",
+    "Minimum Depth of Binary Tree"
+   ],
+   [
+    "\"Average or largest per level\"",
+    "Average of Levels"
+   ]
+  ]
  },
  "38": {
   "picture": "Several people walk home from work, and each path between two houses goes up to some crossing and down again. At a crossing you ask both sides: \"How good is the best road that comes up to me?\" You may join both roads here. But to the crossing above you can offer only one road, because a path cannot split.",
@@ -3726,7 +5282,68 @@
    "236": "Ask both sides: did you find p or q? If the left side found one and the right side found the other, this node is where they meet. If only one side found something, pass that answer up.",
    "124": "Each node asks both sides for their best road and ignores negative ones. The best path through this node is left + node + right. To the parent, pass only the node plus the better side.",
    "437": "Walk down from the root with a running total, as in the prefix sum lesson. An earlier total equal to (total - target) on this path means that the part in between has the right sum. When you go back up, remove the total again, because it does not belong to other paths."
-  }
+  },
+  "small": {
+   "task": "A small river system: two streams bring 4 and 7 fish to a meeting point that has 2 fish itself. What is the best trip?",
+   "steps": [
+    "A trip may come down one stream and go up the other: 4 + 2 + 7 = 13.",
+    "But if the trip goes on down the river, it can use only one stream: 7 + 2 = 9.",
+    "So note 13 as the best so far, and tell the next meeting point: 9."
+   ]
+  },
+  "why": "Every path has exactly one highest point. If you check at each node the best path that turns there, you have checked all paths. Upwards you may offer only one side, because a path can't split.",
+  "time": [
+   "O(n)",
+   "Each node is visited once and does a few additions."
+  ],
+  "space": [
+   "O(h)",
+   "One open call for each level of the tree."
+  ],
+  "mistakes": [
+   [
+    "Giving both sides to the parent",
+    "That would be a fork and not a path",
+    "Return the better side plus yourself"
+   ],
+   [
+    "Starting the best at 0",
+    "If all values are negative, 0 is not a real path",
+    "Start with a very small number"
+   ],
+   [
+    "Using a side with a negative sum",
+    "It makes the path worse",
+    "Take 0 instead of a negative side"
+   ]
+  ],
+  "uses": [
+   "The nearest boss whom two employees share.",
+   "The folder that contains both files.",
+   "The best route that goes up to a crossing and down again."
+  ],
+  "kinds": [
+   [
+    "\"The nearest common parent\"",
+    "Lowest Common Ancestor"
+   ],
+   [
+    "\"The best path in the tree\"",
+    "Binary Tree Maximum Path Sum"
+   ],
+   [
+    "\"Is there a path with this sum?\"",
+    "Path Sum"
+   ],
+   [
+    "\"The longest path with one property\"",
+    "Longest Univalue Path"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "39": {
   "picture": "A phone book is sorted, so you never read all names. A binary search tree is a phone book in the shape of a tree. At every node there is a sign: smaller values to the left, larger values to the right. Each step brings you to the right part.",
@@ -3852,7 +5469,68 @@
    "98": "Carry an allowed range down. At the root it is open. Going left, the upper limit becomes the node's value. Going right, the lower limit does. Every node must be strictly inside its range.",
    "230": "Visit left side, node, right side. This gives the values in sorted order, so stop at the kth one. A pile of nodes lets you stop early.",
    "235": "If both values are smaller than the node, go left. If both are larger, go right. If they are on different sides, or one is the node itself, this node is the answer."
-  }
+  },
+  "small": {
+   "task": "Find 6 in a tree: 8 on top, 4 on its left, 10 on its right, and 2 and 6 below the 4.",
+   "steps": [
+    "6 is smaller than 8, so go left. The whole right side is out.",
+    "6 is larger than 4, so go right.",
+    "You are at 6. Three looks were enough."
+   ]
+  },
+  "why": "At each node, everything on the left is smaller and everything on the right is larger. So one comparison tells you on which side the value must be. If it is not there, it is nowhere in the tree.",
+  "time": [
+   "O(h)",
+   "h is the height. In a balanced tree of a million nodes that is about 20 steps. In a tree like a chain it can be n. Checking the whole tree is O(n)."
+  ],
+  "space": [
+   "O(h)",
+   "With recursion, one open call for each level. With a loop, O(1)."
+  ],
+  "mistakes": [
+   [
+    "Comparing a node only with its two children",
+    "A wrong value deeper down is not found",
+    "Pass down a lower and an upper limit"
+   ],
+   [
+    "Using the smallest int as a limit",
+    "The tree may contain this value",
+    "Use long, or null for \"no limit\""
+   ],
+   [
+    "Saying \"O(log n)\" without a condition",
+    "It is only true for a balanced tree",
+    "Say O(h), and explain what h can be"
+   ]
+  ],
+  "uses": [
+   "A guessing game with \"higher\" and \"lower\".",
+   "A sorted phone book in which new names are added all the time.",
+   "Databases keep their indexes in a similar kind of tree."
+  ],
+  "kinds": [
+   [
+    "\"Is it a correct search tree?\"",
+    "Validate Binary Search Tree"
+   ],
+   [
+    "\"The kth smallest\"",
+    "Kth Smallest Element in a BST"
+   ],
+   [
+    "\"Insert, find or delete\"",
+    "Insert into a BST, Delete Node in a BST"
+   ],
+   [
+    "\"All values between a and b\"",
+    "Range Sum of BST"
+   ]
+  ],
+  "growth": [
+   "n",
+   "log"
+  ]
  },
  "40": {
   "picture": "You want to send a Lego model by letter. You cannot send the model, so you write down the building steps in a fixed order, including \"nothing goes here\". Your friend follows the steps in the same order and gets the same model.",
@@ -3969,7 +5647,60 @@
   "approach": {
    "297": "Write node, left, right, with a # for each empty place. To read it back, take the parts in the same order: a # is an empty place, anything else is a node whose left and right side follow.",
    "105": "The first value of the preorder list is the root. Find it in the in-order list: everything before it is the left side, everything after it is the right side. Do the same for each side. A map of positions saves the searching."
-  }
+  },
+  "small": {
+   "task": "Describe this tree to a friend on the phone: 5 on top, 3 on the left, nothing on the right.",
+   "steps": [
+    "Always say: node, then left, then right. You say \"5\".",
+    "Left: \"3\". Its left: \"nothing\". Its right: \"nothing\".",
+    "The right of 5: \"nothing\". So you said: 5, 3, nothing, nothing, nothing. Your friend can draw it without a question."
+   ]
+  },
+  "why": "Writer and reader use the same order. Each \"nothing\" tells the reader that a branch ends. So at every word the reader knows exactly where it belongs, and only one tree fits.",
+  "time": [
+   "O(n)",
+   "Each node and each \"nothing\" is written once and read once."
+  ],
+  "space": [
+   "O(n)",
+   "The text has about 2n words. The calls need O(h) in addition."
+  ],
+  "mistakes": [
+   [
+    "Leaving out the empty places",
+    "Different trees give the same text",
+    "Write a sign such as # for \"nothing\""
+   ],
+   [
+    "No sign between numbers",
+    "1 and 12 become 112",
+    "Put a comma between them"
+   ],
+   [
+    "Writing in one order and reading in another",
+    "The tree is built wrongly",
+    "Both do node, left, right"
+   ]
+  ],
+  "uses": [
+   "Saving a game and loading it again.",
+   "Sending data between two computers, for example as JSON.",
+   "The building plan of a piece of furniture."
+  ],
+  "kinds": [
+   [
+    "\"Save and load a tree\"",
+    "Serialize and Deserialize Binary Tree"
+   ],
+   [
+    "\"Build a tree from two orders\"",
+    "Construct Binary Tree from Preorder and Inorder"
+   ],
+   [
+    "\"Do two trees contain the same part?\"",
+    "Find Duplicate Subtrees, Subtree of Another Tree"
+   ]
+  ]
  },
  "43": {
   "picture": "On your phone you type \"ca\" and it suggests \"car\", \"cat\" and \"card\". The phone does not check all words. It follows the letters like a path: from the start to c, then to a, and there it sees where the path goes on.",
@@ -4075,7 +5806,64 @@
    "208": "Each node has up to 26 next steps and a mark for the end of a word. Adding follows the letters and makes missing steps. Searching follows the letters and then checks the mark. For a prefix, reaching the last letter is enough.",
    "211": "This is the same structure. When you search and meet a dot, any letter is possible, so try every existing step and go on from there.",
    "212": "Do not search each word on its own. Put all words in a trie and walk through the board once. From each cell, follow only paths that exist in the trie, and stop as soon as no word starts with your letters."
-  }
+  },
+  "small": {
+   "task": "Store the words TEA, TEN and TO.",
+   "steps": [
+    "Start at an empty point. Go to T, E, A, and mark the A as \"end of a word\".",
+    "TEN: T and E are there already. Only N is new. Mark it.",
+    "TO: T is there, O is new. Mark it. Now, which words start with TE? Walk to T, then E, and look below: TEA and TEN."
+   ]
+  },
+  "why": "Words with the same beginning share the same way. So the letters you typed lead to exactly one point, and all words with this beginning are below it. No other word needs to be checked.",
+  "time": [
+   "O(L)",
+   "L is the length of the word. It does not matter if 100 or a million words are stored."
+  ],
+  "space": [
+   "O(all letters)",
+   "In the worst case, each letter of each word needs its own point. Shared beginnings save memory."
+  ],
+  "mistakes": [
+   [
+    "Treating every way as a word",
+    "TE is a way but not a word",
+    "Mark the end of each word"
+   ],
+   [
+    "Not checking if the next letter exists",
+    "You follow null and crash",
+    "If there is no child, return false"
+   ],
+   [
+    "Using a trie when you only need whole words",
+    "It takes more memory than needed",
+    "Use a hash set for that"
+   ]
+  ],
+  "uses": [
+   "Suggestions while you type.",
+   "Spell checkers.",
+   "Phone numbers: the first digits lead to a country and a city."
+  ],
+  "kinds": [
+   [
+    "\"All words that start with ...\"",
+    "Implement Trie"
+   ],
+   [
+    "\"Words with a joker sign\"",
+    "Design Add and Search Words"
+   ],
+   [
+    "\"Find many words in a grid\"",
+    "Word Search II"
+   ],
+   [
+    "\"Replace words by their root\"",
+    "Replace Words"
+   ]
+  ]
  },
  "44": {
   "picture": "A competition shows the best 3 results. When a new result comes in, you compare it only with the worst of the three. Better? It takes that place. Worse? Forget it. You never sort all results.",
@@ -4192,7 +5980,60 @@
    "703": "Keep a heap with the k largest numbers and the smallest of them on top. For each new number, put it in and remove the top if there are more than k. The top is the kth largest.",
    "1046": "You always need the two heaviest stones, so use a heap with the largest on top. Take two, and put back the difference if it is not 0. Repeat until at most one is left.",
    "621": "The task that appears most often decides the plan. If it appears 4 times with a pause of 2, it makes 3 blocks of length 3, and then a last round. All other tasks fill the gaps. If there are more tasks than gaps, nobody has to wait, and the answer is just the number of tasks."
-  }
+  },
+  "small": {
+   "task": "Keep the 2 best scores: 5, 9, 3, 7.",
+   "steps": [
+    "5 and 9 come. Both places are taken. The weaker one is 5.",
+    "3 comes. It is not better than 5. Ignore it.",
+    "7 comes. It is better than 5, so 5 goes. The best two are 7 and 9."
+   ]
+  },
+  "why": "The weakest of your k best is the only one that matters for a new number. If the new one does not beat it, it can't be in the top k. If it does, the weakest has k better ones above it and is out for good.",
+  "time": [
+   "O(n log k)",
+   "Each new number may move up or down in the heap. With k = 10 that is at most about 4 levels."
+  ],
+  "space": [
+   "O(k)",
+   "You store only the k best, even if a billion numbers come in."
+  ],
+  "mistakes": [
+   [
+    "Using a heap with the largest on top",
+    "You then throw out the best one",
+    "For the k largest, keep the smallest on top"
+   ],
+   [
+    "Thinking that a heap is sorted",
+    "Only the top is certain",
+    "Take items out one by one to get the order"
+   ],
+   [
+    "Writing b - a to compare",
+    "For very large numbers the result is wrong",
+    "Use Integer.compare(b, a)"
+   ]
+  ],
+  "uses": [
+   "A list of high scores.",
+   "A hospital treats the most urgent patient first.",
+   "A computer decides which program runs next."
+  ],
+  "kinds": [
+   [
+    "\"The k largest, smallest or most common\"",
+    "Kth Largest Element in a Stream"
+   ],
+   [
+    "\"Always take the largest one next\"",
+    "Last Stone Weight"
+   ],
+   [
+    "\"Which task comes next?\"",
+    "Task Scheduler"
+   ]
+  ]
  },
  "45": {
   "picture": "Four checkouts each have a queue that is sorted by ticket number, and you want one long queue in the right order. The next person can only be someone standing at the front of one of the four queues. So you compare just these four, again and again.",
@@ -4363,7 +6204,60 @@
    "23": "The smallest node is always at the front of one of the lists. Keep these fronts in a heap. Take the smallest, attach it to the result, and put in the node that follows it.",
    "373": "Imagine a list for each number a: (a, first b), (a, second b), and so on. Each list is sorted by sum. Merge the lists with a heap and stop after k pairs.",
    "378": "Each row is a sorted list. Put the first item of each row in a heap, and take out the smallest k times. Each time, put in the next item of the same row."
-  }
+  },
+  "small": {
+   "task": "Three queues, sorted by ticket number: (2, 9), (1, 5), (4, 6). Make one queue.",
+   "steps": [
+    "At the front stand 2, 1 and 4. 1 is the smallest. Take it. Behind it comes 5.",
+    "At the front: 2, 5, 4. Take 2. Behind it comes 9.",
+    "At the front: 9, 5, 4. Take 4, then 5, then 6, then 9."
+   ]
+  },
+  "why": "In each queue, the first one is the smallest. So the smallest of all must be one of the first ones. After you take it, only its queue changes. So comparing the front ones is always enough.",
+  "time": [
+   "O(N log k)",
+   "N is the number of all items and k the number of queues. For each item, the heap compares about log k times."
+  ],
+  "space": [
+   "O(k)",
+   "The heap holds only one item from each queue."
+  ],
+  "mistakes": [
+   [
+    "Putting all items in the heap at once",
+    "You lose the advantage that the lists are sorted",
+    "Put in only the first of each list"
+   ],
+   [
+    "Forgetting to add the next one",
+    "A list stops too early",
+    "After you take an item, add the one behind it"
+   ],
+   [
+    "Empty lists",
+    "null in the heap crashes",
+    "Add a list only if it has an item"
+   ]
+  ],
+  "uses": [
+   "Joining the news of several channels by time.",
+   "Merging log files of many servers.",
+   "Several checkouts, one common order."
+  ],
+  "kinds": [
+   [
+    "\"Merge k sorted lists\"",
+    "Merge k Sorted Lists"
+   ],
+   [
+    "\"The kth smallest in sorted rows\"",
+    "Kth Smallest Element in a Sorted Matrix"
+   ],
+   [
+    "\"The k smallest pairs\"",
+    "Find K Pairs with Smallest Sums"
+   ]
+  ]
  },
  "46": {
   "picture": "A class stands in two groups: the shorter half and the taller half. The person in the middle is the tallest of the short group, or the shortest of the tall group. If you always keep both groups the same size, you never have to line up everyone.",
@@ -4504,7 +6398,64 @@
   "approach": {
    "295": "Split the numbers into a smaller and a larger half, each in a heap that shows the value next to the middle. After every new number, bring the sizes back into balance. The median is then on top.",
    "767": "The most frequent letter is the hardest to place, so use it as early as possible. Take the most frequent letter from a heap, write it down, and keep it out for one round so that it cannot follow itself. If letters are left but none can be used, there is no solution."
-  }
+  },
+  "small": {
+   "task": "Prices come in: 5, 2, 8, 6. What is the middle price each time?",
+   "steps": [
+    "5: the middle is 5. 2: the low group is 2, the high group is 5. The middle is (2 + 5) / 2 = 3.5.",
+    "8 goes to the high group: low 2, high 5, 8. The high group is too large, so 5 moves over: low 2, 5, high 8. The middle is 5.",
+    "6 goes to the high group: low 2, 5, high 6, 8. The middle is (5 + 6) / 2 = 5.5."
+   ]
+  },
+  "why": "Every number in the low group is at most as large as every number in the high group. And both groups have the same size, or differ by one. So the middle must be at the border, which is on top of the heaps.",
+  "time": [
+   "O(log n) for each new number",
+   "A number goes into one heap, and maybe one moves over. The middle can be read in one step."
+  ],
+  "space": [
+   "O(n)",
+   "All numbers are kept, because each could become the middle later."
+  ],
+  "mistakes": [
+   [
+    "Letting one group get too large",
+    "The tops are then not the middle",
+    "After each step, balance the sizes"
+   ],
+   [
+    "Putting a number in the wrong group",
+    "The order between the groups breaks",
+    "Compare it with the top of the low group first"
+   ],
+   [
+    "Dividing two ints",
+    "(2 + 5) / 2 gives 3 and not 3.5",
+    "Divide by 2.0"
+   ]
+  ],
+  "uses": [
+   "The middle house price while new sales come in.",
+   "The typical waiting time of a hotline.",
+   "The middle answer time of a website."
+  ],
+  "kinds": [
+   [
+    "\"The middle value of a growing list\"",
+    "Find Median from Data Stream"
+   ],
+   [
+    "\"The middle value in each window\"",
+    "Sliding Window Median"
+   ],
+   [
+    "\"Two groups in balance\"",
+    "IPO, which also uses two heaps"
+   ]
+  ],
+  "growth": [
+   "n",
+   "log"
+  ]
  },
  "47": {
   "picture": "You look at a calendar with meetings that overlap and want to see when you are busy. Sort the meetings by their start. Then go through them: if the next one begins before the current block ends, the block gets longer. If not, a new block begins.",
@@ -4613,7 +6564,68 @@
    "56": "Sort by start. Walk through the intervals and compare each with the last block. If it starts before the block ends, stretch the block to the later end. If not, begin a new block.",
    "57": "The intervals are sorted already. Copy all that end before the new one starts. Then join all that touch the new one, by taking the smallest start and the largest end. Then copy the rest.",
    "986": "Take one interval from each list. The overlap goes from the later start to the earlier end, if that makes sense. Then move on in the list whose interval ends first, because it cannot meet anything else."
-  }
+  },
+  "small": {
+   "task": "Your bookings: 9 to 11, 14 to 15, 10 to 12. When are you busy?",
+   "steps": [
+    "Sort by start: 9 to 11, 10 to 12, 14 to 15.",
+    "10 is before 11, so the first two overlap. Together: 9 to 12.",
+    "14 is after 12. A new block: 14 to 15."
+   ]
+  },
+  "why": "After sorting, a booking can only overlap with the block that is open now. All older blocks ended before it, and all later bookings start later. So one comparison per booking is enough.",
+  "time": [
+   "O(n log n)",
+   "Sorting is the expensive part. The walk after it takes n steps."
+  ],
+  "space": [
+   "O(n)",
+   "The list of merged blocks can be as long as the input."
+  ],
+  "mistakes": [
+   [
+    "Taking the end of the new booking",
+    "A short booking inside a long one would cut the block",
+    "Take the larger end"
+   ],
+   [
+    "Not sorting first",
+    "Overlaps are missed",
+    "Sort by start"
+   ],
+   [
+    "Unclear borders",
+    "Do 9 to 10 and 10 to 11 touch or overlap?",
+    "Ask, and choose < or <="
+   ]
+  ],
+  "uses": [
+   "Calendars show when you are busy.",
+   "Joining opening hours.",
+   "Joining the parts of a video that you have already loaded."
+  ],
+  "kinds": [
+   [
+    "\"Join what overlaps\"",
+    "Merge Intervals"
+   ],
+   [
+    "\"Add one to a sorted list\"",
+    "Insert Interval"
+   ],
+   [
+    "\"When are both free?\"",
+    "Interval List Intersections, Employee Free Time"
+   ],
+   [
+    "\"Can one person attend all?\"",
+    "Meeting Rooms"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "nlog"
+  ]
  },
  "50": {
   "picture": "You want to see as many films as possible in one day, and they overlap. Which one do you choose first? The one that ends first. It leaves you the most time for others. A film that starts early but runs all day would block everything.",
@@ -4751,7 +6763,64 @@
    "435": "Removing as few as possible is the same as keeping as many as possible. Sort by end and keep each interval that starts after the last kept one ends. The answer is all minus kept.",
    "2406": "Intervals that are active at the same moment need different groups. So the answer is the largest number that are active together. Go through the sorted starts, and count how many have started but not ended.",
    "452": "Sort the balloons by their end. Shoot at the end of the first one, because further left hits no more balloons, and further right misses it. Skip all balloons that this arrow hits, and shoot again for the next one."
-  }
+  },
+  "small": {
+   "task": "Talks: A 9 to 12, B 9 to 10, C 10 to 11, D 11 to 13. How many can you hear in full?",
+   "steps": [
+    "Sort by end: B (10), C (11), A (12), D (13).",
+    "Take B. Now it is 10. C starts at 10, take it. Now it is 11.",
+    "A started at 9, too early. D starts at 11, take it. You hear 3 talks."
+   ]
+  },
+  "why": "The talk that ends first leaves the most time. If a perfect plan starts with another talk, you can replace it by the one that ends first, and all the others still fit. So this choice never makes the plan worse.",
+  "time": [
+   "O(n log n)",
+   "Sorting, and then one walk."
+  ],
+  "space": [
+   "O(1)",
+   "You only remember when the last chosen talk ends. Sorting may need a little more."
+  ],
+  "mistakes": [
+   [
+    "Choosing the shortest talk first",
+    "A short one can block two longer ones that don't overlap",
+    "Sort by the end"
+   ],
+   [
+    "Choosing the one that starts first",
+    "It may last all day",
+    "Sort by the end"
+   ],
+   [
+    "Handling an end and a start at the same time in the wrong order",
+    "You count one room too many",
+    "Decide if the room is free at that moment, and let ends go first then"
+   ]
+  ],
+  "uses": [
+   "Planning one tennis court for many requests.",
+   "How many trains are in the station at the same time?",
+   "How many rooms do we need for all meetings?"
+  ],
+  "kinds": [
+   [
+    "\"The most that don't overlap\"",
+    "Non-overlapping Intervals"
+   ],
+   [
+    "\"The fewest arrows, rooms or groups\"",
+    "Minimum Number of Arrows to Burst Balloons, Meeting Rooms II"
+   ],
+   [
+    "\"How many at the same time?\"",
+    "Divide Intervals Into Minimum Number of Groups"
+   ]
+  ],
+  "growth": [
+   "exp",
+   "nlog"
+  ]
  },
  "51": {
   "picture": "You cross a river on stones. A number on each stone tells you how far you can jump from it at most. You do not need to plan the exact jumps. You only ask: what is the furthest stone I can reach so far? If you stand beyond that point, you are stuck.",
@@ -4868,7 +6937,64 @@
   "approach": {
    "55": "Walk through the array and keep the furthest reachable position. If you ever stand beyond it, the answer is false. If you get to the end, it is true.",
    "45": "All positions reachable with the same number of jumps form a wave. While you walk through a wave, find the furthest place reachable from it. When the wave ends, count one jump and begin the next wave."
-  }
+  },
+  "small": {
+   "task": "You have a car with little fuel. At each village you get fuel for some km: 2, 1, 0, 3. The villages are 1 km apart. Do you reach the last one?",
+   "steps": [
+    "At village 0 you can reach village 2.",
+    "At village 1 you can reach 1 + 1 = 2. Still 2.",
+    "At village 2 there is no fuel. You can't get further than 2. Village 3 can't be reached."
+   ]
+  },
+  "why": "If you can reach a place, you can also reach every place before it. So one number says everything: the furthest place. If this number stops before the goal, no order of jumps can help.",
+  "time": [
+   "O(n)",
+   "You look at each place once and update one number."
+  ],
+  "space": [
+   "O(1)",
+   "One number for \"can I get there\", and three for the fewest jumps."
+  ],
+  "mistakes": [
+   [
+    "Always jumping as far as possible",
+    "The far stone may be a dead end",
+    "Compare how far each reachable stone would take you"
+   ],
+   [
+    "Using stones that you can't reach",
+    "You get a \"yes\" that is wrong",
+    "First check that i is not beyond the furthest place"
+   ],
+   [
+    "Counting a jump at the last stone",
+    "You get one jump too many",
+    "Stop the loop before the last stone"
+   ]
+  ],
+  "uses": [
+   "Fuel stops of an electric car.",
+   "Will the message reach the last station if each one has a limited range?",
+   "How many lamps do you need to light a whole street?"
+  ],
+  "kinds": [
+   [
+    "\"Can you reach the end?\"",
+    "Jump Game"
+   ],
+   [
+    "\"In how few jumps?\"",
+    "Jump Game II"
+   ],
+   [
+    "\"The fewest pieces that cover everything\"",
+    "Video Stitching, Minimum Number of Taps"
+   ]
+  ],
+  "growth": [
+   "exp",
+   "n"
+  ]
  },
  "52": {
   "picture": "You drive a round trip with petrol stations. You start somewhere with an empty tank. If you run dry between two stations, starting at a station in between would not have helped: you arrived there with at least zero in the tank, and still ran dry. So try the next station after the breakdown.",
@@ -4990,7 +7116,68 @@
    "134": "Add up gas minus cost while you drive. When the tank goes below 0, no station up to here can be the start, so try the next one. If the sum of everything is at least 0, the last start works.",
    "763": "Each letter may appear in one part only. So first note the last position of each letter. Then walk through the text and stretch the current part to the last position of every letter you meet. When you arrive at that end, cut.",
    "678": "A star can be \"(\", \")\" or nothing, so the number of open brackets is a range. Keep the lowest and the highest possible number. If the highest goes below 0, there are too many \")\". The lowest never goes below 0. At the end the lowest must be 0."
-  }
+  },
+  "small": {
+   "task": "Four stations in a circle give 1, 2, 5, 2 litres. The way to the next one costs 2, 4, 2, 2. Where can you start?",
+   "steps": [
+    "In total you get 10 and need 10. So there is a solution.",
+    "Start at 0: 1 - 2 = -1. Stuck. Start at 1: 2 - 4 = -2. Stuck.",
+    "Start at 2: 5 - 2 = 3, then 3 + 2 - 2 = 3, then 3 + 1 - 2 = 2, then 2 + 2 - 4 = 0. You made it."
+   ]
+  },
+  "why": "If you start at A and get stuck before C, then every station between them is a bad start too: you reached it with something in the tank or nothing, and still got stuck. So you can jump over all of them.",
+  "time": [
+   "O(n)",
+   "One walk around the circle."
+  ],
+  "space": [
+   "O(1)",
+   "Three numbers: the total, the tank and the start."
+  ],
+  "mistakes": [
+   [
+    "Believing a simple rule because one example works",
+    "Another example can break it",
+    "Search for a small counterexample for two minutes"
+   ],
+   [
+    "Forgetting the total",
+    "You return a start although no start works",
+    "First check that you get at least as much as you need"
+   ],
+   [
+    "Trying every start",
+    "It is right but slow",
+    "After getting stuck, start at the next station"
+   ]
+  ],
+  "uses": [
+   "Paying the most expensive debt first.",
+   "Giving change with the largest coins first. This works for euros, but not for every set of coins.",
+   "Packing scenes of a film so that no person appears in two parts."
+  ],
+  "kinds": [
+   [
+    "\"Where do you have to start?\"",
+    "Gas Station"
+   ],
+   [
+    "\"Cut into as many parts as possible\"",
+    "Partition Labels"
+   ],
+   [
+    "\"A fair way to share\"",
+    "Candy"
+   ],
+   [
+    "\"Which task first?\"",
+    "problems where you sort by a clever rule"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "53": {
   "picture": "You pack for a trip and look at each item: take it, or leave it? With 3 items this gives 2 × 2 × 2 = 8 possible bags. To see them all without missing one, decide item by item. After trying \"take it\", put the item back and try the other way.",
@@ -5132,7 +7319,60 @@
   "approach": {
    "78": "At every step, save the current selection. Then try to add each later item, go deeper, and take it out again. There are 2ⁿ subsets, so no method can be faster than that.",
    "90": "Sort first, so that equal numbers stand together. If a number is equal to the one just tried in the same place, skip it, because it would create the same subsets again."
-  }
+  },
+  "small": {
+   "task": "Which pizzas can you make with cheese and ham, if each is optional?",
+   "steps": [
+    "Cheese: yes or no? Ham: yes or no?",
+    "Yes, yes: cheese and ham. Yes, no: only cheese.",
+    "No, yes: only ham. No, no: a plain one. That makes 4 pizzas."
+   ]
+  },
+  "why": "Every possible selection is one row of yes and no answers. You go through every row exactly once: first \"yes\", then you take it back and try \"no\". So nothing is missing and nothing comes twice.",
+  "time": [
+   "O(n × 2ⁿ)",
+   "Each new item doubles the number of selections. 10 items give about 1,000, and 20 give a million. The list of answers is that long, so it can't be faster."
+  ],
+  "space": [
+   "O(n)",
+   "Apart from the answers, you store one selection and one open call for each item."
+  ],
+  "mistakes": [
+   [
+    "Storing the list itself instead of a copy",
+    "You change it later, and all answers end up empty",
+    "Add new ArrayList<>(path)"
+   ],
+   [
+    "Not taking the item back",
+    "It appears in selections where it does not belong",
+    "After the call, remove the last item"
+   ],
+   [
+    "Equal items",
+    "The same selection appears twice",
+    "Sort first, and skip an item that is equal to the one before it on the same level"
+   ]
+  ],
+  "uses": [
+   "All ways to configure a car with extras.",
+   "Testing a program with every mix of settings.",
+   "Which guests could come to a party?"
+  ],
+  "kinds": [
+   [
+    "\"All selections\"",
+    "Subsets"
+   ],
+   [
+    "\"All selections, with equal items\"",
+    "Subsets II"
+   ],
+   [
+    "\"All words with upper or lower case\"",
+    "Letter Case Permutation"
+   ]
+  ]
  },
  "54": {
   "picture": "Three friends sit on a bench. In how many orders? On the first place anyone can sit: 3 choices. For the second place 2 are left, and then 1. That makes 3 × 2 × 1 = 6. To list them all, fill place by place and remember who is already seated.",
@@ -5262,7 +7502,64 @@
    "46": "Fill place by place. In each place, try every number that is not used yet, go on, and take it back. When all places are full, save a copy.",
    "39": "Try each number, subtract it from what is needed, and go on. Because a number may be used again, continue from the same position. Sort the numbers, so that you can stop as soon as one is too large.",
    "40": "Each number can be used once, so continue from the next position. Sort first and skip equal numbers in the same place, otherwise the same combination appears twice."
-  }
+  },
+  "small": {
+   "task": "A lock has 3 digits: 1, 2 and 3, each used once. Which codes are possible?",
+   "steps": [
+    "Start with 1. Then 2 is possible, and 3 is left: 123. Go back: 3 and then 2: 132.",
+    "Start with 2: 213 and 231.",
+    "Start with 3: 312 and 321. That makes 3 × 2 × 1 = 6 codes."
+   ]
+  },
+  "why": "At each place you try everything that is still free, and you take it back before you try the next one. So each order is built in exactly one way.",
+  "time": [
+   "O(n × n!)",
+   "n! means n × (n - 1) × ... × 1. It grows very fast: 5 items have 120 orders, and 10 have more than 3 million."
+  ],
+  "space": [
+   "O(n)",
+   "One row that you are building, and a sign for each item: used or free."
+  ],
+  "mistakes": [
+   [
+    "Forgetting to free the item again",
+    "Later rows are missing",
+    "After the call, undo both: the row and the sign"
+   ],
+   [
+    "Mixing up \"order matters\" and \"order does not matter\"",
+    "1, 2 and 2, 1 are two orders but one selection",
+    "For selections, go on only with later items"
+   ],
+   [
+    "Using it with large n",
+    "15 items have more than a trillion orders",
+    "Look at the limit: up to about 8 or 10 is fine"
+   ]
+  ],
+  "uses": [
+   "All seating orders at a table.",
+   "The best order for 6 deliveries.",
+   "Which coins together give 2 euros?"
+  ],
+  "kinds": [
+   [
+    "\"All orders\"",
+    "Permutations"
+   ],
+   [
+    "\"All ways to reach a sum\"",
+    "Combination Sum"
+   ],
+   [
+    "\"All ways to choose k out of n\"",
+    "Combinations"
+   ],
+   [
+    "\"All words of a phone key pad\"",
+    "Letter Combinations of a Phone Number"
+   ]
+  ]
  },
  "57": {
   "picture": "You place guests who hate each other at tables. Before you seat someone, you check: is an enemy already here? If yes, try the next table. If no table works, the mistake was made earlier, so you move the guest before. You never fill the room completely just to find out that it was wrong from the start.",
@@ -5372,7 +7669,60 @@
    "79": "Start at every cell that has the first letter. Go to a neighbour with the next letter, and mark the used cell so that you do not use it twice. If you get stuck, restore the cell and go back.",
    "131": "Cut off a first piece. If it reads the same from both sides, do the same with the rest of the text. If not, try a longer first piece. When nothing is left, save the pieces.",
    "51": "Place one queen in each row. For each column, check in one step if the column or a diagonal is taken. Go on to the next row, and take the queen away again when you come back."
-  }
+  },
+  "small": {
+   "task": "Colour a map with three countries that all touch each other. You have red, blue and green.",
+   "steps": [
+    "Country 1: red. Country 2: red is not allowed, so blue.",
+    "Country 3: red is not allowed, blue is not allowed, so green. Done.",
+    "With only two colours, country 3 has none left. You go back to country 2, but it has no other colour either. So it can't be done."
+   ]
+  },
+  "why": "You stop as soon as a rule is broken. Everything that would follow breaks the same rule, so you lose nothing. And because you take back each step and try the next one, every allowed solution is still found.",
+  "time": [
+   "Exponential",
+   "In the worst case, the number of tries multiplies with each step. Good checks cut away most of it, so small inputs are fast enough."
+  ],
+  "space": [
+   "O(depth)",
+   "You store only the way you are on now."
+  ],
+  "mistakes": [
+   [
+    "Checking only at the end",
+    "You build millions of boards that were wrong from the start",
+    "Check before each step"
+   ],
+   [
+    "Not restoring the cell",
+    "Later searches see a wrong board",
+    "Save the value, change it, call, put it back"
+   ],
+   [
+    "Using the same cell twice in one word",
+    "You find words that are not there",
+    "Mark the cell while you use it"
+   ]
+  ],
+  "uses": [
+   "Solving a Sudoku.",
+   "Making a timetable without clashes.",
+   "Seating guests who don't like each other."
+  ],
+  "kinds": [
+   [
+    "\"Place things so that no rule is broken\"",
+    "N-Queens, Sudoku Solver"
+   ],
+   [
+    "\"Find a word in a grid\"",
+    "Word Search"
+   ],
+   [
+    "\"Cut a text into allowed parts\"",
+    "Palindrome Partitioning, Restore IP Addresses"
+   ]
+  ]
  },
  "58": {
   "picture": "You look at a map with land and water and want to count the islands. You put your finger on a piece of land and colour everything that is connected to it. That was one island. Then you look for land that has no colour yet. The number of times you start colouring is the number of islands.",
@@ -5502,7 +7852,68 @@
    "200": "Go over all cells. For each piece of land without a mark, count one island, and then mark everything connected to it.",
    "695": "Do the same, but count the cells while you mark an island. Keep the largest number.",
    "733": "Start at the given cell and spread to neighbours of the same old colour, and paint them. If the new colour is equal to the old one, stop at once, or you would run in circles."
-  }
+  },
+  "small": {
+   "task": "A chocolate bar has white and dark pieces. How many separate dark areas are there? Row 1: D W D. Row 2: D W W.",
+   "steps": [
+    "Start at the top left. It is dark and new, so count 1. Mark it, and mark the dark piece below it.",
+    "The white pieces are skipped. At the top right is a dark piece without a mark. Count 2 and mark it.",
+    "Everything else is white or marked. The answer is 2."
+   ]
+  },
+  "why": "One colouring reaches everything that is connected, and nothing else. So a piece without a mark can't belong to an area that you counted before. Each area is counted exactly once, at its first piece.",
+  "time": [
+   "O(rows × columns)",
+   "Each cell is coloured at most once and looked at from at most four sides."
+  ],
+  "space": [
+   "O(rows × columns)",
+   "In the worst case everything is one large area, and many calls or cells wait at the same time."
+  ],
+  "mistakes": [
+   [
+    "Leaving the grid",
+    "The program reads a cell that does not exist",
+    "First check row and column, then read"
+   ],
+   [
+    "Not marking visited cells",
+    "You walk around in circles for ever",
+    "Mark a cell before you visit its neighbours"
+   ],
+   [
+    "Counting corners as connected",
+    "The number of areas is wrong",
+    "Read the question: usually only 4 directions count"
+   ]
+  ],
+  "uses": [
+   "The paint bucket in a drawing program.",
+   "Finding tumours or cells in a picture.",
+   "Which part of a town has no electricity?"
+  ],
+  "kinds": [
+   [
+    "\"How many areas?\"",
+    "Number of Islands"
+   ],
+   [
+    "\"How large is the largest area?\"",
+    "Max Area of Island"
+   ],
+   [
+    "\"Colour an area\"",
+    "Flood Fill"
+   ],
+   [
+    "\"What is completely surrounded?\"",
+    "Surrounded Regions"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "59": {
   "picture": "Several people drop a stone into a lake at the same moment. The rings grow at the same speed. The first ring that touches a boat comes from the nearest stone. You do not calculate the distance from every boat to every stone. You just let the rings grow.",
@@ -5598,7 +8009,64 @@
   "approach": {
    "994": "All rotten oranges start at the same time. Each round, they infect their fresh neighbours. Count the rounds until nothing changes. If a fresh orange is left, nobody can reach it, so return -1.",
    "542": "Do not search from each 1 to the nearest 0. Start from all zeros at once and let the distances grow outwards. The first number a cell gets is its answer."
-  }
+  },
+  "small": {
+   "task": "In a row of seven houses, numbers 1 and 6 are on fire. Each minute, fire jumps to the neighbours. When does house 4 burn?",
+   "steps": [
+    "Minute 0: houses 1 and 6 burn.",
+    "Minute 1: 2, 5 and 7. Minute 2: 3 and 4.",
+    "House 4 burns after 2 minutes. The fire came from house 6, the nearer one."
+   ]
+  },
+  "why": "All starts begin at the same time and grow by one step per round. So the first one to reach a place must be the nearest. Nobody who arrives later can be nearer.",
+  "time": [
+   "O(rows × columns)",
+   "Every cell enters the queue at most once, no matter how many starts there are."
+  ],
+  "space": [
+   "O(rows × columns)",
+   "The queue can hold a large part of the grid."
+  ],
+  "mistakes": [
+   [
+    "Starting a separate search from each source",
+    "With many sources, it is far too slow",
+    "Put all sources in the queue at the start"
+   ],
+   [
+    "Counting one minute too many",
+    "The last round finds nothing new",
+    "Count a round only if something changed"
+   ],
+   [
+    "Forgetting places that are never reached",
+    "You say \"4 minutes\" although one stays fresh",
+    "At the end, check if something is left"
+   ]
+  ],
+  "uses": [
+   "How far is each house from the nearest hospital?",
+   "How a fire or a virus spreads.",
+   "Which mobile phone mast is the nearest?"
+  ],
+  "kinds": [
+   [
+    "\"How long until everything is reached?\"",
+    "Rotting Oranges"
+   ],
+   [
+    "\"The distance to the nearest ...\"",
+    "01 Matrix, As Far from Land as Possible"
+   ],
+   [
+    "\"Several starts at the same time\"",
+    "Walls and Gates"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "60": {
   "picture": "You want to know from which places on a mountain the rain reaches the sea. You could stand on every place and follow the water down. It is easier to start at the beach and climb: every place you can reach by going only upwards sends its water here.",
@@ -5703,7 +8171,64 @@
   "approach": {
    "133": "Keep a map from each node to its copy. When you visit a node, first make and store its copy, then copy its neighbours in the same way. If a node is already in the map, use the stored copy.",
    "417": "Search backwards. Start from the coast of the first ocean, climb to equal or higher cells, and mark them. Do the same for the second ocean. The cells with both marks are the answer."
-  }
+  },
+  "small": {
+   "task": "From which rooms can you reach the exit? The doors open only one way: A → B, B → exit, C → A, D → C, and exit → E.",
+   "steps": [
+    "Do not test each room. Start at the exit and go backwards.",
+    "Who leads to the exit? B. Who leads to B? A. Who leads to A? C. Who leads to C? D.",
+    "The search never gets to E, so there is no way back from E. A, B, C and D can reach the exit, and you searched only once."
+   ]
+  },
+  "why": "If there is a way from a room to the exit, the same way exists backwards from the exit to the room. So one backward search finds all rooms at once. For copying, the map makes sure that each original has exactly one copy.",
+  "time": [
+   "O(V + E)",
+   "V is the number of points and E the number of connections. Each is handled once."
+  ],
+  "space": [
+   "O(V)",
+   "The map or the marks need one entry for each point."
+  ],
+  "mistakes": [
+   [
+    "Storing the copy too late",
+    "In a circle, you make copies for ever",
+    "Put the copy in the map before you visit the neighbours"
+   ],
+   [
+    "Turning the search around but not the condition",
+    "Water flows down, so backwards you must go up",
+    "Ask at each step: could it flow from there to here?"
+   ],
+   [
+    "One set of marks for two searches",
+    "The second search stops too early",
+    "Use one for each"
+   ]
+  ],
+  "uses": [
+   "Which web pages lead to this page?",
+   "Who is affected if this part fails?",
+   "Copying a project with all its links."
+  ],
+  "kinds": [
+   [
+    "\"Copy a network\"",
+    "Clone Graph"
+   ],
+   [
+    "\"From where can you reach the goal?\"",
+    "Pacific Atlantic Water Flow"
+   ],
+   [
+    "\"Everything that is connected to the border\"",
+    "Surrounded Regions"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "61": {
   "picture": "You get dressed: socks before shoes, shirt before jacket. Start with everything that needs nothing before it. When the socks are on, the shoes become possible. If at some point nothing is possible and clothes are left, the rules contradict each other.",
@@ -5862,7 +8387,68 @@
    "207": "Count how many courses each course still needs. Take courses that need nothing, and lower the counts of the courses that depend on them. If you can take all, the answer is true. If some are left, they form a circle.",
    "210": "Do the same and write down the courses in the order in which you take them. If not all could be taken, return an empty list.",
    "2115": "A recipe needs its ingredients. Count for each recipe how many are missing. Start with the supplies you have. When a recipe has everything, it is done and can itself be an ingredient for another one."
-  }
+  },
+  "small": {
+   "task": "Pasta: boil water, then cook the pasta. Cut onions, then fry them. Mix pasta and onions last. In which order?",
+   "steps": [
+    "Possible at once: boil water and cut onions. Do both.",
+    "Now cooking the pasta and frying the onions become possible. Do both.",
+    "Now nothing is missing for mixing. Mix. One right order is: boil, cut, cook, fry, mix."
+   ]
+  },
+  "why": "You only do a task when everything it needs is done. So the order can't break a rule. If tasks are left but none is possible, they wait for each other in a circle, and then no order exists at all.",
+  "time": [
+   "O(V + E)",
+   "V tasks and E rules. Each task is done once, and each rule is crossed out once."
+  ],
+  "space": [
+   "O(V + E)",
+   "You store the rules, and for each task how many are still open."
+  ],
+  "mistakes": [
+   [
+    "Drawing the arrow the wrong way",
+    "The order comes out backwards",
+    "Say aloud: \"a must come before b\", and draw a → b"
+   ],
+   [
+    "Starting with only one possible task",
+    "Others are never started",
+    "Put all possible tasks in the queue"
+   ],
+   [
+    "Not checking for a circle",
+    "You return an incomplete order",
+    "Check if all tasks were done"
+   ]
+  ],
+  "uses": [
+   "Installing programs that need other programs.",
+   "A spreadsheet decides which cell to calculate first.",
+   "Courses at a university."
+  ],
+  "kinds": [
+   [
+    "\"Can everything be done?\"",
+    "Course Schedule"
+   ],
+   [
+    "\"In which order?\"",
+    "Course Schedule II"
+   ],
+   [
+    "\"The order of letters in a strange language\"",
+    "Alien Dictionary"
+   ],
+   [
+    "\"How many terms do you need at least?\"",
+    "Parallel Courses"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "64": {
   "picture": "At a party, small groups form. When two people from different groups shake hands, the groups become one. Each group has a speaker. To find out if two people are in the same group, you do not search the room. You ask both: who is your speaker?",
@@ -6020,7 +8606,64 @@
   "approach": {
    "547": "At the start, every city is its own province. For each direct connection, join the two groups. Every successful join makes one province less.",
    "684": "Add the edges one by one. If the two ends already belong to the same group, there was a way between them before. So this edge closes a circle and is the one to remove."
-  }
+  },
+  "small": {
+   "task": "Six people: Ann, Bob, Cem, Dora, Eli, Flo. These pairs become friends: Ann and Bob, Cem and Dora, Bob and Cem. Are Ann and Dora in one group?",
+   "steps": [
+    "At first, each person is their own speaker. Ann and Bob: Ann speaks for both.",
+    "Cem and Dora: Cem speaks for both. Bob and Cem: their speakers are Ann and Cem. Now Ann speaks for all four.",
+    "Ann's speaker is Ann. Dora's speaker is Cem, and Cem's is Ann. The same speaker, so yes."
+   ]
+  },
+  "why": "Each group has exactly one speaker. When two groups join, one speaker follows the other, and with it the whole group. So \"same speaker\" always means \"same group\".",
+  "time": [
+   "Almost O(1) for each question",
+   "The ways to the speaker stay very short, because you make them shorter each time you use them."
+  ],
+  "space": [
+   "O(n)",
+   "For each person you store whom they follow, and for speakers also the size of the group."
+  ],
+  "mistakes": [
+   [
+    "Comparing whom they follow directly",
+    "Two people in one group can follow different people",
+    "Compare the speakers: find(a) == find(b)"
+   ],
+   [
+    "Joining the people and not their speakers",
+    "Part of the group stays behind",
+    "Connect find(a) with find(b)"
+   ],
+   [
+    "Always joining in the same direction",
+    "A long chain grows and becomes slow",
+    "Hang the small group under the large one"
+   ]
+  ],
+  "uses": [
+   "Groups of friends in a network.",
+   "Are two computers in the same network?",
+   "Connected areas of one colour in a picture."
+  ],
+  "kinds": [
+   [
+    "\"How many groups?\"",
+    "Number of Provinces"
+   ],
+   [
+    "\"Which connection is not needed?\"",
+    "Redundant Connection"
+   ],
+   [
+    "\"Are they connected, while new links arrive?\"",
+    "Number of Operations to Make Network Connected"
+   ]
+  ],
+  "growth": [
+   "n",
+   "one"
+  ]
  },
  "65": {
   "picture": "You have three address books and suspect that some belong to the same person. Two books share an email address: same person. The second shares another one with the third: also the same person. So all three belong together, although the first and the third have nothing in common directly.",
@@ -6138,7 +8781,64 @@
    "990": "First join all letters that must be equal. Then check each \"not equal\" rule: if both letters are in the same group, the rules contradict each other. All equal rules must come first, because a later one can still join groups.",
    "721": "The same email means the same person. Remember the first account of each email, and join later accounts with it. At the end, collect all emails of each group and sort them.",
    "1319": "To connect n computers you need at least n - 1 cables. If you have enough, some can be moved. Count the groups. Joining g groups takes g - 1 cables."
-  }
+  },
+  "small": {
+   "task": "Three notes: \"Ann sits next to Bob\", \"Bob sits next to Cem\", \"Ann does not sit in the same row as Cem\". Can this be true?",
+   "steps": [
+    "First use the notes that join. Ann and Bob are one group.",
+    "Bob and Cem: Cem joins the group too.",
+    "Now check the \"not\" note: Ann and Cem are in the same group. So the notes contradict each other."
+   ]
+  },
+  "why": "\"Equal\" can be passed on: if A belongs to B and B to C, then A belongs to C. The groups contain all these consequences. So you can check a \"not\" note correctly only after all groups are ready.",
+  "time": [
+   "About O(n) for the groups",
+   "Each joining step is almost free. If the result must be sorted, sorting costs O(n log n)."
+  ],
+  "space": [
+   "O(n)",
+   "One entry for each thing, for example each email address."
+  ],
+  "mistakes": [
+   [
+    "Checking \"not equal\" too early",
+    "A later note may still join the two",
+    "First all \"equal\", then all \"not equal\""
+   ],
+   [
+    "Joining people because they have the same name",
+    "Two people can both be called John",
+    "Join by something that is unique, such as the email address"
+   ],
+   [
+    "Keeping old speakers in variables",
+    "They change after each join",
+    "Ask for the speaker again"
+   ]
+  ],
+  "uses": [
+   "Finding double customers in a database.",
+   "Which accounts belong to the same person?",
+   "Joining photos that show the same face."
+  ],
+  "kinds": [
+   [
+    "\"Can all these rules be true?\"",
+    "Satisfiability of Equality Equations"
+   ],
+   [
+    "\"Join records that share something\"",
+    "Accounts Merge"
+   ],
+   [
+    "\"Swap letters in connected places\"",
+    "Smallest String With Swaps"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "nlog"
+  ]
  },
  "66": {
   "picture": "A navigation app finds the fastest way. It always continues from the place that it can reach fastest so far. If a place is the nearest one that is still open, no detour can make it faster, because every detour starts at a place that is already further away.",
@@ -6277,7 +8977,64 @@
    "743": "Find the shortest time from the start to every place. The signal has reached everyone when it reaches the last one, so the answer is the largest of these times. If a place is never reached, return -1.",
    "1631": "Here the cost of a path is its hardest step, not the sum. So instead of d + step, use the larger one of both. Everything else in Dijkstra stays the same.",
    "778": "You must wait until the water is as high as the highest cell on your path. So the cost of a path is its highest cell. Dijkstra finds the path where this is smallest."
-  }
+  },
+  "small": {
+   "task": "From home, the shop is 5 minutes away and the park 2 minutes. From the park to the shop it is 1 minute. How fast do you get to the shop?",
+   "steps": [
+    "You know: park 2, shop 5. The nearest is the park, so 2 is final.",
+    "From the park, the shop is 2 + 1 = 3 minutes away. That is better than 5, so note 3.",
+    "Now the shop is the nearest with 3. That is final."
+   ]
+  },
+  "why": "Take the nearest open place. Every other way to it would first go through a place that is at least as far away, and then even further. Ways never have a negative length. So it can't get any better, and the number is final.",
+  "time": [
+   "O(E log V)",
+   "Each of the E roads can put one entry in the heap, and each entry costs a few steps."
+  ],
+  "space": [
+   "O(V + E)",
+   "The roads and the best known time for each place."
+  ],
+  "mistakes": [
+   [
+    "Using it with negative lengths",
+    "A later way could still be better, so \"final\" is wrong",
+    "Use Bellman-Ford"
+   ],
+   [
+    "Marking a place as final when you find it",
+    "A shorter way may come later",
+    "It is final only when it comes out of the heap"
+   ],
+   [
+    "Using old entries of the heap",
+    "Extra work, and the program becomes slow",
+    "Skip an entry if you know a better one already"
+   ]
+  ],
+  "uses": [
+   "Navigation apps.",
+   "The way of data through the internet.",
+   "The cheapest way to send a parcel."
+  ],
+  "kinds": [
+   [
+    "\"How long until everyone has the message?\"",
+    "Network Delay Time"
+   ],
+   [
+    "\"The way with the smallest effort\"",
+    "Path With Minimum Effort"
+   ],
+   [
+    "\"The way with the best chance\"",
+    "Path with Maximum Probability"
+   ]
+  ],
+  "growth": [
+   "exp",
+   "nlog"
+  ]
  },
  "67": {
   "picture": "You look for a cheap flight with at most one stop. A cheap ticket with five stops does not help. So first find everything you can reach with 1 flight, then with 2 flights, and so on. After 2 rounds you stop, because more is not allowed.",
@@ -6385,7 +9142,60 @@
   "approach": {
    "787": "Do one round for each allowed flight, so stops + 1 rounds. In each round, try every flight on top of the prices from the round before. Use a copy, so that only one flight is added per round.",
    "1584": "Start with any point. Keep for each other point the cheapest line to your connected part. Add the nearest one, and update the others. Repeat until all points are connected."
-  }
+  },
+  "small": {
+   "task": "Flights: A to B 100, B to C 100, A to C 500. What is the cheapest way from A to C with no stop, and with one stop?",
+   "steps": [
+    "With 1 flight you reach B for 100 and C for 500.",
+    "With 2 flights: from B on to C, 100 + 100 = 200. Better than 500.",
+    "With no stop it costs 500, with one stop 200."
+   ]
+  },
+  "why": "After round k, you know the cheapest price with at most k flights. The next flight can only start from there. So after k + 1 rounds, all trips with at most k stops were considered, and no longer ones.",
+  "time": [
+   "O(k × E)",
+   "In each of the k rounds you look at all E flights once."
+  ],
+  "space": [
+   "O(V)",
+   "Two price lists, one from the last round and one new."
+  ],
+  "mistakes": [
+   [
+    "Changing the list while you use it",
+    "A trip uses two flights in one round",
+    "Work with a copy of the last round"
+   ],
+   [
+    "Mixing up stops and flights",
+    "1 stop means 2 flights",
+    "Make k + 1 rounds"
+   ],
+   [
+    "Thinking that the cheapest network gives the shortest ways",
+    "It only makes the total length of all links small",
+    "For shortest ways, use Dijkstra"
+   ]
+  ],
+  "uses": [
+   "The cheapest trip with at most one change.",
+   "Connecting all houses with as little cable as possible.",
+   "Planning water pipes for a village."
+  ],
+  "kinds": [
+   [
+    "\"The cheapest way with at most k stops\"",
+    "Cheapest Flights Within K Stops"
+   ],
+   [
+    "\"Connect everything as cheaply as possible\"",
+    "Min Cost to Connect All Points"
+   ],
+   [
+    "\"Does a trip exist that gets cheaper for ever?\"",
+    "Bellman-Ford problems"
+   ]
+  ]
  },
  "68": {
   "picture": "A bicycle lock has four wheels. Every turn of one wheel gives a new number. You can see each number as a place on a map, with streets to the 8 numbers that are one turn away. The fewest turns are then simply the shortest way on this map.",
@@ -6547,7 +9357,60 @@
   "approach": {
    "127": "Every word is a place, and two words are connected if they differ in one letter. BFS finds the shortest way. To find the neighbours, change each letter to all 26 letters and look up the word in a set. The answer counts words, so it is one more than the number of changes.",
    "752": "Each number on the lock is a place with 8 neighbours, because each of the 4 wheels turns up or down. Mark the forbidden numbers as seen before you start. If \"0000\" is forbidden, the answer is -1."
-  }
+  },
+  "small": {
+   "task": "Turn CAT into DOG. Change one letter at a time, and each step must be a word from: COT, COG, DOG, CAR.",
+   "steps": [
+    "1 step from CAT: COT and CAR.",
+    "1 step from COT: COG. From CAR: nothing new.",
+    "1 step from COG: DOG. So: CAT, COT, COG, DOG, which is 3 changes."
+   ]
+  },
+  "why": "Each word is a place, and each allowed change is a road. All roads have the same length. BFS visits places in the order of their distance, so the first time you see the goal, no shorter way exists.",
+  "time": [
+   "O(number of states × moves)",
+   "Each state is visited once, and from each you try all moves."
+  ],
+  "space": [
+   "O(number of states)",
+   "You must remember which states you have seen."
+  ],
+  "mistakes": [
+   [
+    "Not marking visited states",
+    "You go back and forth for ever",
+    "Mark a state as soon as you put it in the queue"
+   ],
+   [
+    "Forgetting something in the state",
+    "Two different situations look the same",
+    "Ask: what do I need to know to go on?"
+   ],
+   [
+    "Words or steps?",
+    "The path has 4 words but only 3 changes",
+    "Read what the question wants"
+   ]
+  ],
+  "uses": [
+   "The fewest moves to solve a puzzle.",
+   "The fewest turns to open a lock.",
+   "The fewest clicks from one page to another."
+  ],
+  "kinds": [
+   [
+    "\"The fewest changes from A to B\"",
+    "Word Ladder, Minimum Genetic Mutation"
+   ],
+   [
+    "\"The fewest turns\"",
+    "Open the Lock"
+   ],
+   [
+    "\"The fewest moves in a game\"",
+    "Sliding Puzzle, Snakes and Ladders"
+   ]
+  ]
  },
  "71": {
   "picture": "Someone asks you: how much is 1 + 1 + 1 + 1 + 1? You count: 5. They add another + 1. You do not count again. You remember the 5 and say 6. That is dynamic programming: never solve the same small question twice.",
@@ -6690,7 +9553,64 @@
    "198": "For each house, compare two plans: leave it and keep the best so far, or take it and add the best up to two houses before. Keep the better one. You only need the last two results.",
    "213": "The first and the last house are neighbours, so at most one of them can be used. Solve the row without the first house, and the row without the last one. Take the better result.",
    "70": "To stand on step n, your last move came from step n - 1 or from step n - 2. So the number of ways is the sum of both. Start with 1 way for step 1 and 2 ways for step 2."
-  }
+  },
+  "small": {
+   "task": "You climb stairs, one or two steps at a time. In how many ways can you reach step 4?",
+   "steps": [
+    "Step 1: 1 way. Step 2: 2 ways (1 + 1, or 2).",
+    "To step 3 you come from step 2 or step 1: 2 + 1 = 3 ways.",
+    "To step 4 you come from step 3 or step 2: 3 + 2 = 5 ways."
+   ]
+  },
+  "why": "The last move must be one of a few choices. For each choice, what was before is the same question, only smaller, and you know its answer already. You compare all choices, so the best or the full number can't be missed.",
+  "time": [
+   "O(n)",
+   "There are n small questions, and each needs one small calculation because the older answers are stored."
+  ],
+  "space": [
+   "O(n), or O(1)",
+   "You store all answers. If you only need the last two, two variables are enough."
+  ],
+  "mistakes": [
+   [
+    "Starting to code without saying what dp[i] means",
+    "You mix up two meanings and get wrong results",
+    "Write one sentence first: \"dp[i] is the best for the first i houses\""
+   ],
+   [
+    "Forgetting the smallest cases",
+    "Everything after them is wrong",
+    "Fill in dp[0] and dp[1] by hand"
+   ],
+   [
+    "Overwriting an old value too early",
+    "The next line uses the wrong one",
+    "Calculate the new value first, then move on"
+   ]
+  ],
+  "uses": [
+   "The best plan when you can't work two evenings in a row.",
+   "A navigation app uses distances it has already worked out.",
+   "A spreadsheet stores results instead of calculating them again."
+  ],
+  "kinds": [
+   [
+    "\"In how many ways?\"",
+    "Climbing Stairs"
+   ],
+   [
+    "\"The most you can get, but not two neighbours\"",
+    "House Robber"
+   ],
+   [
+    "\"The lowest cost to reach the end\"",
+    "Min Cost Climbing Stairs"
+   ]
+  ],
+  "growth": [
+   "exp",
+   "n"
+  ]
  },
  "72": {
   "picture": "You want to pay 6 with coins of 1, 3 and 4. Taking the largest coin first gives 4 + 1 + 1, three coins. But 3 + 3 needs only two. So do not trust the first idea. Ask instead: which coin did I put down last?",
@@ -6829,7 +9749,60 @@
    "322": "For each amount from 1 up, try every coin as the last one. The rest is a smaller amount with a known answer. Take the smallest and add 1. If the target stays impossible, return -1.",
    "139": "The first i letters can be split if there is a place j where the first j letters can be split and the piece from j to i is a word. Go from short to long.",
    "279": "This is the coin problem with the coins 1, 4, 9, 16 and so on. Find the fewest \"coins\" that add up to n."
-  }
+  },
+  "small": {
+   "task": "Pay 7 with coins of 1, 3 and 5. How few coins do you need?",
+   "steps": [
+    "Known: 0 needs none, 1 needs 1, 2 needs 2, 3 needs 1, 4 needs 2, 5 needs 1, 6 needs 2.",
+    "The last coin of 7 is a 1, a 3 or a 5. Before it you had 6, 4 or 2.",
+    "6 needs 2, 4 needs 2 and 2 needs 2. So 7 needs 2 + 1 = 3 coins, for example 5 + 1 + 1."
+   ]
+  },
+  "why": "Every way to pay has a last coin. Without it, the rest was paid in the best way too, or you could improve it. You try every possible last coin, so the best one is among them.",
+  "time": [
+   "O(amount × coins)",
+   "For each amount you try each coin once."
+  ],
+  "space": [
+   "O(amount)",
+   "One stored answer for each amount."
+  ],
+  "mistakes": [
+   [
+    "Always taking the largest coin",
+    "For 6 with coins 1, 3, 4 you get 3 coins instead of 2",
+    "Try every last coin"
+   ],
+   [
+    "Using the largest int for \"impossible\"",
+    "Adding 1 makes it negative",
+    "Use amount + 1 as \"impossible\""
+   ],
+   [
+    "Forgetting that 0 needs 0 coins",
+    "Nothing can build on it",
+    "Set dp[0] = 0"
+   ]
+  ],
+  "uses": [
+   "Giving change in countries with unusual coins.",
+   "Packing an order with boxes of fixed sizes.",
+   "Splitting text without spaces into words."
+  ],
+  "kinds": [
+   [
+    "\"The fewest pieces for a total\"",
+    "Coin Change, Perfect Squares"
+   ],
+   [
+    "\"Can the text be cut into known words?\"",
+    "Word Break"
+   ],
+   [
+    "\"In how many ways can you pay?\"",
+    "Coin Change II"
+   ]
+  ]
  },
  "73": {
   "picture": "You stack boxes, and each one must be larger than the one below. If you have two stacks of the same height, keep the one with the smaller box on top, because more boxes will fit on it later. The other one can never do better.",
@@ -6971,7 +9944,64 @@
    "300": "Keep, for each length, the smallest number that such a rising selection can end with. Put each new number in its place with binary search. It either makes the longest one longer, or improves an end.",
    "152": "A negative number turns the largest product into the smallest and the other way round. So keep both the largest and the smallest product that end at each place. Each one is the number alone, or multiplied with one of the two.",
    "53": "At each number, decide: go on with the old part, or start fresh? If the sum so far is negative, it only hurts, so start fresh. Remember the best sum you have seen."
-  }
+  },
+  "small": {
+   "task": "From 3, 1, 4, 2, 5 choose numbers from left to right so that they rise. How many can you take?",
+   "steps": [
+    "3 alone gives 1. 1 alone gives 1. 4 can follow 3 or 1: 2.",
+    "2 can follow 1: 2.",
+    "5 can follow 4 or 2: 3. For example 1, 2, 5. The answer is 3."
+   ]
+  },
+  "why": "Every chosen row ends with some number. For each number you find the best row that ends there, by looking at all smaller ones before it. So the best of all is among these results. And a row of the same length with a smaller end is never worse, because more can follow.",
+  "time": [
+   "O(n log n)",
+   "The simple way compares each number with all before it, O(n²). With the list of smallest ends, each number needs only one binary search."
+  ],
+  "space": [
+   "O(n)",
+   "One result for each number, or one end for each length."
+  ],
+  "mistakes": [
+   [
+    "Returning the result of the last number",
+    "The best row may end earlier",
+    "Return the largest of all results"
+   ],
+   [
+    "Thinking that the list of ends is the answer row",
+    "Its length is right, but the numbers may not belong together",
+    "Use it only for the length"
+   ],
+   [
+    "Forgetting that two negatives make a plus",
+    "With products, the smallest can become the largest",
+    "Keep the largest and the smallest"
+   ]
+  ],
+  "uses": [
+   "The longest time in which your results kept improving, with days left out.",
+   "Stacking boxes by size.",
+   "Putting envelopes into each other."
+  ],
+  "kinds": [
+   [
+    "\"The longest rising selection\"",
+    "Longest Increasing Subsequence"
+   ],
+   [
+    "\"The largest product of neighbours\"",
+    "Maximum Product Subarray"
+   ],
+   [
+    "\"Put things into each other\"",
+    "Russian Doll Envelopes"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "nlog"
+  ]
  },
  "74": {
   "picture": "You walk from the top left to the bottom right of a city and only go right or down. In how many ways can you reach a crossing? You came either from above or from the left. So add up the ways to these two crossings. That is all.",
@@ -7064,7 +10094,64 @@
    "62": "The number of ways to a cell is the ways to the cell above plus the ways to the cell on the left. The first row and the first column have exactly one way.",
    "64": "The cheapest way to a cell is its own cost plus the cheaper one of the cell above and the cell on the left. In the first row and column there is only one direction to come from.",
    "221": "Ask for each 1: how large is the biggest square with its bottom right corner here? It needs squares above, on the left and diagonally. The smallest of these three limits it, so the side is this smallest one plus 1."
-  }
+  },
+  "small": {
+   "task": "A park with 2 rows and 3 columns of squares. You only go right or down. How many ways are there from the top left to the bottom right?",
+   "steps": [
+    "Top row: each square has only 1 way (always right).",
+    "Second row: the first square has 1 way (straight down). The second has 1 + 1 = 2.",
+    "The third has 2 from the left + 1 from above = 3 ways."
+   ]
+  },
+  "why": "To step on a square, you must come from above or from the left. There is no other way. These two groups of ways are different, so you can add them, or take the better one if you look for the lowest cost.",
+  "time": [
+   "O(rows × columns)",
+   "One small calculation for each square."
+  ],
+  "space": [
+   "O(columns)",
+   "The row above is enough. With the full table it is O(rows × columns)."
+  ],
+  "mistakes": [
+   [
+    "Filling the edge with 0 when you look for the smallest sum",
+    "The edge looks like a free road",
+    "Handle the first row and column on their own"
+   ],
+   [
+    "Using it when you may go in all directions",
+    "A square then depends on one that is not ready",
+    "Use Dijkstra or BFS"
+   ],
+   [
+    "Mixing up rows and columns",
+    "You read outside the grid",
+    "Always write grid[row][column]"
+   ]
+  ],
+  "uses": [
+   "How many ways lead through a city with one-way streets?",
+   "A robot in a warehouse looks for the cheapest way.",
+   "Making a picture narrower by removing the least important pixels."
+  ],
+  "kinds": [
+   [
+    "\"In how many ways through a grid?\"",
+    "Unique Paths"
+   ],
+   [
+    "\"The cheapest way through a grid\"",
+    "Minimum Path Sum, Triangle"
+   ],
+   [
+    "\"The largest square\"",
+    "Maximal Square"
+   ]
+  ],
+  "growth": [
+   "exp",
+   "n2"
+  ]
  },
  "75": {
   "picture": "You compare two shopping lists, \"abcde\" and \"ace\", and want the longest part they share in the same order. Look only at the last letters. Are they equal? Then this letter counts, and you shorten both. Different? Then one of the two last letters is useless. Try both.",
@@ -7165,7 +10252,64 @@
    "1143": "Compare the last letters of two beginnings. If they are equal, the answer is 1 more than without both letters. If not, leave out the last letter of one or the other, and take the better result.",
    "72": "If the last letters are equal, nothing must be done. If not, there are three moves: replace, delete or insert. Each one leads to a smaller pair with a known answer. Take the cheapest and add 1.",
    "115": "Count how often t appears in s. If the last letters are equal, you can use this letter of s or skip it, so add both counts. If they differ, you can only skip it."
-  }
+  },
+  "small": {
+   "task": "You type CAR but want CART. How many changes? And from CAT to CUT?",
+   "steps": [
+    "CAR to CART: the first three letters are the same. Add T. 1 change.",
+    "CAT to CUT: the last letters T and T are equal, so look at CA and CU.",
+    "A and U are different: replace one, then C and C are equal. 1 change."
+   ]
+  },
+  "why": "Look at the last letters. If they are equal, nothing needs to happen there. If not, only three things can happen: add, remove or replace. Each leads to a smaller question that is already solved. You take the best of the three.",
+  "time": [
+   "O(m × n)",
+   "m and n are the lengths of the two words. There is one small step for each pair of beginnings."
+  ],
+  "space": [
+   "O(m × n)",
+   "The whole table. If you only need the number, two rows are enough."
+  ],
+  "mistakes": [
+   [
+    "Mixing up the position in the table and in the word",
+    "dp[i] stands for the first i letters, so the last one is at i - 1",
+    "Compare a[i - 1] with b[j - 1]"
+   ],
+   [
+    "Leaving the first row and column at 0 for edits",
+    "To make a word from nothing, you need as many changes as letters",
+    "Fill them with 0, 1, 2, 3 ..."
+   ],
+   [
+    "Mixing up \"in a row\" and \"in order\"",
+    "A subsequence may have gaps, a substring may not",
+    "Read the question carefully"
+   ]
+  ],
+  "uses": [
+   "\"Did you mean ...?\" in a search.",
+   "Showing what changed between two versions of a text.",
+   "Comparing DNA."
+  ],
+  "kinds": [
+   [
+    "\"What do two texts have in common?\"",
+    "Longest Common Subsequence"
+   ],
+   [
+    "\"How few changes?\"",
+    "Edit Distance, Delete Operation for Two Strings"
+   ],
+   [
+    "\"In how many ways is one text inside the other?\"",
+    "Distinct Subsequences"
+   ]
+  ],
+  "growth": [
+   "exp",
+   "n2"
+  ]
  },
  "78": {
   "picture": "You have a bag that holds exactly 11 kilos, and items of 1, 5, 11 and 5 kilos. Can you fill it exactly? For each item, you ask: which weights can I make now that I could not make before? A weight is possible if it was possible already, or if it was possible without this item.",
@@ -7291,7 +10435,60 @@
    "416": "Two equal halves means that some items add up to exactly half of the total. If the total is odd, it is impossible. Otherwise keep a list of possible sums, and update it with each item, from large to small.",
    "494": "Give each number a plus or a minus. The numbers with plus must add up to (total + target) / 2. So count the selections with this sum. If the value is not a whole number, or the target is out of reach, the answer is 0.",
    "518": "Count the ways to pay with unlimited coins. Take the coins one after another, and go through the amounts from small to large, so that a coin can be used again. With the coins in the outer loop, 1 + 2 and 2 + 1 count as one way."
-  }
+  },
+  "small": {
+   "task": "You have weights of 2, 3 and 7 kg. Which totals can you put on the scale?",
+   "steps": [
+    "With nothing: 0.",
+    "With the 2: 0 and 2. With the 3 as well: 0, 2, 3 and 5.",
+    "With the 7 as well: 0, 2, 3, 5, 7, 9, 10 and 12. So 10 is possible, but 8 is not."
+   ]
+  },
+  "why": "For each item there are only two choices. A total is possible if it was possible before, or if it was possible without this item and you add it now. There is no third way. So after all items, the list is complete.",
+  "time": [
+   "O(n × target)",
+   "For each of the n items, you walk once over all totals."
+  ],
+  "space": [
+   "O(target)",
+   "One yes or no for each total."
+  ],
+  "mistakes": [
+   [
+    "Going from small to large totals",
+    "You use the same item twice",
+    "Go from large to small"
+   ],
+   [
+    "Not checking if the sum is odd",
+    "An odd sum can't be cut into two equal whole parts",
+    "Return false at once"
+   ],
+   [
+    "Using it for huge numbers",
+    "A target of a billion needs a billion places",
+    "Look at the limits, and think of another method"
+   ]
+  ],
+  "uses": [
+   "Packing a suitcase with a weight limit.",
+   "Choosing projects for a fixed budget.",
+   "Sharing things fairly between two people."
+  ],
+  "kinds": [
+   [
+    "\"Can you split it into two equal halves?\"",
+    "Partition Equal Subset Sum"
+   ],
+   [
+    "\"In how many ways do you reach the target with plus and minus?\"",
+    "Target Sum"
+   ],
+   [
+    "\"The most value for a limited weight\"",
+    "the classic knapsack, Last Stone Weight II"
+   ]
+  ]
  },
  "79": {
   "picture": "On any evening you are in one of a few situations: you own the share, you just sold it, or you own nothing and are free to buy. For each situation, you write down how much money you could have at best. The next evening, you only need yesterday's numbers.",
@@ -7467,7 +10664,64 @@
    "309": "Three situations: you hold a share, you sold today, or you are free. After a sale you become free only one day later. Update all three each day from yesterday's values.",
    "122": "You may trade as often as you like, so take every rise. If tomorrow is higher than today, add the difference. A long rise is the sum of its small rises.",
    "714": "Two situations are enough: you hold a share, or you do not. When you sell, pay the fee. A trade is only made if it earns more than the fee, because you always keep the better value."
-  }
+  },
+  "small": {
+   "task": "A ticket costs 5, 3, 6 and 4 euros on four days. You buy one and sell it later. What is the most you can earn?",
+   "steps": [
+    "Day 1: the cheapest so far is 5. Day 2: 3 is cheaper, so remember 3.",
+    "Day 3: sell for 6. You would earn 6 - 3 = 3. Remember 3 as the best.",
+    "Day 4: sell for 4. You would earn 1. The best stays 3."
+   ]
+  },
+  "why": "For tomorrow, only two things matter: do you own the ticket, and how much money do you have at best? How you got there does not matter. So you keep the best number for each situation and can forget the rest.",
+  "time": [
+   "O(n)",
+   "Each day needs a few comparisons."
+  ],
+  "space": [
+   "O(1)",
+   "Only a few numbers from yesterday."
+  ],
+  "mistakes": [
+   [
+    "Selling before you buy",
+    "The lowest price may come after the highest",
+    "Go day by day, and only use prices from the past"
+   ],
+   [
+    "Starting \"I own one\" at 0",
+    "That would be a free ticket",
+    "Start with minus the price of the first day"
+   ],
+   [
+    "Using today's new numbers too early",
+    "You buy and sell with the wrong state",
+    "Store yesterday's numbers first"
+   ]
+  ],
+  "uses": [
+   "Buying and selling with fees or waiting days.",
+   "A traffic light or a washing machine is always in exactly one state.",
+   "A game figure that stands, runs or jumps."
+  ],
+  "kinds": [
+   [
+    "\"Buy and sell once\"",
+    "Best Time to Buy and Sell Stock"
+   ],
+   [
+    "\"With a waiting day or a fee\"",
+    "With Cooldown, With Transaction Fee"
+   ],
+   [
+    "\"Choose each day, but with rules about yesterday\"",
+    "Paint House"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "80": {
   "picture": "A word like \"racecar\" reads the same from both sides. Start in the middle and go outwards at the same speed on both sides. As long as the letters match, the word gets longer. The first difference ends it. So do not test whole words, let them grow from their middle.",
@@ -7606,7 +10860,64 @@
    "5": "Take each letter and each gap between letters as a middle. Go outwards while both sides are equal. Remember the longest one.",
    "647": "Do the same, but count. Every successful step outwards is one more palindrome, and each single letter counts too.",
    "312": "If you choose the balloon that bursts first, its neighbours change and everything gets mixed up. Choose the one that bursts last in a range: its neighbours are then the borders of the range, and both sides are independent. Solve short ranges first."
-  }
+  },
+  "small": {
+   "task": "Find the longest palindrome in \"XNOONY\". A palindrome reads the same from both sides.",
+   "steps": [
+    "Start between the two Os: O and O are equal: OO.",
+    "One step out on both sides: N and N are equal: NOON.",
+    "One more step: X and Y are different. Stop. The answer is NOON."
+   ]
+  },
+  "why": "Every palindrome has exactly one middle, on a letter or between two letters. You try every middle and grow as far as possible. So you find the longest one for every middle, and the best of them is the answer.",
+  "time": [
+   "O(n²)",
+   "There are about 2n middles, and from each you can go at most n / 2 steps."
+  ],
+  "space": [
+   "O(1)",
+   "You only remember the start and the length of the best one."
+  ],
+  "mistakes": [
+   [
+    "Only starting on letters",
+    "You miss even lengths such as NOON",
+    "Also start between two letters"
+   ],
+   [
+    "Checking each part from the beginning",
+    "You repeat the same comparisons",
+    "Use that the inside is already correct"
+   ],
+   [
+    "Off by one when you cut out the result",
+    "After the last step, both ends are one too far",
+    "Take from left + 1 to right - 1"
+   ]
+  ],
+  "uses": [
+   "DNA has parts that read the same in both directions.",
+   "Checking word games.",
+   "Cutting a long wooden stick in the cheapest order, which uses the same \"ranges inside ranges\" idea."
+  ],
+  "kinds": [
+   [
+    "\"The longest palindrome\"",
+    "Longest Palindromic Substring"
+   ],
+   [
+    "\"How many palindromes?\"",
+    "Palindromic Substrings"
+   ],
+   [
+    "\"The best order to remove or cut\"",
+    "Burst Balloons, Minimum Cost to Cut a Stick"
+   ]
+  ],
+  "growth": [
+   "n3",
+   "n2"
+  ]
  },
  "81": {
   "picture": "A family tree of houses: if you take from a house, you must not take from its direct children. Each house reports two numbers to its parent: \"the best if you leave me out\" and \"the best if you take me\". With these two numbers, the parent can decide without looking further down.",
@@ -7715,7 +11026,64 @@
   "approach": {
    "337": "Each house reports two numbers: the best without it, and the best with it. If you take a house, use the \"without\" numbers of its children. If you leave it, use the better number of each child.",
    "698": "Every group must have the sum total / k. Fill one group after another. A bitmask says which numbers are used, and for each one you store how full the open group is. Add a number only if it still fits."
-  }
+  },
+  "small": {
+   "task": "A boss and two workers. Fun points at the party: boss 5, workers 3 and 4. A worker does not come if the boss comes. What is the most fun?",
+   "steps": [
+    "Each worker tells the boss: \"without me 0, with me 3\" and \"without me 0, with me 4\".",
+    "If the boss comes, the workers stay at home: 5 + 0 + 0 = 5.",
+    "If the boss stays at home: 3 + 4 = 7. The answer is 7."
+   ]
+  },
+  "why": "Each person tells their boss everything that matters: the best with them and the best without them. The boss needs nothing else to choose. So every pair of answers is correct, from the bottom to the top.",
+  "time": [
+   "O(n) for the tree",
+   "Each node answers once. With a set of used items (a mask), it is O(n × 2ⁿ), which works only for up to about 20 items."
+  ],
+  "space": [
+   "O(h), or O(2ⁿ) with a mask",
+   "The open calls in the tree, or one answer for each set of used items."
+  ],
+  "mistakes": [
+   [
+    "Asking each child twice",
+    "The work doubles on each level",
+    "Let each child return both numbers at once"
+   ],
+   [
+    "Thinking that \"boss does not come\" means \"the workers must come\"",
+    "They may stay at home too, if that is better",
+    "Take the better of both for each worker"
+   ],
+   [
+    "Forgetting brackets with bits",
+    "mask & 1 << i == 0 is read wrongly by Java",
+    "Write (mask & (1 << i)) == 0"
+   ]
+  ],
+  "uses": [
+   "Choosing people for a project without a boss and their own report.",
+   "Which stations need a camera so that all are watched?",
+   "Giving tasks to a few workers in the best way."
+  ],
+  "kinds": [
+   [
+    "\"Choose nodes, but not parent and child\"",
+    "House Robber III"
+   ],
+   [
+    "\"Cover a tree with cameras\"",
+    "Binary Tree Cameras"
+   ],
+   [
+    "\"n is at most 20 and you must use each item once\"",
+    "Partition to K Equal Sum Subsets"
+   ]
+  ],
+  "growth": [
+   "exp",
+   "n"
+  ]
  },
  "82": {
   "picture": "A computer stores numbers as a row of light switches: on is 1, off is 0. XOR is a switch that you press: press once and the light is on, press twice and it is off again. So everything that comes twice disappears, and what comes once stays.",
@@ -7875,7 +11243,60 @@
    "338": "The number i has the same ones as i / 2, plus its last bit. i / 2 is smaller, so its count is already known. Fill the list from small to large.",
    "201": "When you count from the lower to the upper number, the last bits change all the time, so AND makes them 0. Only the common front part stays. Shift both to the right until they are equal, and then shift back.",
    "191": "n & (n - 1) removes the lowest 1. Count how often you can do this until the number is 0."
-  }
+  },
+  "small": {
+   "task": "Gloves lie in a box, and each has the number of its pair: 5, 3, 5. Which glove has no partner?",
+   "steps": [
+    "Start with 0. Press the switches of 5: now 5.",
+    "Press the switches of 3: now you have a mix of 5 and 3.",
+    "Press the switches of 5 again: 5 disappears. 3 is left."
+   ]
+  },
+  "why": "Pressing the same switches twice changes nothing. And the order does not matter. So all pairs disappear, wherever they stand, and only the single number is left.",
+  "time": [
+   "O(n)",
+   "One very fast step for each number."
+  ],
+  "space": [
+   "O(1)",
+   "One single number instead of a set."
+  ],
+  "mistakes": [
+   [
+    "Forgetting brackets",
+    "a & b == 0 is read as a & (b == 0)",
+    "Write (a & b) == 0"
+   ],
+   [
+    "Dividing negative numbers in a loop",
+    "The loop never ends or stops too early",
+    "Use >>> to shift"
+   ],
+   [
+    "Using XOR when items come three times",
+    "Three times is not zero",
+    "Count the bits, or use a map"
+   ]
+  ],
+  "uses": [
+   "Rights of a file: read, write and run are three switches.",
+   "Finding errors when data is sent.",
+   "Storing many yes or no settings in one number."
+  ],
+  "kinds": [
+   [
+    "\"All come twice, one comes once\"",
+    "Single Number"
+   ],
+   [
+    "\"How many bits are on?\"",
+    "Number of 1 Bits, Counting Bits"
+   ],
+   [
+    "\"Which number is missing?\"",
+    "Missing Number"
+   ]
+  ]
  },
  "85": {
   "picture": "You want to turn a photo by 90 degrees, but you have no second sheet. Two simple steps do it: first mirror it along the diagonal, then mirror each row. Each step is just swapping two cells, and you can check each one with a small example.",
@@ -7980,7 +11401,64 @@
    "48": "First swap rows and columns by mirroring along the diagonal. Then turn each row around. Together this is a turn by 90 degrees to the right.",
    "54": "Read the top row, the right column, the bottom row and the left column. After each one, move its border inwards. Before the bottom row and the left column, check if they still exist.",
    "307": "Prefix sums are quick to read but slow to change. A Fenwick tree does both in about log n steps. Store the current values too, because an update adds only the difference between new and old."
-  }
+  },
+  "small": {
+   "task": "Turn this 2 × 2 picture to the right: the top row is A B, the bottom row is C D.",
+   "steps": [
+    "Mirror along the line from the top left to the bottom right: B and C change places. Now A C, B D.",
+    "Mirror each row: C A, D B.",
+    "Check: C was at the bottom left and is now at the top left. That is a turn to the right."
+   ]
+  },
+  "why": "A turn to the right moves row r, column c to row c, last column - r. The first mirror swaps row and column. The second one turns the column around. Together they do exactly this for every cell.",
+  "time": [
+   "O(rows × columns)",
+   "Each cell is moved or read a fixed number of times."
+  ],
+  "space": [
+   "O(1)",
+   "You swap in place and need only one helper variable."
+  ],
+  "mistakes": [
+   [
+    "Mirroring every cell",
+    "Each pair is swapped twice, and nothing changes",
+    "Only swap where the column is larger than the row"
+   ],
+   [
+    "Reading a row twice in the spiral",
+    "A single row or column appears twice",
+    "Check before the way back if something is left"
+   ],
+   [
+    "Mixing up rows and columns",
+    "It works for square tables only",
+    "Test with 2 × 3"
+   ]
+  ],
+  "uses": [
+   "Turning a photo on your phone.",
+   "Drawing the board of a game.",
+   "Filters for pictures work on tables of numbers."
+  ],
+  "kinds": [
+   [
+    "\"Turn or mirror a table\"",
+    "Rotate Image, Transpose Matrix"
+   ],
+   [
+    "\"Read in a spiral\"",
+    "Spiral Matrix"
+   ],
+   [
+    "\"Set rows and columns\"",
+    "Set Matrix Zeroes"
+   ],
+   [
+    "\"Sums of rectangles\"",
+    "Range Sum Query 2D"
+   ]
+  ]
  },
  "86": {
   "picture": "A hotel has rooms 1 to 5, and the guests have numbers 1 to 5. Put a sign on the door of room 3 when guest 3 comes. If there is already a sign, this number came twice. You need no extra list, because the doors are your list.",
@@ -8118,7 +11596,64 @@
    "442": "Every value has a home: place value - 1. Make the number there negative. If it is negative already, this value came before, so it is a duplicate.",
    "287": "Read the array as arrows: from place i to place a[i]. A duplicate means that two arrows point to the same place, so there is a circle. Find it with a slow and a fast finger. Then let one finger start at the beginning. They meet at the duplicate.",
    "41": "The answer is between 1 and n + 1. Swap each value from 1 to n to its own place. Then look for the first place that holds a wrong value. If all are right, the answer is n + 1."
-  }
+  },
+  "small": {
+   "task": "Five lockers, five keys with the numbers 3, 1, 3, 5, 2. Which number appears twice, and which is missing?",
+   "steps": [
+    "Key 3: put a sticker on locker 3. Key 1: sticker on locker 1.",
+    "Key 3: locker 3 already has a sticker, so 3 appears twice.",
+    "Key 5 and key 2: stickers. Locker 4 has none, so 4 is missing."
+   ]
+  },
+  "why": "Each number from 1 to n has exactly one place that belongs to it. A mark on the place means \"I have seen this number\". The minus sign is a mark that does not destroy the number, because you can still read it without the sign.",
+  "time": [
+   "O(n)",
+   "One walk to set the marks, and maybe a second one to read them."
+  ],
+  "space": [
+   "O(1)",
+   "The marks are in the array itself."
+  ],
+  "mistakes": [
+   [
+    "Reading a number that already has a minus",
+    "You get a negative position and crash",
+    "Use Math.abs"
+   ],
+   [
+    "Forgetting that places start at 0",
+    "Number n has no place",
+    "Number x belongs to place x - 1"
+   ],
+   [
+    "Changing the input without asking",
+    "Someone else may still need it",
+    "Ask, or restore the signs at the end"
+   ]
+  ],
+  "uses": [
+   "Sorting numbered keys into numbered boxes.",
+   "Which invoice number is missing?",
+   "Which seat was sold twice?"
+  ],
+  "kinds": [
+   [
+    "\"Numbers from 1 to n, find the double or missing one\"",
+    "Find All Duplicates, Find the Duplicate Number"
+   ],
+   [
+    "\"The first missing positive number\"",
+    "First Missing Positive"
+   ],
+   [
+    "\"Without extra memory\"",
+    "Set Mismatch"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  },
  "87": {
   "picture": "You want to know 3 to the power of 8. You can multiply 3 eight times. Or you square: 3 × 3 = 9, 9 × 9 = 81, 81 × 81 = 6,561. Three steps instead of seven. Doubling is much faster than counting up.",
@@ -8264,7 +11799,64 @@
    "50": "Do not multiply n times. Square the base and halve the exponent. When the exponent is odd, multiply one base into the result. For a negative exponent, use 1 / x. Store n as long, because the smallest int has no positive partner.",
    "204": "Make a list of all numbers below n. Go from 2 upwards. A number that is not crossed out is prime. Count it, and cross out its multiples, starting with its square.",
    "29": "Subtracting the divisor one by one is too slow. Double it as long as it fits: 3, 6, 12, 24. Subtract the largest one and add how many divisors it contains. Then repeat with the rest."
-  }
+  },
+  "small": {
+   "task": "You fold a sheet of paper 5 times. How many layers do you have? And how do you get 2 to the power of 10 with it?",
+   "steps": [
+    "Each fold doubles: 2, 4, 8, 16, 32. So 2 to the power of 5 is 32.",
+    "2 to the power of 10 is 32 × 32 = 1,024.",
+    "You needed one more multiplication instead of five."
+   ]
+  },
+  "why": "10 times the same number is 5 times and again 5 times. Both halves are equal, so you calculate only one and multiply it by itself. If the power is odd, one extra factor is left.",
+  "time": [
+   "O(log n)",
+   "The power is halved in each step. Even a billion needs only about 30 steps."
+  ],
+  "space": [
+   "O(1)",
+   "With a loop. The list of primes up to n needs O(n)."
+  ],
+  "mistakes": [
+   [
+    "Calculating the half twice",
+    "You lose the whole advantage",
+    "Store it in a variable"
+   ],
+   [
+    "Turning the smallest int around",
+    "Its positive number does not fit in an int",
+    "Change to long first"
+   ],
+   [
+    "Testing every divisor up to n",
+    "It is slow for large numbers",
+    "Up to the square root is enough"
+   ]
+  ],
+  "uses": [
+   "Encrypting messages uses very large powers and primes.",
+   "Interest that grows each year.",
+   "Two lights that blink every 4 and 6 seconds: when do they blink together?"
+  ],
+  "kinds": [
+   [
+    "\"A large power\"",
+    "Pow(x, n)"
+   ],
+   [
+    "\"How many primes?\"",
+    "Count Primes"
+   ],
+   [
+    "\"The largest common divisor\"",
+    "Greatest Common Divisor of Strings"
+   ]
+  ],
+  "growth": [
+   "n",
+   "log"
+  ]
  },
  "88": {
   "picture": "You search for \"abab\" in a long text and compare letter by letter. After \"aba\" there is a mismatch. Do you really have to start again from zero? No: the last \"a\" that you read could be the start of a new match. You already know what you have read.",
@@ -8403,7 +11995,64 @@
    "28": "The simple way compares the pattern at each position. KMP remembers how much of a match can be kept after a mismatch, and never goes back in the text.",
    "187": "Move a window of 10 letters over the text. Keep one set with all windows you have seen, and one with those seen at least twice. The second set is the answer.",
    "1392": "You look for the longest beginning that is also the ending, but not the whole text. That is exactly the last value of the KMP table."
-  }
+  },
+  "small": {
+   "task": "Search for \"ABAC\" in the text \"ABABAC\".",
+   "steps": [
+    "A, B, A fit. Then the text has B, but you need C.",
+    "Do not start again. The last A that you read could be the start of a new match. So you already have 1 letter.",
+    "Go on: B fits, A fits, C fits. Found at position 2."
+   ]
+  },
+  "why": "When a match breaks, you know the last letters you read, because they were equal to your word. So you know which beginning of the word still fits. You never have to read a letter of the text twice.",
+  "time": [
+   "O(n + m)",
+   "You go through the text once and prepare the word once."
+  ],
+  "space": [
+   "O(m)",
+   "One number for each letter of the word you look for."
+  ],
+  "mistakes": [
+   [
+    "Going back in the text",
+    "You read the same letters again, and it can become slow",
+    "Only change how much of the word fits"
+   ],
+   [
+    "Falling back only once",
+    "The shorter beginning may not fit either",
+    "Fall back in a while loop"
+   ],
+   [
+    "Trusting equal hash numbers",
+    "Two different texts can have the same number",
+    "Compare the letters once more"
+   ]
+  ],
+  "uses": [
+   "\"Find\" in a text editor or browser.",
+   "Searching for a pattern in DNA.",
+   "Checking whether a text was copied."
+  ],
+  "kinds": [
+   [
+    "\"Where does this word appear?\"",
+    "Find the Index of the First Occurrence"
+   ],
+   [
+    "\"Is it a repeated pattern?\"",
+    "Repeated Substring Pattern"
+   ],
+   [
+    "\"Which parts appear more than once?\"",
+    "Repeated DNA Sequences"
+   ]
+  ],
+  "growth": [
+   "nk",
+   "n"
+  ]
  },
  "89": {
   "picture": "You draw a lottery number from a row of tickets. If a ticket is removed from the middle, the row has a hole. You do not move all tickets. You just take the last one and put it in the hole. The order does not matter in a lottery.",
@@ -8525,7 +12174,64 @@
    "380": "Use a list for random picks and a map to find positions. To remove an item, put the last one in its place, cut off the end, and update the map.",
    "528": "Imagine a long ruler on which each number gets a piece as long as its weight. Throw a dart at a random place. Prefix sums tell you where the pieces end, and binary search finds the piece that was hit.",
    "460": "Keep for each number of uses a list of its keys, in the order of their last use. When a key is used, it moves to the next list. When room is needed, remove the oldest key from the list with the fewest uses. A new key has 1 use, so the lowest number is then 1."
-  }
+  },
+  "small": {
+   "task": "Names for a prize draw stand in a list: 0 Ann, 1 Bob, 2 Cem, 3 Dora. Bob leaves. How do you remove him quickly?",
+   "steps": [
+    "Your notes say: Bob is at place 1.",
+    "Take the last one, Dora, and put her on place 1. Shorten the list by one.",
+    "Correct the note: Dora is at place 1 now. The list is Ann, Dora, Cem, without a gap."
+   ]
+  },
+  "why": "In a draw, the order does not matter. So you may fill the gap with the last item. Because there is never a gap, every place from 0 to the end holds a name, and each has the same chance.",
+  "time": [
+   "O(1) on average",
+   "One lookup, one swap and one deletion at the end."
+  ],
+  "space": [
+   "O(n)",
+   "Each item is in the list and in the notes."
+  ],
+  "mistakes": [
+   [
+    "Not correcting the note of the moved item",
+    "Later you look for Dora in the wrong place",
+    "Update her place in the map"
+   ],
+   [
+    "Removing from the middle of the list",
+    "All items behind it move, which takes n steps",
+    "Swap with the last one first"
+   ],
+   [
+    "Removing by value but giving an int",
+    "Java takes it as a position",
+    "Remove by position, always the last one"
+   ]
+  ],
+  "uses": [
+   "Playing a random song from a playlist that changes.",
+   "Showing a random advertisement, some more often than others.",
+   "Drawing a prize winner."
+  ],
+  "kinds": [
+   [
+    "\"Insert, delete and pick at random\"",
+    "Insert Delete GetRandom O(1)"
+   ],
+   [
+    "\"Pick, but some more often\"",
+    "Random Pick with Weight"
+   ],
+   [
+    "\"Design a structure with fast operations\"",
+    "Design HashMap, Time Based Key-Value Store"
+   ]
+  ],
+  "growth": [
+   "n",
+   "one"
+  ]
  },
  "92": {
   "picture": "A company wants to know its sales up to any day, and yesterday's number is sometimes corrected. One boss who adds up everything is slow to update. So there are team leaders: one for each 2 days, one for each 4 days, one for each 8 days. A change only affects a few leaders, and a total needs only a few of them.",
@@ -8670,7 +12376,64 @@
   "approach": {
    "315": "Go from right to left. Everything you have seen so far stands on the right. Ask how many of these numbers are smaller, and then add the current one. The Fenwick tree counts by rank, so both take log n steps.",
    "493": "You want pairs where an earlier number is more than twice a later one. Before you add a number, count the earlier ones that are larger than twice its value. Use long for the doubling. Merge sort can count them too, while it joins two halves."
-  }
+  },
+  "small": {
+   "task": "Eight days of sales. Day 3 is corrected by +5. Which team leaders must know, and how do you get the total of days 1 to 6?",
+   "steps": [
+    "Leaders keep sums of 1, 2, 4 or 8 days. Day 3 is in: day 3, days 1 to 4, days 1 to 8. So 3 numbers change.",
+    "The total of days 1 to 6 is made of two blocks: days 1 to 4 and days 5 to 6.",
+    "So a change needs 3 steps and a total needs 2, instead of up to 8."
+   ]
+  },
+  "why": "Every number can be made of powers of two: 6 = 4 + 2. So every range from the start is made of a few blocks with these sizes. A day is only in a few blocks too, because each larger block is twice as large.",
+  "time": [
+   "O(log n) for each change and each sum",
+   "For 100,000 days that is at most 17 steps. For n changes, that is O(n log n)."
+  ],
+  "space": [
+   "O(n)",
+   "One sum for each position."
+  ],
+  "mistakes": [
+   [
+    "Starting at position 0",
+    "The loop never ends",
+    "Start counting at 1"
+   ],
+   [
+    "Using it when nothing changes",
+    "It is more work than needed",
+    "Normal prefix sums are enough then"
+   ],
+   [
+    "Counting equal values by accident",
+    "\"Smaller\" and \"smaller or equal\" differ by one",
+    "Ask for the sum up to rank - 1"
+   ]
+  ],
+  "uses": [
+   "Ranking lists that change all the time.",
+   "Sales reports with later corrections.",
+   "How many players have fewer points than you?"
+  ],
+  "kinds": [
+   [
+    "\"Sums with changes in between\"",
+    "Range Sum Query - Mutable"
+   ],
+   [
+    "\"How many smaller ones come after it?\"",
+    "Count of Smaller Numbers After Self"
+   ],
+   [
+    "\"How many pairs are in the wrong order?\"",
+    "Reverse Pairs"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "nlog"
+  ]
  },
  "93": {
   "picture": "Islands are connected by bridges. If there is a second way around, losing one bridge is no problem. A bridge is critical when it is the only connection. So ask for each bridge: from the other side, can I get back to an earlier island without using this bridge?",
@@ -8804,6 +12567,63 @@
   "approach": {
    "1192": "Walk through the network once. Give each server a number and find the earliest number that its part can reach by another way. If the part behind a connection cannot get back, the connection is critical.",
    "1568": "You can always split off a corner cell with 2 changes, so the answer is at most 2. If there is not exactly one island at the start, it is 0. If the removal of one single cell splits the island, it is 1. Grids are small here, so you can try each cell."
-  }
+  },
+  "small": {
+   "task": "Four villages: A, B and C are connected in a triangle. D has only one road, to C. Which road must not break?",
+   "steps": [
+    "If A to B breaks, you can still go A, C, B. Not critical.",
+    "The same is true for the other two roads of the triangle.",
+    "If C to D breaks, nobody gets to D. This road is critical."
+   ]
+  },
+  "why": "A road is safe if there is another way around it. During the walk, each place reports the earliest place it can reach without the road you came on. If that is not before or at your own place, there is no other way, and the road is critical.",
+  "time": [
+   "O(V + E)",
+   "Each place is visited once, and each road is looked at twice."
+  ],
+  "space": [
+   "O(V + E)",
+   "The list of roads, two numbers for each place, and the open calls."
+  ],
+  "mistakes": [
+   [
+    "Going back on the same road and counting it as another way",
+    "Then no road ever looks critical",
+    "Skip the road you came on"
+   ],
+   [
+    "Mixing up the two numbers",
+    "You report too many roads",
+    "It is critical if low of the child is larger than the number of the parent"
+   ],
+   [
+    "Very long chains",
+    "Too many open calls stop the program",
+    "Use a larger stack, or your own"
+   ]
+  ],
+  "uses": [
+   "Which cable would split the company network?",
+   "Which road does a village depend on?",
+   "Which person connects two groups?"
+  ],
+  "kinds": [
+   [
+    "\"Which connection must not fail?\"",
+    "Critical Connections in a Network"
+   ],
+   [
+    "\"Which point must not fail?\"",
+    "articulation points"
+   ],
+   [
+    "\"Which parts stay connected after any single failure?\"",
+    "groups with two separate ways"
+   ]
+  ],
+  "growth": [
+   "n2",
+   "n"
+  ]
  }
 }

@@ -84,7 +84,7 @@ Then use `prep` and that password in `application.properties`.
 
 ## Back up your progress
 
-Open **Backup** in the menu and choose **Download my progress**. The same page loads such a file again, here or in an account on the internet. To copy the whole database instead:
+Open **Backup** in the menu and choose **Download my progress**. The same page loads such a file again, here or in an account on the internet. **Reset my progress** there deletes everything you have done and makes today your first day. The plan and the contest results stay, because each contest can be taken only once. To copy the whole database instead:
 
 ```
 mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
@@ -108,6 +108,7 @@ Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `fro
 | Request | What it does |
 | --- | --- |
 | `GET /progress` | Everything the user has saved |
+| `DELETE /progress` | Starts again from zero, but keeps the plan and the contests |
 | `PUT /study-plan` | Saves the start date, the number of days, the minutes a day and the order |
 | `PUT /study-days/{day}`, `PUT /study-days/{day}/tasks` | Saves a day and its to-do list |
 | `PUT` or `DELETE /problem-results/{problemId}` | Saves or clears a result and the confidence |

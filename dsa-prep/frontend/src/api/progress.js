@@ -23,6 +23,8 @@ export async function fetchProgress() {
   };
 }
 
+/** Deletes everything except the plan and the contests. */
+export const deleteProgress = () => api.delete('progress');
 export const putPlan = (plan, options) => api.put('study-plan', plan, options);
 export const putItem = (kind, id, value, options) => api.put(RESOURCES[kind][1](encodeURIComponent(id)), value, options);
 export const deleteItem = (kind, id, options) => api.delete(RESOURCES[kind][1](encodeURIComponent(id)), options);

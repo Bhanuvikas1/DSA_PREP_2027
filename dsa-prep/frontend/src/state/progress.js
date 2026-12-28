@@ -1,8 +1,9 @@
 // Saved progress. The page shows a change at once, then sends it to the server.
 // If the server refuses a change, the page goes back to the last saved value.
 import { useSyncExternalStore } from 'react';
-import { deleteItem, fetchProgress, postSubmission, putItem, putPlan } from '../api/progress.js';
-import { planPart } from '../domain/schedule.js';
+import { deleteItem, deleteProgress, fetchProgress, postSubmission, putItem, putPlan } from '../api/progress.js';
+import { isoOf } from '../domain/plan.js';
+import { planPart, withStart } from '../domain/schedule.js';
 import { currentAccount, loadAccount } from './account.js';
 
 const EMPTY = {
@@ -124,6 +125,19 @@ export async function submit(submission) {
 export const removeProblem = (id) => send(`problems/${id}`, null);
 /** Saves the start date, the time and the order of the lessons. See schedule.js. */
 export const savePlan = (plan) => send('plan', planPart(plan));
+
+/** Starts again from zero, with today as the first day. The plan and the contests stay. Throws an error when the server does not do it. */
+export async function resetProgress() {
+  await Promise.all(queues.values()); // a change that is still on its way must not come back afterwards
+  try {
+    await deleteProgress();
+  } catch (error) {
+    checkLogin(error);
+    throw error;
+  }
+  await load();
+  if (!await savePlan(withStart(snapshot, isoOf(new Date())))) throw new Error('Your progress is reset, but the start date was not saved. Choose it on Home.');
+}
 
 const subscribe = (listener) => {
   listeners.add(listener);

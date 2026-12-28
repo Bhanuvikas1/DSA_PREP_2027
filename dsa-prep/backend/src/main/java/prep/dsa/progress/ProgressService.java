@@ -33,6 +33,15 @@ class ProgressService {
         return repository.load(userId);
     }
 
+    /**
+     * Deletes what the user has done and written. The plan stays. So does everything about contests, because each one can be
+     * taken only once, and a reset must not give a second attempt.
+     */
+    @Transactional
+    void reset(int userId) {
+        repository.deleteAllExceptContests(userId);
+    }
+
     /** Saves the settings and the order together, because one without the other would show a wrong calendar. */
     @Transactional
     void saveStudyPlan(int userId, StudyPlan plan) {

@@ -729,3 +729,6 @@ sup { font-size: .72em; line-height: 0; }
 .testcase legend { padding: 0 6px; font-weight: 700; }
 .testcase .link { justify-self: start; }
 @media (min-width: 700px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pair > .link { grid-column: 1 / -1; } }
+.reset { display: grid; gap: 14px; justify-items: start; }
+.reset label { display: grid; gap: 6px; font-weight: 600; }
+.reset input { width: 220px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }

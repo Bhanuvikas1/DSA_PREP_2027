@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -45,6 +46,12 @@ class ProgressControllerTest {
         mvc.perform(put("/api/v1/problem-results/217").requestAttr("userId", LOCAL_USER).contentType(MediaType.APPLICATION_JSON).content(RESULT))
                 .andExpect(status().isNoContent());
         verify(service).saveProblemResult(eq(LOCAL_USER), eq("217"), any());
+    }
+
+    @Test
+    void resetsOnlyTheProgressOfTheUser() throws Exception {
+        mvc.perform(delete("/api/v1/progress").requestAttr("userId", LOCAL_USER)).andExpect(status().isNoContent());
+        verify(service).reset(LOCAL_USER);
     }
 
     @ParameterizedTest

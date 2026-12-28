@@ -226,7 +226,7 @@ export function chaptersOf(progress) {
         {
           id: 'account', title: 'Your account and data', alt: 'The page with the login and the progress file',
           text: 'Your progress is saved in your account, so you can continue on any computer or phone.',
-          steps: ['Download your progress as a file whenever you like.', 'You can also change your password here, or delete your account and all your data.'], href: '#/account', link: 'Open the page',
+          steps: ['Download your progress as a file whenever you like.', 'You can also change your password here, or delete your account and all your data.', 'Do you want to start again? Reset my progress takes you back to day 1. Your contest results stay.'], href: '#/account', link: 'Open the page',
         },
         {
           id: 'report', title: 'Report a mistake or send feedback', alt: 'A form that asks what is wrong or unclear',

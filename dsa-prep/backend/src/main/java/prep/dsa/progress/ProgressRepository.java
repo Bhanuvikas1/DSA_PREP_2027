@@ -107,6 +107,17 @@ class ProgressRepository {
                 contests, drill);
     }
 
+    void deleteAllExceptContests(int userId) {
+        for (String table : List.of("study_days", "day_tasks", "design_sessions", "drill_answers")) {
+            jdbc.sql("DELETE FROM " + table + " WHERE user_id = ?").param(userId).update();
+        }
+        // The ids of contest problems and of their programs start with c, as in c7-2.
+        for (String table : List.of("problem_results", "explanations", "mistakes", "submissions")) {
+            jdbc.sql("DELETE FROM " + table + " WHERE user_id = ? AND problem_id NOT LIKE 'c%'").param(userId).update();
+        }
+        jdbc.sql("DELETE FROM solutions WHERE user_id = ? AND program_id NOT LIKE 'c%'").param(userId).update();
+    }
+
     void savePlanSettings(int userId, StudyPlan plan) {
         jdbc.sql("REPLACE INTO plan_settings (user_id, start_date, plan_days, daily_minutes) VALUES (?, ?, ?, ?)")
                 .params(userId, plan.startDate(), plan.planDays(), plan.dailyMinutes()).update();

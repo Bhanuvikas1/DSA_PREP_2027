@@ -54,6 +54,15 @@ class AccessFilterTest {
     }
 
     @Test
+    void opensOnlySharedProfilesWithoutALogin() throws Exception {
+        when(accounts.findUserId(any())).thenReturn(null);
+        assertThat(statusOf(PUBLIC, request("GET", "/api/v1/profiles/sam-lee", "prep.example"))).isEqualTo(200);
+        assertThat(statusOf(PUBLIC, request("GET", "/api/v1/profiles/sam/progress", "prep.example"))).isEqualTo(401);
+        assertThat(statusOf(PUBLIC, request("GET", "/api/v1/profile", "prep.example"))).isEqualTo(401);
+        assertThat(statusOf(PUBLIC, request("PUT", "/api/v1/profiles/sam-lee", "prep.example"))).isEqualTo(401);
+    }
+
+    @Test
     void recordsTheVisitOfAUser() throws Exception {
         when(accounts.findUserId(any())).thenReturn(7);
         assertThat(statusOf(PUBLIC, request("GET", "/api/v1/progress", "prep.example"))).isEqualTo(200);

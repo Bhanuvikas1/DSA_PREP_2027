@@ -168,3 +168,12 @@ CREATE TABLE IF NOT EXISTS visits (
     PRIMARY KEY (user_id, day),
     KEY (day)
 ) CHARACTER SET utf8mb4;
+
+-- The page that a user can share. Others see it only while is_public is true.
+CREATE TABLE IF NOT EXISTS profiles (
+    user_id   INT PRIMARY KEY,
+    handle    VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+    name      VARCHAR(60) NOT NULL,
+    leetcode  VARCHAR(40) NOT NULL,
+    is_public BOOLEAN NOT NULL
+) CHARACTER SET utf8mb4;

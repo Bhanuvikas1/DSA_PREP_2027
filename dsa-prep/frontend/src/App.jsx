@@ -10,6 +10,8 @@ import FeedbackPage from './pages/FeedbackPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import MessagesPage from './pages/MessagesPage.jsx';
 import PlanPage from './pages/PlanPage.jsx';
+import ProfilePage from './pages/ProfilePage.jsx';
+import PublicProfilePage from './pages/PublicProfilePage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import RevisionPage from './pages/RevisionPage.jsx';
 import Sidebar from './components/Sidebar.jsx';
@@ -38,6 +40,7 @@ function useHash() {
 }
 
 function Site({ path }) {
+  const { loginRequired } = useAccount();
   const progress = useProgress();
   const [, dayPath, number, tab, step] = /^(day\/(\d+))(?:\/(\w+))?(?:\/(\d+))?$/.exec(path) ?? [];
   const day = Number(number);
@@ -55,7 +58,7 @@ function Site({ path }) {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage /> }) };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
@@ -73,6 +76,11 @@ export default function App() {
   const { phase, loginRequired, email } = useAccount();
   useEffect(() => { loadAccount(); }, []);
   if (phase === 'loading') return null;
-  if (loginRequired && !email) return path === 'privacy' ? <PrivacyPage /> : path === 'about' ? <AboutPage /> : <WelcomePage form={path} />;
+  if (loginRequired && !email) {
+    if (path === 'privacy') return <PrivacyPage />;
+    if (path === 'about') return <AboutPage />;
+    if (path.startsWith('u/')) return <PublicProfilePage key={path} handle={path.slice(2)} />;
+    return <WelcomePage form={path} />;
+  }
   return <Site path={path} />; // also when the server did not answer, because the pages then offer to try again
 }

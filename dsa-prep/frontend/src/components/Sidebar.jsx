@@ -8,7 +8,7 @@ import Icon from './Icon.jsx';
 const groups = (today, { loginRequired, ownsSite }) => [
   ['Learn', [['', 'Home', 'home'], [today, 'Today', 'today'], ['start', 'Start here', 'start'], ['days', 'All days', 'days'], ['design', 'System design', 'design']]],
   ['Practise', [['contests', 'Contests', 'contests'], ['drill', 'Guess the pattern', 'drill'], ['revision', 'Revision', 'revision'], ['solved', 'Solved problems', 'solved']]],
-  ['Settings', [['plan', 'My order', 'plan'], ['account', loginRequired ? 'Account' : 'Backup', 'account']]],
+  ['Settings', [['plan', 'My order', 'plan'], ...(loginRequired ? [['profile', 'My profile', 'profile']] : []), ['account', loginRequired ? 'Account' : 'Backup', 'account']]],
   ['This site', [['guide', 'Site guide', 'article'], ['feedback', 'Feedback', 'feedback'], ...(ownsSite ? [['messages', 'Messages', 'messages'], ['statistics', 'Statistics', 'statistics']] : []), ['about', 'About me', 'about']]],
 ];
 

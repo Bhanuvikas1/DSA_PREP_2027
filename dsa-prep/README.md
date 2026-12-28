@@ -92,7 +92,7 @@ mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
 
 | Folder | What it holds |
 | --- | --- |
-| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `feedback`, `about`, `statistics`, `email`, `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
+| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `feedback`, `about`, `profile` (the page a user can share), `statistics`, `email`, `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
 | `frontend/src/pages`, `components` | React. A page for each address, and the parts they share. |
 | `frontend/src/domain` | The rules, without React: the calendar, contests, points and revision |
 | `frontend/src/state`, `api` | Saved progress in the browser, and the only code that calls the server |
@@ -118,6 +118,7 @@ Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `fro
 | `GET /feedback-messages`, `PUT /feedback-messages/{id}/status`, `DELETE /feedback-messages/{id}` | Reads and sorts the messages, for the owner only |
 | `GET /statistics`, `GET /statistics/users` | Counts users and activity, reads the health of the server, and lists the accounts, for the owner only |
 | `GET` or `PUT /about` | Reads the About me page, or changes it (owner only) |
+| `GET` or `PUT /profile`, `GET /profiles/{handle}` | Reads or changes the user's own profile, or reads a public one (also without a login) |
 | `GET` or `POST /account`, `PUT /account/password`, `POST /account/email-codes`, `POST /account/password-reset`, `POST /account/deletion` | Accounts, on the internet only |
 | `POST` or `DELETE /session` | Logs in or out |
 

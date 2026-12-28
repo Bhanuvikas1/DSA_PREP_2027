@@ -11,6 +11,7 @@ export default function PrivacyPage() {
             <li>Your email address. It is your login, and the site sends codes to it when you create your account or forget your password.</li>
             <li>Your password, in a form that can&apos;t be turned back into the original.</li>
             <li>What you enter here: finished days and problems, notes, explanations, programs and contest results.</li>
+            <li>The days on which you opened the site. The owner of the site only sees how many people came, not who.</li>
             <li>The messages you send with Feedback or Report a mistake. The owner of the site reads them together with your email address.</li>
           </ul>
           <h3>What it does not do</h3>

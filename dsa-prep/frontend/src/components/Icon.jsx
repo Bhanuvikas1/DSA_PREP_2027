@@ -12,6 +12,7 @@ const PATHS = {
   plan: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
   feedback: 'M4 5h16v11H11l-5 4v-4H4z',
   messages: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  statistics: 'M4 20h16M7 16v-5M12 16V5M17 16v-8',
   about: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.01',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M6 6l12 12M18 6L6 18',

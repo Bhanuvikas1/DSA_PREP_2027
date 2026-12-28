@@ -14,6 +14,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import prep.dsa.account.AccountService;
 import prep.dsa.account.LoginCookie;
 import prep.dsa.config.SiteProperties;
+import prep.dsa.statistics.VisitRecorder;
 
 /**
  * Decides who may call the API, and names the user of each request in its "userId" attribute.
@@ -32,10 +33,12 @@ class AccessFilter extends OncePerRequestFilter {
 
     private final SiteProperties site;
     private final AccountService accounts;
+    private final VisitRecorder visits;
 
-    AccessFilter(SiteProperties site, AccountService accounts) {
+    AccessFilter(SiteProperties site, AccountService accounts, VisitRecorder visits) {
         this.site = site;
         this.accounts = accounts;
+        this.visits = visits;
     }
 
     @Override
@@ -57,6 +60,9 @@ class AccessFilter extends OncePerRequestFilter {
         if (userId == null && !OPEN.contains(request.getMethod() + " " + request.getServletPath())) {
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             return;
+        }
+        if (userId != null) {
+            visits.record(userId);
         }
         request.setAttribute("userId", userId);
         chain.doFilter(request, response);

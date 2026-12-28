@@ -160,3 +160,11 @@ CREATE TABLE IF NOT EXISTS about_page (
     github   VARCHAR(200) NOT NULL,
     website  VARCHAR(200) NOT NULL
 ) CHARACTER SET utf8mb4;
+
+-- One row for each day on which a user opened the site, in UTC. It holds nothing about what they did.
+CREATE TABLE IF NOT EXISTS visits (
+    user_id INT NOT NULL,
+    day     DATE NOT NULL,
+    PRIMARY KEY (user_id, day),
+    KEY (day)
+) CHARACTER SET utf8mb4;

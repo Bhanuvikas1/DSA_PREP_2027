@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import prep.dsa.account.AccountService;
 import prep.dsa.config.SiteProperties;
+import prep.dsa.statistics.VisitRecorder;
 
 @WebMvcTest(AboutController.class)
 @EnableConfigurationProperties(SiteProperties.class)
@@ -34,6 +35,8 @@ class AboutControllerTest {
     private AboutRepository repository;
     @MockitoBean
     private AccountService accounts;
+    @MockitoBean
+    private VisitRecorder visits;
 
     @Test
     void theOwnerCanWriteThePage() throws Exception {

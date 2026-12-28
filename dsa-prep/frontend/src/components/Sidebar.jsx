@@ -9,7 +9,7 @@ const groups = (today, { loginRequired, ownsSite }) => [
   ['Learn', [['', 'Home', 'home'], [today, 'Today', 'today'], ['start', 'Start here', 'start'], ['days', 'All days', 'days'], ['design', 'System design', 'design']]],
   ['Practise', [['contests', 'Contests', 'contests'], ['drill', 'Guess the pattern', 'drill'], ['revision', 'Revision', 'revision'], ['solved', 'Solved problems', 'solved']]],
   ['Settings', [['plan', 'My order', 'plan'], ['account', loginRequired ? 'Account' : 'Backup', 'account']]],
-  ['This site', [['feedback', 'Feedback', 'feedback'], ...(ownsSite ? [['messages', 'Messages', 'messages']] : []), ['about', 'About me', 'about']]],
+  ['This site', [['feedback', 'Feedback', 'feedback'], ...(ownsSite ? [['messages', 'Messages', 'messages'], ['statistics', 'Statistics', 'statistics']] : []), ['about', 'About me', 'about']]],
 ];
 
 function Look() {

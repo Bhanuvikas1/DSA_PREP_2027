@@ -8,6 +8,7 @@ import Icon from './Icon.jsx';
 import LazyWorkspace from './LazyWorkspace.jsx';
 import MistakeNote from './MistakeNote.jsx';
 import ReportMistake from './ReportMistake.jsx';
+import ShareProblem from './ShareProblem.jsx';
 
 const RESULTS = [['solved', 'Solved'], ['hint', 'With hint'], ['stuck', 'Stuck']];
 
@@ -66,6 +67,7 @@ export default function ProblemRow({ id, hidePattern = false, hideLink = false }
         {result.status && bucketOf(result) && <p className="soft">In your {BUCKETS[bucketOf(result)].name} bucket, {comesBack(daysUntilDue(result))}.</p>}
       </div>
       {['hint', 'stuck'].includes(result.status) && <MistakeNote id={id} />}
+      <ShareProblem id={id} />
       <ReportMistake target={`problem/${id}`} />
     </section>
   );

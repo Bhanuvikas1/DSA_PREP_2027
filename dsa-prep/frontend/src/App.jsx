@@ -20,11 +20,14 @@ import Tour from './components/Tour.jsx';
 import WelcomePage from './pages/WelcomePage.jsx';
 import { CONTESTS } from './domain/contests.js';
 import { LAST_DAY, idAt, slotOf, todayOf } from './domain/plan.js';
+import { keepInvitation, takeInvitation, watchGroups } from './state/groups.js';
 import { load, useProgress } from './state/progress.js';
 
 // These need the code editor or a lot of text, so they load when they are opened.
 const ContestPage = lazy(() => import('./pages/ContestPage.jsx'));
 const DrillPage = lazy(() => import('./pages/DrillPage.jsx'));
+const GroupsPage = lazy(() => import('./pages/GroupsPage.jsx'));
+const JoinPage = lazy(() => import('./pages/GroupsPage.jsx').then((page) => ({ default: page.JoinPage })));
 const GuidePage = lazy(() => import('./pages/GuidePage.jsx'));
 const StatisticsPage = lazy(() => import('./pages/StatisticsPage.jsx'));
 const SolvedPage = lazy(() => import('./pages/SolvedPage.jsx'));
@@ -56,9 +59,16 @@ function Site({ path }) {
     return () => document.removeEventListener('visibilitychange', back);
   }, []);
 
+  useEffect(() => {
+    if (!loginRequired) return undefined;
+    const invitation = takeInvitation();
+    if (invitation) window.location.hash = `#/${invitation}`;
+    return watchGroups();
+  }, [loginRequired]);
+
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage tab={second} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage /> }) };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage tab={second} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage />, groups: <GroupsPage id={second} tab={third} />, join: <JoinPage key={second} code={second ?? ''} /> }) };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
@@ -75,12 +85,14 @@ export default function App() {
   const path = useHash();
   const { phase, loginRequired, email } = useAccount();
   useEffect(() => { loadAccount(); }, []);
+  const isVisitor = phase !== 'loading' && loginRequired && !email;
+  useEffect(() => { if (isVisitor && path.startsWith('join/')) keepInvitation(path); }, [isVisitor, path]);
   if (phase === 'loading') return null;
-  if (loginRequired && !email) {
+  if (isVisitor) {
     if (path === 'privacy') return <PrivacyPage />;
     if (path === 'about') return <AboutPage />;
     if (path.startsWith('u/')) return <PublicProfilePage key={path} handle={path.slice(2)} />;
-    return <WelcomePage form={path} />;
+    return <WelcomePage form={path} isInvited={path.startsWith('join/')} />;
   }
   return <Site path={path} />; // also when the server did not answer, because the pages then offer to try again
 }

@@ -1,7 +1,5 @@
 package prep.dsa.profile;
 
-import java.time.Duration;
-
 import jakarta.validation.Valid;
 
 import org.springframework.dao.DuplicateKeyException;
@@ -21,8 +19,6 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/v1")
 class ProfileController {
-
-    private static final Duration CONTEST = Duration.ofMinutes(70);
 
     private final ProfileRepository repository;
 
@@ -49,7 +45,7 @@ class ProfileController {
     /** Open to everyone. The answer for a page that is switched off is the same as for one that does not exist. */
     @GetMapping("/profiles/{handle}")
     PublicProfile getPublicProfile(@PathVariable String handle) {
-        return repository.findPublic(handle, System.currentTimeMillis() - CONTEST.toMillis())
+        return repository.findPublic(handle)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "There is no public profile at this address."));
     }
 }

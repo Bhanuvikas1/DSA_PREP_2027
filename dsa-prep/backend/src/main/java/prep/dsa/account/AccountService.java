@@ -65,7 +65,7 @@ public class AccountService {
     }
 
     /** The owner is whoever created the first account, or the person at this computer when there are no accounts. */
-    boolean isOwner(int userId) {
+    public boolean isOwner(int userId) {
         return userId == (site.isPublic() ? FIRST_ACCOUNT : LOCAL_USER);
     }
 
@@ -75,7 +75,7 @@ public class AccountService {
         }
     }
 
-    String getEmail(int userId) {
+    public String getEmail(int userId) {
         return accounts.get(userId).email();
     }
 

@@ -180,3 +180,36 @@ CREATE TABLE IF NOT EXISTS profiles (
     leetcode  VARCHAR(40) NOT NULL,
     is_public BOOLEAN NOT NULL
 ) CHARACTER SET utf8mb4;
+
+-- Groups of friends who study together. Whoever has the invite code can join.
+CREATE TABLE IF NOT EXISTS study_groups (
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name        VARCHAR(60) NOT NULL,
+    invite_code VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
+    created_at  BIGINT NOT NULL
+) CHARACTER SET utf8mb4;
+
+-- name is what the others in the group see instead of the email address. last_read is the id of the newest message the member has seen.
+CREATE TABLE IF NOT EXISTS group_members (
+    group_id  BIGINT NOT NULL,
+    user_id   INT NOT NULL,
+    name      VARCHAR(40) NOT NULL,
+    is_admin  BOOLEAN NOT NULL,
+    joined_at BIGINT NOT NULL,
+    last_read BIGINT NOT NULL DEFAULT 0,
+    PRIMARY KEY (group_id, user_id),
+    UNIQUE KEY (group_id, name),
+    KEY (user_id)
+) CHARACTER SET utf8mb4;
+
+-- The chat of a group. problem_id is a problem that was shared with the message.
+CREATE TABLE IF NOT EXISTS group_messages (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    group_id   BIGINT NOT NULL,
+    user_id    INT NOT NULL,
+    text       VARCHAR(2000) NOT NULL,
+    problem_id VARCHAR(8) NULL,
+    sent_at    BIGINT NOT NULL,
+    KEY (group_id, id),
+    KEY (user_id)
+) CHARACTER SET utf8mb4;

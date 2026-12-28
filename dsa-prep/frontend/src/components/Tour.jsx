@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { isNewcomer, placeCard, stopsOf } from '../domain/tour.js';
+import { useAccount } from '../state/account.js';
 import { useProgress } from '../state/progress.js';
 import { endTour, goToStop, startTour, useTourStop, wasTourSeen } from '../state/tour.js';
 import Icon from './Icon.jsx';
@@ -94,8 +95,9 @@ function Stop({ stops, number, path }) {
 /** The guided tour. It opens by itself on Home for someone who is new, and from the site guide for everyone. */
 export default function Tour({ path }) {
   const progress = useProgress();
+  const { loginRequired } = useAccount();
   const number = useTourStop();
   const opensByItself = progress.ready && path === '' && number === null && !wasTourSeen() && isNewcomer(progress);
   useEffect(() => { if (opensByItself) startTour(); }, [opensByItself]);
-  return number === null ? null : <Stop stops={stopsOf(progress)} number={number} path={path} />;
+  return number === null ? null : <Stop stops={stopsOf(progress, loginRequired)} number={number} path={path} />;
 }

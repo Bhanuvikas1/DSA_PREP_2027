@@ -74,8 +74,9 @@ function Entry({ form }) {
 }
 
 /** What someone sees before logging in. */
-export default function WelcomePage({ form }) {
+export default function WelcomePage({ form, isInvited }) {
   const open = FORMS[form] ? form : 'login';
+  const { invitationRequired } = useAccount();
   return (
     <main className="welcome">
       <div>
@@ -90,6 +91,7 @@ export default function WelcomePage({ form }) {
         </ul>
       </div>
       <section className="card">
+        {isInvited && <p className="sent">A friend invited you to a study group. Log in or create an account first, and the invitation opens by itself.{invitationRequired && ' For a new account you also need the invitation code of this site.'}</p>}
         <Entry key={open} form={FORMS[open]} />
         <nav aria-label="Other ways in">
           {open !== 'login' && <a href="#/login">I have an account</a>}

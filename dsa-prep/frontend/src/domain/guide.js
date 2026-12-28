@@ -164,6 +164,23 @@ export function chaptersOf(progress) {
       ],
     },
     {
+      path: 'together', title: 'Study together', intro: 'It is easier to keep going with friends. A group is only for the people you invite.',
+      features: [
+        {
+          id: 'group', title: 'Study groups', alt: 'Three members with their points, solved problems and streaks',
+          text: 'Create a group with your friends, and see how far everyone has come.',
+          steps: ['Open Study groups, and create a group.', 'Copy the link and send it to your friends.', 'They open it, choose a name, and are in.'],
+          tip: 'The others see your results, but never your notes, code or email address. You can leave at any time.', href: '#/groups', link: 'See my groups',
+        },
+        {
+          id: 'chat', title: 'Group chat', alt: 'A chat about a shared problem, with a few lines of code',
+          text: 'Talk about problems and help each other. A shared problem shows who has solved it already.',
+          steps: ['Write a message, or click Share a problem and search for one.', 'Click Add code to send a few lines of code.', 'You can also share a problem from its own page, with the link below it.'],
+          tip: 'Is a message not okay? Click Report, and the owner of the site gets a copy.', href: '#/groups', link: 'Open a chat',
+        },
+      ],
+    },
+    {
       path: 'yours', title: 'Make it yours', intro: 'Change the plan and the look so that they fit you.',
       features: [
         {

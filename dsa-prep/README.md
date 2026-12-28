@@ -87,7 +87,7 @@ There, everyone has an account with their own progress, and each program that a 
 
 You need a new server with Ubuntu 24.04 and at least 2 GB of memory. Never install this next to something else, because the runner controls Docker on the whole server.
 
-When you create the server, paste this into the field for startup scripts (at DigitalOcean: **Advanced options**, then **Add initialization scripts**). Choose your own code instead of `choose-a-code`. Only people who know it can create an account.
+When you create the server, paste this into the field for startup scripts (at DigitalOcean: **Additional Options**, then **Startup scripts**). Choose your own code instead of `choose-a-code`. Only people who know it can create an account.
 
 ```bash
 #!/bin/bash

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -31,7 +32,7 @@ import prep.dsa.Progress.Problem;
 import prep.dsa.Progress.Tasks;
 import prep.dsa.Progress.Words;
 
-/** Loads all progress at once and saves one item at a time. Each PUT replaces the whole item. */
+/** AccessFilter names the user of each request. Loads all progress at once and saves one item at a time. Each PUT replaces the whole item. */
 @RestController
 @RequestMapping("/api")
 class ProgressController {
@@ -53,58 +54,59 @@ class ProgressController {
     }
 
     @GetMapping("/progress")
-    Progress progress() {
-        return repository.load();
+    Progress progress(@RequestAttribute int user) {
+        return repository.load(user);
     }
 
     @PutMapping("/plan")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void savePlan(@RequestBody Plan plan) {
+    void savePlan(@RequestAttribute int user, @RequestBody Plan plan) {
         require(plan.startDate() != null, "startDate is missing");
         List<Integer> order = plan.order();
         require(order == null || (!order.contains(null)
                 && order.stream().sorted().toList().equals(IntStream.rangeClosed(1, 100).boxed().toList())),
                 "order must hold each day from 1 to 100 once");
-        repository.savePlan(plan.startDate(), order);
+        repository.savePlan(user, plan.startDate(), order);
     }
 
     @PutMapping("/days/{day}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveDay(@PathVariable int day, @RequestBody Day body) {
+    void saveDay(@RequestAttribute int user, @PathVariable int day, @RequestBody Day body) {
         require(day >= 1 && day <= 100, "day must be 1 to 100");
         requireNote(body.note());
-        repository.saveDay(day, body);
+        repository.saveDay(user, day, body);
     }
 
     @PutMapping("/tasks/{day}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveTasks(@PathVariable int day, @RequestBody Tasks body) {
+    void saveTasks(@RequestAttribute int user, @PathVariable int day, @RequestBody Tasks body) {
         require(day >= 1 && day <= 100, "day must be 1 to 100");
         List<String> done = body.done();
         require(done != null && done.size() <= 10
                 && done.stream().allMatch(name -> name != null && name.matches("[a-z]{1,12}")), "tasks are not valid");
-        repository.saveTasks(day, body);
+        repository.saveTasks(user, day, body);
     }
 
     @PutMapping("/problems/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveProblem(@PathVariable String id, @RequestBody Problem body) {
+    void saveProblem(@RequestAttribute int user, @PathVariable String id, @RequestBody Problem body) {
         requireProblemId(id);
         require(body.status() == null || RESULTS.contains(body.status()), "unknown status");
         require(body.confidence() == null || (body.confidence() >= 1 && body.confidence() <= 5),
                 "confidence must be 1 to 5");
-        repository.saveProblem(id, body);
+        requireRoom(user);
+        repository.saveProblem(user, id, body);
     }
 
     @DeleteMapping("/problems/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void deleteProblem(@PathVariable String id) {
-        repository.deleteProblem(id);
+    void deleteProblem(@RequestAttribute int user, @PathVariable String id) {
+        repository.deleteProblem(user, id);
     }
 
     @PutMapping("/design/{session}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveDesign(@PathVariable int session, @RequestBody Design body) {
+    void saveDesign(@RequestAttribute int user, @PathVariable int session, @RequestBody Design body) {
         require(session >= 1 && session <= 14, "session must be 1 to 14");
         require(body.status() != null && SESSION_STATES.contains(body.status()), "unknown status");
         require(body.score() == null || (body.score() >= 0 && body.score() <= 10), "score must be 0 to 10");
@@ -112,53 +114,57 @@ class ProgressController {
         require(checks != null && checks.size() <= 10 && checks.stream().allMatch(c -> c != null && c >= 0 && c < 10),
                 "checks are not valid");
         requireNote(body.note());
-        repository.saveDesign(session, body);
+        repository.saveDesign(user, session, body);
     }
 
     @PutMapping("/words/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveWords(@PathVariable String id, @RequestBody Words body) {
+    void saveWords(@RequestAttribute int user, @PathVariable String id, @RequestBody Words body) {
         requireProblemId(id);
         require(body.text() != null, "text is missing");
         requireNote(body.text());
-        repository.saveWords(id, body);
+        requireRoom(user);
+        repository.saveWords(user, id, body);
     }
 
     /** The id names the problem, for a contest also its start in seconds, and the language: n12.java or c7-2.1798407602.python */
     @PutMapping("/code/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveCode(@PathVariable String id, @RequestBody Code body) {
+    void saveCode(@RequestAttribute int user, @PathVariable String id, @RequestBody Code body) {
         require(id.matches(PROBLEM + "(\\.\\d{1,10})?\\.(java|python|csharp|c|cpp)"), "unknown program id");
         require(body.text() != null && body.text().length() <= MAX_CODE, "code is missing or too long");
-        repository.saveCode(id, body);
+        requireRoom(user);
+        repository.saveCode(user, id, body);
     }
 
     /** Starts a contest, or updates it until it is finished. A second start is refused. */
     @PutMapping("/contests/{contest}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveContest(@PathVariable int contest, @RequestBody Contest body) {
+    void saveContest(@RequestAttribute int user, @PathVariable int contest, @RequestBody Contest body) {
         require(contest >= 1 && contest <= 29, "contest must be 1 to 29");
         require(body.startedAt() > 0 && body.points() != null && body.points().size() == 3
                 && body.points().stream().allMatch(p -> p != null && p >= 0 && p <= 100), "contest is not valid");
-        if (!repository.saveContest(contest, body)) {
+        if (!repository.saveContest(user, contest, body)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "a contest can be taken only once");
         }
     }
 
     @PutMapping("/mistakes/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveMistake(@PathVariable String id, @RequestBody Mistake body) {
+    void saveMistake(@RequestAttribute int user, @PathVariable String id, @RequestBody Mistake body) {
         requireProblemId(id);
         require(body.cause() == null || body.cause().matches("[a-z]{1,12}"), "unknown cause");
         require(body.text() != null && body.text().length() <= 300, "text is missing or too long");
-        repository.saveMistake(id, body);
+        requireRoom(user);
+        repository.saveMistake(user, id, body);
     }
 
     @PutMapping("/cards/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveCard(@PathVariable String id, @RequestBody Card body) {
+    void saveCard(@RequestAttribute int user, @PathVariable String id, @RequestBody Card body) {
         require(id.matches("[a-z0-9]{1,12}-\\d{1,2}"), "unknown card id");
-        repository.saveCard(id, body);
+        requireRoom(user);
+        repository.saveCard(user, id, body);
     }
 
     @ExceptionHandler(DataAccessException.class)
@@ -166,6 +172,10 @@ class ProgressController {
     Map<String, String> databaseFailed(DataAccessException e) {
         log.error("MySQL request failed: {}", e.getMostSpecificCause().getMessage());
         return Map.of("message", "MySQL did not answer. Check that it is running.");
+    }
+
+    private void requireRoom(int user) {
+        require(repository.hasRoom(user), "your storage is full");
     }
 
     private static void requireProblemId(String id) {

@@ -19,17 +19,14 @@ import javax.tools.JavaCompiler;
 import javax.tools.StandardJavaFileManager;
 import javax.tools.ToolProvider;
 
-import org.springframework.stereotype.Component;
-
 /**
- * Builds and runs a program that the user wrote. It runs as an ordinary program with the user's own rights,
- * in a new folder that is deleted afterwards.
+ * Builds and runs a program that the user wrote. It runs as an ordinary program with the rights of this one,
+ * in a new folder that is deleted afterwards. On the internet, this class only works inside a locked container.
  *
  * The program reads all tests from its input. It prints "@@ready" once, and "@@result" with the answer after each test.
  * Everything else it prints belongs to the test that was running.
  */
-@Component
-class CodeRunner {
+final class CodeRunner {
 
     record Result(String value, long millis, String printed) {}
 
@@ -45,15 +42,17 @@ class CodeRunner {
     private static final String READY = "@@ready";
     private static final String RESULT = "@@result ";
 
+    private CodeRunner() {}
+
     /** Returns null when the language is not installed. */
-    Report run(String language, Map<String, String> files, String input, int seconds, boolean tested)
-            throws IOException {
+    static Report run(Runner.Program program) throws IOException {
+        String language = program.language();
         Path folder = Files.createTempDirectory("dsa-prep-");
         try {
-            for (Map.Entry<String, String> file : files.entrySet()) {
+            for (Map.Entry<String, String> file : program.files().entrySet()) {
                 Files.writeString(folder.resolve(file.getKey()), file.getValue());
             }
-            Path inputFile = Files.writeString(folder.resolve("input.txt"), input);
+            Path inputFile = Files.writeString(folder.resolve("input.txt"), program.input());
             Toolchain.Commands commands = Toolchain.commands(language, folder);
             if (commands == null || (language.equals("java") && ToolProvider.getSystemJavaCompiler() == null)) {
                 return null;
@@ -62,7 +61,8 @@ class CodeRunner {
             if (buildErrors != null) {
                 return new Report("build", List.of(), "", shorten(withoutFolder(buildErrors, folder)));
             }
-            Report report = watch(start(commands.run(), folder, inputFile), seconds, tested ? START_SECONDS : seconds);
+            Report report = watch(start(commands.run(), folder, inputFile), program.seconds(),
+                    program.tested() ? START_SECONDS : program.seconds());
             return new Report(report.status(), report.results(), report.printed(), withoutFolder(report.errors(), folder));
         } finally {
             delete(folder);

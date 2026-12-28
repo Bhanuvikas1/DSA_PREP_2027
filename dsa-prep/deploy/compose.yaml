@@ -1,0 +1,98 @@
+# The whole site on one server. setup.sh writes the .env file with the settings and passwords.
+name: dsa-prep
+
+services:
+  # Answers the internet, and gets and renews the HTTPS certificate by itself.
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    networks: [internet, front]
+    depends_on: [site]
+
+  site:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: site }
+    image: dsa-prep-site
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+      SITE_SIGNUPCODE: ${SIGN_UP_CODE:-}
+      SITE_RUNNER: http://runner:8091
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_FORWARDHEADERSSTRATEGY: native
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/dsa_prep?allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: prep
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: 10
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [front, database, programs]
+    depends_on:
+      mysql: { condition: service_healthy }
+
+  # Starts one locked container for each program. Only the site can reach it.
+  runner:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: runner }
+    image: dsa-prep-runner
+    restart: unless-stopped
+    environment:
+      SANDBOX_IMAGE: dsa-prep-sandbox
+      SANDBOX_RUNTIME: ${SANDBOX_RUNTIME:-runc}
+      SANDBOX_COUNT: ${SANDBOX_COUNT:-1}
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock"]
+    networks: [programs]
+
+  # Only builds the image for users' programs. It never runs as a service.
+  sandbox:
+    build: { context: .., dockerfile: deploy/Dockerfile, target: sandbox }
+    image: dsa-prep-sandbox
+    profiles: [build]
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    command: ["--innodb-buffer-pool-size=96M", "--performance-schema=OFF", "--max-connections=40", "--skip-log-bin", "--skip-mysqlx"]
+    environment:
+      MYSQL_DATABASE: dsa_prep
+      MYSQL_USER: prep
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes: ["mysql:/var/lib/mysql"]
+    networks: [database]
+    healthcheck:
+      # The first start uses a server without a network port, so this waits for the real one.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u prep -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  # Saves a copy of the database every night and keeps the last 14. See "Backups" in README.md.
+  backup:
+    image: mysql:8.4
+    restart: unless-stopped
+    entrypoint: ["bash", "/backup.sh"]
+    environment:
+      MYSQL_PWD: ${MYSQL_PASSWORD}
+    volumes:
+      - ./backup.sh:/backup.sh:ro
+      - ./backups:/backups
+    networks: [database]
+    depends_on:
+      mysql: { condition: service_healthy }
+
+networks:
+  internet:
+  front: { internal: true }
+  database: { internal: true }
+  programs: { internal: true }
+
+volumes:
+  caddy:
+  mysql:

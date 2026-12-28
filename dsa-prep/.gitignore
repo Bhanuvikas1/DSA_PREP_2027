@@ -4,3 +4,7 @@ target/
 
 # Holds your MySQL password
 application.properties
+
+# Settings, passwords and backups of the server
+deploy/.env
+deploy/backups/

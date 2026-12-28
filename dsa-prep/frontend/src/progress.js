@@ -1,6 +1,7 @@
 // Saved progress. The page shows a change at once, then sends it to the server.
 // If the server refuses a change, the page goes back to the last saved value.
 import { useSyncExternalStore } from 'react';
+import { currentAccount, loadAccount } from './account.js';
 
 const EMPTY = {
   days: { done: false, doneAt: null, note: '' },
@@ -13,7 +14,7 @@ const EMPTY = {
   mistakes: { cause: null, text: '', at: 0 },
   cards: { correct: false, at: 0 },
 };
-const CANNOT_LOAD = 'Your progress could not be loaded. Check that the Java server and MySQL are running.';
+const advice = () => (currentAccount().login ? 'Check your connection' : 'Check that the Java server and MySQL are running');
 
 let saved = { startDate: '2026-12-28', order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {}, code: {}, contests: {}, mistakes: {}, cards: {} };
 let phase = 'loading'; // loading, ready or failed
@@ -45,6 +46,7 @@ export async function load() {
   const before = changes;
   try {
     const response = await fetch('/api/progress');
+    if (response.status === 401) loadAccount(); // the login has ended, so the login page appears
     if (!response.ok) throw new Error();
     const body = await response.json();
     if (before !== changes) return; // a save happened meanwhile, so this answer is out of date
@@ -53,7 +55,7 @@ export async function load() {
     phase = 'ready';
   } catch {
     phase = 'failed';
-    message = CANNOT_LOAD;
+    message = `Your progress could not be loaded. ${advice()}.`;
   }
   publish();
 }
@@ -74,13 +76,14 @@ function send(key, value) {
         keepalive: true, // finish even if the tab is closing
       });
       ok = response.ok;
+      if (response.status === 401) loadAccount();
     } catch {
       // the server is not running
     }
     changes++;
     if (ok) saved = apply(saved, key, value);
     if (unsent.get(key) === value) unsent.delete(key);
-    if (!ok) message = 'That change was not saved. Check that the Java server and MySQL are running, then try again.';
+    if (!ok) message = `That change was not saved. ${advice()}, then try again.`;
     else if (!unsent.size) message = 'Progress saved';
     publish();
     return ok;

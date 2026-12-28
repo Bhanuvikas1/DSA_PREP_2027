@@ -34,7 +34,7 @@ At the bottom of the menu you can choose a light, sepia or dark theme and one of
 
 The streak counts study days in a row that you marked done. Rest days do not break it, and today only counts once it is done.
 
-Only your own computer can open the site, because it has no login. The LeetCode problems and the system design readings are links, so they need internet.
+When you start the site like this, only your own computer can open it, and there is no login. The LeetCode problems and the system design readings are links, so they need internet.
 
 ## Write and run code
 
@@ -75,32 +75,38 @@ Then use `prep` and that password in `application.properties`.
 
 ## Back up your progress
 
+Open **Backup** in the menu and choose **Download my progress**. The same page loads such a file again, here or in an account on the internet. To copy the whole database instead:
+
 ```
 mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
 ```
 
-## Change the code
+## Put it on the internet
 
-- `backend/` is the Java server (Spring Boot). `schema.sql` in `src/main/resources` has the tables, and `application.yaml` there has the default settings.
-- `frontend/` is the React site (Vite). The lessons, plan, contests, tests and system design sessions are JSON files in `src/content`. `src/judge` prepares code and tests for each language, and `CodeRunner.java` in the backend runs them. `src/schedule.js` decides which day falls on which date.
+There, everyone has an account with their own progress, and each program that a user runs gets its own locked container: no network, no access to the server, and limits on time and memory. Accounts have no email address. A recovery code replaces a forgotten password.
 
-To work on the React code, keep the Java server running and start Vite in a second terminal. It needs Node 20.19 or newer (22.12 or newer on Node 22).
+You need a new server with Ubuntu 24.04 and at least 2 GB of memory. Never install this next to something else, because the runner controls Docker on the whole server.
 
-```
-cd frontend
-npm install
-npm run dev
-```
+When you create the server, paste this into the field for startup scripts (at DigitalOcean: **Advanced options**, then **Add initialization scripts**). Choose your own code instead of `choose-a-code`. Only people who know it can create an account.
 
-Vite prints the address to open, and passes API calls on to the Java server.
-
-To build a new jar, build React first, because the jar contains the built site:
-
-```
-cd frontend
-npm run build
-cd ../backend
-./mvnw package
+```bash
+#!/bin/bash
+curl -fsSL https://raw.githubusercontent.com/Bhanuvikas1/DSA_PREP_2027/main/dsa-prep/deploy/setup.sh | SIGN_UP_CODE=choose-a-code bash
 ```
 
-On Windows, run `mvnw.cmd package` instead of `./mvnw package`. The new jar is `backend/target/dsa-prep.jar`. Copy it over `dsa-prep.jar` in this folder.
+After about 15 minutes the site answers at `https://1-2-3-4.sslip.io`, with your server's IP address in place of `1-2-3-4`. To use your own domain, point it at the IP address first, and write `SITE_ADDRESS=prep.example.com` in front of `SIGN_UP_CODE`.
+
+These commands are for the server, in `/opt/dsa-prep/dsa-prep/deploy`:
+
+| Task | Command |
+| --- | --- |
+| Update the site to the newest version on GitHub | `bash setup.sh` |
+| See whether everything runs | `docker compose ps` |
+| Read the messages of the site | `docker compose logs --tail 50 site` |
+| Change the address or the sign-up code | Edit `.env`, then `docker compose up -d` |
+
+**Backups:** every night the server saves the database in `deploy/backups` and keeps the last 14 copies. They are on the same server, so also turn on the backups of your hosting company, or download a copy now and then. To load one:
+
+```bash
+gunzip -c backups/FILE.sql.gz | docker compose exec -T mysql sh -c 'mysql -u prep -p"$MYSQL_PASSWORD" dsa_prep'
+```

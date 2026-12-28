@@ -25,7 +25,12 @@ spring:
         cachecontrol:
           no-store: true
 
-# Only this computer can open the site, because it has no login.
+# With these settings only this computer can open the site, and there is no login.
+# deploy/compose.yaml changes them for the site on the internet.
+site:
+  address: ""       # the name of the site on the internet, such as prep.example.com. It turns the login on.
+  sign-up-code: ""  # if set, only people who know it can create an account
+  runner: ""        # the address of the separate program that runs code in locked containers
 server:
   address: 127.0.0.1
   port: 8090

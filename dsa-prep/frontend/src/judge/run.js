@@ -1,11 +1,14 @@
-// Runs code on the user's computer through the Java server, and checks the answers.
+// Runs code through the Java server, and checks the answers.
 import { digest } from './digest.js';
 import { LANGUAGES, filesOf } from './languages.js';
 import { encode, isArray, itemOf } from './signature.js';
 
 const MESSAGES = {
   409: 'Another program is still running. Wait a moment and try again.',
-  422: 'This language is not installed on your computer.',
+  422: 'This language is not installed.',
+  429: 'You have run many programs in a short time. Wait a few minutes and try again.',
+  503: 'Many people are running code right now. Try again in a minute.',
+  504: 'Your program used too much time or memory, so it was stopped.',
 };
 
 async function send(language, signature, code, input) {
@@ -17,7 +20,7 @@ async function send(language, signature, code, input) {
       body: JSON.stringify({ language, files: filesOf(language, signature, code), input, seconds: LANGUAGES[language].seconds, tested: Boolean(signature) }),
     });
   } catch {
-    throw new Error('The Java server did not answer. Check that it is running.');
+    throw new Error('The site did not answer. Check that it is running and that you are connected.');
   }
   if (!response.ok) throw new Error(MESSAGES[response.status] ?? 'The code could not be run. Check that it is not too long.');
   return response.json();

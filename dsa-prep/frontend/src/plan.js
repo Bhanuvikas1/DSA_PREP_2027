@@ -116,6 +116,8 @@ export function rate(current, change) {
   return { ...change, ratedAt: Date.now(), reps: current.reps + (again ? 1 : 0) };
 }
 
+const isSolved = (progress, id) => ['solved', 'hint'].includes(progress.problems[id]?.status);
+
 export function totals(progress) {
   const work = DAY_NUMBERS.filter((d) => DAYS[d].k !== 'rest');
   const isDone = (d) => Boolean(progress.days[d]?.done);
@@ -123,10 +125,34 @@ export function totals(progress) {
     studyDays: work.length,
     daysDone: work.filter(isDone).length,
     problems: MAIN_PROBLEMS.length,
-    solved: MAIN_PROBLEMS.filter((id) => ['solved', 'hint'].includes(progress.problems[id]?.status)).length,
+    solved: MAIN_PROBLEMS.filter((id) => isSolved(progress, id)).length,
     behind: work.filter((d) => d < rawToday(progress) && !isDone(d)).length,
   };
 }
+
+/** Problems solved at each difficulty. */
+export const byDifficulty = (progress) => Object.values(DIFFICULTY).map(([name]) => {
+  const ids = MAIN_PROBLEMS.filter((id) => PROBLEMS[id].difficulty === name);
+  return { name, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
+});
+
+/** Study days done in a row. Rest days are skipped, and today cannot break the current streak until it is over. */
+export function streak(progress) {
+  const today = rawToday(progress);
+  let current = 0, best = 0, run = 0;
+  for (const day of DAY_NUMBERS) {
+    if (DAYS[day].k === 'rest') continue;
+    const done = Boolean(progress.days[day]?.done);
+    run = done ? run + 1 : 0;
+    best = Math.max(best, run);
+    if (day < today || (day === today && done)) current = run;
+  }
+  return { current, best };
+}
+
+/** The first days before today that are not done yet. */
+export const missedDays = (progress) => DAY_NUMBERS
+  .filter((d) => d < rawToday(progress) && DAYS[d].k !== 'rest' && !progress.days[d]?.done);
 
 /** How the two hours split up, as [minutes, label]. */
 export function timeSplit(day) {
@@ -144,6 +170,50 @@ export function timeSplit(day) {
     }
     case 'weak': return [[20, 'Reread concepts'], [95, 'Solve'], [5, 'Log']];
     case 'light': return [[25, 'Templates'], [15, 'Warm-up'], [75, 'Stories'], [5, 'Log']];
+    default: return [];
+  }
+}
+
+/**
+ * The to-do list of a day, in working order. `tab` is where the work happens.
+ * An item with `problem` or `session` is done when that has a result. The others are ticked by name.
+ */
+export function todoOf(progress, day) {
+  const d = DAYS[day];
+  const minutes = Object.fromEntries(timeSplit(day).map(([m, label]) => [label, m]));
+  const ticked = progress.tasks[day]?.done ?? [];
+  const task = (name, title, tab, min) => ({ name, title, tab, minutes: min, done: ticked.includes(name) });
+  const problem = (id, title, tab) => ({
+    name: `p${id}`, title, tab, problem: String(id), minutes: PROBLEMS[id].minutes, done: Boolean(progress.problems[id]?.status),
+  });
+  const topicDay = QUESTION_ON[day];
+  const question = topicDay ? [problem(`n${topicDay}`, `New question: ${QUESTIONS[topicDay].t}`, 'question')] : [];
+  const solve = d.pr.map((id) => problem(id, `Solve ${PROBLEMS[id].title}`, 'problems'));
+  const log = task('log', 'Write down what you learned', 'notes', 5);
+  switch (d.k) {
+    case 'study':
+      return [...question, task('concept', `Read the concept: ${d.t}`, 'concept', minutes['Learn the concept'] ?? minutes['Java refresh and concept']), ...solve, log];
+    case 'mock':
+      return [
+        ...question,
+        ...d.pr.map((id, i) => ({
+          ...problem(id, progress.problems[id]?.status ? `Timed set: ${PROBLEMS[id].title}` : `Timed set: unseen problem ${i + 1}`, 'problems'),
+          minutes: d.min / d.pr.length,
+        })),
+        task('review', 'Compare with a strong solution', 'problems', minutes['Review it']),
+        task('redo', 'Redo your weakest problems', 'problems', minutes['Redo weak ones']), log,
+      ];
+    case 'weak':
+      return [task('reread', 'Reread your two weakest concepts', 'problems', 20), task('weak', 'Solve their problems again', 'problems', 95), log];
+    case 'light':
+      return [task('templates', 'Write the templates from memory', 'problems', 25), ...solve, task('stories', 'Prepare your six stories', 'problems', 75), log];
+    case 'sd': {
+      const session = sessionOf(day);
+      return [{
+        name: 'session', title: `System design session ${session}`, tab: 'session', session, minutes: 120,
+        done: (progress.design[session]?.status ?? 'not_started') !== 'not_started',
+      }];
+    }
     default: return [];
   }
 }

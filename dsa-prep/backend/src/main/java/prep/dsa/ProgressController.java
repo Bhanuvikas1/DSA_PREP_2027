@@ -23,6 +23,7 @@ import org.springframework.web.server.ResponseStatusException;
 import prep.dsa.Progress.Day;
 import prep.dsa.Progress.Design;
 import prep.dsa.Progress.Problem;
+import prep.dsa.Progress.Tasks;
 
 /** Loads all progress at once and saves one item at a time. Each PUT replaces the whole item. */
 @RestController
@@ -60,6 +61,16 @@ class ProgressController {
         require(day >= 1 && day <= 90, "day must be 1 to 90");
         requireNote(body.note());
         repository.saveDay(day, body);
+    }
+
+    @PutMapping("/tasks/{day}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void saveTasks(@PathVariable int day, @RequestBody Tasks body) {
+        require(day >= 1 && day <= 90, "day must be 1 to 90");
+        List<String> done = body.done();
+        require(done != null && done.size() <= 10
+                && done.stream().allMatch(name -> name != null && name.matches("[a-z]{1,12}")), "tasks are not valid");
+        repository.saveTasks(day, body);
     }
 
     @PutMapping("/problems/{id}")

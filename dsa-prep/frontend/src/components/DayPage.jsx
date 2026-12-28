@@ -1,25 +1,16 @@
 import {
-  DAYS, LAST_DAY, PATTERNS, QUESTIONS, QUESTION_ON, dateOf, longDate, sessionOf, timeSplit, todayOf, weakest, weekOf,
+  DAYS, LAST_DAY, PATTERNS, QUESTIONS, QUESTION_ON, dateOf, longDate, sessionOf, todayOf, weakest, weekOf,
 } from '../plan.js';
-import { itemOf, update, useProgress } from '../progress.js';
+import { itemOf, tickTask, update, useProgress } from '../progress.js';
 import DesignSession from './DesignSession.jsx';
-import Lesson, { NewQuestion } from './Lesson.jsx';
+import DoneButton from './DoneButton.jsx';
+import NewQuestion from './NewQuestion.jsx';
 import Notes from './Notes.jsx';
-import PlanMap from './PlanMap.jsx';
 import ProblemRow, { ProblemLink } from './ProblemRow.jsx';
+import Reader from './Reader.jsx';
 import { Box, Fold } from './Text.jsx';
-
-const jump = (id) => document.getElementById(id).scrollIntoView();
-
-function TimeBar({ day }) {
-  const parts = timeSplit(day);
-  if (!parts.length) return null;
-  return (
-    <div className="time">
-      {parts.map(([minutes, label]) => <div key={label} style={{ flex: `${Math.max(minutes, 14)} 1 0` }}><b>{minutes} min</b>{label}</div>)}
-    </div>
-  );
-}
+import TimeBar from './TimeBar.jsx';
+import TodoList from './TodoList.jsx';
 
 function Weakest() {
   const weak = weakest(useProgress());
@@ -69,7 +60,7 @@ function SpecialDay({ day, d }) {
         </div>
       );
     case 'rest':
-      return <div className="txt"><Box title="Take the day off"><p>No study and no catching up. If you have fallen behind, move the start date instead.</p></Box></div>;
+      return <div className="txt"><Box title="Take the day off"><p>No study and no catching up. If you have fallen behind, <a href="#/days">move the start date</a> instead.</p></Box></div>;
     case 'sd':
       return <DesignSession number={sessionOf(day)} />;
     default:
@@ -77,76 +68,91 @@ function SpecialDay({ day, d }) {
   }
 }
 
-export default function DayPage({ day }) {
+function Problems({ day, d }) {
+  return (
+    <>
+      <SpecialDay day={day} d={d} />
+      {d.pr.map((id) => <ProblemRow key={id} id={id} hidePattern={d.k === 'mock'} />)}
+      {d.st.length > 0 && <h4 className="extra">Extra, only if you finish early</h4>}
+      {d.st.map((id) => <ProblemRow key={id} id={id} />)}
+      {d.k === 'study' && <div className="txt recall"><Recall day={day} /></div>}
+      <Fold title="How to work through a problem">
+        <ol>
+          <li>Spend 3 minutes restating it, asking about limits and working one example by hand.</li>
+          <li>Say the brute force and its cost. Then ask what work is being repeated.</li>
+          <li>Try for 20 minutes on a medium or 30 on a hard. If you have no idea by then, open the first hint or the approach, close it, and code it yourself.</li>
+          <li>Test with an empty input, one element, duplicates and the largest size.</li>
+          <li>Rate it honestly. 1 means you could not start, 3 means you got there slowly, and 5 means you could teach it.</li>
+        </ol>
+      </Fold>
+    </>
+  );
+}
+
+function Question({ topicDay }) {
+  return (
+    <>
+      <h3>{QUESTIONS[topicDay].t}</h3>
+      <p className="sm under">A question written for this plan, on day {topicDay}: {DAYS[topicDay].t}</p>
+      <NewQuestion topicDay={topicDay} />
+      <ProblemRow id={`n${topicDay}`} />
+    </>
+  );
+}
+
+function DayNotes({ day }) {
+  const progress = useProgress();
+  const save = async (note) => {
+    const ok = await update('days', day, { note });
+    if (ok && note.trim() && DAYS[day].k !== 'rest') tickTask(day, 'log', true);
+    return ok;
+  };
+  return (
+    <Notes id={`days/${day}`} label="What did you learn, or get stuck on?" value={itemOf(progress, 'days', day).note} disabled={!progress.ready} save={save} />
+  );
+}
+
+/** The tabs of a day, as [path, label, content]. The first one opens by default. */
+function tabsOf(day) {
+  const d = DAYS[day];
+  const topicDay = QUESTION_ON[day];
+  const todo = ['todo', 'To do', <><TimeBar day={day} /><TodoList day={day} /><DoneButton day={day} /></>];
+  const notes = ['notes', 'Notes', <DayNotes day={day} />];
+  if (d.k === 'rest') return [['todo', 'Rest', <SpecialDay day={day} d={d} />], notes];
+  if (d.k === 'sd') return [todo, ['session', 'Session', <SpecialDay day={day} d={d} />]];
+  return [
+    todo,
+    topicDay && ['question', 'New question', <Question topicDay={topicDay} />],
+    d.k === 'study' && ['concept', 'Concept', <Reader day={day} />],
+    ['problems', d.k === 'light' ? 'Practice' : 'Problems', <Problems day={day} d={d} />],
+    notes,
+  ].filter(Boolean);
+}
+
+export default function DayPage({ day, tab }) {
   const progress = useProgress();
   const d = DAYS[day];
-  const mine = itemOf(progress, 'days', day);
-  const topicDay = QUESTION_ON[day];
   const today = todayOf(progress);
-  const setDone = (done) => update('days', day, { done, doneAt: done ? Date.now() : null });
+  const tabs = tabsOf(day);
+  const [open, , content] = tabs.find(([path]) => path === tab) ?? tabs[0];
   return (
-    <div className="main">
-      <PlanMap selected={day} />
-      <div className="day" style={weekOf(day).style}>
-        <div className="dayhd">
-          <div>
-            <p>Day {day}, {longDate(dateOf(progress, day))}</p>
-            <h2>{d.t}</h2>
-            {d.k === 'study' && <p>{PATTERNS[d.p]}</p>}
-          </div>
-          <div className="nav">
-            {day > 1 && <a className="btn" href={`#/day/${day - 1}`}>Back</a>}
-            {day !== today && <a className="btn" href="#/">Today</a>}
-            {day < LAST_DAY && <a className="btn" href={`#/day/${day + 1}`}>Next</a>}
-          </div>
+    <div className="day" style={weekOf(day).style}>
+      <div className="dayhd">
+        <div>
+          <p>Day {day}, {longDate(dateOf(progress, day))}</p>
+          <h2>{d.t}</h2>
+          {d.k === 'study' && <p>{PATTERNS[d.p]}</p>}
         </div>
-        <TimeBar day={day} />
-        {d.k === 'study' && (
-          <div className="jump">
-            {topicDay && <button className="link" onClick={() => jump('question')}>New question</button>}
-            <button className="link" onClick={() => jump('concept')}>Concept</button>
-            <button className="link" onClick={() => jump('problems')}>Problems</button>
-            <button className="link" onClick={() => jump('notes')}>Notes</button>
-          </div>
-        )}
-        {topicDay && (
-          <section className="part" id="question">
-            <h3>Start here: {QUESTIONS[topicDay].t}</h3>
-            <p className="sm under">A question written for this plan, on day {topicDay}: {DAYS[topicDay].t}</p>
-            <NewQuestion key={topicDay} topicDay={topicDay} />
-            <ProblemRow id={`n${topicDay}`} />
-          </section>
-        )}
-        {d.k === 'study'
-          ? <section className="part" id="concept"><h3>Today’s concept</h3><Lesson key={day} day={day} /></section>
-          : <section className="part"><SpecialDay key={day} day={day} d={d} /></section>}
-        {d.pr.length > 0 && (
-          <section className="part" id="problems">
-            <h3>Solve</h3>
-            {d.pr.map((id) => <ProblemRow key={id} id={id} hidePattern={d.k === 'mock'} />)}
-            {d.st.length > 0 && <h4 className="extra">Extra, only if you finish early</h4>}
-            {d.st.map((id) => <ProblemRow key={id} id={id} />)}
-            {d.k === 'study' && <div className="txt recall"><Recall day={day} /></div>}
-            <Fold title="How to work through a problem">
-              <ol>
-                <li>Spend 3 minutes restating it, asking about limits and working one example by hand.</li>
-                <li>Say the brute force and its cost. Then ask what work is being repeated.</li>
-                <li>Try for 20 minutes on a medium or 30 on a hard. If you have no idea by then, open the first hint or the approach, close it, and code it yourself.</li>
-                <li>Test with an empty input, one element, duplicates and the largest size.</li>
-                <li>Rate it honestly. 1 means you could not start, 3 means you got there slowly, and 5 means you could teach it.</li>
-              </ol>
-            </Fold>
-          </section>
-        )}
-        <section className="part" id="notes">
-          {d.k !== 'sd' && (
-            <Notes key={day} id={`days/${day}`} label="What did you learn, or get stuck on?" value={mine.note} disabled={!progress.ready} save={(note) => update('days', day, { note })} />
-          )}
-          <button className={mine.done ? 'btn' : 'btn go'} disabled={!progress.ready} onClick={() => setDone(!mine.done)}>
-            {mine.done ? 'Done. Undo?' : day === today ? 'Mark today done' : `Mark day ${day} done`}
-          </button>
-        </section>
+        <div className="nav">
+          {day > 1 && <a className="btn" href={`#/day/${day - 1}`}>Back</a>}
+          {day !== today && <a className="btn" href={`#/day/${today}`}>Today</a>}
+          {day < LAST_DAY && <a className="btn" href={`#/day/${day + 1}`}>Next</a>}
+        </div>
       </div>
+      <nav className="tabs" aria-label={`Day ${day}`}>
+        {tabs.map(([path, label]) => <a key={path} href={`#/day/${day}/${path}`} aria-current={path === open ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div key={`${day}/${open}`}>{content}</div>
     </div>
   );
 }

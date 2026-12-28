@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { DAYS, DAY_NUMBERS, PATTERNS, PROBLEMS, QUESTIONS, QUESTION_ON, dateOf, shortDate } from '../plan.js';
 import { useProgress } from '../progress.js';
+import PlanMap from './PlanMap.jsx';
+import StartDate from './StartDate.jsx';
 
 const ROWS = DAY_NUMBERS.map((day) => {
   const d = DAYS[day];
@@ -20,7 +22,8 @@ export default function AllDaysPage() {
   const rows = ROWS.filter((r) => r.search.includes(query.trim().toLowerCase()));
   return (
     <div className="page">
-      <h2>All 90 days</h2>
+      <div className="dayhd"><h2>All 90 days</h2><StartDate /></div>
+      <PlanMap />
       <p className="lead"><label htmlFor="q">Find a topic or problem</label></p>
       <input id="q" type="search" placeholder="Try graph, or 560" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} />
       {rows.map((r) => (

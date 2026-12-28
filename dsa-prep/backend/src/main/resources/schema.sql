@@ -29,3 +29,9 @@ CREATE TABLE IF NOT EXISTS design_sessions (
     checks     VARCHAR(40) NOT NULL,
     note       TEXT NULL
 ) CHARACTER SET utf8mb4;
+
+-- done is a comma-separated list of ticked to-do items. Problems are not here, because problem_results has them.
+CREATE TABLE IF NOT EXISTS day_tasks (
+    day  TINYINT PRIMARY KEY,
+    done VARCHAR(200) NOT NULL
+) CHARACTER SET utf8mb4;

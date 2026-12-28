@@ -6,10 +6,11 @@ const EMPTY = {
   days: { done: false, doneAt: null, note: '' },
   problems: { status: null, confidence: null, ratedAt: 0, reps: 0 },
   design: { status: 'not_started', score: null, checks: [], note: '' },
+  tasks: { done: [] },
 };
 const CANNOT_LOAD = 'Your progress could not be loaded. Check that the Java server and MySQL are running.';
 
-let saved = { startDate: '2026-12-28', days: {}, problems: {}, design: {} };
+let saved = { startDate: '2026-12-28', days: {}, problems: {}, design: {}, tasks: {} };
 let phase = 'loading'; // loading, ready or failed
 let message = 'Loading your progress…';
 const unsent = new Map(); // 'days/9' -> value, or null for a delete
@@ -84,6 +85,11 @@ function send(key, value) {
 }
 
 export const update = (kind, id, patch) => send(`${kind}/${id}`, { ...EMPTY[kind], ...snapshot[kind][id], ...patch });
+/** Ticks or unticks one to-do item of a day. */
+export const tickTask = (day, name, done) => {
+  const others = itemOf(snapshot, 'tasks', day).done.filter((n) => n !== name);
+  return update('tasks', day, { done: done ? [...others, name] : others });
+};
 export const removeProblem = (id) => send(`problems/${id}`, null);
 export const saveStart = (startDate) => send('start', { startDate });
 

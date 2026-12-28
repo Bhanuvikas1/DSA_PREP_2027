@@ -13,6 +13,7 @@ import org.springframework.stereotype.Repository;
 import prep.dsa.Progress.Day;
 import prep.dsa.Progress.Design;
 import prep.dsa.Progress.Problem;
+import prep.dsa.Progress.Tasks;
 
 @Repository
 class ProgressRepository {
@@ -49,7 +50,13 @@ class ProgressRepository {
                             split(rs.getString("checks")), rs.getString("note")));
         });
 
-        return new Progress(start, days, problems, design);
+        Map<Integer, Tasks> tasks = new HashMap<>();
+        jdbc.sql("SELECT day, done FROM day_tasks").query(rs -> {
+            String done = rs.getString("done");
+            tasks.put(rs.getInt("day"), new Tasks(done.isEmpty() ? List.of() : List.of(done.split(","))));
+        });
+
+        return new Progress(start, days, problems, design, tasks);
     }
 
     void saveStart(LocalDate start) {
@@ -59,6 +66,12 @@ class ProgressRepository {
     void saveDay(int day, Day d) {
         jdbc.sql("REPLACE INTO study_days (day, done, done_at, note) VALUES (:day, :done, :doneAt, :note)")
                 .param("day", day).param("done", d.done()).param("doneAt", d.doneAt()).param("note", d.note())
+                .update();
+    }
+
+    void saveTasks(int day, Tasks t) {
+        jdbc.sql("REPLACE INTO day_tasks (day, done) VALUES (:day, :done)")
+                .param("day", day).param("done", String.join(",", t.done()))
                 .update();
     }
 

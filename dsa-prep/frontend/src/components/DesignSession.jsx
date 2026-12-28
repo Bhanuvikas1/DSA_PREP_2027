@@ -2,6 +2,7 @@ import design from '../content/design.json';
 import { itemOf, update, useProgress } from '../state/progress.js';
 import Icon from './Icon.jsx';
 import Notes from './Notes.jsx';
+import ReportMistake from './ReportMistake.jsx';
 import Steps from './Steps.jsx';
 import { Box, Fold, Rich } from './Text.jsx';
 import Words from './Words.jsx';
@@ -88,6 +89,7 @@ export default function DesignSession({ number, page, linkOf }) {
       <Steps label="Pages of this session" at={at} pages={pages.map(([title], i) => ({ title, href: linkOf(i + 1) }))}>
         <article className="card reading txt" key={at}>{pages[at][1]}</article>
       </Steps>
+      <ReportMistake key={at} target={`design/${number}/${at + 1}`} />
     </div>
   );
 }

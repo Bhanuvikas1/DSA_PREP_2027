@@ -50,6 +50,7 @@ export default function WelcomePage({ form }) {
             {open !== 'login' && <a href="#/login">I have an account</a>}
             {open !== 'signup' && <a href="#/signup">Create an account</a>}
             {open !== 'recover' && <a href="#/recover">I forgot my password</a>}
+            <a href="#/about">About me</a>
             <a href="#/privacy">Privacy</a>
           </nav>
         </section>

@@ -28,7 +28,7 @@ import prep.dsa.config.SiteProperties;
 class AccountController {
 
     /** loginRequired is false on your own computer. name is null when nobody is logged in. */
-    record AccountStatus(boolean loginRequired, String name, boolean invitationRequired) {}
+    record AccountStatus(boolean loginRequired, String name, boolean invitationRequired, boolean ownsSite) {}
 
     record SignUpRequest(@NotNull @Pattern(regexp = "[A-Za-z0-9_.-]{3,30}") String name, @NotNull String password,
                          String invitationCode, @NotNull LocalDate startDate) {}
@@ -55,7 +55,8 @@ class AccountController {
     @GetMapping("/account")
     AccountStatus getAccount(@RequestAttribute(required = false) Integer userId) {
         String name = site.isPublic() && userId != null ? service.getName(userId) : null;
-        return new AccountStatus(site.isPublic(), name, site.isPublic() && !site.signUpCode().isEmpty());
+        return new AccountStatus(site.isPublic(), name, site.isPublic() && !site.signUpCode().isEmpty(),
+                userId != null && service.isOwner(userId));
     }
 
     @PostMapping("/account")

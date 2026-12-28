@@ -1,11 +1,14 @@
 import { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import { loadAccount, useAccount } from './state/account.js';
+import AboutPage from './pages/AboutPage.jsx';
 import AccountPage from './pages/AccountPage.jsx';
 import AllDaysPage from './pages/AllDaysPage.jsx';
 import ContestsPage from './pages/ContestsPage.jsx';
 import DayPage from './pages/DayPage.jsx';
 import DesignPage from './pages/DesignPage.jsx';
+import FeedbackPage from './pages/FeedbackPage.jsx';
 import HomePage from './pages/HomePage.jsx';
+import MessagesPage from './pages/MessagesPage.jsx';
 import PlanPage from './pages/PlanPage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import RevisionPage from './pages/RevisionPage.jsx';
@@ -49,7 +52,7 @@ function Site({ path }) {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, privacy: <PrivacyPage /> };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, messages: <MessagesPage />, about: <AboutPage />, privacy: <PrivacyPage /> };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
@@ -66,6 +69,6 @@ export default function App() {
   const { phase, loginRequired, name } = useAccount();
   useEffect(() => { loadAccount(); }, []);
   if (phase === 'loading') return null;
-  if (loginRequired && !name) return path === 'privacy' ? <PrivacyPage /> : <WelcomePage form={path} />;
+  if (loginRequired && !name) return path === 'privacy' ? <PrivacyPage /> : path === 'about' ? <AboutPage /> : <WelcomePage form={path} />;
   return <Site path={path} />; // also when the server did not answer, because the pages then offer to try again
 }

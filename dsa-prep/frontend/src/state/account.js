@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import { api } from '../api/client.js';
 
-let account = { phase: 'loading', loginRequired: false, name: null, invitationRequired: false }; // loading, ready or failed
+let account = { phase: 'loading', loginRequired: false, name: null, invitationRequired: false, ownsSite: false }; // loading, ready or failed
 const listeners = new Set();
 
 function show(next) {

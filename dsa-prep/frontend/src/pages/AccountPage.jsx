@@ -60,6 +60,7 @@ function Backup() {
 }
 
 function Login({ name }) {
+  const { ownsSite } = useAccount();
   const [recovery, setRecovery] = useState(null);
   const [problem, setProblem] = useState(null);
   if (recovery) return <RecoveryCode code={recovery} done={() => setRecovery(null)} />;
@@ -77,6 +78,7 @@ function Login({ name }) {
         </Fold>
         <Fold title="Delete my account">
           <p>This deletes your account and all your progress at once. It can&apos;t be undone, so download your progress first if you want to keep it.</p>
+          {ownsSite && <p className="warn">You own this site. After this, nobody can read messages or change the About me page any more.</p>}
           <AccountForm danger fields={['password']} button="Delete my account for ever" send={async (values) => { await deleteAccount(values.password); startAgain(); }} />
         </Fold>
       </div>

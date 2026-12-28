@@ -3,6 +3,7 @@ import { useProgress } from '../state/progress.js';
 import Banner from '../components/Banner.jsx';
 import Growth from '../components/Growth.jsx';
 import Quiz from '../components/Quiz.jsx';
+import ReportMistake from '../components/ReportMistake.jsx';
 import Steps from '../components/Steps.jsx';
 import { Code } from '../components/Text.jsx';
 import Visual from '../components/Visual.jsx';
@@ -195,6 +196,7 @@ export default function StartPage({ page }) {
         >
           <article className="card reading" key={at}>{PAGES[at][1]}</article>
         </Steps>
+        <ReportMistake key={at} target={`start/${at + 1}`} />
       </div></div></main>
     </>
   );

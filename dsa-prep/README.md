@@ -24,6 +24,8 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 - **Revision** lists the problems that are due today, and shows your weak patterns. Every rated problem is in one of two buckets: **Revisit** for confidence 3 or less, which comes back every 3 days, and **Confident** for 4 or 5, which comes back every 10 days. The last tab is your mistake log.
 - **Solved problems** keeps every problem you solved, with your own explanation and all the code you submitted. You can search it and filter it by pattern.
 - **System design** has the 14 sessions. Each starts with a simple explanation and links to videos and articles.
+- **Feedback** and the **Report a mistake** button under every lesson and problem send a message to the owner of the site. **Messages** lists them, for the owner only.
+- **About me** is the owner's page, which the owner edits right there.
 - **All days** has a calendar of the whole plan and a search.
 - **My order** lets you move whole topics or swap single days. Your progress stays with each topic, and you can always go back to the recommended order.
 
@@ -88,7 +90,7 @@ mysqldump -u root -p dsa_prep > dsa_prep_backup.sql
 
 | Folder | What it holds |
 | --- | --- |
-| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
+| `backend/` | Spring Boot. One package for each subject: `account`, `progress`, `submission`, `execution` (runs programs), `feedback`, `about`, `security` and `config`. Controllers only handle requests, services hold the rules, and repositories hold the SQL. |
 | `frontend/src/pages`, `components` | React. A page for each address, and the parts they share. |
 | `frontend/src/domain` | The rules, without React: the calendar, contests, points and revision |
 | `frontend/src/state`, `api` | Saved progress in the browser, and the only code that calls the server |
@@ -110,6 +112,9 @@ Run `mvn test` in `backend`, and `npm ci`, `npm run lint` and `npm test` in `fro
 | `GET /submissions?problemId=`, `POST /submissions` | Lists submitted programs, or adds one |
 | `PUT /design-sessions/{session}`, `PUT /contest-attempts/{contest}`, `PUT /drill-answers/{cardId}` | Saves these three |
 | `GET /languages`, `POST /code-runs` | Lists the installed languages, or runs a program |
+| `POST /feedback-messages` | Sends feedback or a reported mistake |
+| `GET /feedback-messages`, `PUT /feedback-messages/{id}/status`, `DELETE /feedback-messages/{id}` | Reads and sorts the messages, for the owner only |
+| `GET` or `PUT /about` | Reads the About me page, or changes it (owner only) |
 | `GET` or `POST /account`, `PUT /account/password`, `POST /account/password-reset`, `POST /account/deletion` | Accounts, on the internet only |
 | `POST` or `DELETE /session` | Logs in or out |
 
@@ -125,6 +130,8 @@ When you create the server, paste this into the field for startup scripts (at Di
 #!/bin/bash
 curl -fsSL https://raw.githubusercontent.com/Bhanuvikas1/DSA_PREP_2027/main/dsa-prep/deploy/setup.sh | SIGN_UP_CODE=choose-a-code bash
 ```
+
+**Create your own account first.** The first account owns the site: it reads the messages and edits the About me page.
 
 After about 15 minutes the site answers at `https://1-2-3-4.sslip.io`, with your server's IP address in place of `1-2-3-4`. To use your own domain, point it at the IP address first, and write `SITE_ADDRESS=prep.example.com` in front of `SIGN_UP_CODE`.
 

@@ -3,6 +3,7 @@ import { itemOf, tickTask, useProgress } from '../state/progress.js';
 import { useLook } from '../state/theme.js';
 import Growth from './Growth.jsx';
 import Quiz from './Quiz.jsx';
+import ReportMistake from './ReportMistake.jsx';
 import Steps from './Steps.jsx';
 import { Code, Fold, Inline, Prose } from './Text.jsx';
 import Visual from './Visual.jsx';
@@ -132,6 +133,7 @@ export default function Concept({ day, page }) {
         {at === CHECK && finishAs('btn')}
         {isRead && <button className="link" onClick={() => tickTask(day, 'concept', false)}>Mark as not read</button>}
       </div>
+      <ReportMistake key={`${day}/${at}`} target={`concept/${day}/${at + 1}`} />
     </div>
   );
 }

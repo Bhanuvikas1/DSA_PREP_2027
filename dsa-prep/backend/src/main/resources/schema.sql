@@ -129,3 +129,25 @@ CREATE TABLE IF NOT EXISTS submissions (
     submitted_at BIGINT NOT NULL,
     KEY (user_id, problem_id, submitted_at)
 ) CHARACTER SET utf8mb4;
+
+-- What users tell the owner of the site. target names what it is about, such as problem/217 or concept/3/5. Without one, it is general feedback.
+CREATE TABLE IF NOT EXISTS feedback_messages (
+    id      BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    target  VARCHAR(24) NULL,
+    message VARCHAR(2000) NOT NULL,
+    sent_at BIGINT NOT NULL,
+    is_done BOOLEAN NOT NULL DEFAULT FALSE,
+    KEY (user_id)
+) CHARACTER SET utf8mb4;
+
+-- The page about the owner of the site. It has one row, or none before the owner writes it.
+CREATE TABLE IF NOT EXISTS about_page (
+    id       TINYINT PRIMARY KEY,
+    name     VARCHAR(80) NOT NULL,
+    headline VARCHAR(160) NOT NULL,
+    story    TEXT NOT NULL,
+    linkedin VARCHAR(200) NOT NULL,
+    github   VARCHAR(200) NOT NULL,
+    website  VARCHAR(200) NOT NULL
+) CHARACTER SET utf8mb4;

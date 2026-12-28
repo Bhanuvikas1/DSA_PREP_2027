@@ -11,6 +11,7 @@ import { CommonMistakes } from '../components/MistakeLog.jsx';
 import Explain, { Locked } from '../components/Explain.jsx';
 import Confidence from '../components/Confidence.jsx';
 import MistakeNote from '../components/MistakeNote.jsx';
+import ReportMistake from '../components/ReportMistake.jsx';
 import { Paged } from '../components/Pager.jsx';
 import { Box, Prose } from '../components/Text.jsx';
 
@@ -114,6 +115,7 @@ function Problem({ contest, index, attempt }) {
             <div className="ctl"><b>Confidence, 1 to 5</b><Confidence id={id} title={p.title} /></div>
             <Explain id={id} />
             <Locked id={id} title="Solution"><Prose text={p.sol} /><Answer id={`${contest.key}-${index + 1}`} /></Locked>
+            <ReportMistake target={`problem/${id}`} />
           </div>
         )}
       </div>

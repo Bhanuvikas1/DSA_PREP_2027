@@ -23,6 +23,9 @@ public class AccountService {
     /** The secret for the cookie of a new login, after which the old recovery code no longer works. */
     record LoginWithCode(String token, String recoveryCode) {}
 
+    /** Without a login, everything belongs to user 1. Accounts start at 2, see schema.sql, and a number is never used again. */
+    private static final int LOCAL_USER = 1;
+    private static final int FIRST_ACCOUNT = 2;
     private static final long QUARTER_HOUR = Duration.ofMinutes(15).toMillis();
     private static final long DAY = Duration.ofDays(1).toMillis();
     /** BCrypt reads no more than this. */
@@ -46,6 +49,17 @@ public class AccountService {
     /** Returns null when the secret is missing, wrong or too old. */
     public Integer findUserId(String token) {
         return accounts.findUserId(token);
+    }
+
+    /** The owner is whoever created the first account, or the person at this computer when there are no accounts. */
+    boolean isOwner(int userId) {
+        return userId == (site.isPublic() ? FIRST_ACCOUNT : LOCAL_USER);
+    }
+
+    public void requireOwner(int userId) {
+        if (!isOwner(userId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the owner of this site can do this.");
+        }
     }
 
     String getName(int userId) {

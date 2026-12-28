@@ -15,7 +15,8 @@ class AccountRepository {
     record Account(int id, String name, String password, String recovery) {}
 
     private static final List<String> TABLES = List.of("plan_settings", "plan_order", "study_days", "problem_results",
-            "design_sessions", "day_tasks", "explanations", "solutions", "contest_entries", "mistakes", "drill_answers", "submissions", "logins");
+            "design_sessions", "day_tasks", "explanations", "solutions", "contest_entries", "mistakes", "drill_answers", "submissions",
+            "feedback_messages", "logins");
     private static final String SELECT = "SELECT id, name, password, recovery FROM users WHERE ";
 
     private final JdbcClient jdbc;

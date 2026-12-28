@@ -1,4 +1,4 @@
-import { rate, todoOf } from '../plan.js';
+import { dayLink, rate, todoOf } from '../plan.js';
 import { itemOf, removeProblem, tickTask, update, useProgress } from '../progress.js';
 
 const RESULT = { hint: 'With hint', stuck: 'Stuck' };
@@ -24,8 +24,11 @@ export default function TodoList({ day }) {
             type="checkbox" aria-label={`Done: ${item.title}`} checked={item.done} disabled={!progress.ready}
             onChange={() => toggle(progress, day, item)}
           />
-          <a href={`#/day/${day}/${item.tab}`}>{item.title}</a>
-          <span>{RESULT[item.problem && progress.problems[item.problem]?.status] ?? `${item.minutes} min`}</span>
+          <a href={dayLink(progress, day, item.tab)}>{item.title}</a>
+          <span>
+            {item.problem && item.done && !item.explained && <><a href={dayLink(progress, day, item.tab)}>Explain it</a>. </>}
+            {RESULT[item.problem && progress.problems[item.problem]?.status] ?? `${item.minutes} min`}
+          </span>
         </li>
       ))}
     </ul>

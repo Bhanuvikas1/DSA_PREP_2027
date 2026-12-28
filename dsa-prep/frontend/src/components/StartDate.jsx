@@ -1,15 +1,36 @@
-import { parseDate } from '../plan.js';
-import { saveStart, useProgress } from '../progress.js';
+import { useState } from 'react';
+import { isoOf, longDate, parseDate } from '../plan.js';
+import { savePlan, useProgress } from '../progress.js';
+import { withStart } from '../schedule.js';
 
+/** Moves day 1. A new date must be today or later, but a start date that has passed since then stays as it is. */
 export default function StartDate() {
-  const { ready, startDate } = useProgress();
+  const progress = useProgress();
+  const [draft, setDraft] = useState(null); // the date in the field, once the user has changed it
+  const [undo, setUndo] = useState(null);
+  const date = draft ?? progress.startDate;
+  const today = isoOf(new Date());
+  const changed = date !== progress.startDate;
+  const isPast = changed && date !== '' && date < today;
+  const save = () => {
+    setUndo({ startDate: progress.startDate, order: progress.order });
+    savePlan(withStart(progress, date));
+    setDraft(null);
+  };
   return (
-    <div className="start">
-      <label htmlFor="start">Day 1 is on</label>
-      <input type="date" id="start" disabled={!ready} value={startDate} onChange={(e) => e.target.value && saveStart(e.target.value)} />
-      {parseDate(startDate).getDay() !== 1 && (
-        <p className="strong">Day 1 is not a Monday, so system design days no longer fall on Saturdays. Moving by whole weeks keeps them there.</p>
-      )}
-    </div>
+    <form className="start" noValidate onSubmit={(e) => { e.preventDefault(); save(); }}>
+      <label htmlFor="start">Start date</label>
+      <input
+        type="date" id="start" disabled={!progress.ready} min={today} value={date} aria-describedby="startnote"
+        onChange={(e) => { setDraft(e.target.value); setUndo(null); }}
+      />
+      {changed && !isPast && date !== '' && <button className="btn go">Save</button>}
+      <p id="startnote" role="status">
+        {isPast && 'Choose today or a later date.'}
+        {undo && !changed && (
+          <>Day 1 is now {longDate(parseDate(progress.startDate))}. <button type="button" className="link" onClick={() => { savePlan(undo); setUndo(null); }}>Undo</button></>
+        )}
+      </p>
+    </form>
   );
 }

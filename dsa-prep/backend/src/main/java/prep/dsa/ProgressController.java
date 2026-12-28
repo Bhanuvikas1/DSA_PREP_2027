@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.IntStream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,6 +25,7 @@ import prep.dsa.Progress.Day;
 import prep.dsa.Progress.Design;
 import prep.dsa.Progress.Problem;
 import prep.dsa.Progress.Tasks;
+import prep.dsa.Progress.Words;
 
 /** Loads all progress at once and saves one item at a time. Each PUT replaces the whole item. */
 @RestController
@@ -35,7 +37,7 @@ class ProgressController {
     private static final Set<String> SESSION_STATES = Set.of("not_started", "done", "redo");
     private static final int MAX_NOTE = 10_000;
 
-    record Start(LocalDate startDate) {}
+    record Plan(LocalDate startDate, List<Integer> order) {}
 
     private final ProgressRepository repository;
 
@@ -48,11 +50,15 @@ class ProgressController {
         return repository.load();
     }
 
-    @PutMapping("/start")
+    @PutMapping("/plan")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void saveStart(@RequestBody Start start) {
-        require(start.startDate() != null, "startDate is missing");
-        repository.saveStart(start.startDate());
+    void savePlan(@RequestBody Plan plan) {
+        require(plan.startDate() != null, "startDate is missing");
+        List<Integer> order = plan.order();
+        require(order == null || (!order.contains(null)
+                && order.stream().sorted().toList().equals(IntStream.rangeClosed(1, 100).boxed().toList())),
+                "order must hold each day from 1 to 100 once");
+        repository.savePlan(plan.startDate(), order);
     }
 
     @PutMapping("/days/{day}")
@@ -76,7 +82,7 @@ class ProgressController {
     @PutMapping("/problems/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void saveProblem(@PathVariable String id, @RequestBody Problem body) {
-        require(id.matches("n?\\d{1,5}"), "unknown problem id");
+        requireProblemId(id);
         require(body.status() == null || RESULTS.contains(body.status()), "unknown status");
         require(body.confidence() == null || (body.confidence() >= 1 && body.confidence() <= 5),
                 "confidence must be 1 to 5");
@@ -102,11 +108,24 @@ class ProgressController {
         repository.saveDesign(session, body);
     }
 
+    @PutMapping("/words/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void saveWords(@PathVariable String id, @RequestBody Words body) {
+        requireProblemId(id);
+        require(body.text() != null, "text is missing");
+        requireNote(body.text());
+        repository.saveWords(id, body);
+    }
+
     @ExceptionHandler(DataAccessException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     Map<String, String> databaseFailed(DataAccessException e) {
         log.error("MySQL request failed: {}", e.getMostSpecificCause().getMessage());
         return Map.of("message", "MySQL did not answer. Check that it is running.");
+    }
+
+    private static void requireProblemId(String id) {
+        require(id.matches("n?\\d{1,5}"), "unknown problem id");
     }
 
     private static void requireNote(String note) {

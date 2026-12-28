@@ -1,5 +1,6 @@
 import {
-  DAYS, LAST_DAY, PATTERNS, QUESTIONS, QUESTION_ON, dateOf, longDate, sessionOf, todayOf, weakest,
+  DAYS, LAST_DAY, PATTERNS, QUESTIONS, dateOf, dayLink, earlierTopic, longDate, questionOn, sessionOf, slotOf, todayOf, weakest,
+  weekOf,
 } from '../plan.js';
 import { itemOf, tickTask, update, useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
@@ -22,13 +23,15 @@ function Weakest() {
 }
 
 function Recall({ day }) {
-  if (day < 8) return null;
-  const last = (d) => DAYS[d].pr[DAYS[d].pr.length - 1];
-  const older = day > 28 && last(day - 28);
+  const progress = useProgress();
+  const last = (id) => id && DAYS[id].pr[DAYS[id].pr.length - 1];
+  const recent = last(earlierTopic(progress, day, 7));
+  const older = last(earlierTopic(progress, day, 28));
+  if (!recent) return null;
   return (
     <Box title="Five spare minutes?">
       <p>
-        Say the approach and its cost out loud for <ProblemLink id={last(day - 7)} /> from last week
+        Say the approach and its cost out loud for <ProblemLink id={recent} /> from last week
         {older && <> and <ProblemLink id={older} /> from four weeks ago</>}. Open the approach under the problem on that day to check yourself.
       </p>
     </Box>
@@ -61,7 +64,7 @@ function SpecialDay({ day, d }) {
         </div>
       );
     case 'rest':
-      return <div className="txt"><Box title="Take the day off"><p>No study and no catching up. If you have fallen behind, <a href="#/days">move the start date</a> instead.</p></Box></div>;
+      return <div className="txt"><Box title="Take the day off"><p>No study and no catching up. If you have fallen behind, move the unfinished days to today on <a href="#/">Home</a> tomorrow.</p></Box></div>;
     case 'sd':
       return <DesignSession number={sessionOf(day)} />;
     default:
@@ -81,6 +84,7 @@ function Problems({ day, d }) {
         <ol>
           <li>Spend 3 minutes restating it, asking about limits and working one example by hand.</li>
           <li>Say the brute force and its cost. Then ask what work is being repeated.</li>
+          <li>Explain your solution in the box under the problem before you look at the approach. If you can't explain it, you can't defend it in an interview.</li>
           <li>Try for 20 minutes on a medium or 30 on a hard. If you have no idea by then, open the first hint or the approach, close it, and code it yourself.</li>
           <li>Test with an empty input, one element, duplicates and the largest size.</li>
           <li>Rate it honestly. 1 means you could not start, 3 means you got there slowly, and 5 means you could teach it.</li>
@@ -91,12 +95,12 @@ function Problems({ day, d }) {
 }
 
 function Question({ topicDay }) {
+  const progress = useProgress();
   return (
     <>
       <h3>{QUESTIONS[topicDay].t}</h3>
-      <p className="sm under">A question written for this plan, on day {topicDay}: {DAYS[topicDay].t}</p>
+      <p className="sm under">A question written for this plan, on day {slotOf(progress, topicDay)}: {DAYS[topicDay].t}</p>
       <NewQuestion topicDay={topicDay} />
-      <ProblemRow id={`n${topicDay}`} />
     </>
   );
 }
@@ -114,9 +118,9 @@ function DayNotes({ day }) {
 }
 
 /** The tabs of a day, as [path, label, content]. The first one opens by default. */
-function tabsOf(day) {
+function tabsOf(progress, day) {
   const d = DAYS[day];
-  const topicDay = QUESTION_ON[day];
+  const topicDay = questionOn(progress, day);
   const todo = ['todo', 'To do', <><TimeBar day={day} /><TodoList day={day} /><DoneButton day={day} /></>];
   const notes = ['notes', 'Notes', <DayNotes day={day} />];
   if (d.k === 'rest') return [['todo', 'Rest', <SpecialDay day={day} d={d} />], notes];
@@ -134,22 +138,23 @@ export default function DayPage({ day, tab }) {
   const progress = useProgress();
   const d = DAYS[day];
   const today = todayOf(progress);
-  const tabs = tabsOf(day);
+  const slot = slotOf(progress, day);
+  const tabs = tabsOf(progress, day);
   const [open, , content] = tabs.find(([path]) => path === tab) ?? tabs[0];
   return (
     <>
       <Banner
-        title={d.t} kicker={`Day ${day}, ${longDate(dateOf(progress, day))}`}
-        tabs={tabs.map(([path, label]) => ({ href: `#/day/${day}/${path}`, label, open: path === open }))} tabsLabel={`Day ${day}`}
+        title={d.t} kicker={`Day ${slot}, ${longDate(dateOf(progress, day))}`}
+        tabs={tabs.map(([path, label]) => ({ href: dayLink(progress, day, path), label, open: path === open }))} tabsLabel={`Day ${slot}`}
         side={(
           <div className="nav">
-            {day > 1 && <a className="btn" href={`#/day/${day - 1}`}>Back</a>}
-            {day !== today && <a className="btn" href={`#/day/${today}`}>Today</a>}
-            {day < LAST_DAY && <a className="btn" href={`#/day/${day + 1}`}>Next</a>}
+            {slot > 1 && <a className="btn" href={`#/day/${slot - 1}`}>Back</a>}
+            {day !== today && <a className="btn" href={dayLink(progress, today)}>Today</a>}
+            {slot < LAST_DAY && <a className="btn" href={`#/day/${slot + 1}`}>Next</a>}
           </div>
         )}
       >
-        {d.k === 'study' && <p>{PATTERNS[d.p]}</p>}
+        {d.k === 'study' && <p>{PATTERNS[d.p]}. {weekOf(progress, day).title} week.</p>}
       </Banner>
       <main className={open === 'concept' ? 'reading' : 'band'} key={`${day}/${open}`}>
         {open === 'concept' ? content : <div className="in">{content}</div>}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { DAYS, lessons } from '../plan.js';
+import { DAYS, dayLink, lessons } from '../plan.js';
 import { itemOf, tickTask, useProgress } from '../progress.js';
 import { Fold, JavaCode, Prose } from './Text.jsx';
 
@@ -33,10 +33,15 @@ function sectionsOf(day) {
     x.refresh && ['Java refresh: type this out once', <JavaCode code={x.refresh} />],
     ['The full idea', <Prose text={x.idea} />],
     ['Worked example', <Prose text={x.walk} />],
+    ['From brute force to this idea', <Prose text={x.steps} />],
+    ['Why it is correct', <Prose text={x.why} />],
     ['Code to know by heart', <JavaCode code={x.code} />],
+    ['Time and memory', <Prose text={x.cost} />],
     ['Java tips', <Prose text={d.java} />],
     ['Variations you may meet', <Prose text={x.vary} />],
+    ['When to use something else', <Prose text={x.when} />],
     ['Common mistakes', <Prose text={x.bugs} />],
+    ['How to say it in an interview', <Prose text={x.say} />, 'callout'],
     ['Can you answer this?', <><Prose text={d.check} /><Fold title="Show the answer"><Prose text={x.ans} /></Fold></>, 'callout'],
   ].filter(Boolean);
 }
@@ -95,7 +100,7 @@ export default function Reader({ day }) {
           {isRead
             ? <button className="btn" onClick={() => tickTask(day, 'concept', false)}>Read. Undo?</button>
             : <button className="btn go" disabled={!progress.ready} onClick={() => tickTask(day, 'concept', true)}>Mark as read</button>}
-          <a className="btn" href={`#/day/${day}/problems`}>Go to the problems</a>
+          <a className="btn" href={dayLink(progress, day, 'problems')}>Go to the problems</a>
         </div>
       </article>
     </div>

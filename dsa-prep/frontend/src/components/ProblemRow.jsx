@@ -1,12 +1,13 @@
-import { PATTERNS, PROBLEMS, rate } from '../plan.js';
+import { PATTERNS, PROBLEMS, dayLink, dayOfProblem, rate } from '../plan.js';
 import { itemOf, removeProblem, update, useProgress } from '../progress.js';
-import { Fold } from './Text.jsx';
+import Explain, { Locked } from './Explain.jsx';
 
 const RESULTS = [['solved', 'Solved'], ['hint', 'With hint'], ['stuck', 'Stuck']];
 
 export function ProblemLink({ id }) {
+  const progress = useProgress();
   const p = PROBLEMS[id];
-  return p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.title}</a> : <a href={`#/day/${p.day}`}>{p.title}</a>;
+  return p.url ? <a href={p.url} target="_blank" rel="noreferrer">{p.title}</a> : <a href={dayLink(progress, dayOfProblem(progress, id), 'question')}>{p.title}</a>;
 }
 
 /** `hidePattern` keeps the pattern secret in a mock until a result is recorded. */
@@ -36,7 +37,10 @@ export default function ProblemRow({ id, hidePattern = false }) {
         </div>
         {(result.status || result.confidence) && <button className="link" disabled={off} onClick={() => removeProblem(id)}>Clear</button>}
       </div>
-      {p.approach && <div className="approach"><Fold title="Approach, after you have tried"><p>{p.approach}</p></Fold></div>}
+      <div className="approach">
+        <Explain id={id} />
+        {p.approach && <Locked id={id} title="Approach"><p>{p.approach}</p></Locked>}
+      </div>
     </div>
   );
 }

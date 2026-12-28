@@ -35,3 +35,15 @@ CREATE TABLE IF NOT EXISTS day_tasks (
     day  TINYINT PRIMARY KEY,
     done VARCHAR(200) NOT NULL
 ) CHARACTER SET utf8mb4;
+
+-- The user's own order: the 100 day ids by date, separated by commas. No row means the recommended order.
+CREATE TABLE IF NOT EXISTS plan_order (
+    id   TINYINT PRIMARY KEY,
+    days VARCHAR(400) NOT NULL
+) CHARACTER SET utf8mb4;
+
+-- The user's own explanation of how they solve a problem
+CREATE TABLE IF NOT EXISTS explanations (
+    problem_id VARCHAR(8) PRIMARY KEY,
+    words      TEXT NOT NULL
+) CHARACTER SET utf8mb4;

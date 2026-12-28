@@ -1,6 +1,7 @@
-import { DAYS, DAY_NUMBERS, LAST_DAY, dateOf, rawToday, shortDate, todayOf } from '../plan.js';
+import { DAYS, LAST_DAY, dateOf, idAt, rawToday, shortDate, slotOf, todayOf } from '../plan.js';
 import { useProgress } from '../progress.js';
 
+const SLOTS = Array.from({ length: LAST_DAY }, (_, i) => i + 1);
 const TOP = 92, BOTTOM = 432, CENTRE = 390, TURNS = 6;
 const reach = (y) => 16 + ((y - TOP) / (BOTTOM - TOP)) * 296;
 
@@ -14,7 +15,7 @@ const STOPS = (() => {
   const far = [0];
   for (let i = 1; i < line.length; i++) far.push(far[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
   let i = 0;
-  return DAY_NUMBERS.map((day) => {
+  return SLOTS.map((day) => {
     const goal = (far[far.length - 1] * (day - 1)) / (LAST_DAY - 1);
     while (i < line.length - 1 && far[i] < goal) i++;
     return line[i];
@@ -33,8 +34,7 @@ const Tree = ([x, y, h]) => (
 /** The plan as a trail to the top of a mountain. The calendar on All days has the same links for the keyboard. */
 export default function Trail() {
   const progress = useProgress();
-  const today = todayOf(progress);
-  const isDone = (day) => Boolean(progress.days[day]?.done);
+  const today = slotOf(progress, todayOf(progress));
   const [x, y] = STOPS[today - 1];
   const label = rawToday(progress) < 1 ? 'Day 1 starts here' : `Day ${today}`;
   const width = label.length * 8.2 + 24;
@@ -51,13 +51,18 @@ export default function Trail() {
       {TREES.map(Tree)}
       <path className="way" d={path(STOPS)} />
       <path className="walked" d={path(STOPS.slice(0, today))} />
-      {DAY_NUMBERS.map((day) => (
-        <a key={day} href={`#/day/${day}`} tabIndex={-1}>
-          <title>{`Day ${day}, ${shortDate(dateOf(progress, day))}: ${DAYS[day].t}${isDone(day) ? ', done' : ''}`}</title>
-          <circle className="hit" cx={STOPS[day - 1][0]} cy={STOPS[day - 1][1]} r="10" />
-          <circle className={isDone(day) ? 'stop done' : 'stop'} cx={STOPS[day - 1][0]} cy={STOPS[day - 1][1]} r={DAYS[day].k === 'rest' ? 3 : 5} />
-        </a>
-      ))}
+      {SLOTS.map((slot) => {
+        const id = idAt(progress, slot);
+        const done = Boolean(progress.days[id]?.done);
+        const [cx, cy] = STOPS[slot - 1];
+        return (
+          <a key={slot} href={`#/day/${slot}`} tabIndex={-1}>
+            <title>{`Day ${slot}, ${shortDate(dateOf(progress, id))}: ${DAYS[id].t}${done ? ', done' : ''}`}</title>
+            <circle className="hit" cx={cx} cy={cy} r="10" />
+            <circle className={done ? 'stop done' : 'stop'} cx={cx} cy={cy} r={DAYS[id].k === 'rest' ? 3 : 5} />
+          </a>
+        );
+      })}
       <path className="pole" d="M390 92V22" />
       <path className="flag" d="M391 22h40l-10 11 10 11h-40z" />
       <a href={`#/day/${today}`} tabIndex={-1}>

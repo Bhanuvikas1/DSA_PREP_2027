@@ -1,7 +1,8 @@
 import { timeSplit } from '../plan.js';
+import { useProgress } from '../progress.js';
 
 export default function TimeBar({ day }) {
-  const parts = timeSplit(day);
+  const parts = timeSplit(useProgress(), day);
   if (!parts.length) return null;
   return (
     <div className="time">

@@ -9,11 +9,13 @@ import java.util.stream.Collectors;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import prep.dsa.Progress.Day;
 import prep.dsa.Progress.Design;
 import prep.dsa.Progress.Problem;
 import prep.dsa.Progress.Tasks;
+import prep.dsa.Progress.Words;
 
 @Repository
 class ProgressRepository {
@@ -29,6 +31,9 @@ class ProgressRepository {
     Progress load() {
         LocalDate start = jdbc.sql("SELECT start_date FROM plan_settings WHERE id = 1")
                 .query(LocalDate.class).optional().orElse(DEFAULT_START);
+
+        List<Integer> order = jdbc.sql("SELECT days FROM plan_order WHERE id = 1")
+                .query(String.class).optional().map(ProgressRepository::split).orElse(null);
 
         Map<Integer, Day> days = new HashMap<>();
         jdbc.sql("SELECT day, done, done_at, note FROM study_days").query(rs -> {
@@ -56,11 +61,23 @@ class ProgressRepository {
             tasks.put(rs.getInt("day"), new Tasks(done.isEmpty() ? List.of() : List.of(done.split(","))));
         });
 
-        return new Progress(start, days, problems, design, tasks);
+        Map<String, Words> words = new HashMap<>();
+        jdbc.sql("SELECT problem_id, words FROM explanations").query(rs -> {
+            words.put(rs.getString("problem_id"), new Words(rs.getString("words")));
+        });
+
+        return new Progress(start, order, days, problems, design, tasks, words);
     }
 
-    void saveStart(LocalDate start) {
+    /** Saves the start date and the order together, because one without the other would show a wrong calendar. */
+    @Transactional
+    void savePlan(LocalDate start, List<Integer> order) {
         jdbc.sql("REPLACE INTO plan_settings (id, start_date) VALUES (1, ?)").param(start).update();
+        if (order == null) {
+            jdbc.sql("DELETE FROM plan_order").update();
+        } else {
+            jdbc.sql("REPLACE INTO plan_order (id, days) VALUES (1, ?)").param(join(order)).update();
+        }
     }
 
     void saveDay(int day, Day d) {
@@ -89,16 +106,23 @@ class ProgressRepository {
     }
 
     void saveDesign(int session, Design d) {
-        String checks = d.checks().stream().map(String::valueOf).collect(Collectors.joining(","));
         jdbc.sql("""
                 REPLACE INTO design_sessions (session_no, status, score, checks, note)
                 VALUES (:session, :status, :score, :checks, :note)""")
                 .param("session", session).param("status", d.status()).param("score", d.score())
-                .param("checks", checks).param("note", d.note())
+                .param("checks", join(d.checks())).param("note", d.note())
                 .update();
     }
 
-    private static List<Integer> split(String checks) {
-        return checks.isEmpty() ? List.of() : Arrays.stream(checks.split(",")).map(Integer::valueOf).toList();
+    void saveWords(String id, Words w) {
+        jdbc.sql("REPLACE INTO explanations (problem_id, words) VALUES (?, ?)").params(id, w.text()).update();
+    }
+
+    private static String join(List<Integer> numbers) {
+        return numbers.stream().map(String::valueOf).collect(Collectors.joining(","));
+    }
+
+    private static List<Integer> split(String numbers) {
+        return numbers.isEmpty() ? List.of() : Arrays.stream(numbers.split(",")).map(Integer::valueOf).toList();
     }
 }

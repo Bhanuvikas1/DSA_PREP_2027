@@ -1,10 +1,10 @@
-import { todayOf } from '../plan.js';
+import { slotOf, todayOf } from '../plan.js';
 import { itemOf, update, useProgress } from '../progress.js';
 
 export default function DoneButton({ day }) {
   const progress = useProgress();
   const { done } = itemOf(progress, 'days', day);
-  const label = day === todayOf(progress) ? 'Mark today done' : `Mark day ${day} done`;
+  const label = day === todayOf(progress) ? 'Mark today done' : `Mark day ${slotOf(progress, day)} done`;
   return (
     <button
       className={done ? 'btn' : 'btn go'} disabled={!progress.ready}

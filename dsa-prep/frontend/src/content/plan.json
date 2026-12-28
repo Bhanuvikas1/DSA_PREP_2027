@@ -2446,403 +2446,336 @@
  },
  "questions": {
   "1": {
-   "ask": 2,
    "t": "First Full Toolbox",
    "d": "E",
    "m": 15
   },
   "2": {
-   "ask": 3,
    "t": "Mixed Colour Pairs",
    "d": "M",
    "m": 20
   },
   "3": {
-   "ask": 4,
    "t": "Double Session Streak",
    "d": "M",
    "m": 20
   },
   "4": {
-   "ask": 5,
    "t": "Fair Trading Stretches",
    "d": "M",
    "m": 20
   },
   "5": {
-   "ask": 8,
    "t": "Even Coats",
    "d": "M",
    "m": 25
   },
   "8": {
-   "ask": 9,
    "t": "Tables for One or Two",
    "d": "M",
    "m": 20
   },
   "9": {
-   "ask": 10,
    "t": "Welded Rods",
    "d": "M",
    "m": 25
   },
   "10": {
-   "ask": 11,
    "t": "Rain with a Drain",
    "d": "M",
    "m": 25
   },
   "11": {
-   "ask": 12,
    "t": "Every Second Night Half Price",
    "d": "M",
    "m": 20
   },
   "12": {
-   "ask": 15,
    "t": "One Favourite Artist",
    "d": "M",
    "m": 20
   },
   "15": {
-   "ask": 16,
    "t": "Enough Matching Pairs",
    "d": "M",
    "m": 25
   },
   "16": {
-   "ask": 17,
    "t": "Exactly k Dips",
    "d": "M",
    "m": 25
   },
   "17": {
-   "ask": 18,
    "t": "Ledger with Drafts",
    "d": "M",
    "m": 25
   },
   "18": {
-   "ask": 19,
    "t": "Rooftop Relay",
    "d": "M",
    "m": 25
   },
   "19": {
-   "ask": 22,
    "t": "Banner Space",
    "d": "H",
    "m": 30
   },
   "22": {
-   "ask": 23,
    "t": "Ripe, Then Rotten",
    "d": "M",
    "m": 25
   },
   "23": {
-   "ask": 24,
    "t": "Counting the Big Batches",
    "d": "M",
    "m": 25
   },
   "24": {
-   "ask": 25,
    "t": "Close to Target Temperature",
    "d": "M",
    "m": 25
   },
   "25": {
-   "ask": 26,
    "t": "Marathon Edits",
    "d": "M",
    "m": 25
   },
   "26": {
-   "ask": 29,
    "t": "Moving Day Trucks",
    "d": "M",
    "m": 25
   },
   "29": {
-   "ask": 30,
    "t": "There and Back",
    "d": "M",
    "m": 20
   },
   "30": {
-   "ask": 31,
    "t": "Encore First",
    "d": "M",
    "m": 20
   },
   "31": {
-   "ask": 32,
    "t": "Pinned Tabs",
    "d": "M",
    "m": 30
   },
   "32": {
-   "ask": 33,
    "t": "Regret Score",
    "d": "H",
    "m": 35
   },
   "33": {
-   "ask": 36,
    "t": "Levelling the Pay Scale",
    "d": "M",
    "m": 30
   },
   "36": {
-   "ask": 37,
    "t": "Tilted Mobiles",
    "d": "E",
    "m": 20
   },
   "37": {
-   "ask": 38,
    "t": "Awkward Neighbours",
    "d": "M",
    "m": 20
   },
   "38": {
-   "ask": 39,
    "t": "Alternating Trail",
    "d": "M",
    "m": 25
   },
   "39": {
-   "ask": 40,
    "t": "First Free Seat Numbers",
    "d": "M",
    "m": 25
   },
   "40": {
-   "ask": 43,
    "t": "Blueprint Recovery",
    "d": "M",
    "m": 30
   },
   "43": {
-   "ask": 44,
    "t": "Most Specific Rule",
    "d": "M",
    "m": 30
   },
   "44": {
-   "ask": 45,
    "t": "Fading Tips",
    "d": "M",
    "m": 30
   },
   "45": {
-   "ask": 46,
    "t": "Quorum",
    "d": "M",
    "m": 25
   },
   "46": {
-   "ask": 47,
    "t": "Fair Share Meter",
    "d": "H",
    "m": 30
   },
   "47": {
-   "ask": 50,
    "t": "Room for a Workshop",
    "d": "M",
    "m": 25
   },
   "50": {
-   "ask": 51,
    "t": "Rush Hour Length",
    "d": "M",
    "m": 25
   },
   "51": {
-   "ask": 52,
    "t": "One Super Jump",
    "d": "M",
    "m": 25
   },
   "52": {
-   "ask": 53,
    "t": "Speakers' Corner",
    "d": "M",
    "m": 30
   },
   "53": {
-   "ask": 54,
    "t": "Lunchbox Choices",
    "d": "M",
    "m": 30
   },
   "54": {
-   "ask": 57,
    "t": "Peaceful Photo",
    "d": "M",
    "m": 25
   },
   "57": {
-   "ask": 58,
    "t": "Lamp in Every Row",
    "d": "M",
    "m": 30
   },
   "58": {
-   "ask": 59,
    "t": "Bridge Candidates",
    "d": "M",
    "m": 30
   },
   "59": {
-   "ask": 60,
    "t": "Where They Meet",
    "d": "M",
    "m": 30
   },
   "60": {
-   "ask": 61,
    "t": "Two Exits",
    "d": "M",
    "m": 25
   },
   "61": {
-   "ask": 64,
    "t": "No Room for Delay",
    "d": "H",
    "m": 35
   },
   "64": {
-   "ask": 65,
    "t": "Half the Village",
    "d": "M",
    "m": 25
   },
   "65": {
-   "ask": 66,
    "t": "One Shopper, Many Cards",
    "d": "M",
    "m": 30
   },
   "66": {
-   "ask": 67,
    "t": "Ferry Timetable",
    "d": "M",
    "m": 30
   },
   "67": {
-   "ask": 68,
    "t": "Toll Passes",
    "d": "H",
    "m": 35
   },
   "68": {
-   "ask": 71,
    "t": "Broken Calculator Keys",
    "d": "M",
    "m": 30
   },
   "71": {
-   "ask": 72,
    "t": "Training Blocks",
    "d": "M",
    "m": 30
   },
   "72": {
-   "ask": 73,
    "t": "No Two Alike Tiles",
    "d": "M",
    "m": 30
   },
   "73": {
-   "ask": 74,
    "t": "Steady Climb",
    "d": "M",
    "m": 25
   },
   "74": {
-   "ask": 75,
    "t": "One Free Gate",
    "d": "M",
    "m": 25
   },
   "75": {
-   "ask": 78,
    "t": "Smudged Handwriting",
    "d": "M",
    "m": 30
   },
   "78": {
-   "ask": 79,
    "t": "Birthday Voucher",
    "d": "M",
    "m": 30
   },
   "79": {
-   "ask": 80,
    "t": "Food Truck Between Two Towns",
    "d": "M",
    "m": 25
   },
   "80": {
-   "ask": 81,
    "t": "Zipping Beads",
    "d": "H",
    "m": 35
   },
   "81": {
-   "ask": 82,
    "t": "Hiking Partners",
    "d": "H",
    "m": 35
   },
   "82": {
-   "ask": 85,
    "t": "Matching Light Panels",
    "d": "M",
    "m": 20
   },
   "85": {
-   "ask": 86,
    "t": "Alternating Spiral Tickets",
    "d": "H",
    "m": 35
   },
   "86": {
-   "ask": 87,
    "t": "Lockers and Hammers",
    "d": "M",
    "m": 25
   },
   "87": {
-   "ask": 88,
    "t": "The Lonely Flash",
    "d": "M",
    "m": 25
   },
   "88": {
-   "ask": 89,
    "t": "Beads on a Ring",
    "d": "M",
    "m": 25
   },
   "89": {
-   "ask": 92,
    "t": "Fair Shuffle",
    "d": "M",
    "m": 30
   },
   "92": {
-   "ask": 93,
    "t": "Close Overtakes",
    "d": "M",
    "m": 30
   },
   "93": {
-   "ask": 94,
    "t": "The Worst Road to Lose",
    "d": "M",
    "m": 30

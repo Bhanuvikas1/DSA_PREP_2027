@@ -3,8 +3,9 @@ import AllDaysPage from './components/AllDaysPage.jsx';
 import DayPage from './components/DayPage.jsx';
 import DesignPage from './components/DesignPage.jsx';
 import HomePage from './components/HomePage.jsx';
+import PlanPage from './components/PlanPage.jsx';
 import RevisionPage from './components/RevisionPage.jsx';
-import { LAST_DAY, todayOf } from './plan.js';
+import { LAST_DAY, idAt, slotOf, todayOf } from './plan.js';
 import { load, useProgress } from './progress.js';
 
 function useHash() {
@@ -19,8 +20,8 @@ function useHash() {
 
 function Header({ page }) {
   const progress = useProgress();
-  const today = `day/${todayOf(progress)}`;
-  const pages = [['', 'Home'], [today, 'Today'], ['revision', 'Revision'], ['design', 'System design'], ['days', 'All days']];
+  const today = `day/${slotOf(progress, todayOf(progress))}`;
+  const pages = [['', 'Home'], [today, 'Today'], ['revision', 'Revision'], ['design', 'System design'], ['days', 'All days'], ['plan', 'My order']];
   return (
     <header className="head">
       <div className="in">
@@ -38,6 +39,7 @@ function Header({ page }) {
 
 export default function App() {
   const path = useHash();
+  const progress = useProgress();
   const [, dayPath, number, tab] = /^(day\/(\d+))(?:\/(\w+))?$/.exec(path) ?? [];
   const day = Number(number);
 
@@ -51,8 +53,8 @@ export default function App() {
 
   useLayoutEffect(() => { window.scrollTo(0, 0); }, [path]);
 
-  const pages = { revision: <RevisionPage />, design: <DesignPage />, days: <AllDaysPage /> };
-  const page = day >= 1 && day <= LAST_DAY ? <DayPage day={day} tab={tab} /> : pages[path] ?? <HomePage />;
+  const pages = { revision: <RevisionPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <PlanPage /> };
+  const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} /> : pages[path] ?? <HomePage />;
   return (
     <>
       <Header page={dayPath ?? path} />

@@ -4,12 +4,14 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-/** Everything the site has saved. */
+/** Everything the site has saved. order lists the 100 plan days by date, or is null for the recommended order. */
 public record Progress(LocalDate startDate,
+                       List<Integer> order,
                        Map<Integer, Day> days,
                        Map<String, Problem> problems,
                        Map<Integer, Design> design,
-                       Map<Integer, Tasks> tasks) {
+                       Map<Integer, Tasks> tasks,
+                       Map<String, Words> words) {
 
     public record Day(boolean done, Long doneAt, String note) {}
 
@@ -21,4 +23,7 @@ public record Progress(LocalDate startDate,
 
     /** done holds the names of the ticked to-do items of one day, such as concept or log. */
     public record Tasks(List<String> done) {}
+
+    /** The user's own explanation of a solution. */
+    public record Words(String text) {}
 }

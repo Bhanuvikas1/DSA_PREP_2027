@@ -1,5 +1,5 @@
 import design from '../content/design.json';
-import { dateOf, dayOfSession, shortDate } from '../plan.js';
+import { dateOf, dayLink, dayOfSession, shortDate } from '../plan.js';
 import { itemOf, useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
 import { Box, Rich } from './Text.jsx';
@@ -12,14 +12,14 @@ export default function DesignPage() {
   return (
     <>
       <Banner title="System design">
-        <p>Fourteen 2-hour sessions, one each Saturday, from fundamentals to timed mocks. The readings open on other websites. {guide.missed}</p>
+        <p>Fourteen 2-hour sessions, one a week, from fundamentals to timed mocks. The readings open on other websites. {guide.missed}</p>
       </Banner>
       <main className="band"><div className="in">
         {sessions.map((s) => {
           const day = dayOfSession(s.n);
           const mine = itemOf(progress, 'design', s.n);
           return (
-            <a className="row" key={s.n} href={`#/day/${day}`}>
+            <a className="row" key={s.n} href={dayLink(progress, day)}>
               <b>{s.n}</b><span>{shortDate(dateOf(progress, day))}</span><b>{s.design}</b>
               <span>{s.topic}. {LABEL[mine.status]}{mine.score !== null && `, ${mine.score} out of 10`}</span>
             </a>

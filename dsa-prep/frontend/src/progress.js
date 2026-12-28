@@ -7,10 +7,11 @@ const EMPTY = {
   problems: { status: null, confidence: null, ratedAt: 0, reps: 0 },
   design: { status: 'not_started', score: null, checks: [], note: '' },
   tasks: { done: [] },
+  words: { text: '' },
 };
 const CANNOT_LOAD = 'Your progress could not be loaded. Check that the Java server and MySQL are running.';
 
-let saved = { startDate: '2026-12-28', days: {}, problems: {}, design: {}, tasks: {} };
+let saved = { startDate: '2026-12-28', order: null, days: {}, problems: {}, design: {}, tasks: {}, words: {} };
 let phase = 'loading'; // loading, ready or failed
 let message = 'Loading your progress…';
 const unsent = new Map(); // 'days/9' -> value, or null for a delete
@@ -20,7 +21,7 @@ let snapshot;
 const listeners = new Set();
 
 function apply(base, key, value) {
-  if (key === 'start') return { ...base, startDate: value.startDate };
+  if (key === 'plan') return { ...base, ...value };
   const [kind, id] = key.split('/');
   const items = { ...base[kind] };
   if (value) items[id] = value;
@@ -91,7 +92,8 @@ export const tickTask = (day, name, done) => {
   return update('tasks', day, { done: done ? [...others, name] : others });
 };
 export const removeProblem = (id) => send(`problems/${id}`, null);
-export const saveStart = (startDate) => send('start', { startDate });
+/** Saves the start date and the order of the days. See planOf in schedule.js. */
+export const savePlan = ({ startDate, order }) => send('plan', { startDate, order });
 
 const subscribe = (listener) => {
   listeners.add(listener);

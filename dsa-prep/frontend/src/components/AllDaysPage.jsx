@@ -1,12 +1,14 @@
 import { useState } from 'react';
-import { DAYS, DAY_NUMBERS, LAST_DAY, PATTERNS, PROBLEMS, QUESTIONS, QUESTION_ON, WEEKS, dateOf, rawToday, shortDate } from '../plan.js';
+import {
+  DAYS, LAST_DAY, PATTERNS, PROBLEMS, QUESTIONS, dateOf, dayLink, dayMonth, questionOn, rawToday, shortDate, slotOf, weeksOf,
+} from '../plan.js';
+import { orderOf } from '../schedule.js';
 import { useProgress } from '../progress.js';
 import Banner from './Banner.jsx';
-import StartDate from './StartDate.jsx';
 
-const ROWS = DAY_NUMBERS.map((day) => {
+const rowOf = (progress, day) => {
   const d = DAYS[day];
-  const question = QUESTION_ON[day] ? `New: ${QUESTIONS[QUESTION_ON[day]].t}. ` : '';
+  const question = questionOn(progress, day) ? `New: ${QUESTIONS[questionOn(progress, day)].t}. ` : '';
   const hidden = d.k === 'mock';
   const titles = (ids) => ids.map((id) => PROBLEMS[id].title).join(', ');
   return {
@@ -14,22 +16,21 @@ const ROWS = DAY_NUMBERS.map((day) => {
     detail: question + (hidden ? 'Two unseen problems' : titles(d.pr)),
     search: [d.t, PATTERNS[d.p], question, hidden ? 'mock' : titles([...d.pr, ...d.st])].join(' ').toLowerCase(),
   };
-});
-
-const dayMonth = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+};
 
 function Calendar() {
   const progress = useProgress();
   const today = rawToday(progress);
-  return WEEKS.map((week, i) => (
-    <section className="weekrow" key={week.title}>
-      <h3><span>Week {i + 1}</span>{week.title}</h3>
+  return weeksOf(progress).map((week) => (
+    <section className="weekrow" key={week.number}>
+      <h3><span>Week {week.number}</span>{week.title}</h3>
       <div>
-        {week.days.map((day) => {
+        {week.ids.map((day) => {
+          const slot = slotOf(progress, day);
           const done = Boolean(progress.days[day]?.done);
           return (
-            <a key={day} href={`#/day/${day}`} className={`${DAYS[day].k}${done ? ' done' : ''}${day === today ? ' today' : ''}`}>
-              <span><b>{day}</b>{dayMonth(dateOf(progress, day))}</span>
+            <a key={day} href={dayLink(progress, day)} className={`${DAYS[day].k}${done ? ' done' : ''}${slot === today ? ' today' : ''}`}>
+              <span><b>{slot}</b>{dayMonth(dateOf(progress, day))}</span>
               {DAYS[day].t}
               {done && <em>Done</em>}
             </a>
@@ -42,11 +43,11 @@ function Calendar() {
 
 function Results({ words }) {
   const progress = useProgress();
-  const rows = ROWS.filter((r) => r.search.includes(words));
+  const rows = orderOf(progress).map((day) => rowOf(progress, day)).filter((r) => r.search.includes(words));
   if (!rows.length) return <p>No day matches that. Try a pattern, a problem name or its number.</p>;
   return rows.map((r) => (
-    <a className="row" key={r.day} href={`#/day/${r.day}`}>
-      <b>{r.day}</b><span>{shortDate(dateOf(progress, r.day))}{progress.days[r.day]?.done && ', done'}</span><b>{r.title}</b><span>{r.detail}</span>
+    <a className="row" key={r.day} href={dayLink(progress, r.day)}>
+      <b>{slotOf(progress, r.day)}</b><span>{shortDate(dateOf(progress, r.day))}{progress.days[r.day]?.done && ', done'}</span><b>{r.title}</b><span>{r.detail}</span>
     </a>
   ));
 }
@@ -56,7 +57,7 @@ export default function AllDaysPage() {
   const words = query.trim().toLowerCase();
   return (
     <>
-      <Banner title={`All ${LAST_DAY} days`} side={<StartDate />}>
+      <Banner title={`All ${LAST_DAY} days`} side={<a className="btn" href="#/plan">Change the order</a>}>
         <label htmlFor="q">Find a topic or problem</label>
         <input id="q" type="search" placeholder="Try graph, or 560" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} />
       </Banner>

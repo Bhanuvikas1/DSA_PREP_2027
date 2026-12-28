@@ -1,4 +1,6 @@
 import { lessons } from '../plan.js';
+import { Locked } from './Explain.jsx';
+import ProblemRow from './ProblemRow.jsx';
 import { Box, Fold, JavaCode, Prose } from './Text.jsx';
 
 export default function NewQuestion({ topicDay }) {
@@ -14,7 +16,8 @@ export default function NewQuestion({ topicDay }) {
         ))}
       </div>
       {x.hint.split('\n').map((h, i) => <Fold key={i} title={`Hint ${i + 1}`}><Prose text={h.replace(/^- /, '')} /></Fold>)}
-      <Fold title="Solution, after you have tried"><Prose text={x.sol} /><JavaCode code={x.java} /></Fold>
+      <ProblemRow id={`n${topicDay}`} />
+      <Locked id={`n${topicDay}`} title="Solution"><Prose text={x.sol} /><JavaCode code={x.java} /></Locked>
     </>
   );
 }

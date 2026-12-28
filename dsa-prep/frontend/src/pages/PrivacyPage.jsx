@@ -13,6 +13,7 @@ export default function PrivacyPage() {
             <li>What you enter here: finished days and problems, notes, explanations, programs and contest results.</li>
             <li>The days on which you opened the site.</li>
             <li>The owner of the site can see a list of all accounts: your email address, when you joined, your last visit, and how many problems and days you have finished.</li>
+            <li>If you set up a profile: your name, the address of your page and your LeetCode user name. When you make the page public, everyone can see these and your results: solved problems, points, finished days, streak and contest scores.</li>
             <li>The messages you send with Feedback or Report a mistake. The owner of the site reads them together with your email address.</li>
           </ul>
           <h3>What it does not do</h3>

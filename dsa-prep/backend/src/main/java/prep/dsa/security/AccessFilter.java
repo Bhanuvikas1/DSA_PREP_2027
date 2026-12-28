@@ -2,6 +2,7 @@ package prep.dsa.security;
 
 import java.io.IOException;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -30,6 +31,8 @@ class AccessFilter extends OncePerRequestFilter {
     private static final Set<String> OPEN = Set.of("GET /api/v1/about", "GET /api/v1/account", "POST /api/v1/account",
             "POST /api/v1/account/email-codes",
             "POST /api/v1/account/password-reset", "POST /api/v1/session");
+    /** The pages that users share. Each user decides whether theirs is on. */
+    private static final Pattern PUBLIC_PROFILE = Pattern.compile("GET /api/v1/profiles/[a-z0-9-]{3,20}");
 
     private final SiteProperties site;
     private final AccountService accounts;
@@ -57,7 +60,7 @@ class AccessFilter extends OncePerRequestFilter {
             return;
         }
         Integer userId = site.isPublic() ? accounts.findUserId(LoginCookie.read(request)) : Integer.valueOf(LOCAL_USER);
-        if (userId == null && !OPEN.contains(request.getMethod() + " " + request.getServletPath())) {
+        if (userId == null && !isOpen(request.getMethod() + " " + request.getServletPath())) {
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             return;
         }
@@ -66,6 +69,10 @@ class AccessFilter extends OncePerRequestFilter {
         }
         request.setAttribute("userId", userId);
         chain.doFilter(request, response);
+    }
+
+    private static boolean isOpen(String call) {
+        return OPEN.contains(call) || PUBLIC_PROFILE.matcher(call).matches();
     }
 
     /** Browsers add Origin to every request that changes something, and to every request from another site. */

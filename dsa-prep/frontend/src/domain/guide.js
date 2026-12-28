@@ -177,6 +177,12 @@ export function chaptersOf(progress) {
           steps: ['Open the menu and choose a theme.', 'Click one of the three colours below it.'], href: '#/', link: 'Open Home',
         },
         {
+          id: 'profile', title: 'A profile you can share', alt: 'A public page with solved problems, points, a streak and a link to LeetCode',
+          text: 'Show others how far you have come. Your page has your results here and a link to your LeetCode profile.',
+          steps: ['Open My profile, and enter a name.', 'Paste the link to your LeetCode profile, if you have one.', 'Switch on Make my page public, save, and copy the link.'],
+          tip: 'Nobody can see your page until you switch it on. It never shows your email address, notes or code.', href: '#/profile', link: 'Set up my profile',
+        },
+        {
           id: 'account', title: 'Your account and data', alt: 'The page with the login and the progress file',
           text: 'Your progress is saved in your account, so you can continue on any computer or phone.',
           steps: ['Download your progress as a file whenever you like.', 'You can also change your password here, or delete your account and all your data.'], href: '#/account', link: 'Open the page',

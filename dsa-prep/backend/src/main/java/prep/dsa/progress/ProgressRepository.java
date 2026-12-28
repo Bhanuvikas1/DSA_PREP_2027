@@ -2,6 +2,7 @@ package prep.dsa.progress;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -84,6 +85,12 @@ class ProgressRepository {
                             split(rs.getString("points"))));
         });
 
+        Map<Integer, List<Integer>> earlierScores = new HashMap<>();
+        jdbc.sql("SELECT contest_no, points FROM earlier_contest_entries WHERE user_id = ? ORDER BY started_at").param(userId).query(rs -> {
+            earlierScores.computeIfAbsent(rs.getInt("contest_no"), contest -> new ArrayList<>())
+                    .add(split(rs.getString("points")).stream().mapToInt(Integer::intValue).sum());
+        });
+
         Map<String, Mistake> mistakes = new HashMap<>();
         jdbc.sql("SELECT problem_id, cause, note, noted_at FROM mistakes WHERE user_id = ?").param(userId).query(rs -> {
             mistakes.put(rs.getString("problem_id"),
@@ -104,7 +111,20 @@ class ProgressRepository {
         });
 
         return new Progress(plan, days, tasks, problems, explanations, mistakes, drafts, submissions, design,
-                contests, drill);
+                contests, earlierScores, drill);
+    }
+
+    void keepContestScores(int userId) {
+        jdbc.sql("""
+                INSERT IGNORE INTO earlier_contest_entries (user_id, contest_no, started_at, points)
+                SELECT user_id, contest_no, started_at, points FROM contest_entries WHERE user_id = ?""").param(userId).update();
+    }
+
+    void deleteAllExceptPlan(int userId) {
+        for (String table : List.of("study_days", "day_tasks", "problem_results", "explanations", "solutions", "submissions",
+                "mistakes", "design_sessions", "drill_answers", "contest_entries")) {
+            jdbc.sql("DELETE FROM " + table + " WHERE user_id = ?").param(userId).update();
+        }
     }
 
     void savePlanSettings(int userId, StudyPlan plan) {

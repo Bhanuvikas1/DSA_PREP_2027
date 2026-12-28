@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isNewcomer, placeCard, stopsOf } from '../src/domain/tour.js';
 
-const progress = { startDate: '2027-01-04', planDays: 100, dailyMinutes: 120, order: null, days: {}, problems: {}, tasks: {}, words: {}, contests: {} };
+const progress = { startDate: '2027-01-04', planDays: 100, dailyMinutes: 120, order: null, days: {}, problems: {}, tasks: {}, words: {}, contests: {}, earlierScores: {} };
 
 describe('the tour', () => {
   it('starts and ends on Home', () => {

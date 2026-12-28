@@ -4,8 +4,10 @@ import { LAST_DAY, slotOf, todayOf } from '../domain/plan.js';
 import { useCommunity } from '../state/community.js';
 import { useGroups } from '../state/groups.js';
 import { load, useProgress } from '../state/progress.js';
-import { COLOURS, MODES, useLook } from '../state/theme.js';
+import { COLOURS, MODES, colourOf, useLook } from '../state/theme.js';
+import { scientistLink, scientistOf } from '../domain/scientists.js';
 import Icon from './Icon.jsx';
+import Portrait from './Portrait.jsx';
 
 const groups = (today, { loginRequired, ownsSite }) => [
   ['Learn', [['', 'Home', 'home'], [today, 'Today', 'today'], ['start', 'Start here', 'start'], ['days', 'All days', 'days'], ['design', 'System design', 'design']]],
@@ -18,6 +20,7 @@ const groups = (today, { loginRequired, ownsSite }) => [
 function Look() {
   const [mode, setMode] = useLook('mode');
   const [colour, setColour] = useLook('colour');
+  const scientist = scientistOf();
   return (
     <div className="look">
       <label htmlFor="mode">Theme</label>
@@ -26,9 +29,10 @@ function Look() {
       </select>
       <div className="swatches" role="group" aria-label="Colour">
         {Object.entries(COLOURS).map(([key, name]) => (
-          <button key={key} data-colour={key} aria-label={name} title={name} aria-pressed={colour === key} onClick={() => setColour(key)} />
+          <button key={key} data-colour={key === 'month' ? colourOf(scientist) : key} aria-label={name} title={name} aria-pressed={colour === key} onClick={() => setColour(key)} />
         ))}
       </div>
+      <a className="ofmonth" href={scientistLink(scientist)}><Portrait scientist={scientist} /><span>{scientist.month}<b>{scientist.name}</b></span></a>
     </div>
   );
 }

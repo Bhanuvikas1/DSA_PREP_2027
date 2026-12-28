@@ -50,6 +50,13 @@ class ProgressController {
         return service.load(userId);
     }
 
+    /** Starts again from zero. Only the plan and the old contest scores stay. */
+    @DeleteMapping("/progress")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deleteProgress(@RequestAttribute int userId) {
+        service.reset(userId);
+    }
+
     @PutMapping("/study-plan")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void putStudyPlan(@RequestAttribute int userId, @Valid @RequestBody StudyPlan plan) {

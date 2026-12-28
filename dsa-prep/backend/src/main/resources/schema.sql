@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS solutions (
     PRIMARY KEY (user_id, program_id)
 ) CHARACTER SET utf8mb4;
 
--- The only attempt at each contest. points holds three numbers separated by commas.
+-- The only attempt at each contest since the last reset. points holds three numbers separated by commas.
 -- An older version allowed several attempts and kept them in contest_results, which is not used any more.
 CREATE TABLE IF NOT EXISTS contest_entries (
     user_id INT NOT NULL DEFAULT 1,
@@ -82,6 +82,15 @@ CREATE TABLE IF NOT EXISTS contest_entries (
     finished_at BIGINT NULL,
     points      VARCHAR(12) NOT NULL,
     PRIMARY KEY (user_id, contest_no)
+) CHARACTER SET utf8mb4;
+
+-- The attempts from before the user reset their progress. Only their scores are shown.
+CREATE TABLE IF NOT EXISTS earlier_contest_entries (
+    user_id INT NOT NULL,
+    contest_no TINYINT NOT NULL,
+    started_at BIGINT NOT NULL,
+    points     VARCHAR(12) NOT NULL,
+    PRIMARY KEY (user_id, contest_no, started_at)
 ) CHARACTER SET utf8mb4;
 
 -- Why the user got stuck on a problem

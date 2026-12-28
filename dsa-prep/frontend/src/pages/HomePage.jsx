@@ -10,7 +10,10 @@ import { continueWith, lessonsIn, paceOf } from '../domain/schedule.js';
 import Icon from '../components/Icon.jsx';
 import { Paged } from '../components/Pager.jsx';
 import DoneButton from '../components/DoneButton.jsx';
+import Motif from '../components/Motif.jsx';
+import ScientistCard from '../components/ScientistCard.jsx';
 import StartDate from '../components/StartDate.jsx';
+import { scientistOf } from '../domain/scientists.js';
 import { hoursText } from '../domain/setup.js';
 import TodoList from '../components/TodoList.jsx';
 import Trail from '../components/Trail.jsx';
@@ -32,6 +35,7 @@ function Hero({ day, left }) {
   const others = lessonsToday(progress).filter((id) => id !== day);
   return (
     <section className="hero">
+      <Motif scientist={scientistOf()} />
       <div className="in">
         <div data-tour="today">
           <p className="weekname">{week.title} week</p>
@@ -234,6 +238,7 @@ export default function HomePage() {
             </div>
           </div>
           <aside>
+            <ScientistCard scientist={scientistOf()} />
             <Tip day={day} />
             <Streak day={day} />
           </aside>

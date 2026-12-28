@@ -213,9 +213,14 @@ export function chaptersOf(progress) {
           tip: 'Go back to the recommended order at any time.', href: '#/plan/order', link: 'Change the order',
         },
         {
+          id: 'scientists', title: 'The scientist of the month', alt: 'Twelve cards, one scientist for each month',
+          text: 'The site gets new colours and a new drawing every month. Each month is about one person whose ideas you use here.',
+          steps: ['Read the short story on Home, or click the name at the bottom of the menu.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
+        },
+        {
           id: 'look', title: 'Colours and dark mode', alt: 'The site in dark green',
           text: 'Choose how the site looks. Dark is good for the evening, and Sepia is easy on the eyes.',
-          steps: ['Open the menu and choose a theme.', 'Click one of the three colours below it.'], href: '#/', link: 'Open Home',
+          steps: ['Open the menu and choose a theme.', 'Click one of the four colours below it. The first one changes every month, and the others always stay the same.'], href: '#/', link: 'Open Home',
         },
         {
           id: 'profile', title: 'A profile you can share', alt: 'A public page with solved problems, points, a streak and a link to LeetCode',
@@ -226,7 +231,7 @@ export function chaptersOf(progress) {
         {
           id: 'account', title: 'Your account and data', alt: 'The page with the login and the progress file',
           text: 'Your progress is saved in your account, so you can continue on any computer or phone.',
-          steps: ['Download your progress as a file whenever you like.', 'You can also change your password here, or delete your account and all your data.'], href: '#/account', link: 'Open the page',
+          steps: ['Download your progress as a file whenever you like.', 'You can also change your password here, or delete your account and all your data.', 'Do you want to start again? Reset my progress takes you back to day 1, and you can take every contest again. Your old contest scores stay visible.'], href: '#/account', link: 'Open the page',
         },
         {
           id: 'report', title: 'Report a mistake or send feedback', alt: 'A form that asks what is wrong or unclear',

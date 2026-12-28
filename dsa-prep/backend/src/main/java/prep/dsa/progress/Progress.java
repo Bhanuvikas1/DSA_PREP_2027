@@ -15,7 +15,10 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-/** Everything a user has saved. The keys are plan days, problem ids and so on. Times are milliseconds since 1970. */
+/**
+ * Everything a user has saved. The keys are plan days, problem ids and so on. Times are milliseconds since 1970.
+ * The earlier contest scores are from before a reset, the oldest first.
+ */
 record Progress(StudyPlan studyPlan,
                 Map<Integer, StudyDay> studyDays,
                 Map<Integer, DayTasks> dayTasks,
@@ -26,6 +29,7 @@ record Progress(StudyPlan studyPlan,
                 Map<String, SubmissionSummary> submissionSummaries,
                 Map<Integer, DesignSession> designSessions,
                 Map<Integer, ContestAttempt> contestAttempts,
+                Map<Integer, List<Integer>> earlierContestScores,
                 Map<String, DrillAnswer> drillAnswers) {
 
     private static final int MAX_NOTE = 10_000;

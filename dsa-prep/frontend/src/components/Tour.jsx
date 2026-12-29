@@ -5,10 +5,10 @@ import { useProgress } from '../state/progress.js';
 import { endTour, goToStop, startTour, useTourStop, wasTourSeen } from '../state/tour.js';
 import Icon from './Icon.jsx';
 
-const SPACE_ABOVE = 90; // pixels, so that the sticky menu of a small screen does not cover the target
+const SPACE_ABOVE = 90; // pixels, so that the sticky menu does not cover the target
 const EDGE = 8; // pixels of light around the target
 
-/** The part of the page with this data-tour value. The menu has two, of which one is visible. */
+/** The visible part of the page with this data-tour value. */
 const findTarget = (name) => [...document.querySelectorAll(`[data-tour="${name}"]`)].find((element) => element.getClientRects().length);
 
 function lightAround(element) {

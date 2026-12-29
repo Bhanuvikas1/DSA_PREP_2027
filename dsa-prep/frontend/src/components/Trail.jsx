@@ -1,9 +1,7 @@
 import { useMemo } from 'react';
 import { DAYS, dateOf, idAt, nameOfDay, rawToday, shortDate, slotName, slotOf, todayOf } from '../domain/plan.js';
 import { lessonsIn } from '../domain/schedule.js';
-import { scientistLink, scientistOf } from '../domain/scientists.js';
 import { useProgress } from '../state/progress.js';
-import { initialsOf, portraitOf } from './Portrait.jsx';
 
 const TOP = 92, BOTTOM = 432, CENTRE = 390, TURNS = 6;
 const reach = (y) => 16 + ((y - TOP) / (BOTTOM - TOP)) * 296;
@@ -34,24 +32,6 @@ const Tree = ([x, y, h]) => (
   </g>
 );
 
-/** In the colours of the month, the scientist of the month looks out of the sun. */
-function Sun() {
-  const scientist = scientistOf();
-  const picture = portraitOf(scientist);
-  return (
-    <>
-      <circle className="sun" cx="610" cy="106" r="80" />
-      <a className="monthly" href={scientistLink(scientist)} tabIndex={-1}>
-        <title>{`The scientist of ${scientist.month}: ${scientist.name}`}</title>
-        <clipPath id="sunface"><circle cx="610" cy="106" r="74" /></clipPath>
-        {picture
-          ? <image href={picture} x="536" y="32" width="148" height="148" preserveAspectRatio="xMidYMin slice" clipPath="url(#sunface)" />
-          : <><circle className="medal" cx="610" cy="106" r="70" /><text className="monogram" x="610" y="125" textAnchor="middle">{initialsOf(scientist)}</text></>}
-      </a>
-    </>
-  );
-}
-
 /** The plan as a trail to the top of a mountain. The calendar on All days has the same links for the keyboard. */
 export default function Trail() {
   const progress = useProgress();
@@ -64,7 +44,7 @@ export default function Trail() {
   const left = Math.min(760 - width - 6, Math.max(6, x - width / 2));
   return (
     <svg className="trail" viewBox="0 0 760 480" role="img" aria-label={`A mountain trail with ${count} stops. You are at ${label.toLowerCase()}.`}>
-      <Sun />
+      <circle className="sun" cx="610" cy="96" r="52" />
       <path className="far" d="M-110 470 90 240l60 46 104-120 96 104 90-70 120 96 84-86 180 260z" />
       <path className="near" d="M-420 470q230-10 420-70 120-60 250-34t250-6 260 0q200 50 460 110z" />
       <path className="rock" d="M390 34 334 104l-22 10-60 92-30 14-78 112-34 16-72 122h704l-74-120-30-18-70-106-34-14-58-90-24-12z" />

@@ -14,8 +14,11 @@ import Notes from '../components/Notes.jsx';
 import ProblemDeck from '../components/ProblemDeck.jsx';
 import { ProblemLink } from '../components/ProblemRow.jsx';
 import { Box, Fold } from '../components/Text.jsx';
-import TimeBar from '../components/TimeBar.jsx';
+import { toneOf } from '../components/TopicArt.jsx';
 import TodoList from '../components/TodoList.jsx';
+
+/** The colour and the drawing of a day without a topic of its own. */
+const KINDS = { sd: ['lilac', 'servers'], mock: ['coral', 'trophies'], weak: ['mint', 'loop'], light: ['sun', 'bricks'], rest: ['sky'] };
 
 function Weakest({ day, step }) {
   const progress = useProgress();
@@ -149,7 +152,7 @@ function DayNotes({ day }) {
 function tabsOf(progress, day, step) {
   const d = DAYS[day];
   const topicDay = questionOn(progress, day);
-  const todo = { path: 'todo', label: 'To do', content: <div className="card"><TimeBar day={day} /><TodoList day={day} /><DoneButton day={day} /></div> };
+  const todo = { path: 'todo', label: 'To do', content: <><TodoList day={day} /><DoneButton day={day} /></> };
   const notes = { path: 'notes', label: 'Notes', content: <DayNotes day={day} /> };
   const special = <SpecialDay day={day} d={d} step={step} />;
   if (d.kind === 'rest') return [{ path: 'todo', label: 'Rest', content: special }, notes];
@@ -175,6 +178,7 @@ export default function DayPage({ day, tab, step }) {
     <>
       <Banner
         title={d.title} kicker={`${nameOfDay(progress, day)}, ${longDate(dateOf(progress, day))}`}
+        tone={d.kind === 'study' ? toneOf(d.pattern) : KINDS[d.kind][0]} art={d.kind === 'study' ? d.pattern : KINDS[d.kind][1]}
         tabs={tabs.map((t) => ({ href: dayLink(progress, day, t.path), label: t.label, open: t === open }))} tabsLabel={nameOfDay(progress, day)}
         side={(
           <div className="nav">

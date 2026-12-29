@@ -19,8 +19,8 @@ export function chaptersOf(progress) {
       path: 'day', title: 'Your day', intro: 'Home tells you what to do today. You never have to plan anything yourself.',
       features: [
         {
-          id: 'home', title: 'Home', alt: 'Home with the topic of day 10, the mountain and the progress',
-          text: `Home shows the topic of today and how far you have come. The mountain has ${lessonsIn(progress)} stops, one for each lesson of your plan.`,
+          id: 'home', title: 'Home', alt: 'Home with the topic of day 10, the scientist of the month and the steps of today',
+          text: `Home shows the topic of today and how far you have come. Below the steps of today, a mountain has ${lessonsIn(progress)} stops, one for each lesson of your plan.`,
           steps: ['Press Start. It opens the first thing on your list.', 'Do you want to begin later? Choose another start date. It can be today or any later day.'],
           href: '#/', link: 'Open Home',
         },
@@ -215,12 +215,12 @@ export function chaptersOf(progress) {
         {
           id: 'scientists', title: 'The scientist of the month', alt: 'Twelve cards, one scientist for each month',
           text: 'The site gets new colours and a new drawing every month. Each month is about one person whose ideas you use here.',
-          steps: ['Read the short story on Home, or click the name at the bottom of the menu.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
+          steps: ['Read the short story on Home, or open You in the menu and click the name.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
         },
         {
           id: 'look', title: 'Colours and dark mode', alt: 'The site in dark green',
           text: 'Choose how the site looks. Dark is good for the evening, and Sepia is easy on the eyes.',
-          steps: ['Open the menu and choose a theme.', 'Click one of the four colours below it. The first one changes every month, and the others always stay the same.'], href: '#/', link: 'Open Home',
+          steps: ['Open You in the menu and choose a theme.', 'Click one of the four colours below it. The first one changes every month, and the others always stay the same.'], href: '#/', link: 'Open Home',
         },
         {
           id: 'profile', title: 'A profile you can share', alt: 'A public page with solved problems, points, a streak and a link to LeetCode',
@@ -236,7 +236,7 @@ export function chaptersOf(progress) {
         {
           id: 'report', title: 'Report a mistake or send feedback', alt: 'A form that asks what is wrong or unclear',
           text: 'Is something wrong or hard to understand? Tell us, and we will improve it.',
-          steps: ['Under a lesson or a problem, click Report a mistake.', 'For everything else, open Feedback in the menu.'], href: '#/feedback', link: 'Send feedback',
+          steps: ['Under a lesson or a problem, click Report a mistake.', 'For everything else, open You in the menu, and then Feedback.'], href: '#/feedback', link: 'Send feedback',
         },
       ],
     },

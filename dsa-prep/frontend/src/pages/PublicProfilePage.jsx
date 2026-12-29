@@ -70,7 +70,7 @@ export default function PublicProfilePage({ handle }) {
   const isVisitor = loginRequired && !email;
   return (
     <>
-      <Banner
+      <Banner tone="pink" art="trophies"
         title={profile?.name ?? 'Profile'}
         kicker="Preparing for coding interviews"
         side={profile?.leetcode && <a className="btn go" href={leetcodeLink(profile.leetcode)} target="_blank" rel="noreferrer">LeetCode profile<Icon name="link" /></a>}

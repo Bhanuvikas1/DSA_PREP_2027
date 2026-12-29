@@ -35,7 +35,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 
 Under every problem there is a box to explain your solution in your own words. The approach or solution opens after that, or when you say that you are stuck.
 
-At the bottom of the menu you can choose a light, sepia or dark theme and a colour. The first colour changes every month: each month has its own colours, drawing and scientist, with a short story on Home and on **Scientists** (click the name at the bottom of the menu). The other three always stay the same. The stories are in `frontend/src/domain/scientists.js`, and the photos with their credits in `frontend/src/scientists/`. A scientist without a photo gets a drawn picture with initials.
+Under **You** in the menu you can choose a light, sepia or dark theme and a colour. The first colour changes every month: each month has its own colours, drawing and scientist, with a short story on Home and on **Scientists** (click the name under the colours). The other three always stay the same. The stories are in `frontend/src/domain/scientists.js`, and the photos with their credits in `frontend/src/scientists/`. A scientist without a photo gets a drawn picture with initials.
 
 **Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best submission in the 70 minutes counts. Every problem solved in the plan adds 10 points.
 
@@ -84,7 +84,7 @@ Then use `prep` and that password in `application.properties`.
 
 ## Back up your progress
 
-Open **Backup** in the menu and choose **Download my progress**. The same page loads such a file again, here or in an account on the internet. **Reset my progress** there deletes everything you have done and makes today your first day. The plan stays, and every contest can be taken again. The old contest scores stay visible, but give no points. To copy the whole database instead:
+Open **You** and then **Backup** in the menu and choose **Download my progress**. The same page loads such a file again, here or in an account on the internet. **Reset my progress** there deletes everything you have done and makes today your first day. The plan stays, and every contest can be taken again. The old contest scores stay visible, but give no points. To copy the whole database instead:
 
 ```
 mysqldump -u root -p dsa_prep > dsa_prep_backup.sql

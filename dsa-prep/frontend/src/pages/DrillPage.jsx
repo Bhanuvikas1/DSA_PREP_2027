@@ -54,7 +54,7 @@ export default function DrillPage() {
   const progress = useProgress();
   return (
     <>
-      <Banner title="Guess the pattern"><p>Read each problem and name the pattern that fits best. No code. Take up to a minute for each, and look for the clue before you look at the answers.</p></Banner>
+      <Banner tone="pink" art="cards" title="Guess the pattern"><p>Read each problem and name the pattern that fits best. No code. Take up to a minute for each, and look for the clue before you look at the answers.</p></Banner>
       <main className="band"><div className="in">{progress.ready ? <Drill /> : <p>Waiting for your saved progress.</p>}</div></main>
     </>
   );

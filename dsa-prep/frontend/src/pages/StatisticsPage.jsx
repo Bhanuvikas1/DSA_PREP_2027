@@ -112,7 +112,7 @@ export default function StatisticsPage() {
   const { ownsSite } = useAccount();
   return (
     <>
-      <Banner title="Statistics"><p>Who uses your site, and how the server is doing. Only you can see this page.</p></Banner>
+      <Banner tone="mint" art="prefix" title="Statistics"><p>Who uses your site, and how the server is doing. Only you can see this page.</p></Banner>
       <main className="band"><div className="in stack">{ownsSite ? <Numbers /> : <p className="card">This page is for the owner of the site.</p>}</div></main>
     </>
   );

@@ -2,6 +2,7 @@ import {
   DAYS, PATTERNS, byDifficulty, byPattern, dateOf, dayLink, daysSinceStart, endOf, finishedLessons, hasEnded, idAt, lessonsToday, longDate,
   missedDays, nameOfDay, nextFreeDate, rawToday, shortDate, slotOf, streak, tipOf, todayOf, todoOf, totals, unitOf, weekOf,
 } from '../domain/plan.js';
+import { unbroken } from '../domain/text.js';
 import { OPEN_AT, contestLink, contestPhase, contestsInOrder, pointsOf, readiness } from '../domain/contests.js';
 import { CARDS_A_DAY, answeredToday } from '../domain/drill.js';
 import { dueProblems } from '../domain/revision.js';
@@ -10,18 +11,19 @@ import { continueWith, lessonsIn, paceOf } from '../domain/schedule.js';
 import Icon from '../components/Icon.jsx';
 import { Paged } from '../components/Pager.jsx';
 import DoneButton from '../components/DoneButton.jsx';
-import Motif from '../components/Motif.jsx';
 import ScientistCard from '../components/ScientistCard.jsx';
 import StartDate from '../components/StartDate.jsx';
 import { scientistOf } from '../domain/scientists.js';
 import { hoursText } from '../domain/setup.js';
 import TodoList from '../components/TodoList.jsx';
+import TopicArt from '../components/TopicArt.jsx';
 import Trail from '../components/Trail.jsx';
-
-/** Keeps a word such as Big-O on one line: a word joiner after the hyphen forbids the break. */
-const unbroken = (title) => title.replace(/-(?=\S)/g, '-\u2060');
+import Cover from '../components/Cover.jsx';
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** The drawing for a day without a topic of its own. */
+const ART = { sd: 'servers', mock: 'trophies', weak: 'loop', light: 'bricks', rest: 'greedy' };
 
 function Hero({ day, left }) {
   const progress = useProgress();
@@ -34,31 +36,38 @@ function Hero({ day, left }) {
   const when = since === -1 ? 'Starts tomorrow, ' : since < 0 ? `Starts in ${-since} days, ` : hasEnded(progress) ? 'The plan has ended. Last day: ' : '';
   const others = lessonsToday(progress).filter((id) => id !== day);
   return (
-    <section className="hero">
-      <Motif scientist={scientistOf()} />
-      <div className="in">
-        <div data-tour="today">
-          <p className="weekname">{week.title} week</p>
-          <p className="daynumber">{nameOfDay(progress, day)} <span>of {lessonsIn(progress)}, week {week.number}</span></p>
-          <h2><a href={dayLink(progress, day)}>{unbroken(d.title)}</a></h2>
-          <p>{when}{longDate(since < 0 || hasEnded(progress) || paceOf(progress) >= 1 ? dateOf(progress, day) : new Date())}{d.kind === 'study' && `. ${PATTERNS[d.pattern]}`}</p>
-          {d.kind === 'rest' && <p>No study today. Rest days do not break your streak.</p>}
-          {paceOf(progress) < 1 && !done && d.kind !== 'rest' && <p>A lesson takes about 2 hours. With {hoursText(progress.dailyMinutes)} a day, you can spread it over {Math.ceil(1 / paceOf(progress))} days.</p>}
-          {others.length > 0 && <p>Also today: {others.map((id, i) => <span key={id}>{i > 0 && ', '}<a href={dayLink(progress, id)}>{DAYS[id].title}</a>{progress.days[id]?.done && ' (done)'}</span>)}</p>}
-          {done && <p className="strong">This {unitOf(progress)} is done. Well done.</p>}
-          <div className="nav">
-            {d.kind !== 'rest' && !done && left.length > 0 && (
-              <a className="btn go" href={dayLink(progress, day, left[0].tab)}>{started ? 'Continue' : 'Start'}, {minutes} min</a>
-            )}
-            {d.kind !== 'rest' && !done && !left.length && <DoneButton day={day} />}
-            <a className="btn" href={dayLink(progress, day)}>Open {nameOfDay(progress, day).toLowerCase()}</a>
-            {!totals(progress).daysDone && <a className="btn" href="#/start">New to DSA? Start here</a>}
-          </div>
-          <StartDate />
-          <p className="yourplan">Your plan: {lessonsIn(progress)} lessons, {hoursText(progress.dailyMinutes)} a day, until {shortDate(endOf(progress))}. <a href="#/plan">Change it</a></p>
-        </div>
-        <Trail />
+    <section className="hero" data-tour="today">
+      <p className="daynumber">{nameOfDay(progress, day)} of {lessonsIn(progress)}. {week.title} week</p>
+      <h2><a href={dayLink(progress, day)}>{unbroken(d.title)}</a></h2>
+      <p>{when}{longDate(since < 0 || hasEnded(progress) || paceOf(progress) >= 1 ? dateOf(progress, day) : new Date())}{d.kind === 'study' && `. ${PATTERNS[d.pattern]}`}</p>
+      {d.kind === 'rest' && <p>No study today. Rest days do not break your streak.</p>}
+      {paceOf(progress) < 1 && !done && d.kind !== 'rest' && <p>A lesson takes about 2 hours. With {hoursText(progress.dailyMinutes)} a day, you can spread it over {Math.ceil(1 / paceOf(progress))} days.</p>}
+      {others.length > 0 && <p>Also today: {others.map((id, i) => <span key={id}>{i > 0 && ', '}<a href={dayLink(progress, id)}>{DAYS[id].title}</a>{progress.days[id]?.done && ' (done)'}</span>)}</p>}
+      {done && <p className="strong">This {unitOf(progress)} is done. Well done.</p>}
+      <div className="nav">
+        {d.kind !== 'rest' && !done && left.length > 0 && (
+          <a className="btn go" href={dayLink(progress, day, left[0].tab)}>{started ? 'Continue' : 'Start'}, {minutes} min</a>
+        )}
+        {d.kind !== 'rest' && !done && !left.length && <DoneButton day={day} />}
+        <a className="btn" href={dayLink(progress, day)}>Open {nameOfDay(progress, day).toLowerCase()}</a>
+        {!totals(progress).daysDone && <a className="btn" href="#/start">New to DSA? Start here</a>}
       </div>
+      <TopicArt of={d.kind === 'study' ? d.pattern : ART[d.kind]} />
+    </section>
+  );
+}
+
+/** The way to the top, with the dates of the plan. */
+function Journey() {
+  const progress = useProgress();
+  return (
+    <section className="journey">
+      <div>
+        <h2>Your way to the top</h2>
+        <p className="yourplan">{lessonsIn(progress)} lessons, {hoursText(progress.dailyMinutes)} a day, until {shortDate(endOf(progress))}. <a href="#/plan">Change it</a></p>
+        <StartDate />
+      </div>
+      <Trail />
     </section>
   );
 }
@@ -77,11 +86,11 @@ function Numbers() {
         </div>
         <p className="levels">{byDifficulty(progress).map((l) => <span key={l.name}>{l.name} <b>{show(l.solved)}</b> / {l.total}</span>)}</p>
       </div>
-      <div className="card">
+      <div className="card tone sun">
         <h2><b>{show(points.total)}</b> points</h2>
         <p>{show(points.problems)} from problems, {show(points.contests)} from <a href="#/contests">contests</a></p>
       </div>
-      <div className="card">
+      <div className="card tone mint">
         <h2><b>{show(daysDone)}</b> of {studyDays} {unitOf(progress)}s done</h2>
         <p>{show(explained)} {explained === 1 ? 'problem' : 'problems'} explained in your own words</p>
       </div>
@@ -93,7 +102,7 @@ function Tip({ day }) {
   const progress = useProgress();
   const tip = tipOf(day);
   return (
-    <section className="card tip">
+    <section className="card tone lilac tip">
       <p>DSA tip for {nameOfDay(progress, day).toLowerCase()}</p>
       <h2>{tip.title}</h2>
       <p>{tip.text}</p>
@@ -142,7 +151,7 @@ function Contests() {
   const ready = list.filter((c) => c.phase === 'running' || c.phase === 'open');
   const next = list.find((c) => c.phase === 'locked');
   return (
-    <section className="card">
+    <section className="card tone coral">
       <h3><Icon name="contests" />{ready.length ? 'Contests open for you' : 'Next contest'}</h3>
       {ready.slice(0, 2).map((c) => <p key={c.key}><a href={contestLink(c)}>{c.name}</a>{c.phase === 'running' && ', the clock is running'}</p>)}
       {!ready.length && next && <p><a href={contestLink(next)}>{next.name}</a>, {readiness(progress, next).percent}% ready. It opens at {OPEN_AT}%.</p>}
@@ -154,7 +163,7 @@ function Contests() {
 function DrillLink() {
   const answered = Math.min(CARDS_A_DAY, answeredToday(useProgress()).length);
   return (
-    <section className="card">
+    <section className="card tone pink">
       <h3><Icon name="drill" />Guess the pattern</h3>
       <p><a href="#/drill">{answered === CARDS_A_DAY ? 'Done for today. See your result' : answered ? `Continue, ${answered} of ${CARDS_A_DAY} done` : `${CARDS_A_DAY} short problems, no code`}</a></p>
       <p className="soft">About 5 minutes, any time today.</p>
@@ -186,6 +195,7 @@ function Patterns() {
       <Paged items={byPattern(progress)} size={12} label="Patterns">{(shown) => <div className="cards">
         {shown.map((p) => (
           <a key={p.key} href={dayLink(progress, p.day)} className="card pattern">
+            <Cover of={p.key} />
             <b>{p.name}</b><span>{p.solved} / {p.total}</span>
             <span className="meter"><i style={{ width: `${(p.solved / p.total) * 100}%` }} /></span>
           </a>
@@ -203,48 +213,46 @@ export default function HomePage() {
   const due = dueProblems(progress).length;
   const next = slotOf(progress, day) < lessonsIn(progress) && idAt(progress, slotOf(progress, day) + 1);
   return (
-    <>
-      <Hero day={day} left={left} />
-      <main className="band">
-        <Numbers />
-        <div className="in home">
-          <div>
-            <CatchUp />
-            <section className="card" data-tour="todo">
-              <div className="todohd">
-                <h2>{items.length ? 'To do today' : 'Rest day'}</h2>
-                {items.length > 0 && <p>{items.length - left.length} of {items.length} done</p>}
-              </div>
-              {items.length > 0
-                ? <TodoList day={day} />
-                : <p>Nothing is planned. Sleep, go outside, and come back tomorrow.</p>}
-              {items.length > 0 && <DoneButton day={day} />}
-            </section>
-            <div className="after">
-              <DrillLink />
-              <Contests />
-              <section className="card">
-                <h3><Icon name="revision" />Revision</h3>
-                <p>{due ? <a href="#/revision">{plural(due, 'problem')} to solve again</a> : 'Nothing is due today.'}</p>
-                <p className="soft">Confidence 3 or less comes back every 3 days, 4 or 5 every 10 days. <a href="#/solved">See your solved problems</a></p>
-              </section>
-              {next && (
-                <section className="card">
-                  <h3><Icon name="next" />Up next</h3>
-                  <p><a href={dayLink(progress, next)}>{nameOfDay(progress, next)}, {DAYS[next].title}</a></p>
-                  <p className="soft">{shortDate(dateOf(progress, next))}</p>
-                </section>
-              )}
-            </div>
-          </div>
-          <aside>
-            <ScientistCard scientist={scientistOf()} />
-            <Tip day={day} />
-            <Streak day={day} />
-          </aside>
-          <Patterns />
+    <main className="band home">
+      <div className="in">
+        <div className="first">
+          <Hero day={day} left={left} />
+          <ScientistCard scientist={scientistOf()} />
         </div>
-      </main>
-    </>
+        <CatchUp />
+        {items.length > 0 && (
+          <section data-tour="todo">
+            <div className="todohd">
+              <h2>To do today <span>{items.length - left.length} of {items.length} done</span></h2>
+              <DoneButton day={day} />
+            </div>
+            <TodoList day={day} />
+          </section>
+        )}
+        <div className="progress">
+          <Journey />
+          <Numbers />
+          <Streak day={day} />
+        </div>
+        <div className="after">
+          <DrillLink />
+          <Contests />
+          <section className="card tone mint">
+            <h3><Icon name="revision" />Revision</h3>
+            <p>{due ? <a href="#/revision">{plural(due, 'problem')} to solve again</a> : 'Nothing is due today.'}</p>
+            <p>Confidence 3 or less comes back every 3 days, 4 or 5 every 10 days. <a href="#/solved">See your solved problems</a></p>
+          </section>
+          {next && (
+            <section className="card tone sky">
+              <h3><Icon name="next" />Up next</h3>
+              <p><a href={dayLink(progress, next)}>{nameOfDay(progress, next)}, {DAYS[next].title}</a></p>
+              <p>{shortDate(dateOf(progress, next))}</p>
+            </section>
+          )}
+          <Tip day={day} />
+        </div>
+        <Patterns />
+      </div>
+    </main>
   );
 }

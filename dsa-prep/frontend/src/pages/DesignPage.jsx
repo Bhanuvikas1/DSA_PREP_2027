@@ -12,7 +12,7 @@ export default function DesignPage() {
   const { guide, sessions } = design;
   return (
     <>
-      <Banner tone="lilac" art="servers" title="System design">
+      <Banner title="System design">
         <p>Fourteen sessions of two hours, from fundamentals to timed mocks. Each one starts with a simple explanation and has videos and articles to go with it. {guide.missed}</p>
       </Banner>
       <main className="band"><div className="in">

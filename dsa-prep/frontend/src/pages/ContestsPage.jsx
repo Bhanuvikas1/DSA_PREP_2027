@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { CONTEST_MINUTES, OPEN_AT, attemptOf, contestLink, contestPhase, contestsInOrder, earlierScoreText, pointsOf, readiness } from '../domain/contests.js';
 import { PATTERNS } from '../domain/plan.js';
 import { useProgress } from '../state/progress.js';
-import Cover from '../components/Cover.jsx';
 import Banner from '../components/Banner.jsx';
 import Icon from '../components/Icon.jsx';
 import { Paged } from '../components/Pager.jsx';
@@ -23,7 +22,6 @@ function ContestCard({ contest }) {
   }[phase];
   return (
     <a className={`card contest ${phase}`} href={contestLink(contest)}>
-      <Cover of={contest.mixed ? 'trophies' : contest.topics[0]} tone={contest.mixed ? 'coral' : undefined} />
       <Icon name={phase === 'locked' ? 'lock' : phase === 'over' ? 'check' : 'contests'} />
       <b>{contest.name}</b>
       {contest.mixed && <small>{contest.key === 'final' ? 'All topics' : contest.topics.map((t) => PATTERNS[t]).join(', ')}</small>}
@@ -43,7 +41,7 @@ export default function ContestsPage() {
   const shown = inFilter(filter);
   return (
     <>
-      <Banner tone="coral" art="trophies" title="Contests" side={<p className="clock">{progress.ready ? contests : '–'}<span> of {list.length * 100} points</span></p>}>
+      <Banner title="Contests" side={<p className="clock">{progress.ready ? contests : '–'}<span> of {list.length * 100} points</span></p>}>
         <p>Three new problems in {CONTEST_MINUTES} minutes, and you can take each contest once. A contest opens when {OPEN_AT}% of its topic is done: the concepts, the problems and the new questions.</p>
       </Banner>
       <main className="band"><div className="in">

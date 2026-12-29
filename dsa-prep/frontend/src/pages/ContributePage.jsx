@@ -229,7 +229,7 @@ export default function ContributePage({ id }) {
   }, [id, start]);
   return (
     <>
-      <Banner tone="sun" art="bricks" title={id ? 'Edit the problem' : 'Add a problem'} kicker="Community problems" side={<a className="btn" href={id ? communityLink(id) : '#/community'}>{id ? 'Back to the problem' : 'All problems'}</a>}>
+      <Banner title={id ? 'Edit the problem' : 'Add a problem'} kicker="Community problems" side={<a className="btn" href={id ? communityLink(id) : '#/community'}>{id ? 'Back to the problem' : 'All problems'}</a>}>
         {!id && <p>Four short steps. What you write is kept in this tab until you send it.</p>}
       </Banner>
       <main className="band"><div className="in">

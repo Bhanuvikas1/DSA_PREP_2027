@@ -134,7 +134,7 @@ export default function AccountPage() {
   const { loginRequired, email } = useAccount();
   return (
     <>
-      <Banner tone="sky" title={loginRequired ? 'Account' : 'Backup'} />
+      <Banner title={loginRequired ? 'Account' : 'Backup'} />
       <main className="band"><div className="in accounts">
         {loginRequired && <Login email={email} />}
         <Backup />

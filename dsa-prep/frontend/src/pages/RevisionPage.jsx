@@ -71,7 +71,7 @@ export default function RevisionPage({ tab }) {
   const open = tabs[tab] ? tab : '';
   return (
     <>
-      <Banner tone="mint" art="loop"
+      <Banner
         title="Revision" tabsLabel="Revision"
         tabs={Object.entries(tabs).map(([path, [label]]) => ({ href: `#/revision${path && `/${path}`}`, label, open: path === open }))}
       >

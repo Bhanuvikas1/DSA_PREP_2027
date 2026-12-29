@@ -3,15 +3,14 @@ import { DAYS } from '../domain/plan.js';
 import { useProgress } from '../state/progress.js';
 import { colourOf } from '../state/theme.js';
 import Banner from '../components/Banner.jsx';
-import Motif from '../components/Motif.jsx';
 import Portrait, { PhotoCredit } from '../components/Portrait.jsx';
 
 function AllMonths() {
   const now = scientistOf();
   return (
     <>
-      <Banner tone="pink" title="Twelve months, twelve scientists">
-        <p>Each month has its own colours, its own drawing and one person whose ideas you use here every day. The site changes on the first day of the month.</p>
+      <Banner title="Twelve months, twelve scientists">
+        <p>Each month has its own colour and one person whose ideas you use here every day. The site changes on the first day of the month.</p>
       </Banner>
       <main className="band">
         <div className="in cards months">
@@ -38,7 +37,6 @@ function Life({ scientist }) {
   return (
     <div data-colour={colourOf(scientist)}>
       <header className="life">
-        <Motif scientist={scientist} />
         <div className="in">
           <div className="face"><Portrait scientist={scientist} /></div>
           <div>

@@ -188,7 +188,7 @@ export default function StartPage({ page }) {
   const at = Math.min(PAGES.length, Math.max(1, page || 1)) - 1;
   return (
     <>
-      <Banner tone="sun" art="bricks" title="Start here"><p>New to all of this, or is it a long time ago? These ten short pages explain everything that the lessons need. They take about 30 minutes.</p></Banner>
+      <Banner title="Start here"><p>New to all of this, or is it a long time ago? These ten short pages explain everything that the lessons need. They take about 30 minutes.</p></Banner>
       <main className="band"><div className="in"><div className="concept">
         <Steps
           label="Pages of the introduction" at={at} pages={PAGES.map(([title], i) => ({ title, href: `#/start/${i + 1}` }))}

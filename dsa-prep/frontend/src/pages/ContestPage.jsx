@@ -5,7 +5,6 @@ import { showArguments, showValue } from '../judge/run.js';
 import { DAYS, PATTERNS, dayLink, nameOfDay, slotOf } from '../domain/plan.js';
 import { latestProgress, update, useProgress } from '../state/progress.js';
 import Answer from '../components/Answer.jsx';
-import { toneOf } from '../components/TopicArt.jsx';
 import Banner from '../components/Banner.jsx';
 import CodeEditor from '../components/CodeEditor.jsx';
 import { CommonMistakes } from '../components/MistakeLog.jsx';
@@ -148,7 +147,7 @@ export default function ContestPage({ contest, tab }) {
   return (
     <>
       <Banner
-        title={title} tone={contest.mixed ? 'coral' : toneOf(contest.topics[0])} art={contest.mixed ? 'trophies' : contest.topics[0]} kicker={contest.mixed ? contest.topics.map((t) => PATTERNS[t]).join(', ') : 'The end of a topic'}
+        title={title} kicker={contest.mixed ? contest.topics.map((t) => PATTERNS[t]).join(', ') : 'The end of a topic'}
         tabsLabel={title}
         tabs={isNew ? undefined : [0, 1, 2].map((i) => ({ href: contestLink(contest, i + 1), label: `Problem ${i + 1}, ${attempt.points[i]}/${MAX_POINTS[i]}`, open: i === index }))}
         side={(

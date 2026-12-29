@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { logIn, resetPassword, sendEmailCode, signUp, startAgain, useAccount } from '../state/account.js';
 import { isoOf } from '../domain/plan.js';
 import AccountForm from '../components/AccountForm.jsx';
-import TopicArt from '../components/TopicArt.jsx';
 
 // Two of the forms send an email first (askForCode), and then ask for the code in it (codeFields).
 const FORMS = {
@@ -80,7 +79,7 @@ export default function WelcomePage({ form, isInvited }) {
   const { invitationRequired } = useAccount();
   return (
     <main className="welcome">
-      <div className="hero">
+      <div className="pitch">
         <p className="logo">dsa100</p>
         <h1>100 days to interview ready</h1>
         <p>Learn data structures and algorithms from zero, a little every day.</p>
@@ -91,7 +90,6 @@ export default function WelcomePage({ form, isInvited }) {
           <li>A plan that fits your time, from 30 minutes a day</li>
           <li>A code editor for Java, Python, C#, C and C++</li>
         </ul>
-        <TopicArt of="twoptr" />
       </div>
       <section className="card">
         {isInvited && <p className="sent">A friend invited you to a study group. Log in or create an account first, and the invitation opens by itself.{invitationRequired && ' For a new account you also need the invitation code of this site.'}</p>}

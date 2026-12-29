@@ -65,7 +65,7 @@ function Details({ id }) {
   const { url } = PROBLEMS[id] ?? {};
   return (
     <>
-      <Banner tone="mint"
+      <Banner
         title={title} kicker={topics.map((t) => PATTERNS[t]).join(', ')}
         side={(
           <div className="nav">
@@ -100,7 +100,7 @@ function List() {
   const patterns = Object.entries(PATTERNS).filter(([key]) => all.some((p) => p.topics.includes(key)));
   return (
     <>
-      <Banner tone="mint" art="pages" title="Solved problems"><p>Every problem you solved, with the code you submitted and your own explanation.</p></Banner>
+      <Banner title="Solved problems"><p>Every problem you solved, with the code you submitted and your own explanation.</p></Banner>
       <main className="band">
         <div className="in">
           {all.length > 0 && (

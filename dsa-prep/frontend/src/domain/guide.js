@@ -19,9 +19,15 @@ export function chaptersOf(progress) {
       path: 'day', title: 'Your day', intro: 'Home tells you what to do today. You never have to plan anything yourself.',
       features: [
         {
-          id: 'home', title: 'Home', alt: 'Home with the topic of day 10, the scientist of the month and the steps of today',
-          text: `Home shows the topic of today and how far you have come. Below the steps of today, a mountain has ${lessonsIn(progress)} stops, one for each lesson of your plan.`,
+          id: 'home', title: 'Home', alt: 'Home with the topic of day 9, the tasks of today and your progress',
+          text: `Home shows the topic of today and how far you have come. Further down, your plan has ${lessonsIn(progress)} squares, one for each lesson.`,
           steps: ['Press Start. It opens the first thing on your list.', 'Do you want to begin later? Choose another start date. It can be today or any later day.'],
+          href: '#/', link: 'Open Home',
+        },
+        {
+          id: 'search', title: 'Search', alt: 'The search with the word graph and its results',
+          text: 'Find any lesson, problem, contest or page from everywhere on the site.',
+          steps: ['Press Search at the top, or the / key.', 'Type a word such as graph, or the number of a LeetCode problem.', 'Click a result, or choose it with the arrow keys and press Enter.'],
           href: '#/', link: 'Open Home',
         },
         {
@@ -36,7 +42,7 @@ export function chaptersOf(progress) {
           steps: ['Mark each day as done.', 'Did you miss a day? Finish it later, and your streak is repaired.'], href: '#/', link: 'See your streak',
         },
         {
-          id: 'catchup', title: 'Catching up', alt: 'A note that says that two days are missing',
+          id: 'catchup', title: 'Catching up', alt: 'A note that says that one day is missing',
           text: 'Life happens. When you miss a day, this card appears on Home.',
           steps: ['Follow the link to do the first missed day.', 'Or press Move unfinished days. The plan then continues from today and ends a little later.'], href: '#/', link: 'Open Home',
         },
@@ -93,7 +99,7 @@ export function chaptersOf(progress) {
         {
           id: 'editor', title: 'Code editor', alt: 'A Python program that passed all 11 tests',
           text: 'Write and test your code here, in Java, Python, C#, C or C++.',
-          steps: ['Open Write and test your code, and choose your language.', 'Press Run examples to try it on a few examples.', 'Press Submit to run all tests. This also saves your code.', 'When a test fails, open it to see the input and the right answer.'],
+          steps: ['The editor is next to the problem. Choose your language.', 'Press Run examples to try it on a few examples.', 'Press Submit to run all tests. This also saves your code.', 'When a test fails, open it to see the input and the right answer.'],
           tip: 'Under the results, you can also try your own input.', href: lesson('problems/1'), link: 'Write some code',
         },
         {
@@ -214,7 +220,7 @@ export function chaptersOf(progress) {
         },
         {
           id: 'scientists', title: 'The scientist of the month', alt: 'Twelve cards, one scientist for each month',
-          text: 'The site gets new colours and a new drawing every month. Each month is about one person whose ideas you use here.',
+          text: 'The site gets a new colour every month. Each month is about one person whose ideas you use here.',
           steps: ['Read the short story on Home, or open You in the menu and click the name.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
         },
         {

@@ -14,11 +14,7 @@ import Notes from '../components/Notes.jsx';
 import ProblemDeck from '../components/ProblemDeck.jsx';
 import { ProblemLink } from '../components/ProblemRow.jsx';
 import { Box, Fold } from '../components/Text.jsx';
-import { toneOf } from '../components/TopicArt.jsx';
 import TodoList from '../components/TodoList.jsx';
-
-/** The colour and the drawing of a day without a topic of its own. */
-const KINDS = { sd: ['lilac', 'servers'], mock: ['coral', 'trophies'], weak: ['mint', 'loop'], light: ['sun', 'bricks'], rest: ['sky'] };
 
 function Weakest({ day, step }) {
   const progress = useProgress();
@@ -178,7 +174,6 @@ export default function DayPage({ day, tab, step }) {
     <>
       <Banner
         title={d.title} kicker={`${nameOfDay(progress, day)}, ${longDate(dateOf(progress, day))}`}
-        tone={d.kind === 'study' ? toneOf(d.pattern) : KINDS[d.kind][0]} art={d.kind === 'study' ? d.pattern : KINDS[d.kind][1]}
         tabs={tabs.map((t) => ({ href: dayLink(progress, day, t.path), label: t.label, open: t === open }))} tabsLabel={nameOfDay(progress, day)}
         side={(
           <div className="nav">

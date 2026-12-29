@@ -19,8 +19,8 @@ export function chaptersOf(progress) {
       path: 'day', title: 'Your day', intro: 'Home tells you what to do today. You never have to plan anything yourself.',
       features: [
         {
-          id: 'home', title: 'Home', alt: 'Home with the topic of day 10, the scientist of the month and the steps of today',
-          text: `Home shows the topic of today and how far you have come. Below the steps of today, a mountain has ${lessonsIn(progress)} stops, one for each lesson of your plan.`,
+          id: 'home', title: 'Home', alt: 'Home with the topic of day 9, the tasks of today and your progress',
+          text: `Home shows the topic of today and how far you have come. Further down, your plan has ${lessonsIn(progress)} squares, one for each lesson.`,
           steps: ['Press Start. It opens the first thing on your list.', 'Do you want to begin later? Choose another start date. It can be today or any later day.'],
           href: '#/', link: 'Open Home',
         },
@@ -36,7 +36,7 @@ export function chaptersOf(progress) {
           steps: ['Mark each day as done.', 'Did you miss a day? Finish it later, and your streak is repaired.'], href: '#/', link: 'See your streak',
         },
         {
-          id: 'catchup', title: 'Catching up', alt: 'A note that says that two days are missing',
+          id: 'catchup', title: 'Catching up', alt: 'A note that says that one day is missing',
           text: 'Life happens. When you miss a day, this card appears on Home.',
           steps: ['Follow the link to do the first missed day.', 'Or press Move unfinished days. The plan then continues from today and ends a little later.'], href: '#/', link: 'Open Home',
         },
@@ -214,7 +214,7 @@ export function chaptersOf(progress) {
         },
         {
           id: 'scientists', title: 'The scientist of the month', alt: 'Twelve cards, one scientist for each month',
-          text: 'The site gets new colours and a new drawing every month. Each month is about one person whose ideas you use here.',
+          text: 'The site gets a new colour every month. Each month is about one person whose ideas you use here.',
           steps: ['Read the short story on Home, or open You in the menu and click the name.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
         },
         {

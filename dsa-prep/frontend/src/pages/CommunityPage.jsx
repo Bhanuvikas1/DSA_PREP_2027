@@ -106,7 +106,7 @@ export default function CommunityPage({ tab }) {
   const open = tabs[tab] ? tab : '';
   return (
     <>
-      <Banner tone="sun" art="people"
+      <Banner
         title="Community problems" tabsLabel="Community problems"
         side={<a className="btn go" href="#/community/new"><Icon name="plus" />Add a problem</a>}
         tabs={Object.entries(tabs).map(([path, [label]]) => ({ href: `#/community${path && `/${path}`}`, label, open: path === open }))}

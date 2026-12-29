@@ -77,7 +77,7 @@ export default function AboutPage() {
   const isEmpty = page && !Object.values(page).some(Boolean);
   return (
     <>
-      <Banner tone="pink"
+      <Banner
         title="About me"
         side={ownsSite && page && !isEditing && !isEmpty && <button className="btn" onClick={() => setEditing(true)}>Edit</button>}
       />

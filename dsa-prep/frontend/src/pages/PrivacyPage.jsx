@@ -3,7 +3,7 @@ import Banner from '../components/Banner.jsx';
 export default function PrivacyPage() {
   return (
     <>
-      <Banner tone="sky" title="Privacy" />
+      <Banner title="Privacy" />
       <main className="band"><div className="in">
         <article className="card reading">
           <h3>What this site stores about you</h3>

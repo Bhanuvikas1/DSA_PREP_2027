@@ -16,7 +16,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 
 ## Find your way around
 
-- **Home** shows the topics of the week, the current day on the trail to day 100, your problems solved, the to-do list, a DSA tip for the day, your streak and your progress in each pattern. You can also change the start date there, to today or later.
+- **Home** shows the topics of the week, the current day, all 100 days as small squares, your problems solved, the to-do list, a DSA tip for the day, your streak and your progress in each pattern. You can also change the start date there, to today or later.
 - **Start here** explains the basics from zero in ten short pages: arrays, loops, functions, and what time and space complexity mean.
 - **Today** opens the current day. Its tabs hold the to-do list, the new question, the concept, the problems and your notes. The Concept tab explains the idea in ten short pages: an everyday picture, a tiny example by hand, the steps and why they always work, an example to click through, the code line by line, time and space in plain words, common mistakes, where to use it, a question, and the details for interviews.
 - **Contests** has one contest for each of the 24 topics, four that mix topics, and a final one. Each has an easy, a medium and a hard problem and lasts 70 minutes. You can take each contest once. It opens when 80% of its topics are done, counting every concept, problem and new question. A day that you marked done counts as a whole. Topic contests are extra and never affect your streak.
@@ -35,7 +35,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 
 Under every problem there is a box to explain your solution in your own words. The approach or solution opens after that, or when you say that you are stuck.
 
-Under **You** in the menu you can choose a light, sepia or dark theme and a colour. The first colour changes every month: each month has its own colours, drawing and scientist, with a short story on Home and on **Scientists** (click the name under the colours). The other three always stay the same. The stories are in `frontend/src/domain/scientists.js`, and the photos with their credits in `frontend/src/scientists/`. A scientist without a photo gets a drawn picture with initials.
+Under **You** in the menu you can choose a light, sepia or dark theme and a colour. The first colour changes every month: each month has its own colour and scientist, with a short story on Home and on **Scientists** (click the name under the colours). The other three always stay the same. The stories are in `frontend/src/domain/scientists.js`, and the photos with their credits in `frontend/src/scientists/`. A scientist without a photo gets a drawn picture with initials.
 
 **Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best submission in the 70 minutes counts. Every problem solved in the plan adds 10 points.
 

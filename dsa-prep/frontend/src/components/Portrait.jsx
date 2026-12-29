@@ -1,4 +1,3 @@
-import Motif from './Motif.jsx';
 import photos from '../scientists/photos.json';
 
 const FILES = import.meta.glob('../scientists/*.webp', { eager: true, import: 'default' });
@@ -11,9 +10,7 @@ export const initialsOf = ({ name }) => name.split(' ').map((word) => word[0]).j
 function DrawnPortrait({ scientist }) {
   return (
     <svg className="portrait monocard" viewBox="0 0 720 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-      <Motif scientist={scientist} />
-      <circle className="medal" cx="360" cy="280" r="195" />
-      <text className="monogram" x="360" y="346" textAnchor="middle">{initialsOf(scientist)}</text>
+      <text className="monogram" x="360" y="430" textAnchor="middle">{initialsOf(scientist)}</text>
     </svg>
   );
 }

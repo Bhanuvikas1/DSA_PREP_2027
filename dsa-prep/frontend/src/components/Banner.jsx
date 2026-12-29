@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { unbroken } from '../domain/text.js';
-import TopicArt from './TopicArt.jsx';
 
-/** The coloured top of a page: a title, a line above it, a side slot, an optional drawing and an optional row of tabs. */
-export default function Banner({ title, kicker, side, tabs, tabsLabel, tone = 'sky', art, children }) {
+/** The top of a page: a title, a line above it, a side slot and an optional row of tabs. */
+export default function Banner({ title, kicker, side, tabs, tabsLabel, children }) {
   const row = useRef(null);
   const open = tabs?.find((t) => t.open)?.href;
   // On a small screen the row is wider than the page, so it moves to the open tab.
@@ -13,8 +12,7 @@ export default function Banner({ title, kicker, side, tabs, tabsLabel, tone = 's
   }, [open]);
   return (
     <div className="banner" data-tour="banner">
-      <div className={`in tone ${tone}${art ? ' drawing' : ''}`}>
-        {art && <TopicArt of={art} />}
+      <div className="in">
         <div className="bannerhd">
           <div>
             {kicker && <p className="kicker">{kicker}</p>}

@@ -117,7 +117,7 @@ export default function CommunityProblemPage({ id }) {
   if (!problem) {
     return (
       <>
-        <Banner tone="sun" art="people" title="Community problems" side={<a className="btn" href="#/community">All problems</a>} />
+        <Banner title="Community problems" side={<a className="btn" href="#/community">All problems</a>} />
         <main className="band"><div className="in"><p className="card">{failure ?? 'Loading…'}</p></div></main>
       </>
     );
@@ -131,7 +131,7 @@ export default function CommunityProblemPage({ id }) {
   const onDelete = () => act(deleteCommunityProblem(id)).then(() => { window.location.hash = '#/community'; }, (error) => setFailure(error.message));
   return (
     <>
-      <Banner tone="sun" art="people" title={title} kicker={`Community problem, ${PATTERNS[pattern]}`} side={<a className="btn" href="#/community">All problems</a>}>
+      <Banner title={title} kicker={`Community problem, ${PATTERNS[pattern]}`} side={<a className="btn" href="#/community">All problems</a>}>
         <p><b className={`level ${difficulty}`}>{difficulty}</b> {contributedBy(problem)}</p>
       </Banner>
       <main className="band">

@@ -6,7 +6,7 @@ export default function FeedbackPage() {
   const { loginRequired } = useAccount();
   return (
     <>
-      <Banner tone="coral" art="people" title="Feedback"><p>What do you like, what is confusing, and what is missing? Every message helps to make this site better.</p></Banner>
+      <Banner title="Feedback"><p>What do you like, what is confusing, and what is missing? Every message helps to make this site better.</p></Banner>
       <main className="band"><div className="in">
         <section className="card narrow">
           <MessageForm target={null} label="Your message" />

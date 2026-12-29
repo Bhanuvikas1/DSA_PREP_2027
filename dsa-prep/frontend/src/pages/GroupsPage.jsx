@@ -53,7 +53,7 @@ function List() {
   useEffect(() => { loadGroups(); }, []);
   return (
     <>
-      <Banner tone="lilac" art="people" title="Study groups"><p>Learn with friends: see each other&apos;s progress, share problems and talk about them.</p></Banner>
+      <Banner title="Study groups"><p>Learn with friends: see each other&apos;s progress, share problems and talk about them.</p></Banner>
       <main className="band"><div className="in groups">
         <div className="stack">
           {groups === null && <p>Loading…</p>}
@@ -83,7 +83,7 @@ function List() {
 function Problem({ title, text }) {
   return (
     <>
-      <Banner tone="lilac" art="people" title={title} />
+      <Banner title={title} />
       <main className="band"><div className="in"><div className="card share"><p>{text}</p><a className="btn" href="#/groups">See my groups</a></div></div></main>
     </>
   );
@@ -95,11 +95,11 @@ function Group({ id, tab }) {
   const refresh = useCallback(() => fetchGroup(id).then((next) => { setGroup(next); setProblem(null); }, setProblem), [id]);
   useEffect(() => repeat(refresh, EVERY), [refresh]);
   if (problem && (!group || problem.status === 404)) return <Problem title="Study groups" text={problem.message} />;
-  if (!group) return <Banner tone="lilac" art="people" title="Study groups" />;
+  if (!group) return <Banner title="Study groups" />;
   const isMembers = tab === 'members';
   return (
     <>
-      <Banner tone="lilac" art="people"
+      <Banner
         title={group.name} kicker="Study group" tabsLabel={group.name}
         side={<a className="btn" href="#/groups">All groups</a>}
         tabs={[{ href: groupLink(id), label: 'Chat', open: !isMembers }, { href: groupLink(id, 'members'), label: `Members, ${group.members.length}`, open: isMembers }]}
@@ -115,11 +115,11 @@ export function JoinPage({ code }) {
   const [problem, setProblem] = useState(null);
   useEffect(() => { fetchInvitation(code).then(setInvitation, (error) => setProblem(error.message)); }, [code]);
   if (problem) return <Problem title="Invitation" text={problem} />;
-  if (!invitation) return <Banner tone="lilac" art="people" title="Invitation" />;
+  if (!invitation) return <Banner title="Invitation" />;
   const { groupId, name, memberCount, isMember } = invitation;
   return (
     <>
-      <Banner tone="lilac" art="people" title={name} kicker="You are invited to a study group"><p>{membersText(memberCount)}</p></Banner>
+      <Banner title={name} kicker="You are invited to a study group"><p>{membersText(memberCount)}</p></Banner>
       <main className="band"><div className="in"><section className="card share narrow">
         {isMember
           ? <><p>You are already in this group.</p><a className="btn go" href={groupLink(groupId)}>Open the group</a></>

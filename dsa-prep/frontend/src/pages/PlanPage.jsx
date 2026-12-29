@@ -139,7 +139,7 @@ export default function PlanPage({ tab }) {
   const progress = useProgress();
   return (
     <>
-      <Banner tone="mint" art="path"
+      <Banner
         title="My plan" tabsLabel="My plan"
         tabs={[{ href: '#/plan', label: 'My time', open: !isOrder }, { href: '#/plan/order', label: 'My order', open: isOrder }]}
       >

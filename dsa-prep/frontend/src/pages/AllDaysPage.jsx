@@ -4,7 +4,6 @@ import {
 } from '../domain/plan.js';
 import { extrasOf, lessonsIn, orderOf } from '../domain/schedule.js';
 import { useProgress } from '../state/progress.js';
-import { toneOf } from '../components/TopicArt.jsx';
 import Banner from '../components/Banner.jsx';
 import { Paged } from '../components/Pager.jsx';
 
@@ -48,7 +47,7 @@ function Week({ week, today }) {
           const slot = slotOf(progress, day);
           const done = Boolean(progress.days[day]?.done);
           return (
-            <a key={day} href={dayLink(progress, day)} className={`${DAYS[day].kind} ${DAYS[day].kind === 'study' ? toneOf(DAYS[day].pattern) : ''}${done ? ' done' : ''}${today.includes(day) ? ' today' : ''}`}>
+            <a key={day} href={dayLink(progress, day)} className={`${DAYS[day].kind}${done ? ' done' : ''}${today.includes(day) ? ' today' : ''}`}>
               <span>{!isExtra(progress, day) && <><b>{slot}</b>{dayMonth(dateOf(progress, day))}</>}</span>
               {DAYS[day].title}
               {done && <em>Done</em>}
@@ -90,7 +89,7 @@ export default function AllDaysPage() {
   const words = query.trim().toLowerCase();
   return (
     <>
-      <Banner tone="sky" art="pages" title={`All ${lessonsIn(progress)} ${unitOf(progress)}s`} side={<a className="btn" href="#/plan">Change the plan</a>}>
+      <Banner title={`All ${lessonsIn(progress)} ${unitOf(progress)}s`} side={<a className="btn" href="#/plan">Change the plan</a>}>
         <label htmlFor="q">Find a topic or problem</label>
         <input id="q" type="search" placeholder="Try graph, or 560" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} />
       </Banner>

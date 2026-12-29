@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '../state/account.js';
 import { pointsOf } from '../domain/contests.js';
 import { slotOf, streak, todayOf, totals, unitOf } from '../domain/plan.js';
+import { sectionsOf } from '../domain/menu.js';
 import { scientistLink, scientistOf } from '../domain/scientists.js';
 import { useCommunity } from '../state/community.js';
 import { useGroups } from '../state/groups.js';
@@ -9,33 +10,7 @@ import { load, useProgress } from '../state/progress.js';
 import { COLOURS, MODES, colourOf, useLook } from '../state/theme.js';
 import Icon from './Icon.jsx';
 import Portrait from './Portrait.jsx';
-
-/** The menu as { title, icon, pages }, where a page is [address, name, icon, what it is for]. One page opens without a list. */
-const sectionsOf = (today, { loginRequired, ownsSite }) => [
-  { title: 'Home', icon: 'home', pages: [['', 'Home', 'home']] },
-  {
-    title: 'Learn', icon: 'article', pages: [
-      [today, 'Today', 'today', 'The lesson of today'], ['start', 'Start here', 'start', 'The basics, from zero'],
-      ['days', 'All days', 'days', 'Your whole plan'], ['design', 'System design', 'design', 'How large systems work'],
-    ],
-  },
-  {
-    title: 'Practise', icon: 'contests', pages: [
-      ['contests', 'Contests', 'contests', 'Three problems, 70 minutes'], ['drill', 'Guess the pattern', 'drill', 'A five-minute game'],
-      ['revision', 'Revision', 'revision', 'Problems to solve again'], ['solved', 'Solved problems', 'solved', 'Your code and your ideas'],
-      ['community', 'Community problems', 'community', 'Written by other users'],
-    ],
-  },
-  ...(loginRequired ? [{ title: 'Friends', icon: 'groups', pages: [['groups', 'Study groups', 'groups']] }] : []),
-  {
-    title: 'You', icon: 'account', pages: [
-      ['plan', 'My plan', 'plan', 'Your days and hours'], ...(loginRequired ? [['profile', 'My profile', 'profile', 'Share your progress']] : []),
-      ['account', loginRequired ? 'Account' : 'Backup', 'account', 'Your data'], ['guide', 'Site guide', 'article', 'Every feature, with pictures'],
-      ['feedback', 'Feedback', 'feedback', 'Tell us what you think'], ['about', 'About me', 'about', 'Who made this site'],
-      ...(ownsSite ? [['messages', 'Messages', 'messages', 'From your users'], ['statistics', 'Statistics', 'statistics', 'Users and server']] : []),
-    ],
-  },
-];
+import Search from './Search.jsx';
 
 function Look() {
   const [mode, setMode] = useLook('mode');
@@ -100,6 +75,7 @@ export default function TopBar({ page, path }) {
     groups: [(useGroups() ?? []).reduce((sum, g) => sum + g.unreadCount, 0), 'unread messages'],
     community: [useCommunity().waiting.length, 'problems wait for you'],
   };
+  const sections = sectionsOf(`day/${slotOf(progress, todayOf(progress))}`, account);
   const [open, setOpen] = useState(null);
   const menu = useRef(null);
   useEffect(() => setOpen(null), [path]);
@@ -123,10 +99,11 @@ export default function TopBar({ page, path }) {
       <div className="topbar">
         <h1><a href="#/" aria-label="dsa100, home">dsa<b>100</b></a></h1>
         <nav ref={menu} aria-label="Pages" data-tour="menu">
-          {sectionsOf(`day/${slotOf(progress, todayOf(progress))}`, account).map((section) => (
+          {sections.map((section) => (
             <Section key={section.title} section={section} page={page} news={news} isOpen={open === section.title} toggle={() => setOpen(open === section.title ? null : section.title)} />
           ))}
         </nav>
+        <Search sections={sections} />
         <Score />
       </div>
       <p className={progress.phase === 'failed' ? 'saved bad' : 'saved'} role="status">

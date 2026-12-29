@@ -1,17 +1,34 @@
+import { useState } from 'react';
 import Icon from './Icon.jsx';
 
-/** One long page cut into short ones, with links above and below. `pages` are { href, title, done }. */
-export default function Steps({ pages, at, label, children, after }) {
-  const before = pages[at - 1], next = pages[at + 1];
+const MANY = 6; // more pages than this stand in a list beside the text
+
+function List({ pages, at, label, isMany }) {
+  const [isOpen, setOpen] = useState(false); // only small screens have the button
   return (
-    <>
-      <nav className={pages.length > 6 ? 'steps many' : 'steps'} aria-label={label}>
+    <nav className={`steps${isMany ? ' many' : ''}${isOpen ? ' open' : ''}`} aria-label={label}>
+      {isMany && (
+        <button aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>
+          <span><small>Part {at + 1} of {pages.length}</small><b>{pages[at].title}</b></span>{isOpen ? 'Close' : 'All parts'}
+        </button>
+      )}
+      <div>
         {pages.map((p, i) => (
           <a key={p.href} href={p.href} title={p.title} aria-current={i === at ? 'step' : undefined} className={p.done ? 'done' : undefined}>
             <i>{p.done ? <Icon name="check" /> : i + 1}</i><span>{p.title}</span>
           </a>
         ))}
-      </nav>
+      </div>
+    </nav>
+  );
+}
+
+/** One long page cut into short ones, with links beside or above, and below. `pages` are { href, title, done }. */
+export default function Steps({ pages, at, label, children, after }) {
+  const before = pages[at - 1], next = pages[at + 1];
+  return (
+    <>
+      <List key={`list ${at}`} pages={pages} at={at} label={label} isMany={pages.length > MANY} />
       {children}
       <div className="stepnav">
         {before ? <a className="btn" href={before.href}><Icon name="back" />Back</a> : <span />}

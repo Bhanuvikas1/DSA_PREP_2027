@@ -120,7 +120,7 @@ export default function Concept({ day, page }) {
     <div className="concept" data-tour="concept">
       <Steps
         label="Pages of this concept" at={at} after={finishAs('btn go')}
-        pages={pages.map(([title], i) => ({ title, href: dayLink(progress, day, `concept/${i + 1}`) }))}
+        pages={pages.map(([title], i) => ({ title, href: dayLink(progress, day, `concept/${i + 1}`), done: isRead }))}
       >
         <article className="card reading" key={at}>{pages[at][1]}</article>
       </Steps>

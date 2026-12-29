@@ -13,7 +13,7 @@ export default function ProblemDeck({ ids, extra = [], page, linkOf, hidePattern
   return (
     <div className="deck">
       <Steps label="Problems" at={at} pages={all.map((id, i) => ({ title: titleOf(id, i), href: linkOf(i + 1), done: Boolean(progress.problems[id]?.status) }))}>
-        <ProblemRow key={all[at]} id={all[at]} hidePattern={hidePattern} />
+        <ProblemRow key={all[at]} id={all[at]} hidePattern={hidePattern} isWide />
       </Steps>
     </div>
   );

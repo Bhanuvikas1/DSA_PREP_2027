@@ -25,12 +25,13 @@ function Editor({ id }) {
   );
 }
 
-/** `hidePattern` keeps the pattern secret in a mock until a result is recorded. `hideLink` is for the page of the question itself. */
-export default function ProblemRow({ id, hidePattern = false, hideLink = false }) {
+/** `hidePattern` keeps the pattern secret in a mock until a result is recorded. `hideLink` is for the page of the question itself. `isWide` puts the editor beside the problem. */
+export default function ProblemRow({ id, hidePattern = false, hideLink = false, isWide = false }) {
   const progress = useProgress();
   const p = PROBLEMS[id];
   const result = itemOf(progress, 'problems', id);
-  return (
+  const hasEditorBeside = isWide && Boolean(p.url);
+  const about = (
     <section className="card prob">
       <header>
         <div>
@@ -42,8 +43,8 @@ export default function ProblemRow({ id, hidePattern = false, hideLink = false }
           : !hideLink && <a className="btn" href={dayLink(progress, dayOfProblem(progress, id), 'question')}>Open the question<Icon name="next" /></a>}
       </header>
       <div className="approach" data-tour="solve">
-        <Explain id={id} />
-        {p.url && <Editor id={id} />}
+        <Explain id={id} alwaysOpen={hasEditorBeside} />
+        {p.url && !hasEditorBeside && <Editor id={id} />}
         {p.approach && <Locked id={id} title="Our approach"><p>{p.approach}</p></Locked>}
       </div>
       <ProblemResult id={id} title={p.title} />
@@ -51,4 +52,5 @@ export default function ProblemRow({ id, hidePattern = false, hideLink = false }
       <ReportMistake target={`problem/${id}`} />
     </section>
   );
+  return hasEditorBeside ? <div className="solve">{about}<LazyWorkspace id={id} /></div> : about;
 }

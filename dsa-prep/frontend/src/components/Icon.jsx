@@ -18,6 +18,7 @@ const PATHS = {
   messages: 'M4 6h16v12H4zM4 7l8 6 8-6',
   statistics: 'M4 20h16M7 16v-5M12 16V5M17 16v-8',
   about: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.01',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l5 5',
   plus: 'M12 5v14M5 12h14',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M6 6l12 12M18 6L6 18',

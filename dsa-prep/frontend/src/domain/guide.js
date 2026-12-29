@@ -25,6 +25,12 @@ export function chaptersOf(progress) {
           href: '#/', link: 'Open Home',
         },
         {
+          id: 'search', title: 'Search', alt: 'The search with the word graph and its results',
+          text: 'Find any lesson, problem, contest or page from everywhere on the site.',
+          steps: ['Press Search at the top, or the / key.', 'Type a word such as graph, or the number of a LeetCode problem.', 'Click a result, or choose it with the arrow keys and press Enter.'],
+          href: '#/', link: 'Open Home',
+        },
+        {
           id: 'todo', title: 'To-do list', alt: 'A list of four tasks with the minutes for each',
           text: 'Every lesson has a short list with the time each task needs. Together they take about two hours.',
           steps: ['Work from top to bottom. The next task is highlighted.', 'Click a task to open it. Tick the box when you are done.', 'At the end, press Mark today done.'],
@@ -93,7 +99,7 @@ export function chaptersOf(progress) {
         {
           id: 'editor', title: 'Code editor', alt: 'A Python program that passed all 11 tests',
           text: 'Write and test your code here, in Java, Python, C#, C or C++.',
-          steps: ['Open Write and test your code, and choose your language.', 'Press Run examples to try it on a few examples.', 'Press Submit to run all tests. This also saves your code.', 'When a test fails, open it to see the input and the right answer.'],
+          steps: ['The editor is next to the problem. Choose your language.', 'Press Run examples to try it on a few examples.', 'Press Submit to run all tests. This also saves your code.', 'When a test fails, open it to see the input and the right answer.'],
           tip: 'Under the results, you can also try your own input.', href: lesson('problems/1'), link: 'Write some code',
         },
         {

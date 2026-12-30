@@ -100,12 +100,14 @@ function SpecialDay({ day, d, step }) {
   }
 }
 
+const NextTab = ({ day, path, label }) => <a className="btn go" href={dayLink(useProgress(), day, path)}>Next: {label}<Icon name="next" /></a>;
+
 function Problems({ day, d, step }) {
   const progress = useProgress();
   return (
     <>
       <SpecialDay day={day} d={d} step={step} />
-      <ProblemDeck ids={d.problems} extra={d.extraProblems} page={step} hidePattern={d.kind === 'mock'} linkOf={(n) => dayLink(progress, day, `problems/${n}`)} />
+      <ProblemDeck ids={d.problems} extra={d.extraProblems} page={step} hidePattern={d.kind === 'mock'} after={<NextTab day={day} path="notes" label="Notes" />} linkOf={(n) => dayLink(progress, day, `problems/${n}`)} />
       {d.kind === 'study' && <div className="txt recall"><Recall day={day} /></div>}
       <Fold title="How to work through a problem">
         <ol>
@@ -148,7 +150,7 @@ function DayNotes({ day }) {
 function tabsOf(progress, day, step) {
   const d = DAYS[day];
   const topicDay = questionOn(progress, day);
-  const todo = { path: 'todo', label: 'To do', content: <><TodoList day={day} /><DoneButton day={day} /></> };
+  const todo = { path: 'todo', label: 'To do', content: <TodoList day={day} /> };
   const notes = { path: 'notes', label: 'Notes', content: <DayNotes day={day} /> };
   const special = <SpecialDay day={day} d={d} step={step} />;
   if (d.kind === 'rest') return [{ path: 'todo', label: 'Rest', content: special }, notes];
@@ -170,6 +172,8 @@ export default function DayPage({ day, tab, step }) {
   const slot = slotOf(progress, day);
   const tabs = tabsOf(progress, day, step);
   const open = tabs.find((t) => t.path === tab) ?? tabs[0];
+  // The lesson and the problems have their own buttons at the end, because they are cut into pages.
+  const next = ['todo', 'question'].includes(open.path) && tabs[tabs.indexOf(open) + 1];
   return (
     <>
       <Banner
@@ -177,15 +181,19 @@ export default function DayPage({ day, tab, step }) {
         tabs={tabs.map((t) => ({ href: dayLink(progress, day, t.path), label: t.label, open: t === open }))} tabsLabel={nameOfDay(progress, day)}
         side={(
           <div className="nav">
-            {slot > 1 && <a className="btn" href={`#/day/${slot - 1}`}><Icon name="back" />{slotName(progress, slot - 1)}</a>}
+            {slot > 1 && <a className="btn arrow" href={`#/day/${slot - 1}`} title={slotName(progress, slot - 1)} aria-label={slotName(progress, slot - 1)}><Icon name="back" /></a>}
             {day !== today && <a className="btn" href={dayLink(progress, today)}>Today</a>}
-            {slot < LAST_DAY && <a className="btn" href={`#/day/${slot + 1}`}>{slotName(progress, slot + 1)}<Icon name="next" /></a>}
+            {slot < LAST_DAY && <a className="btn arrow" href={`#/day/${slot + 1}`} title={slotName(progress, slot + 1)} aria-label={slotName(progress, slot + 1)}><Icon name="next" /></a>}
+            <DoneButton day={day} />
           </div>
         )}
       >
         {d.kind === 'study' && <p>{PATTERNS[d.pattern]}. {weekOf(progress, day) ? `${weekOf(progress, day).title} week.` : 'This did not fit into your time, so it is extra. It is never missed.'}</p>}
       </Banner>
-      <main className="band" key={`${day}/${open.path}`}><div className="in">{open.content}</div></main>
+      <main className="band" key={`${day}/${open.path}`}><div className="in">
+        {open.content}
+        {next && <div className="stepnav"><span /><NextTab day={day} path={next.path} label={next.label} /></div>}
+      </div></main>
     </>
   );
 }

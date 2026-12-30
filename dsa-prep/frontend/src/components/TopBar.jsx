@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useAccount } from '../state/account.js';
 import { pointsOf } from '../domain/contests.js';
 import { slotOf, streak, todayOf, totals, unitOf } from '../domain/plan.js';
@@ -10,6 +10,7 @@ import { load, useProgress } from '../state/progress.js';
 import { COLOURS, MODES, colourOf, useLook } from '../state/theme.js';
 import Icon from './Icon.jsx';
 import Portrait from './Portrait.jsx';
+import ResetProgress from './ResetProgress.jsx';
 import Search from './Search.jsx';
 
 function Look() {
@@ -18,8 +19,8 @@ function Look() {
   const scientist = scientistOf();
   return (
     <div className="look">
-      <label htmlFor="mode">Theme</label>
-      <select id="mode" value={mode} onChange={(e) => setMode(e.target.value)}>
+      <span>Theme</span>
+      <select aria-label="Theme" value={mode} onChange={(e) => setMode(e.target.value)}>
         {Object.entries(MODES).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
       </select>
       <div className="swatches" role="group" aria-label="Colour">
@@ -60,22 +61,46 @@ function Section({ section, page, news, isOpen, toggle }) {
           {pages.map(([to, label, picture, about]) => (
             <a key={to} href={`#/${to}`} aria-current={page === to ? 'page' : undefined}><Icon name={picture} /><span><b>{label}</b><small>{about}</small></span><News of={news[to]} /></a>
           ))}
-          {title === 'You' && <Look />}
+          {title === 'You' && <><ResetProgress className="pagelink danger" /><Look /></>}
         </div>
       )}
     </div>
   );
 }
 
-/** The menu: a bar at the top of the page, or at the bottom of a small screen. */
-export default function TopBar({ page, path }) {
+function useMenu() {
   const progress = useProgress();
   const account = useAccount();
   const news = {
     groups: [(useGroups() ?? []).reduce((sum, g) => sum + g.unreadCount, 0), 'unread messages'],
     community: [useCommunity().waiting.length, 'problems wait for you'],
   };
-  const sections = sectionsOf(`day/${slotOf(progress, todayOf(progress))}`, account);
+  return { news, sections: sectionsOf(`day/${slotOf(progress, todayOf(progress))}`, account) };
+}
+
+/** Every page of the menu, beside the page. Only wide screens show it. */
+export function Sidebar({ page }) {
+  const { news, sections } = useMenu();
+  return (
+    <nav className="sidebar" aria-label="All pages" data-tour="menu">
+      {sections.map(({ title, pages }) => (
+        <Fragment key={title}>
+          {title !== pages[0][1] && <h2>{title}</h2>}
+          {pages.map(([to, label, icon]) => (
+            <a key={to} className="pagelink" href={`#/${to}`} aria-current={(page ?? '') === to ? 'page' : undefined}><Icon name={icon} />{label}<News of={news[to]} /></a>
+          ))}
+          {title === 'You' && <ResetProgress className="pagelink danger" />}
+        </Fragment>
+      ))}
+      <Look />
+    </nav>
+  );
+}
+
+/** The bar at the top. Without the sidebar it also has the menu, which small screens show at the bottom. */
+export default function TopBar({ page, path }) {
+  const progress = useProgress();
+  const { news, sections } = useMenu();
   const [open, setOpen] = useState(null);
   const menu = useRef(null);
   useEffect(() => setOpen(null), [path]);

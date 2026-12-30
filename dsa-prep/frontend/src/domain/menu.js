@@ -20,9 +20,13 @@ export const sectionsOf = (today, { loginRequired, ownsSite }) => [
   {
     title: 'You', icon: 'account', pages: [
       ['plan', 'My plan', 'plan', 'Your days and hours'], ...(loginRequired ? [['profile', 'My profile', 'profile', 'Share your progress']] : []),
-      ['account', loginRequired ? 'Account' : 'Backup', 'account', 'Your data'], ['guide', 'Site guide', 'article', 'Every feature, with pictures'],
-      ['feedback', 'Feedback', 'feedback', 'Tell us what you think'], ['about', 'About me', 'about', 'Who made this site'],
+      ['account', loginRequired ? 'Account' : 'Backup', 'account', 'Your data'],
       ...(ownsSite ? [['messages', 'Messages', 'messages', 'From your users'], ['statistics', 'Statistics', 'statistics', 'Users and server']] : []),
+    ],
+  },
+  {
+    title: 'Help', icon: 'drill', pages: [
+      ['guide', 'Site guide', 'article', 'Every feature, with pictures'], ['feedback', 'Feedback', 'feedback', 'Tell us what you think'], ['about', 'About me', 'about', 'Who made this site'],
     ],
   },
 ];

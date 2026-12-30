@@ -19,8 +19,8 @@ export function chaptersOf(progress) {
       path: 'day', title: 'Your day', intro: 'Home tells you what to do today. You never have to plan anything yourself.',
       features: [
         {
-          id: 'home', title: 'Home', alt: 'Home with the topic of day 9, the tasks of today and your progress',
-          text: `Home shows the topic of today and how far you have come. Further down, your plan has ${lessonsIn(progress)} squares, one for each lesson.`,
+          id: 'home', title: 'Home', alt: 'Home with the menu, the topic of today, your tasks and your progress',
+          text: `Home shows the topic of today and how far you have come. The menu on the left lists every page of the site. On a phone, it is at the bottom. Further down, your plan has ${lessonsIn(progress)} squares, one for each lesson.`,
           steps: ['Press Start. It opens the first thing on your list.', 'Do you want to begin later? Choose another start date. It can be today or any later day.'],
           href: '#/', link: 'Open Home',
         },
@@ -221,12 +221,12 @@ export function chaptersOf(progress) {
         {
           id: 'scientists', title: 'The scientist of the month', alt: 'Twelve cards, one scientist for each month',
           text: 'The site gets a new colour every month. Each month is about one person whose ideas you use here.',
-          steps: ['Read the short story on Home, or open You in the menu and click the name.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
+          steps: ['Read the short story on Home, or click the name below the colours in the menu.', 'At the end of each story, a button takes you to the lesson that uses the idea.'], href: '#/scientists', link: 'See all twelve',
         },
         {
           id: 'look', title: 'Colours and dark mode', alt: 'The site in dark green',
           text: 'Choose how the site looks. Dark is good for the evening, and Sepia is easy on the eyes.',
-          steps: ['Open You in the menu and choose a theme.', 'Click one of the four colours below it. The first one changes every month, and the others always stay the same.'], href: '#/', link: 'Open Home',
+          steps: ['Choose a theme at the end of the menu on the left. On a phone, open You in the menu.', 'Click one of the four colours below it. The first one changes every month, and the others always stay the same.'], href: '#/', link: 'Open Home',
         },
         {
           id: 'profile', title: 'A profile you can share', alt: 'A public page with solved problems, points, a streak and a link to LeetCode',
@@ -237,12 +237,12 @@ export function chaptersOf(progress) {
         {
           id: 'account', title: 'Your account and data', alt: 'The page with the login and the progress file',
           text: 'Your progress is saved in your account, so you can continue on any computer or phone.',
-          steps: ['Download your progress as a file whenever you like.', 'You can also change your password here, or delete your account and all your data.', 'Do you want to start again? Reset my progress takes you back to day 1, and you can take every contest again. Your old contest scores stay visible.'], href: '#/account', link: 'Open the page',
+          steps: ['Download your progress as a file whenever you like.', 'You can also change your password here, or delete your account and all your data.', 'Do you want to start again? Click Reset progress, here or under You in the menu. A warning shows what is deleted before anything happens. You can take every contest again, and your old scores stay visible.'], href: '#/account', link: 'Open the page',
         },
         {
           id: 'report', title: 'Report a mistake or send feedback', alt: 'A form that asks what is wrong or unclear',
           text: 'Is something wrong or hard to understand? Tell us, and we will improve it.',
-          steps: ['Under a lesson or a problem, click Report a mistake.', 'For everything else, open You in the menu, and then Feedback.'], href: '#/feedback', link: 'Send feedback',
+          steps: ['Under a lesson or a problem, click Report a mistake.', 'For everything else, open Feedback in the menu, under Help.'], href: '#/feedback', link: 'Send feedback',
         },
       ],
     },

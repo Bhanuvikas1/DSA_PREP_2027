@@ -16,6 +16,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 
 ## Find your way around
 
+- **The menu** lists every page on the left. On a narrow screen or a phone, it is grouped into Home, Learn, Practise, Friends, You and Help.
 - **Home** shows the topics of the week, the current day, all 100 days as small squares, your problems solved, the to-do list, a DSA tip for the day, your streak and your progress in each pattern. You can also change the start date there, to today or later.
 - **Search** at the top finds any lesson, problem, contest or page. The `/` key opens it.
 - **Start here** explains the basics from zero in ten short pages: arrays, loops, functions, and what time and space complexity mean.
@@ -36,7 +37,7 @@ The first start creates a database named `dsa_prep` and its tables. Later starts
 
 Under every problem there is a box to explain your solution in your own words. The approach or solution opens after that, or when you say that you are stuck.
 
-Under **You** in the menu you can choose a light, sepia or dark theme and a colour. The first colour changes every month: each month has its own colour and scientist, with a short story on Home and on **Scientists** (click the name under the colours). The other three always stay the same. The stories are in `frontend/src/domain/scientists.js`, and the photos with their credits in `frontend/src/scientists/`. A scientist without a photo gets a drawn picture with initials.
+At the end of the menu on the left (on a phone, under **You**) you can choose a light, sepia or dark theme and a colour. The first colour changes every month: each month has its own colour and scientist, with a short story on Home and on **Scientists** (click the name under the colours). The other three always stay the same. The stories are in `frontend/src/domain/scientists.js`, and the photos with their credits in `frontend/src/scientists/`. A scientist without a photo gets a drawn picture with initials.
 
 **Points:** a contest gives up to 100 points: 20, 30 and 50 for its three problems. You get all of them when every test passes, and up to half for some tests. Your best submission in the 70 minutes counts. Every problem solved in the plan adds 10 points.
 
@@ -85,7 +86,7 @@ Then use `prep` and that password in `application.properties`.
 
 ## Back up your progress
 
-Open **You** and then **Backup** in the menu and choose **Download my progress**. The same page loads such a file again, here or in an account on the internet. **Reset my progress** there deletes everything you have done and makes today your first day. The plan stays, and every contest can be taken again. The old contest scores stay visible, but give no points. To copy the whole database instead:
+Open **You** and then **Backup** in the menu and choose **Download my progress**. The same page loads such a file again, here or in an account on the internet. **Reset progress**, there and in the menu, shows a warning and then deletes everything you have done and makes today your first day. The plan stays, and every contest can be taken again. The old contest scores stay visible, but give no points. To copy the whole database instead:
 
 ```
 mysqldump -u root -p dsa_prep > dsa_prep_backup.sql

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { changePassword, deleteAccount, logOut, startAgain, useAccount } from '../state/account.js';
 import { download, readFile, restore } from '../state/backup.js';
-import { resetProgress, useProgress } from '../state/progress.js';
+import { useProgress } from '../state/progress.js';
 import AccountForm from '../components/AccountForm.jsx';
 import Banner from '../components/Banner.jsx';
+import ResetProgress from '../components/ResetProgress.jsx';
 import { Fold } from '../components/Text.jsx';
 
 function Backup() {
@@ -58,45 +59,12 @@ function Backup() {
   );
 }
 
-const CONFIRMATION = 'RESET';
-
-/** Asks for a typed word, because this can't be undone. */
 function Reset() {
-  const { ready } = useProgress();
-  const { loginRequired } = useAccount();
-  const [typed, setTyped] = useState('');
-  const [state, setState] = useState({}); // { busy }, { done } or { failure }
-  const reset = async (e) => {
-    e.preventDefault();
-    setState({ busy: true });
-    try {
-      await resetProgress();
-      setTyped('');
-      setState({ done: true });
-    } catch (error) {
-      setState({ failure: error.message });
-    }
-  };
   return (
     <section className="card">
-      <h3>Reset my progress</h3>
-      <p>Start again from zero, with today as your first day.</p>
-      {state.done ? <p role="status">Your progress is reset. <a href="#/">Go to Home</a></p> : (
-        <div className="folds">
-          <Fold title="Reset my progress">
-            <p><b>This is deleted:</b> finished days, solved problems, confidence, notes, explanations, your code, the mistake log, Guess the pattern, system design, and your contests with their points. You can take every contest again.</p>
-            <p><b>This stays:</b> your plan{loginRequired && ', your profile, your groups, the problems you added,'} and your old contest scores. You still see them next to each contest, but they give no points.</p>
-            <p className="warn">It can&apos;t be undone. If you may want it back, download your progress above first.</p>
-            <form className="reset" onSubmit={reset}>
-              <label>Type {CONFIRMATION} to confirm
-                <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
-              </label>
-              <button className="btn danger" disabled={!ready || state.busy || typed.trim().toUpperCase() !== CONFIRMATION}>{state.busy ? 'One moment…' : 'Reset my progress'}</button>
-            </form>
-          </Fold>
-        </div>
-      )}
-      {state.failure && <p className="warn" role="alert">{state.failure}</p>}
+      <h3>Reset progress</h3>
+      <p>Start again from zero, with today as day 1. You see exactly what is deleted before anything happens.</p>
+      <ResetProgress className="btn danger" />
     </section>
   );
 }

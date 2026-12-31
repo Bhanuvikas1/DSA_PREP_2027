@@ -12,6 +12,7 @@ import PlanGrid from '../components/PlanGrid.jsx';
 import PlanSettings from '../components/PlanSettings.jsx';
 import Icon from '../components/Icon.jsx';
 import { Paged } from '../components/Pager.jsx';
+import SolvedRing from '../components/SolvedRing.jsx';
 import ScientistCard from '../components/ScientistCard.jsx';
 import { scientistOf } from '../domain/scientists.js';
 
@@ -42,16 +43,13 @@ function Today() {
 
 function Numbers() {
   const progress = useProgress();
-  const { solved, explained, problems, daysDone, studyDays } = totals(progress);
+  const { explained, daysDone, studyDays } = totals(progress);
   const points = pointsOf(progress);
   const show = (n) => (progress.ready ? n : '–');
   return (
     <section className="card numbers" data-tour="numbers" aria-label="Your progress">
-      <h2 id="solved"><b>{show(solved)}</b> of {problems} problems solved</h2>
-      <div className="meter" role="progressbar" aria-labelledby="solved" aria-valuemin={0} aria-valuemax={problems} aria-valuenow={solved}>
-        <i style={{ width: `${(solved / problems) * 100}%` }} />
-      </div>
-      <p className="levels">{byDifficulty(progress).map((l) => <span key={l.name}>{l.name} <b>{show(l.solved)}</b> / {l.total}</span>)}</p>
+      <h3>Problems solved</h3>
+      <SolvedRing levels={byDifficulty(progress)} isReady={progress.ready} />
       <dl>
         <div><dt>Points</dt><dd>{show(points.total)}</dd><dd>{show(points.problems)} from problems, {show(points.contests)} from <a href="#/contests">contests</a></dd></div>
         <div><dt>{unitOf(progress) === 'day' ? 'Days' : 'Lessons'} done</dt><dd>{show(daysDone)}</dd><dd>of {studyDays}, with {show(explained)} {explained === 1 ? 'problem' : 'problems'} explained</dd></div>
@@ -176,13 +174,13 @@ export default function HomePage({ opensOrder }) {
         <div className="in">
           <CatchUp />
           <PlanSettings key={opensOrder ? 'order' : 'plan'} opensOrder={opensOrder} />
-          <Options />
           <h2>How far you are</h2>
           <div className="trio">
-            <Today />
             <Numbers />
+            <Today />
             <Streak day={day} />
           </div>
+          <Options />
           <Part title="Every day of your plan"><PlanGrid /></Part>
           <Patterns />
           <div className="extra">

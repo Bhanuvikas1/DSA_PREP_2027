@@ -2,20 +2,18 @@ import { useEffect, useState } from 'react';
 import { fetchPublicProfile } from '../api/profile.js';
 import Banner from '../components/Banner.jsx';
 import Icon from '../components/Icon.jsx';
+import SolvedRing from '../components/SolvedRing.jsx';
 import { LAST_DAY, unitOf } from '../domain/plan.js';
 import { leetcodeLink, resultsOf } from '../domain/profile.js';
 import { useAccount } from '../state/account.js';
 
 function Numbers({ results, unit }) {
-  const { solved, problems, levels, points, daysDone, studyDays, longestStreak } = results;
+  const { levels, points, daysDone, studyDays, longestStreak } = results;
   return (
-    <section className="numbers" aria-label="Results">
-      <div className="card wide">
-        <h2 id="solved"><b>{solved}</b> of {problems} problems solved</h2>
-        <div className="meter big" role="progressbar" aria-labelledby="solved" aria-valuemin={0} aria-valuemax={problems} aria-valuenow={solved}>
-          <i style={{ width: `${(solved / problems) * 100}%` }} />
-        </div>
-        <p className="levels">{levels.map((l) => <span key={l.name}>{l.name} <b>{l.solved}</b> / {l.total}</span>)}</p>
+    <section className="numbers trio" aria-label="Results">
+      <div className="card">
+        <h3>Problems solved</h3>
+        <SolvedRing levels={levels} />
       </div>
       <div className="card">
         <h2><b>{points}</b> points</h2>

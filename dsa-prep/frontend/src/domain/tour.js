@@ -18,7 +18,7 @@ export const stopsOf = (progress, hasGroups = true) => {
     },
     { href: '#/', target: 'plan', title: 'First, set up your plan', text: 'Choose your start date, how many days you have, and your time a day. The site picks the most important lessons for you. You can change it at any time, and nothing changes until you save it.' },
     { href: '#/', target: 'options', title: 'Everything you can do', text: 'Every part of the site is listed here, with what waits for you today. Come back to Home when you don\u2019t know where to go.' },
-    { href: '#/', target: 'numbers', title: 'See how far you are', text: 'Here you see the problems you have solved, your points, and the days you have finished.' },
+    { href: '#/', target: 'numbers', title: 'See how far you are', text: 'The ring shows the problems you have solved. Point at it to see easy, medium and hard. Below it are your points and the days you have finished.' },
     { href: '#/', target: 'streak', title: 'Keep your streak', text: 'It counts the days in a row that you have finished. Rest days never break it. If you miss a day, finish it later and the streak is repaired.' },
     { href: dayLink(progress, todayOf(progress)), target: 'todo', title: 'Your day', text: 'Today opens the lesson of the day with its tasks. Work from top to bottom, and mark the day as done at the end.' },
     { href: '#/start', target: 'banner', title: 'New to all of this?', text: 'Ten short pages explain the basics from zero, such as lists, loops and Big-O. Read them before day 1.' },

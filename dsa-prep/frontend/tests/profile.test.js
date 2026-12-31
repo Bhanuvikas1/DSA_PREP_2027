@@ -25,6 +25,13 @@ describe('resultsOf', () => {
     expect(results).toMatchObject({ solved: 2, points: 95, daysDone: 3, longestStreak: 2, contests: [{ score: 75 }] });
   });
 
+  it('splits each pattern into easy, medium and hard', () => {
+    const { allPatterns, levels } = resultsOf({ ...nothing, solvedProblems: ['217', 'n1'] });
+    const sum = (list, key) => list.reduce((total, item) => total + item[key], 0);
+    expect(allPatterns.every((p) => sum(p.levels, 'total') === p.total && sum(p.levels, 'solved') === p.solved)).toBe(true);
+    levels.forEach((level, i) => expect(sum(allPatterns.map((p) => p.levels[i]), 'solved')).toBe(level.solved));
+  });
+
   it('works for someone who has just started', () => {
     expect(resultsOf(nothing)).toMatchObject({ solved: 0, points: 0, longestStreak: 0, patterns: [], contests: [] });
   });

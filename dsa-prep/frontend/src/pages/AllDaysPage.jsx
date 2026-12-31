@@ -89,7 +89,7 @@ export default function AllDaysPage() {
   const words = query.trim().toLowerCase();
   return (
     <>
-      <Banner title={`All ${lessonsIn(progress)} ${unitOf(progress)}s`} side={<a className="btn" href="#/plan">Change the plan</a>}><p>Your whole plan. Open any part of it.</p></Banner>
+      <Banner title={`All ${lessonsIn(progress)} ${unitOf(progress)}s`} side={<a className="btn" href="#/">Change the plan</a>}><p>Your whole plan. Open any part of it.</p></Banner>
       <main className="band"><div className="in">
         <div className="filters">
           <input type="search" placeholder="Search a topic or problem, such as graph or 560" aria-label="Search a topic or problem" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} />

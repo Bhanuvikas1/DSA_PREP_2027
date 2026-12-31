@@ -132,7 +132,7 @@ const utcDay = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864
 export const daysBetween = (a, b) => utcDay(b) - utcDay(a);
 export const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 /** The date on which a lesson begins, or null for an extra lesson. */
-export const dateOf = (progress, id) => (isExtra(progress, id) ? null : addDays(parseDate(progress.startDate), firstDayOf(progress, slotOf(progress, id))));
+export const dateOf = (progress, id) => (!id || isExtra(progress, id) ? null : addDays(parseDate(progress.startDate), firstDayOf(progress, slotOf(progress, id))));
 /** The last date of the plan. */
 export const endOf = (progress) => addDays(parseDate(progress.startDate), lastDayOf(progress, lessonsIn(progress)));
 const NO_DATE = 'any time';
@@ -212,18 +212,21 @@ export function totals(progress) {
 /** The tip for a day, as { title, text }. */
 export const tipOf = (day) => tips[day - 1];
 
+/** How many of these problems are solved at each difficulty, as { name, total, solved }. */
+const levelsOf = (progress, ids) => Object.values(DIFFICULTY).map(([name]) => {
+  const own = ids.filter((id) => PROBLEMS[id].difficulty === name);
+  return { name, total: own.length, solved: own.filter((id) => isSolved(progress, id)).length };
+});
+
 /** Problems solved in each pattern, in the order the plan teaches them. */
 export const byPattern = (progress) => Object.entries(PATTERNS).map(([key, name]) => {
   const ids = problemsIn(progress).filter((id) => PROBLEMS[id].pattern === key);
   const day = orderOf(progress).find((d) => DAYS[d].kind === 'study' && DAYS[d].pattern === key);
-  return { key, name, day, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
+  return { key, name, day, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length, levels: levelsOf(progress, ids) };
 }).filter((p) => p.total).sort((a, b) => slotOf(progress, a.day) - slotOf(progress, b.day));
 
 /** Problems solved at each difficulty. */
-export const byDifficulty = (progress) => Object.values(DIFFICULTY).map(([name]) => {
-  const ids = problemsIn(progress).filter((id) => PROBLEMS[id].difficulty === name);
-  return { name, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
-});
+export const byDifficulty = (progress) => levelsOf(progress, problemsIn(progress));
 
 /** Lessons done in a row. Rest days are skipped, and today cannot break the current streak until it is over. */
 export function streak(progress) {
@@ -252,6 +255,14 @@ export const finishedLessons = (progress) => orderOf(progress)
 export function nextFreeDate(progress) {
   if (daysSinceStart(progress) < 0) return parseDate(progress.startDate);
   return addDays(new Date(), progress.days[todayOf(progress)]?.done ? 1 : 0);
+}
+
+/** The date of the next unfinished lesson. After a break that the user planned, it is later than the next free date. */
+export function continueDate(progress) {
+  const free = nextFreeDate(progress);
+  const done = new Set(finishedLessons(progress));
+  const next = dateOf(progress, lessonsOf(progress).find((id) => !done.has(id)));
+  return next && next > free ? next : free;
 }
 
 /** How the two hours of a lesson split up, as [minutes, label]. */

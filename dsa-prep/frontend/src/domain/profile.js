@@ -30,6 +30,7 @@ export function resultsOf({ startDate, planDays, dailyMinutes, order, finishedDa
     points: pointsOf(progress).total,
     longestStreak: streak(progress).best, // the current one would depend on the time zone of the reader
     levels: byDifficulty(progress),
+    allPatterns: patterns,
     patterns: patterns.filter((p) => p.solved),
     finishedPatterns: patterns.filter((p) => p.solved === p.total).length,
     contests: contestsInOrder(progress).filter((c) => contestPoints[c.number]).map((c) => ({ name: c.name, score: attemptOf(progress, c).score })),

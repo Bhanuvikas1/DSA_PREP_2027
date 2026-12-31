@@ -1,0 +1,728 @@
+{
+ "growth": [
+  "exp",
+  "exp",
+  "exp"
+ ],
+ "brief": {
+  "one": "Check the rules before each choice, not at the end. A wrong branch that you never open costs nothing.",
+  "steps": [
+   "Look at the next place.",
+   "Try only what the rules allow.",
+   "If nothing is allowed, go back and change the last choice."
+  ]
+ },
+ "short": {
+  "pattern": "It is backtracking with rules. The rules cut away most of the tree.",
+  "best": "Remember what is taken, so that each check is one step.",
+  "cost": "The worst case is still huge, but in practice you see only a small part of it."
+ },
+ "life": [
+  [
+   "Sudoku",
+   "You write a 5 only where no other 5 stands in the row, the column and the box. If a field has no number left, you erase the last one."
+  ],
+  [
+   "Seats at a wedding",
+   "Aunt Mary doesn’t want to sit next to Uncle Bob. You look at this before you put his name card on the table, and not when all guests are there."
+  ],
+  [
+   "A maze in the dark",
+   "You put a stone on each field where you stand. So you don’t walk in a circle. When you go back, you take the stone with you."
+  ],
+  [
+   "Packing the car",
+   "If the large suitcase doesn’t fit any more, you don’t try to pack the small bags first. You take out the last thing and try another order."
+  ]
+ ],
+ "pattern": {
+  "title": "Stop as soon as it goes wrong",
+  "picture": "You do a jigsaw puzzle. You try a piece, and it doesn’t fit. You would never leave it there and finish the rest of the puzzle, only to see at the end that it is wrong. You take it away at once and try another one. That is the whole idea: the earlier you see a mistake, the more work you save.",
+  "text": [
+   "You know backtracking: make a choice, go deeper, undo the choice. Now there are **rules**. Not everything fits together.",
+   "You could build everything first and check the rules at the end. But if the first two choices already break a rule, all the work after them is wasted.",
+   "So **check before you choose**. Then the function never goes into a branch that can’t work. This is called **cutting** or pruning.",
+   "The check happens very often, so it must be fast. **Remember what is taken** in small lists: this column is taken, this diagonal is taken. Then each check is one look.",
+   "In a **grid**, mark the field on which you stand, so that you don’t use it twice. When you go back, put the old value there again.",
+   "And as always: everything that you marked before the call, you unmark after the call."
+  ],
+  "rows": [
+   [
+    "grid",
+    "*Q ~x ~x ~x;~x ~x . .;~x . ~x .;~x . . ~x"
+   ]
+  ],
+  "why": [
+   "**Why is no solution lost?** We leave out only choices that break a rule already. More queens can’t repair this. So there was no solution behind them.",
+   "**Why does it save so much?** If you cut a branch near the top, everything below it disappears too. For 8 queens, there are 16 million ways to put one queen in each row. With cutting, only about 2,000 boards are ever built."
+  ],
+  "words": [
+   [
+    "Rule (constraint)",
+    "Something that must be true, such as \"no two queens in one column\"."
+   ],
+   [
+    "Cut (prune)",
+    "To leave out a branch, because a rule is already broken."
+   ],
+   [
+    "Dead end",
+    "A place where no choice is allowed any more."
+   ],
+   [
+    "Diagonal",
+    "Fields that touch at the corners, such as (0, 0), (1, 1), (2, 2)."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Place things so that **no two** ... \"",
+    "Try, check, go back."
+   ],
+   [
+    "\"Can you find the word on a way through the **grid**?\"",
+    "Search in depth, mark the field, and unmark it."
+   ],
+   [
+    "\"**Cut** the text into pieces that are all good\"",
+    "Try each first piece, and ask the same question for the rest."
+   ],
+   [
+    "Small numbers, such as n up to 9 or a grid of 6 × 6",
+    "The solution may be slow in the worst case."
+   ]
+  ],
+  "other": [
+   [
+    "\"The **shortest** way through a grid\"",
+    "Search in rounds (**BFS**). Backtracking would try every way."
+   ],
+   [
+    "\"How many fields can you reach?\"",
+    "A normal walk. Mark fields, and **never unmark** them."
+   ],
+   [
+    "\"Is it possible to cut the text?\" with a long text",
+    "**Dynamic programming** remembers the result for each place."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Fill a Sudoku.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Put a number, check the row, the column and the box, and go back if nothing fits."
+   },
+   {
+    "ask": "What is the smallest number of steps from one corner of a maze to the other?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "A search in rounds finds the shortest way without trying all of them."
+   },
+   {
+    "ask": "Seat 8 guests in a row. Some pairs must not sit side by side. Return one good order.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Before you seat a guest, check the neighbour on the left."
+   }
+  ]
+ },
+ "story": {
+  "title": "Four queens on a small board",
+  "text": [
+   "In chess, a queen attacks all fields in her row, her column and on both diagonals. **Put four queens on a board of 4 × 4, so that no queen attacks another one.**",
+   "We look for one solution on the next pages."
+  ],
+  "rows": [
+   [
+    "grid",
+    ". Q . .;. . . Q;Q . . .;. . Q ."
+   ]
+  ],
+  "hand": [
+   "There are four rows and four queens. So there is exactly one queen in each row.",
+   "Put the first one into the corner. Then try to find a place in the second row.",
+   "You will come to a dead end. The corner is a bad start.",
+   "With the first queen in the second field, it works."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try all sets of four fields",
+   "text": [
+    "The board has 16 fields. Choose four of them in every possible way, and check if the queens leave each other in peace."
+   ],
+   "code": "for each choice of n fields from the n × n fields\n    if no two of these fields attack each other\n        return this choice",
+   "after": [
+    "**It is correct.** For 4 queens there are 1,820 choices.",
+    "**For 8 queens there are 4.4 billion.**",
+    "**What is the waste?** Many choices put two queens into the same row. We know from the start that this is wrong."
+   ],
+   "cost": [
+    "more than O(nⁿ)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "One queen for each row, check at the end",
+   "text": [
+    "Each row gets exactly one queen. So choose a column for each row. When the board is full, check all pairs."
+   ],
+   "code": "for each way to choose one column for each row\n    if no two queens attack each other\n        return this board",
+   "after": [
+    "**Much better:** 256 boards for 4 queens, and 16 million for 8.",
+    "**What is still the waste?** If the queens in rows 0 and 1 attack each other, we still try everything for the rows 2 to 7. That is 262,144 boards for nothing, for this one mistake."
+   ],
+   "cost": [
+    "O(nⁿ)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n!)",
+  "O(n)"
+ ],
+ "idea": [
+  [
+   "When can I see that two queens attack each other?",
+   "As soon as the second one is placed. Not only when the board is full."
+  ],
+  [
+   "So what do I do before I place a queen?",
+   "I check if her column or one of her two diagonals is taken."
+  ],
+  [
+   "How do I check a diagonal in one step?",
+   "On one kind of diagonal, row - col is always the same. On the other kind, row + col is always the same. So each diagonal has a number."
+  ],
+  [
+   "What do I do in a row without a free field?",
+   "I go back to the row before, take its queen away, and try her next field."
+  ]
+ ],
+ "code": "function place(row)\n    if row == n\n        return true                  // all queens stand\n    for col from 0 to n - 1\n        if cols[col] or down[row - col + n] or up[row + col]\n            continue                 // this field is attacked\n        put a queen on (row, col) and mark its three lines\n        if place(row + 1)\n            return true\n        take the queen away and unmark its three lines\n    return false                     // no field in this row works",
+ "run": [
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Row 0: column 0 is free. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     "*Q . . .;~x ~x . .;~x . ~x .;~x . . ~x"
+    ],
+    [
+     "columns",
+     "0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Row 1: column 2 is the next field that is not attacked. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     "Q . . .;. . *Q .;~x ~x ~x ~x;~x . ~x ~x"
+    ],
+    [
+     "columns",
+     "0 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    11
+   ],
+   "say": "Row 2: all fields are attacked. So this is a dead end, although 2 queens are missing. We must go back.",
+   "rows": [
+    [
+     "grid",
+     "Q . . .;. . Q .;~x ~x ~x ~x;~x . ~x ~x"
+    ],
+    [
+     "columns",
+     "0 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "We take the queen in row 1 away from column 2. Row 1: column 3 is the next field that is not attacked. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     "Q . . .;. . . *Q;~x . ~x ~x;~x ~x . ~x"
+    ],
+    [
+     "columns",
+     "0 3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Row 2: column 1 is the next field that is not attacked. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     "Q . . .;. . . Q;. *Q . .;~x ~x ~x ~x"
+    ],
+    [
+     "columns",
+     "0 3 1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    11
+   ],
+   "say": "Row 3: all fields are attacked. So this is a dead end, although only one queen is missing. We must go back.",
+   "rows": [
+    [
+     "grid",
+     "Q . . .;. . . Q;. Q . .;~x ~x ~x ~x"
+    ],
+    [
+     "columns",
+     "0 3 1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "We take the queen in row 0 away from column 0. Row 0: column 1 is the next field that is not attacked. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     ". *Q . .;~x ~x ~x .;. ~x . ~x;. ~x . ."
+    ],
+    [
+     "columns",
+     "1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Row 1: column 3 is the next field that is not attacked. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     ". Q . .;. . . *Q;. ~x ~x ~x;. ~x . ~x"
+    ],
+    [
+     "columns",
+     "1 3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Row 2: column 0 is free. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     ". Q . .;. . . Q;*Q . . .;~x ~x . ~x"
+    ],
+    [
+     "columns",
+     "1 3 0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Row 3: column 2 is the next field that is not attacked. We put a queen there. All fields with an x are attacked now.",
+   "rows": [
+    [
+     "grid",
+     ". Q . .;. . . Q;Q . . .;. . *Q ."
+    ],
+    [
+     "columns",
+     "1 3 0 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "say": "Four queens stand, one in each row, and no two attack each other. We have found a solution, so all calls return true.",
+   "rows": [
+    [
+     "grid",
+     ". Q . .;. . . Q;Q . . .;. . Q ."
+    ],
+    [
+     "columns",
+     "1 3 0 2"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if row == n",
+   "All rows have a queen. Because we checked each one, the board is right. No check at the end is needed."
+  ],
+  [
+   "if cols[col] or down[row - col + n] or up[row + col]",
+   "Three looks into three lists. We add n, because row - col can be negative."
+  ],
+  [
+   "put a queen on (row, col) and mark its three lines",
+   "The column and both diagonals. The row needs no mark, because we go to the next one."
+  ],
+  [
+   "take the queen away and unmark its three lines",
+   "The undo. Exactly the three marks that were made before."
+  ],
+  [
+   "return false                     // no field in this row works",
+   "The row before must try something else."
+  ]
+ ],
+ "time": [
+  "**The upper limit:** the first row has n columns, the second one at most n - 1, and so on. So there are at most **n!** ways, and each check is one step.",
+  "**In practice, it is much less**, because the diagonals cut away a lot. Nobody can give an exact formula, so say in the interview: \"at most n!, and the cutting makes it much smaller.\"",
+  "**In numbers:** for 8 queens, about 2,000 boards are built to find all 92 solutions, and not 16 million."
+ ],
+ "space": [
+  "One column for each row, three lists of marks, and at most n open calls: **O(n)**.",
+  "In a grid, the marks can stand in the grid itself. Then only the open calls need memory."
+ ],
+ "say": "I place one queen per row. Before I place one, I check three sets: the columns, and the two diagonals, which are identified by row minus column and row plus column. So each check is O(1). If a row has no valid column, I backtrack. The upper bound is O(n factorial), and pruning makes it much smaller in practice.",
+ "tips": [
+  [
+   "Ask what one level of the tree is",
+   "One row, one letter of the word, one piece of the text. This gives you the function and its parameter."
+  ],
+  [
+   "Find the rule that is cheap and cuts early",
+   "First check what is broken most often. The earlier the cut, the more disappears."
+  ],
+  [
+   "Give each group a number",
+   "Diagonals: row - col and row + col. Boxes in Sudoku: row / 3 and col / 3. Then a rule is one look into a list."
+  ],
+  [
+   "Return at once if one solution is enough",
+   "\"Return true if the call returned true.\" If you need all solutions, don’t return, but save and go on."
+  ],
+  [
+   "Say the difference to a normal walk",
+   "If you only want to reach fields, marks stay. If you look for a way, marks are removed, because another way may use the field."
+  ]
+ ],
+ "skeleton": {
+  "code": "function solve(step)\n    if step is behind the end\n        save the result, or return true\n    for each possible choice\n        if the choice breaks a rule\n            continue\n        make the choice and mark it\n        solve(step + 1)\n        undo the choice and unmark it",
+  "change": [
+   [
+    "A word in a grid",
+    "A choice is one of four neighbours. The rule: the right letter, and not used yet."
+   ],
+   [
+    "Cut a text into pieces",
+    "A choice is the end of the next piece. The rule: the piece is good, for example the same from both sides."
+   ],
+   [
+    "Count all solutions",
+    "Add 1 at the end, and never return early."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Checking only the columns",
+   "You put queens on (0, 0) and (1, 1). They attack each other on the diagonal.",
+   "Mark both diagonals too."
+  ],
+  [
+   "Forgetting to unmark",
+   "After the first dead end, all columns stay marked. The function returns false, although there is a solution.",
+   "Undo each mark directly after the call."
+  ],
+  [
+   "Taking row - col as a place in a list",
+   "For row 0 and column 3 it is -3. The program stops, or it reads a wrong place.",
+   "Add n, or use a set."
+  ],
+  [
+   "Using a field twice in a grid",
+   "For \"nono\" in a grid with one n and one o, you go back and forth and find it. But it isn’t there.",
+   "Mark the field while you stand on it."
+  ]
+ ],
+ "more": {
+  "title": "A word in a grid",
+  "text": [
+   "**Is the word \"stop\" hidden in this grid?** You may go from letter to letter up, down, left or right, and use each field only once.",
+   "Try each field as the start. From there, look at the neighbours for the next letter. While we are on our way, each used field gets a \"#\", so we can’t step on it again. When we go back, it gets its letter back."
+  ],
+  "code": "function find(r, c, i)\n    if (r, c) is outside or grid[r][c] != word[i]\n        return false\n    if i == length(word) - 1\n        return true\n    grid[r][c] = \"#\"              // we stand here now\n    found = find(r - 1, c, i + 1) or find(r + 1, c, i + 1)\n            or find(r, c - 1, i + 1) or find(r, c + 1, i + 1)\n    grid[r][c] = word[i]          // undo\n    return found",
+  "run": [
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "We start with the \"s\" in row 0, column 0. Now we need the letter \"t\" next to it.",
+    "rows": [
+     [
+      "grid",
+      "*s t o;p a t;o t s"
+     ],
+     [
+      "found so far",
+      "s"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "The \"t\" in row 0, column 1 is a neighbour. Now we need the letter \"o\" next to it.",
+    "rows": [
+     [
+      "grid",
+      "~s *t o;p a t;o t s"
+     ],
+     [
+      "found so far",
+      "s t"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "The \"o\" in row 0, column 2 is a neighbour. But no free neighbour has the letter \"p\". So we go back.",
+    "rows": [
+     [
+      "grid",
+      "~s ~t *o;p a t;o t s"
+     ],
+     [
+      "found so far",
+      "s t o"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "This start didn’t work, so we try the next one. We start with the \"s\" in row 2, column 2. Now we need the letter \"t\" next to it.",
+    "rows": [
+     [
+      "grid",
+      "s t o;p a t;o t *s"
+     ],
+     [
+      "found so far",
+      "s"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "The \"t\" in row 1, column 2 is a neighbour. Now we need the letter \"o\" next to it.",
+    "rows": [
+     [
+      "grid",
+      "s t o;p a *t;o t ~s"
+     ],
+     [
+      "found so far",
+      "s t"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "The \"o\" in row 0, column 2 is a neighbour. But no free neighbour has the letter \"p\". So we go back.",
+    "rows": [
+     [
+      "grid",
+      "s t *o;p a ~t;o t ~s"
+     ],
+     [
+      "found so far",
+      "s t o"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "The \"t\" in row 2, column 1 is a neighbour. Now we need the letter \"o\" next to it.",
+    "rows": [
+     [
+      "grid",
+      "s t o;p a t;o *t ~s"
+     ],
+     [
+      "found so far",
+      "s t"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "The \"o\" in row 2, column 0 is a neighbour. Now we need the letter \"p\" next to it.",
+    "rows": [
+     [
+      "grid",
+      "s t o;p a t;*o ~t ~s"
+     ],
+     [
+      "found so far",
+      "s t o"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "The neighbour in row 1, column 0 has the letter \"p\". That was the last letter. The word is found.",
+    "rows": [
+     [
+      "grid",
+      "s t o;*p a t;~o ~t ~s"
+     ],
+     [
+      "found so far",
+      "s t o p"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "With m fields and a word of length w, there are m starts. After the first letter, there are at most 3 new directions for each step. So the time is O(m × 3ʷ), and the memory is O(w)."
+  ]
+ },
+ "practice": [
+  [
+   "Word Search",
+   "This is the question from \"One more trick\".",
+   [
+    "Try each field as the start of the word.",
+    "What stops you from using a field twice? Write a sign on it while you are there.",
+    "After looking at all four neighbours, put the letter back."
+   ]
+  ],
+  [
+   "Palindrome Partitioning",
+   "Cut a word into pieces. Each piece must read the same from both sides.",
+   [
+    "What is one choice? The end of the first piece.",
+    "Go on only if this piece reads the same from both sides. Then ask the same question for the rest.",
+    "If nothing is left, save a copy of the pieces. After the call, remove the last piece."
+   ]
+  ],
+  [
+   "N-Queens",
+   "This is the question of this lesson. But here you must return all solutions.",
+   [
+    "One level of the tree is one row.",
+    "Remember the columns and both kinds of diagonals. Which number does a diagonal have?",
+    "Don’t stop at the first solution. Save the board, and go on."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "When should you check a rule?",
+   "options": [
+    "Before you make the choice",
+    "At the end, when everything is placed",
+    "Only if there is no solution"
+   ],
+   "why": "Then you never go into a branch that can’t work."
+  },
+  {
+   "ask": "A queen stands on (2, 0). Which field is on one diagonal with her?",
+   "options": [
+    "(1, 1)",
+    "(1, 0)",
+    "(2, 1)"
+   ],
+   "why": "2 + 0 and 1 + 1 are both 2. So they are on the same diagonal."
+  },
+  {
+   "ask": "No field in this row is free. What happens?",
+   "options": [
+    "The row before tries its next field",
+    "The search is over",
+    "We leave this row empty"
+   ],
+   "why": "The last choice was wrong, or one before it. So we go back one step."
+  },
+  {
+   "ask": "You look for a word in a grid. Why do you put the letter back?",
+   "options": [
+    "Another way may need this field",
+    "The grid must look nice",
+    "It makes the search shorter"
+   ],
+   "why": "The field was only taken for this one way."
+  }
+ ]
+}

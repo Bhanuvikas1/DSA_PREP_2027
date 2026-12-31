@@ -1,0 +1,552 @@
+{
+ "growth": [
+  "n2",
+  "n2",
+  "n"
+ ],
+ "brief": {
+  "one": "If something spreads from many places at the same time, put all of these places into the queue at the start. Then go round by round.",
+  "steps": [
+   "All sources go into the queue with distance 0.",
+   "One round: everything in the queue looks at its neighbours.",
+   "New fields get the next number and wait for the next round."
+  ]
+ },
+ "short": {
+  "pattern": "A search in rounds finds everything in the order of its distance.",
+  "best": "One search for all sources together, and not one for each.",
+  "cost": "Each field goes into the queue once, no matter how many sources there are."
+ },
+ "life": [
+  [
+   "Two stones in a pond",
+   "You throw two stones into the water. The rings grow at the same time. Each leaf is moved by the stone that was nearer."
+  ],
+  [
+   "A fire in the forest",
+   "It burns at three places. After one hour, all trees next to them burn. How long until everything burns?"
+  ],
+  [
+   "The nearest bus stop",
+   "For each house in town, how far is it to a bus stop? Don’t start at each house. Let all bus stops spread at the same time."
+  ],
+  [
+   "News at school",
+   "Three children know a secret. In each break, each of them tells it to their friends. After how many breaks does everybody know it?"
+  ]
+ ],
+ "pattern": {
+  "title": "Everything spreads at the same time",
+  "picture": "You light candles at several places of a dark hall. In each second, the light moves one step further from every place where it is already. You don’t have to compute which candle is the nearest one for a certain spot. You just wait: the first light that arrives comes from the nearest candle. And the second in which it arrives is the distance.",
+  "text": [
+   "**BFS** (breadth-first search) uses a **queue**: who comes first is served first. So first come all fields at distance 1, then all at distance 2, and so on. It goes in rings.",
+   "That is why BFS finds **shortest ways**, if each step costs the same. The first time you reach a field, you came on a shortest way.",
+   "Now there are **several sources**. The simple trick: put **all of them** into the queue at the start, all with distance 0. Nothing else changes.",
+   "You can imagine one more point outside of the map, connected with all sources. The search starts at this point, and in the first step it reaches all sources.",
+   "If you need the number of **rounds** or minutes, handle the queue round by round: look how many are in it now, and take exactly so many. All that are added in the meantime belong to the next round.",
+   "**Turn the question around.** \"For each house, how far is the nearest shop?\" sounds like many searches. Start at the shops, and it is only one."
+  ],
+  "rows": [
+   [
+    "grid",
+    "*0 1 2 3;1 2 3 2;2 3 2 1;3 2 1 *0"
+   ]
+  ],
+  "why": [
+   "**Why is the first arrival the shortest one?** The queue is always sorted by distance: first the fields with distance d, then those with d + 1. So no field with a larger distance is handled before one with a smaller distance.",
+   "**Why is it enough to visit each field once?** A later arrival has the same distance or a larger one. It can’t make anything better."
+  ],
+  "words": [
+   [
+    "BFS",
+    "Breadth-first search: a search in rings, with a queue."
+   ],
+   [
+    "Source",
+    "A place where the spreading begins."
+   ],
+   [
+    "Round (level)",
+    "All fields with the same distance."
+   ],
+   [
+    "Queue",
+    "A line of waiting items. The first one in is the first one out."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"After how many **minutes** is everything ...?\"",
+    "Count the rounds."
+   ],
+   [
+    "\"The distance to the **nearest** ...\" for each field",
+    "Start at all targets together."
+   ],
+   [
+    "\"The **fewest steps**\", and each step costs the same",
+    "BFS from the start."
+   ],
+   [
+    "Several starts at the same time",
+    "All of them go into the queue first."
+   ]
+  ],
+  "other": [
+   [
+    "Each step has a **different price**",
+    "**Dijkstra**, with a heap."
+   ],
+   [
+    "You only want to know what is connected",
+    "Any walk is fine, for example with recursion (**DFS**)."
+   ],
+   [
+    "\"The largest sum on a way\"",
+    "Not the fewest steps. Often **dynamic programming**."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Water comes into a cave through five holes and spreads one field per minute. When is everything wet?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Five sources in the queue. Count the rounds."
+   },
+   {
+    "ask": "Streets have different lengths. Find the shortest way by car.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "The steps don’t cost the same. That is Dijkstra."
+   },
+   {
+    "ask": "For each seat in a hall, how many steps is it to the nearest exit?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Start at all exits together. One search answers it for all seats."
+   }
+  ]
+ },
+ "story": {
+  "title": "When are all oranges rotten?",
+  "text": [
+   "A box has fields. F is a fresh orange, and a 0 is an orange that is rotten from the beginning. Empty fields have no orange. Each minute, a rotten orange infects all fresh ones next to it: up, down, left and right. **After how many minutes is no orange fresh any more?** If some stay fresh for ever, return -1.",
+   "We use this box for the next pages. 2/4 means row 2, column 4."
+  ],
+  "rows": [
+   [
+    "grid",
+    "*0 F F F F;. F . . F;F F F . *0"
+   ]
+  ],
+  "hand": [
+   "Minute 1: 0/1 and 1/4 get rotten.",
+   "Minute 2: 0/2, 1/1 and 0/4.",
+   "Minute 3: 0/3 and 2/1.",
+   "Minute 4: 2/0 and 2/2. Now nothing is fresh, so the answer is 4."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Look at the whole box each minute",
+   "text": [
+    "Do exactly what the text says. In each minute, go through the whole box. Write down all fresh oranges next to a rotten one, and then make them rotten."
+   ],
+   "code": "minutes = 0\nrepeat\n    new = all fresh fields with a rotten neighbour\n    if new is empty\n        stop\n    make all of new rotten\n    minutes = minutes + 1",
+   "after": [
+    "**It is correct.**",
+    "**It is slow for large boxes.** The rot can need as many minutes as there are fields, and each minute we look at all of them.",
+    "**What is the waste?** Only the oranges that got rotten in the last minute can infect new ones. All others have done their work."
+   ],
+   "cost": [
+    "O(fields²)",
+    "O(fields)"
+   ]
+  },
+  {
+   "title": "One search for each fresh orange",
+   "text": [
+    "For each fresh orange, search for the nearest rotten one. This distance is the minute in which it gets rotten. The largest one of these numbers is the answer."
+   ],
+   "code": "answer = 0\nfor each fresh field f\n    d = steps from f to the nearest rotten field   // a search\n    if there is no such field\n        return -1\n    answer = max(answer, d)\nreturn answer",
+   "after": [
+    "**It is correct**, and it shows what the question really is: the largest distance to the nearest source.",
+    "**But it makes a whole search for each orange.** They all walk over the same fields.",
+    "**What helps?** All of them look for the same sources. So start at the sources."
+   ],
+   "cost": [
+    "O(fields²)",
+    "O(fields)"
+   ]
+  }
+ ],
+ "best": [
+  "O(rows × cols)",
+  "O(rows × cols)"
+ ],
+ "idea": [
+  [
+   "Who can infect new oranges in minute 5?",
+   "Only those that got rotten in minute 4."
+  ],
+  [
+   "So what must I remember?",
+   "The oranges of the last round. I keep them in a queue."
+  ],
+  [
+   "There are two rotten oranges at the start. Which one is first?",
+   "Both. They go into the queue together, with minute 0."
+  ],
+  [
+   "How do I know that some stay fresh?",
+   "I count the fresh ones at the start, and count down. If some are left at the end, the answer is -1."
+  ]
+ ],
+ "code": "function minutesToSpread(grid)\n    queue = all rotten fields          // minute 0\n    fresh = number of fresh fields\n    minutes = 0\n    while queue is not empty and fresh > 0\n        minutes = minutes + 1\n        repeat size(queue) times       // one whole round\n            (r, c) = remove the first of queue\n            for each neighbour: up, down, left, right\n                if it is inside and fresh\n                    make it rotten\n                    fresh = fresh - 1\n                    add it to queue\n    return minutes if fresh == 0 else -1",
+ "run": [
+  {
+   "lines": [
+    2,
+    3,
+    4
+   ],
+   "say": "Two oranges are rotten: 0/0 and 2/4. Both go into the queue at the start, with minute 0. 9 oranges are fresh.",
+   "rows": [
+    [
+     "grid",
+     "*0 F F F F;. F . . F;F F F . *0"
+    ],
+    [
+     "queue",
+     "0/0 2/4"
+    ],
+    [
+     "vars",
+     "minutes=0 fresh=9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    11,
+    12,
+    13
+   ],
+   "say": "Minute 1: we take both fields of the last round from the queue. 2 fresh oranges next to them get rotten: 0/1, 1/4. 7 are still fresh.",
+   "rows": [
+    [
+     "grid",
+     "~0 *1 F F F;. F . . *1;F F F . ~0"
+    ],
+    [
+     "queue",
+     "0/1 1/4"
+    ],
+    [
+     "vars",
+     "minutes=1 fresh=7"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    11,
+    12,
+    13
+   ],
+   "say": "Minute 2: we take both fields of the last round from the queue. 3 fresh oranges next to them get rotten: 1/1, 0/2, 0/4. 4 are still fresh.",
+   "rows": [
+    [
+     "grid",
+     "~0 ~1 *2 F *2;. *2 . . ~1;F F F . ~0"
+    ],
+    [
+     "queue",
+     "1/1 0/2 0/4"
+    ],
+    [
+     "vars",
+     "minutes=2 fresh=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    11,
+    12,
+    13
+   ],
+   "say": "Minute 3: we take all 3 fields of the last round from the queue. 2 fresh oranges next to them get rotten: 2/1, 0/3. 2 are still fresh.",
+   "rows": [
+    [
+     "grid",
+     "~0 ~1 ~2 *3 ~2;. ~2 . . ~1;F *3 F . ~0"
+    ],
+    [
+     "queue",
+     "2/1 0/3"
+    ],
+    [
+     "vars",
+     "minutes=3 fresh=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    11,
+    12,
+    13
+   ],
+   "say": "Minute 4: we take both fields of the last round from the queue. 2 fresh oranges next to them get rotten: 2/0, 2/2. No fresh orange is left. The answer is 4.",
+   "rows": [
+    [
+     "grid",
+     "~0 ~1 ~2 ~3 ~2;. ~2 . . ~1;*4 ~3 *4 . ~0"
+    ],
+    [
+     "queue",
+     "2/0 2/2"
+    ],
+    [
+     "vars",
+     "minutes=4 fresh=0"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "queue = all rotten fields          // minute 0",
+   "All sources at once. That is the whole difference to a normal BFS."
+  ],
+  [
+   "while queue is not empty and fresh > 0",
+   "Without \"fresh > 0\", one round too many is counted at the end: the last ones look around, but find nothing."
+  ],
+  [
+   "repeat size(queue) times       // one whole round",
+   "Look at the size before the round begins. During the round, new ones are added."
+  ],
+  [
+   "make it rotten",
+   "This is the mark too. A rotten orange is never added again."
+  ],
+  [
+   "return minutes if fresh == 0 else -1",
+   "If there was no fresh orange at all, the answer is 0."
+  ]
+ ],
+ "time": [
+  "**Each field goes into the queue at most once** and looks at 4 neighbours: **O(rows × cols)**.",
+  "**The number of sources doesn’t matter.** One source or a thousand: each field is still handled once.",
+  "**Compare:** in a box of 300 × 300 with 90,000 oranges, one search for each orange can take billions of steps. Together, it is about 400,000."
+ ],
+ "space": [
+  "The queue can hold a large part of all fields, for example if everything is rotten at the start: **O(rows × cols)**.",
+  "If you write the distances into a second grid, that is the same size."
+ ],
+ "say": "All rotten oranges spread at the same time, so I use a multi-source BFS. I put all of them into the queue first and process it level by level. Each level is one minute. I count the fresh oranges, and if some are left at the end, I return minus one. Every cell enters the queue once, so it is O(rows times columns).",
+ "tips": [
+  [
+   "Ask: from where is it only one search?",
+   "Many starts and few targets? Then begin at the targets."
+  ],
+  [
+   "Count what is left",
+   "A counter for fresh fields tells you at the end if all were reached. You don’t have to look at the grid again."
+  ],
+  [
+   "Two ways to count rounds",
+   "Go round by round with the size of the queue, or write the distance next to each field. Choose one, and don’t mix them."
+  ],
+  [
+   "Mark when you add",
+   "If you mark only when you take a field out, it can be in the queue many times."
+  ],
+  [
+   "Think of the small cases",
+   "No source, nothing fresh, or a field that is closed in. All three are typical tests."
+  ]
+ ],
+ "skeleton": {
+  "code": "add all sources to queue, distance 0\nwhile queue is not empty\n    take the first one\n    for each neighbour\n        if inside, free and not reached\n            distance = distance of this one + 1\n            add it to queue\n\n// if you need whole rounds\nrepeat size(queue) times\n    ...",
+  "change": [
+   [
+    "One start, one goal",
+    "Only one source. Return as soon as you reach the goal."
+   ],
+   [
+    "No grid, but a list of friends",
+    "The neighbours come from a list."
+   ],
+   [
+    "Which source is the nearest one?",
+    "Each new field takes over the source of the field before."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "One search after the other for each source",
+   "The first source marks everything, and the second one finds nothing new. The distances are too large.",
+   "Put all sources into the queue before the search begins."
+  ],
+  [
+   "One round too many",
+   "After the last orange, the queue is not empty. The loop runs again, and you return 5 instead of 4.",
+   "Stop when nothing is fresh."
+  ],
+  [
+   "Reading the size again during the round",
+   "New ones are added, so the round never ends. Everything counts as minute 1.",
+   "Read the size once, before the round."
+  ],
+  [
+   "Taking a stack",
+   "The last one in is served first. Then you walk far into one direction, and the distances are wrong.",
+   "BFS needs a queue."
+  ]
+ ],
+ "more": {
+  "title": "The distance for every field",
+  "text": [
+   "A grid has zeros and ones. **For each field, how many steps is it to the nearest 0?**",
+   "Don’t search from each 1. Start at all zeros together. A field that is still unknown gets the distance of the field from which we come, plus 1. Here we don’t need to count rounds, because the number stands on each field."
+  ],
+  "code": "for each field (r, c)\n    if grid[r][c] == 0\n        dist[r][c] = 0\n        add (r, c) to queue\n    else\n        dist[r][c] = unknown\nwhile queue is not empty\n    (r, c) = remove the first of queue\n    for each neighbour (y, x)\n        if dist[y][x] is unknown\n            dist[y][x] = dist[r][c] + 1\n            add (y, x) to queue",
+  "run": [
+   {
+    "lines": [
+     3,
+     4,
+     6
+    ],
+    "say": "There are two zeros. They are their own nearest zero, so their distance is 0. Both go into the queue. All others are unknown.",
+    "rows": [
+     [
+      "grid",
+      "? ? ? ?;? *0 ? ?;? ? ? *0"
+     ],
+     [
+      "queue",
+      "1/1 2/3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     11,
+     12
+    ],
+    "say": "All fields with distance 0 look at their neighbours. The unknown ones get 0 + 1 = 1.",
+    "rows": [
+     [
+      "grid",
+      "? *1 ? ?;*1 ~0 *1 *1;? *1 *1 ~0"
+     ],
+     [
+      "queue",
+      "0/1 2/1 1/0 1/2 1/3 2/2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     11,
+     12
+    ],
+    "say": "All fields with distance 1 look at their neighbours. The unknown ones get 1 + 1 = 2. Now every field has its distance.",
+    "rows": [
+     [
+      "grid",
+      "*2 ~1 *2 *2;~1 ~0 ~1 ~1;*2 ~1 ~1 ~0"
+     ],
+     [
+      "queue",
+      "0/0 0/2 2/0 0/3"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Each field is handled once, so the time is O(rows × cols), and so is the memory."
+  ]
+ },
+ "practice": [
+  [
+   "Rotting Oranges",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "Which oranges go into the queue at the start? All rotten ones.",
+    "Handle the queue round by round, and count the rounds.",
+    "Count the fresh ones, so that you know at the end if one was never reached."
+   ]
+  ],
+  [
+   "01 Matrix",
+   "This is the question from \"One more trick\".",
+   [
+    "Would you rather start at the ones or at the zeros?",
+    "Put all zeros into the queue with distance 0.",
+    "Each unknown neighbour gets the distance of this field plus 1."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "There are 5 sources. How many searches do you need?",
+   "options": [
+    "1",
+    "5",
+    "One for each field"
+   ],
+   "why": "All five go into the queue at the start. Then it is one search."
+  },
+  {
+   "ask": "Why does BFS use a queue and not a stack?",
+   "options": [
+    "So that near fields come before far ones",
+    "A queue needs less memory",
+    "A stack can’t hold pairs"
+   ],
+   "why": "Who comes first is served first. So it goes in rings."
+  },
+  {
+   "ask": "At the start of a round, the queue has 3 fields. How many do you take in this round?",
+   "options": [
+    "3",
+    "All, also the new ones",
+    "1"
+   ],
+   "why": "The new ones belong to the next round."
+  },
+  {
+   "ask": "At the end, 2 oranges are still fresh, and the queue is empty. What do you return?",
+   "options": [
+    "-1",
+    "2",
+    "The number of rounds"
+   ],
+   "why": "Nothing can reach them any more. They stay fresh for ever."
+  }
+ ]
+}

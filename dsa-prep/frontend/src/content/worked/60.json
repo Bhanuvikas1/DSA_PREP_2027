@@ -1,0 +1,635 @@
+{
+ "growth": [
+  "exp",
+  "n2",
+  "n"
+ ],
+ "brief": {
+  "one": "To copy a net with circles, remember for each original which copy belongs to it. And if many starts share one goal, search from the goal.",
+  "steps": [
+   "Is there a copy already? Then use it.",
+   "If not, make one, and write it into the map at once.",
+   "Then copy the neighbours in the same way."
+  ]
+ },
+ "short": {
+  "pattern": "The map does two jobs: it finds the copy, and it stops circles.",
+  "best": "Write the copy into the map before you go to the neighbours.",
+  "cost": "Each point and each connection is handled once or twice."
+ },
+ "life": [
+  [
+   "Friends in a new phone",
+   "You write all contacts into a new phone, together with who is a friend of whom. For each old contact, you note where the new one is. So nobody is written down twice."
+  ],
+  [
+   "A second set of keys",
+   "Before you copy a key, you look on your list: do I have a copy already?"
+  ],
+  [
+   "A river and its springs",
+   "Which springs feed this lake? Don’t follow each spring. Start at the lake and walk up along the water."
+  ],
+  [
+   "Who can come to the party?",
+   "Many guests, one house. Instead of planning each way, look from the house: which stations have a bus to here?"
+  ]
+ ],
+ "pattern": {
+  "title": "Remember what you have copied",
+  "picture": "You draw a map of a town with roundabouts. You walk along the streets and draw each crossing. After some time, you come to a crossing that you know. If you don’t notice it, you draw it again, walk around again, and never stop. So you keep a list: this real crossing is that point on my paper. Before you draw a new point, you look at the list.",
+  "text": [
+   "A **net (graph)** can have circles: A knows B, B knows C, and C knows A. If you just follow all connections, you run around for ever.",
+   "**The first idea: a map from original to copy.** Before you copy a point, look into the map. If there is a copy, take it. If not, make a new one.",
+   "The order is important: write the new copy into the map **before** you go to the neighbours. The way may lead back to this point very soon, and then the copy must be there.",
+   "So the map is also the list of visited points. You need nothing else.",
+   "**The second idea in this lesson: search backwards.** Sometimes you ask for many starts: \"can you reach the goal from here?\" One search for each start is too much.",
+   "Then turn all steps around, and begin at the goal. One search finds **all starts** from which the goal can be reached. Water flows down to the sea, so walk from the sea **up**."
+  ],
+  "rows": [
+   [
+    "graph",
+    "A B C D ; A-B A-C B-C C-D"
+   ]
+  ],
+  "why": [
+   "**Why is each point copied only once?** We make a copy only if the map has none. After this, the map has one.",
+   "**Why is searching backwards allowed?** Each way from the start to the goal is, read from the end, a way from the goal to the start. If you turn around every step, no way is lost, and none is added."
+  ],
+  "words": [
+   [
+    "Clone",
+    "A copy with new points. It has the same connections, but shares nothing with the original."
+   ],
+   [
+    "Circle (cycle)",
+    "A way that leads back to its start."
+   ],
+   [
+    "Map",
+    "A list of pairs. You ask for one thing, and get the other one."
+   ],
+   [
+    "Backwards (reversed)",
+    "All arrows point into the other direction."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Return a **deep copy** of the graph\"",
+    "A map from original to copy."
+   ],
+   [
+    "\"From **which** fields can you reach the goal?\"",
+    "One search from the goal, with all steps turned around."
+   ],
+   [
+    "\"Which can reach **both** of two goals?\"",
+    "Two searches backwards. Take what both have found."
+   ],
+   [
+    "A net with circles",
+    "Always remember what you have visited."
+   ]
+  ],
+  "other": [
+   [
+    "Copy a **tree**",
+    "There are no circles, so simple recursion is enough. No map is needed."
+   ],
+   [
+    "\"The **shortest** way for each start to one goal\"",
+    "Also backwards, but in rounds with a queue (**BFS**)."
+   ],
+   [
+    "One start and many goals",
+    "A normal search **forwards**."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "You have a list of web pages with links. From which pages can you come to the home page by clicking?",
+    "options": [
+     "Search backwards from the home page",
+     "Search from each page"
+    ],
+    "why": "Many starts and one goal. Follow the links in the opposite direction."
+   },
+   {
+    "ask": "Copy a net of friends. Some of them are friends in a circle.",
+    "options": [
+     "A map from original to copy",
+     "Recursion without a map"
+    ],
+    "why": "Without the map, the circle never ends."
+   },
+   {
+    "ask": "Copy a family tree.",
+    "options": [
+     "Simple recursion is enough",
+     "It needs a map against circles"
+    ],
+    "why": "In a tree, each point is reached on only one way."
+   }
+  ]
+ },
+ "story": {
+  "title": "Copy the net of friends",
+  "text": [
+   "Four people are connected: A with B and C, B with C, and C with D. **Make a complete copy of this net.** The copy has new points, called a, b, c and d. No line may lead from the copy back into the original.",
+   "You get only the point A. From there, you can walk to all others."
+  ],
+  "rows": [
+   [
+    "graph",
+    "A B C D ; A-B A-C B-C C-D"
+   ],
+   [
+    "graph",
+    "a b c d ; a-b a-c b-c c-d"
+   ]
+  ],
+  "hand": [
+   "Make a. A knows B, so make b and connect them.",
+   "B knows A. There is already an a, so only connect them.",
+   "B knows C. Make c and connect it with b.",
+   "C knows A and B, and both have a copy. C knows D, so make d."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Copy without a memory",
+   "text": [
+    "Make a new point. Then copy each neighbour in the same way, and connect it."
+   ],
+   "code": "function clone(node)\n    copy = new Node(node.value)\n    for each other in node.neighbours\n        add clone(other) to copy.neighbours\n    return copy",
+   "after": [
+    "**For a tree with arrows down, this works.**",
+    "**Here it never ends.** A copies B, B copies A, A copies B, and so on. The program stops with an error, because too many calls are open.",
+    "**What is missing?** B must notice that there is a copy of A already."
+   ],
+   "cost": [
+    "never ends on a circle",
+    "grows without end"
+   ]
+  },
+  {
+   "title": "Remember all pairs in a list",
+   "text": [
+    "Write each pair (original, copy) into a list. Before you make a new copy, look through the whole list."
+   ],
+   "code": "function clone(node)\n    for each (original, copy) in pairs    // looks through the list\n        if original is node\n            return copy\n    copy = new Node(node.value)\n    add (node, copy) to pairs\n    for each other in node.neighbours\n        add clone(other) to copy.neighbours\n    return copy",
+   "after": [
+    "**It is correct, and it ends.**",
+    "**But the looking takes long.** For each connection, we go through the whole list. With 10,000 points and 50,000 connections, that is up to a billion steps.",
+    "**What helps?** A map finds the pair in one step."
+   ],
+   "cost": [
+    "O(points × connections)",
+    "O(points)"
+   ]
+  }
+ ],
+ "best": [
+  "O(points + connections)",
+  "O(points)"
+ ],
+ "idea": [
+  [
+   "What goes wrong if I just copy all neighbours?",
+   "I come back to a point that I copied already, and begin again."
+  ],
+  [
+   "What do I need when I come back to A?",
+   "Not a new copy, but the one that exists. So I must find it."
+  ],
+  [
+   "How do I find it fast?",
+   "With a map: I ask for the original, and get the copy."
+  ],
+  [
+   "When must the copy be in the map?",
+   "Before I go to the neighbours, because they may lead back at once."
+  ]
+ ],
+ "code": "copies = empty map          // original -> copy\n\nfunction clone(node)\n    if node is in copies\n        return copies[node]\n    copy = new Node(node.value)\n    copies[node] = copy\n    for each other in node.neighbours\n        add clone(other) to copy.neighbours\n    return copy",
+ "run": [
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "We begin with A. We make the copy a and write it into the map at once, before we look at its neighbours.",
+   "rows": [
+    [
+     "graph",
+     "*A B C D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "*a ; "
+    ],
+    [
+     "map",
+     "A→a"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "A has the neighbour B, and there is no copy of it yet. We make the copy b and write it into the map at once, before we look at its neighbours.",
+   "rows": [
+    [
+     "graph",
+     "~A *B C D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "a *b ; a-b"
+    ],
+    [
+     "map",
+     "A→a B→b"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "B has the neighbour A. There is already a copy of A in the map, so we use a. We connect b with it and don’t go to A again.",
+   "rows": [
+    [
+     "graph",
+     "~A *B C D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "a *b ; a-b"
+    ],
+    [
+     "map",
+     "A→a B→b"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "B has the neighbour C, and there is no copy of it yet. We make the copy c and write it into the map at once, before we look at its neighbours.",
+   "rows": [
+    [
+     "graph",
+     "~A ~B *C D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "a b *c ; a-b b-c"
+    ],
+    [
+     "map",
+     "A→a B→b C→c"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "C has the neighbour A. There is already a copy of A in the map, so we use a. We connect c with it and don’t go to A again.",
+   "rows": [
+    [
+     "graph",
+     "~A ~B *C D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "a b *c ; a-b b-c a-c"
+    ],
+    [
+     "map",
+     "A→a B→b C→c"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "C has the neighbour B. There is already a copy of B in the map, so we use b. We connect c with it and don’t go to B again.",
+   "rows": [
+    [
+     "graph",
+     "~A ~B *C D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "a b *c ; a-b b-c a-c"
+    ],
+    [
+     "map",
+     "A→a B→b C→c"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "C has the neighbour D, and there is no copy of it yet. We make the copy d and write it into the map at once, before we look at its neighbours.",
+   "rows": [
+    [
+     "graph",
+     "~A ~B ~C *D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "a b c *d ; a-b b-c a-c c-d"
+    ],
+    [
+     "map",
+     "A→a B→b C→c D→d"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "D has the neighbour C. There is already a copy of C in the map, so we use c. We connect d with it and don’t go to C again.",
+   "rows": [
+    [
+     "graph",
+     "~A ~B ~C *D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "a b c *d ; a-b b-c a-c c-d"
+    ],
+    [
+     "map",
+     "A→a B→b C→c D→d"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "A has the neighbour C. There is already a copy of C in the map, so we use c. We connect a with it and don’t go to C again.",
+   "rows": [
+    [
+     "graph",
+     "*A ~B ~C ~D ; A-B A-C B-C C-D"
+    ],
+    [
+     "graph",
+     "*a b c d ; a-b b-c a-c c-d"
+    ],
+    [
+     "map",
+     "A→a B→b C→c D→d"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if node is in copies",
+   "We were here already. This line stops all circles."
+  ],
+  [
+   "return copies[node]",
+   "The copy may not be finished yet: some of its neighbours can still be missing. That is fine, they will be added later."
+  ],
+  [
+   "copies[node] = copy",
+   "Before the loop! If it stands behind the loop, the function never ends."
+  ],
+  [
+   "add clone(other) to copy.neighbours",
+   "Add the copy of the neighbour, and never the neighbour itself. If not, the copy is connected with the original."
+  ]
+ ],
+ "time": [
+  "**Each point is copied once.** For each point, the loop goes over its neighbours. Each connection is seen from both ends, so two times. Together: **O(points + connections)**.",
+  "**In interviews**, people write O(V + E). V are the points (vertices), and E the connections (edges).",
+  "**For the search backwards** in a grid, each field is visited at most once for each goal: O(rows × cols)."
+ ],
+ "space": [
+  "The map has one entry for each point: **O(points)**. The open calls can be just as many, for example in a long chain.",
+  "For very long chains, use a queue and not recursion. The map stays the same."
+ ],
+ "say": "I run a DFS with a hash map from each original node to its copy. If a node is already in the map, I return the copy. Otherwise I create the copy, store it before visiting the neighbours, and then clone the neighbours. The map also handles cycles. Time is O(V plus E), space is O(V).",
+ "tips": [
+  [
+   "Ask if there can be circles",
+   "If yes, you need a memory. This is the first question for every graph."
+  ],
+  [
+   "Write into the map first",
+   "Copy, map, then neighbours. Learn this order."
+  ],
+  [
+   "Many starts, one goal? Turn it around",
+   "Also turn the rule around: water flows down, so you climb up. \"Lower or equal\" becomes \"higher or equal\"."
+  ],
+  [
+   "For two goals, make one function",
+   "Write the search once and call it two times with other starts. Then compare both results."
+  ],
+  [
+   "Check that the copy is really a copy",
+   "Change a point of the original. If the copy changes too, there is a wrong connection."
+  ]
+ ],
+ "skeleton": {
+  "code": "// copy with circles\nif node is in map\n    return map[node]\nmap[node] = new copy\nfor each neighbour\n    connect the copy with the copy of the neighbour\n\n// many starts, one goal\nturn all steps around\nwalk from the goal, and mark everything\nmarked = all starts from which the goal can be reached",
+  "change": [
+   [
+    "A list with an extra pointer",
+    "The same map. First make all copies, and then set the pointers."
+   ],
+   [
+    "One-way streets",
+    "For each street from a to b, write a into the list of b."
+   ],
+   [
+    "Two goals",
+    "Two walks, two lists of marks. Take the fields that have both."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Writing into the map too late",
+   "The copy of A comes into the map only after the loop. B asks for A, finds nothing, and copies it again, without end.",
+   "Write it before the loop."
+  ],
+  [
+   "Connecting with the original",
+   "You add \"other\" and not its copy. It looks right, but the new net leads back into the old one.",
+   "Add clone(other)."
+  ],
+  [
+   "Forgetting the empty net",
+   "You get no point at all, and ask for its value. The program stops.",
+   "If there is no start, return nothing."
+  ],
+  [
+   "Turning the search around, but not the rule",
+   "You start at the sea and still go down. Then you find almost nothing.",
+   "Backwards means up."
+  ]
+ ],
+ "more": {
+  "title": "Water that reaches both seas",
+  "text": [
+   "Each number is the height of a field. The blue sea lies at the top and on the left, the red sea at the bottom and on the right. Water flows to a neighbour that is lower or equal. **From which fields can water reach both seas?**",
+   "Following the water from each field takes too long. So start at each sea and climb up. What you can reach by climbing can send its water down to this sea."
+  ],
+  "code": "function reach(starts)\n    mark all starts and put them into queue\n    while queue is not empty\n        (r, c) = remove the first of queue\n        for each neighbour (y, x) without a mark\n            if height[y][x] >= height[r][c]      // we climb\n                mark it and add it to queue\n    return all marked fields\n\nblue = reach(all fields at the top and on the left)\nred = reach(all fields at the bottom and on the right)\nreturn all fields that are in blue and in red",
+  "run": [
+   {
+    "lines": [
+     10,
+     2
+    ],
+    "say": "We start at the blue sea. All fields at its shore are marked: water from there flows directly into the sea.",
+    "rows": [
+     [
+      "grid",
+      "*1 *2 *4;*5 3 2;*4 1 3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7
+    ],
+    "say": "Now we climb: to each neighbour that is as high or higher. We come from 2 up to 3. All marked fields can send their water to the blue sea.",
+    "rows": [
+     [
+      "grid",
+      "~1 ~2 ~4;~5 *3 2;~4 1 3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     11,
+     2
+    ],
+    "say": "We start at the red sea. All fields at its shore are marked: water from there flows directly into the sea.",
+    "rows": [
+     [
+      "grid",
+      "1 2 *4;5 3 *2;*4 *1 *3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7
+    ],
+    "say": "Now we climb: to each neighbour that is as high or higher. We come from 2 up to 3, from 4 up to 5. All marked fields can send their water to the red sea.",
+    "rows": [
+     [
+      "grid",
+      "1 2 ~4;*5 *3 ~2;~4 ~1 ~3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     12
+    ],
+    "say": "The fields that both searches have found are the answer: 4, 5, 3, 4. From there, water can reach both seas.",
+    "rows": [
+     [
+      "grid",
+      "1 2 *4;*5 *3 2;*4 1 3"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "There are only two searches, no matter how many fields there are. Time O(rows × cols), and the same memory."
+  ]
+ },
+ "practice": [
+  [
+   "Clone Graph",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "What happens on a circle, if you don’t remember anything?",
+    "Use a map from each original to its copy.",
+    "Put the new copy into the map before you go to its neighbours. And think of the empty graph."
+   ]
+  ],
+  [
+   "Pacific Atlantic Water Flow",
+   "This is the question from \"One more trick\".",
+   [
+    "Would you rather follow the water from each field, or start at the seas?",
+    "From the sea, you climb: the next field must be as high or higher.",
+    "Make two lists of marks, one for each sea. The answer is all fields with both marks."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "When do you write the copy into the map?",
+   "options": [
+    "Before you visit the neighbours",
+    "After you have visited all neighbours",
+    "At the end of the program"
+   ],
+   "why": "A neighbour can lead back at once. Then the copy must be found."
+  },
+  {
+   "ask": "What do you add to the neighbours of a copy?",
+   "options": [
+    "The copy of the neighbour",
+    "The original neighbour",
+    "Only its value"
+   ],
+   "why": "The new net must not be connected with the old one."
+  },
+  {
+   "ask": "1,000 houses, one hospital, and one-way streets. Which houses can reach the hospital? How many searches do you need?",
+   "options": [
+    "1",
+    "1,000",
+    "2"
+   ],
+   "why": "One search from the hospital, along all streets in the opposite direction."
+  },
+  {
+   "ask": "Water flows down. You search from the sea. To which neighbour do you go?",
+   "options": [
+    "To one that is as high or higher",
+    "To one that is lower",
+    "To all of them"
+   ],
+   "why": "Everything is turned around, so you climb."
+  }
+ ]
+}

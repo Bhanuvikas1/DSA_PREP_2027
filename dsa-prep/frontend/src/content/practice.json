@@ -958,5 +958,125 @@
   "difficulty": "Medium",
   "minutes": 25,
   "day": 54
+ },
+ "n1571": {
+  "title": "Cut the Row of Digits",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 57
+ },
+ "n1572": {
+  "title": "Colours on the Map",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 57
+ },
+ "n1573": {
+  "title": "Berries Before Dark",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 57
+ },
+ "n1574": {
+  "title": "Tents with Space",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 57
+ },
+ "n1581": {
+  "title": "Patches of Colour",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 58
+ },
+ "n1582": {
+  "title": "Lakes, Not the Sea",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 58
+ },
+ "n1583": {
+  "title": "Fill the Small Ponds",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 58
+ },
+ "n1584": {
+  "title": "The Longest Fence",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 58
+ },
+ "n1591": {
+  "title": "The Longest Way to Bread",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 59
+ },
+ "n1592": {
+  "title": "Which Post Office?",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 59
+ },
+ "n1593": {
+  "title": "A Secret That Spreads",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 59
+ },
+ "n1594": {
+  "title": "Stay Away from the Dogs",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 59
+ },
+ "n1601": {
+  "title": "The Ball in the Hole",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 60
+ },
+ "n1602": {
+  "title": "All Ways to the Hospital",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 60
+ },
+ "n1603": {
+  "title": "There and Back Again",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 60
+ },
+ "n1604": {
+  "title": "New Numbers for the Stations",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 60
+ },
+ "n1611": {
+  "title": "What Can I Do Now?",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 61
+ },
+ "n1612": {
+  "title": "Days Until the House Stands",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 61
+ },
+ "n1613": {
+  "title": "Is There Only One Order?",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 61
+ },
+ "n1614": {
+  "title": "Waiting for Ever",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 61
  }
 }

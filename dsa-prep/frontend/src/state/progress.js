@@ -136,7 +136,7 @@ export async function resetProgress() {
     throw error;
   }
   await load();
-  if (!await savePlan(withStart(snapshot, isoOf(new Date())))) throw new Error('Your progress is reset, but the start date was not saved. Choose it on Home.');
+  if (!await savePlan(withStart(snapshot, isoOf(new Date())))) throw new Error('Your progress is reset, but the start date was not saved. Choose it under Settings.');
 }
 
 const subscribe = (listener) => {

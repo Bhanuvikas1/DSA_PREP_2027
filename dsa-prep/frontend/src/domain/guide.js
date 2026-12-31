@@ -2,7 +2,6 @@
 import { CONTEST_MINUTES, MAX_POINTS, OPEN_AT, POINTS_PER_PROBLEM } from './contests.js';
 import { CARDS_A_DAY } from './drill.js';
 import { dayLink, todayOf } from './plan.js';
-import { lessonsIn } from './schedule.js';
 import { BUCKETS } from './revision.js';
 
 const FIRST_LESSON = 1; // the day whose lesson and problems the links open
@@ -16,12 +15,12 @@ export function chaptersOf(progress) {
   const lesson = (tab) => dayLink(progress, FIRST_LESSON, tab);
   return [
     {
-      path: 'day', title: 'Your day', intro: 'Set up your plan once on Home. After that, the site tells you what to do each day.',
+      path: 'day', title: 'Your day', intro: 'Set up your plan once under Settings. After that, the site tells you what to do each day.',
       features: [
         {
-          id: 'home', title: 'Home', alt: 'Home with a greeting, the five stages, the settings of the plan, and a list of everything you can do',
-          text: `Home is the page of your plan. At the top you see the five stages of your road, and how far you are. Below that you set up your plan, and you see every part of the site with one line about it. At the end are all ${lessonsIn(progress)} lessons as squares.`,
-          steps: ['Choose your dates and your time under Your settings, and save them.', 'Press the button at the top right to start with the lesson of today.', 'Or choose anything else under Everything you can do. Coloured words show what waits for you.'],
+          id: 'home', title: 'Home', alt: 'Home with a greeting, the five stages, the solved problems, and a button for each part of the site',
+          text: 'Home shows how far you are: the five stages of your plan, your solved problems, your streak, and the problems you solved last. Below that, a button opens each part of the site.',
+          steps: ['Press the button at the top right to start with the lesson of today.', 'Or press one of the buttons to open something else. Coloured words show what waits for you there.', 'Click a problem under Recently solved to see your code and your explanation again.'],
           tip: 'The menu on the left lists the same pages. On a phone, it is at the bottom.', href: '#/', link: 'Open Home',
         },
         {
@@ -52,7 +51,7 @@ export function chaptersOf(progress) {
         },
         {
           id: 'days', title: 'All days', alt: 'The calendar with the weeks of the plan',
-          text: 'The whole plan on one page, week by week. Finished days are green, and today has a border.',
+          text: 'The whole plan on one page. The squares show all days at once, and below them is the plan week by week. Finished days are filled, and today has a border.',
           steps: ['Click any day to open it. You may look ahead or go back.', 'Search for a topic or a problem, such as graph or 560.'], href: '#/days', link: 'See all days',
         },
       ],
@@ -209,13 +208,13 @@ export function chaptersOf(progress) {
         {
           id: 'time', title: 'A plan for your time', alt: 'The choices for days and hours, and the plan that comes out',
           text: 'Do you have 30 days, or only one hour a day? The site picks the most important lessons that fit into your time.',
-          steps: ['Open Home. Under Your settings, choose your days or the last day.', 'Choose how much time you have a day.', 'Look at the new plan on the side, and save it.'],
-          tip: 'You can change it at any time. Finished lessons always stay.', href: '#/', link: 'Choose your time',
+          steps: ['Open Settings, and choose your days or the last day.', 'Choose how much time you have a day.', 'Look at the new plan on the side, and save it.'],
+          tip: 'You can change it at any time. Finished lessons always stay.', href: '#/plan', link: 'Choose your time',
         },
         {
           id: 'order', title: 'Order of topics', alt: 'The list of topics, with buttons to move them',
           text: 'You can learn the topics in another order. Your results stay with each topic when it moves.',
-          steps: ['On Home, press Change the order.', 'Drag a topic, or use Up and Down.', 'To swap two days, choose Single days.', 'Press Save this order. The site warns you when a topic needs another one first.'],
+          steps: ['Under Settings, press Change the order.', 'Drag a topic, or use Up and Down.', 'To swap two days, choose Single days.', 'Press Save this order. The site warns you when a topic needs another one first.'],
           tip: 'Go back to the recommended order at any time.', href: '#/plan/order', link: 'Change the order',
         },
         {

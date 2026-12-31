@@ -9,8 +9,7 @@ export default function ScientistCard({ scientist }) {
       <div className="about">
         <p>Scientist of {scientist.month}</p>
         <h2>{scientist.name}</h2>
-        <p>{scientist.short}</p>
-        <a href={scientistLink(scientist)}>Read the story</a>
+        <p>Known for {scientist.known}. <a href={scientistLink(scientist)}>Read the story</a></p>
       </div>
     </section>
   );

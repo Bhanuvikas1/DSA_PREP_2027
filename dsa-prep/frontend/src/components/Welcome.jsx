@@ -36,10 +36,10 @@ function textFor(progress, stage, isNew) {
   const starts = since < 0 ? ` It starts ${since === -1 ? 'tomorrow' : `in ${-since} days`}.` : '';
   if (isNew) {
     const { taught, design } = contentsOf(progress);
-    return `Your plan has ${taught.length} patterns, ${totals(progress).problems} problems${design ? ` and ${design} system design sessions` : ''}, a little every day.${starts} Check your dates and your time below. You can change them whenever you like.`;
+    return `Your plan has ${taught.length} patterns, ${totals(progress).problems} problems${design ? ` and ${design} system design sessions` : ''}, a little every day.${starts} First choose your dates and your time.`;
   }
   if (since < 0) return `Your plan is ready.${starts}`;
-  if (hasEnded(progress)) return `Your plan ended on ${longDate(endOf(progress))}. Choose new dates below to go on.`;
+  if (hasEnded(progress)) return `Your plan ended on ${longDate(endOf(progress))}. Choose new dates under Settings to go on.`;
   const left = stage.total - stage.done;
   const next = left ? `${left} more ${left === 1 ? 'lesson' : 'lessons'}, and stage ${stage.number} is done.` : `Stage ${stage.number} is done. Well done.`;
   return `You are at ${nameOfDay(progress, todayOf(progress)).toLowerCase()} of ${lessonsIn(progress)}. ${next}`;
@@ -80,7 +80,10 @@ export default function Welcome({ isNew }) {
               {!isNew && name === '' && <> <a href="#/profile">Add your name</a></>}
             </p>
           </div>
-          <div className="side"><Now day={todayOf(progress)} /></div>
+          <div className="side">
+            {isNew && <a className="btn go" href="#/plan"><Icon name="settings" />Set up your plan</a>}
+            {isNew ? <a className="btn" href={dayLink(progress, todayOf(progress))}>Open {nameOfDay(progress, todayOf(progress)).toLowerCase()}</a> : <Now day={todayOf(progress)} />}
+          </div>
         </div>
         <ol className="road" aria-label={`Your ${lessonsIn(progress)} ${unitOf(progress)}s in five stages`}>{stages.map((s) => <Stage key={s.number} stage={s} />)}</ol>
       </div>

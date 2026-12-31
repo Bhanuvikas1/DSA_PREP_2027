@@ -1,0 +1,574 @@
+{
+ "growth": [
+  "n2",
+  "n2",
+  "n2"
+ ],
+ "brief": {
+  "one": "Questions about tables are not about a clever trick. Find a simple rule for the row and the column, and check it with a small table.",
+  "steps": [
+   "Draw a table with 3 rows, and write 1 to 9 into it.",
+   "Follow one corner and one square in the middle of a side. Where do they go?",
+   "Write the rule with row and column, or divide the way into simple steps."
+  ]
+ },
+ "short": {
+  "pattern": "Row and column follow a simple rule.",
+  "best": "Mirror along the diagonal, then turn each row around.",
+  "cost": "Each square is moved at most two times, and no second table is needed."
+ },
+ "life": [
+  [
+   "A photo on the phone",
+   "You turn the phone, and the photo turns too. Each point of the photo needs a new place."
+  ],
+  [
+   "Folding a T-shirt",
+   "You don’t do it in one difficult move. You fold it two times, and each fold is simple."
+  ],
+  [
+   "Mowing the lawn",
+   "You go around the edge, then around the part that is left. The garden gets smaller each time. This is a spiral."
+  ],
+  [
+   "Seats in a cinema",
+   "Row 5, seat 7: two numbers are enough to find every place."
+  ]
+ ],
+ "pattern": {
+  "title": "A table is only two numbers",
+  "picture": "Take a square piece of thin paper with writing on it. You want to turn it by a quarter to the right. You can also do it with two mirrors: first flip the paper over the line from the upper left corner to the lower right corner. Then flip it from left to right. The result is the same as one turn. And a flip is easy to write as code, because in a flip, squares only change places in pairs.",
+  "text": [
+   "A table is a list of rows. **table[r][c]** is the square in row r and column c. Both numbers begin with 0.",
+   "Most questions about tables have one of these forms:",
+   "**Move all squares**: turn or mirror the table. Look for the rule: where does (r, c) go?",
+   "**Walk in a certain order**: in a spiral or along the diagonals. Use borders that move in, or a rule such as \"r + c is the same on one diagonal\".",
+   "**Look at the neighbours**: use the four steps up, down, left and right, and check the edge of the table.",
+   "**Two simple moves are better than one difficult move.** To turn to the right: mirror along the diagonal, then turn each row around."
+  ],
+  "rows": [
+   [
+    "before",
+    "*1 *2 *3;4 5 6;7 8 9"
+   ],
+   [
+    "mirrored along the diagonal",
+    "*1 4 7;*2 5 8;*3 6 9"
+   ],
+   [
+    "each row turned around",
+    "7 4 *1;8 5 *2;9 6 *3"
+   ]
+  ],
+  "why": [
+   "**Why are these two steps a turn?** The mirror sends (r, c) to (c, r). Turning the row around sends column r to column n - 1 - r. Together: (r, c) goes to (c, n - 1 - r). This is exactly the rule for a turn to the right.",
+   "**Why only the squares to the right of the diagonal?** Each swap moves two squares. If you go through all squares, each pair is swapped two times, and the table looks as before."
+  ],
+  "words": [
+   [
+    "Diagonal",
+    "The squares with r = c, from the upper left to the lower right."
+   ],
+   [
+    "Transpose",
+    "Mirror along the diagonal: rows become columns."
+   ],
+   [
+    "Border",
+    "The first or last row or column that is still open."
+   ],
+   [
+    "In place",
+    "Without a second table."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"**Turn** or **mirror** the picture\"",
+    "Find the rule for (r, c), or use two mirrors."
+   ],
+   [
+    "\"In **spiral** order\"",
+    "Four borders that move in."
+   ],
+   [
+    "\"Without extra memory\"",
+    "Swap in pairs, or write notes into the first row and column."
+   ],
+   [
+    "\"Along the diagonals\"",
+    "r - c is the same on one diagonal, and r + c on the other kind."
+   ]
+  ],
+  "other": [
+   [
+    "\"The shortest way through the table\"",
+    "**Search from the start** with a queue."
+   ],
+   [
+    "\"How many islands are there?\"",
+    "**Flood fill** or groups."
+   ],
+   [
+    "\"The cheapest way, only right and down\"",
+    "**Dynamic programming** on a grid."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Set all numbers of a row and a column to 0 if one of them is 0. Which squares change?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "You only need a rule for rows and columns. Write down first which rows and columns have a 0."
+   },
+   {
+    "ask": "What is the smallest number of steps from one corner of a maze to the other?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "This is a shortest way. You need a search with a queue."
+   },
+   {
+    "ask": "Is a table the same as before if you turn it by a half?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Compare (r, c) with (n - 1 - r, n - 1 - c). That is a simple rule."
+   }
+  ]
+ },
+ "story": {
+  "title": "Turn the photo",
+  "text": [
+   "A photo is a square table with 3 rows and 3 columns. **Turn it by a quarter to the right. Do it in the table itself, without a second one.**",
+   "We use this photo for the next pages."
+  ],
+  "rows": [
+   [
+    "before",
+    "1 2 3;4 5 6;7 8 9"
+   ],
+   [
+    "after",
+    "7 4 1;8 5 2;9 6 3"
+   ]
+  ],
+  "hand": [
+   "Look at the first row: 1 2 3. After the turn, it stands on the right side, from top to bottom.",
+   "The second row 4 5 6 becomes the middle column.",
+   "The last row 7 8 9 becomes the left column.",
+   "So row r becomes column 2 - r."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Write into a second table",
+   "text": [
+    "Make a new empty table. Send each square to its new place: (r, c) goes to (c, n - 1 - r)."
+   ],
+   "code": "turned = new table with n rows and n columns\nfor each row r\n    for each column c\n        turned[c][n - 1 - r] = photo[r][c]\nreturn turned",
+   "after": [
+    "**It is correct**, and it is a good first answer.",
+    "**It needs a second table.** For a photo with 4,000 rows, that is 16 million more numbers.",
+    "**What do we learn?** We have the rule. Now we only need a way to do it with swaps."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n²)"
+   ]
+  },
+  {
+   "title": "Move four squares in a circle",
+   "text": [
+    "Four squares belong together. The upper left corner goes to the upper right one, that one goes down, and so on. After four moves, we are back. So we can move such a group of four with one helper variable, ring by ring."
+   ],
+   "code": "for each ring, from the outside to the inside\n    for each place i on the upper side of the ring\n        save the upper square\n        left square goes to the top\n        lower square goes to the left\n        right square goes to the bottom\n        saved square goes to the right",
+   "after": [
+    "**It is correct, and it needs no second table.**",
+    "**But it is easy to make a mistake.** Each of the four places has its own formula with r, c and the ring.",
+    "**What would be better?** A few simple steps that you can check with your eyes."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(1)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n²)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "What is the rule for a turn to the right?",
+   "(r, c) goes to (c, n - 1 - r)."
+  ],
+  [
+   "Can we do it in two parts?",
+   "Yes. First (r, c) goes to (c, r). Then the column c becomes n - 1 - c."
+  ],
+  [
+   "What is the first part?",
+   "A mirror along the diagonal. It only swaps pairs."
+  ],
+  [
+   "What is the second part?",
+   "Each row is turned around. This is also only swapping pairs."
+  ]
+ ],
+ "code": "function turnRight(photo)\n    for each row r\n        for each column c to the right of r\n            swap photo[r][c] and photo[c][r]\n    for each row r\n        reverse the row r",
+ "run": [
+  {
+   "lines": [
+    1
+   ],
+   "say": "This is the photo at the beginning. At the end, the first row 1 2 3 must stand on the right side, from top to bottom.",
+   "rows": [
+    [
+     "photo",
+     "1 2 3;4 5 6;7 8 9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Swap the squares (0, 1) and (1, 0): 2 and 4 change places.",
+   "rows": [
+    [
+     "photo",
+     "1 *4 3;*2 5 6;7 8 9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Swap the squares (0, 2) and (2, 0): 3 and 7 change places.",
+   "rows": [
+    [
+     "photo",
+     "1 4 *7;2 5 6;*3 8 9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Swap the squares (1, 2) and (2, 1): 6 and 8 change places. Now the first column is 1 2 3. The squares on the diagonal, 1, 5 and 9, never moved.",
+   "rows": [
+    [
+     "photo",
+     "1 4 7;2 5 *8;3 *6 9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Turn row 0 around: 7 4 1.",
+   "rows": [
+    [
+     "photo",
+     "*7 *4 *1;2 5 8;3 6 9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Turn row 1 around: 8 5 2.",
+   "rows": [
+    [
+     "photo",
+     "7 4 1;*8 *5 *2;3 6 9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Turn row 2 around: 9 6 3. The old first row 1 2 3 is now on the right side. The photo is turned.",
+   "rows": [
+    [
+     "photo",
+     "7 4 1;8 5 2;*9 *6 *3"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "for each column c to the right of r",
+   "So c begins at r + 1. Each pair is swapped only once."
+  ],
+  [
+   "swap photo[r][c] and photo[c][r]",
+   "The two squares are mirror pictures of each other. Rows become columns."
+  ],
+  [
+   "reverse the row r",
+   "Swap the first with the last one, and go to the middle."
+  ]
+ ],
+ "time": [
+  "**The mirror:** about half of all squares are swapped once.",
+  "**Turning the rows around:** each square moves once.",
+  "**Together:** at most two moves for each square, so **O(n²)** for n rows. This is not slow: the table has n² squares, and each one must move. In the size of the input, it is linear."
+ ],
+ "space": [
+  "We only need one helper variable for the swaps: **O(1)**.",
+  "With a second table, it would be O(n²)."
+ ],
+ "say": "A turn to the right sends row r, column c to row c, column n minus 1 minus r. I do it in two simple steps: transpose the matrix, then reverse each row. Every cell moves at most twice, so it is O(n²) time, and O(1) extra space.",
+ "tips": [
+  [
+   "Draw 3 by 3, and 3 by 4",
+   "With the numbers 1 to 9 you see each mistake at once. A table that is not square shows if you mixed up rows and columns."
+  ],
+  [
+   "Say the names aloud",
+   "First the row, and then the column. Use r and c, and not i and j."
+  ],
+  [
+   "Test the smallest tables",
+   "One square, only one row, and only one column. Most spiral programs fail there."
+  ],
+  [
+   "Write a helper for \"inside\"",
+   "0 <= r < rows and 0 <= c < columns. Then you don’t have to repeat it."
+  ],
+  [
+   "Divide a hard move",
+   "A turn to the left is the same mirror, and then the rows change from top to bottom."
+  ]
+ ],
+ "skeleton": {
+  "code": "for each row r\n    for each column c that is needed\n        (r2, c2) = the rule for (r, c)\n        swap or read",
+  "change": [
+   [
+    "Turn to the left",
+    "Mirror along the diagonal, then turn each column around."
+   ],
+   [
+    "Half a turn",
+    "Turn each row around, and then change the order of the rows."
+   ],
+   [
+    "Spiral",
+    "Four borders, and one of them moves after each side."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "The loop goes over all columns",
+   "Each pair is swapped two times. After the mirror, the photo looks as before.",
+   "Let c begin at r + 1."
+  ],
+  [
+   "Reading (r, c) after it was changed",
+   "In the circle of four squares, one number comes two times, and another one is lost.",
+   "Save the first square before you write."
+  ],
+  [
+   "Rows and columns are mixed up",
+   "With 3 rows and 5 columns, the program leaves the table.",
+   "Take the number of columns from table[0], and test with a table that is not square."
+  ],
+  [
+   "The spiral reads a row two times",
+   "If one row is left, it is read to the right, and then again to the left.",
+   "Ask \"is there still a row?\" before you go back."
+  ]
+ ],
+ "more": {
+  "title": "Read a table in a spiral",
+  "text": [
+   "The table has 3 rows and 4 columns. **Read all numbers in a spiral: right, down, left, up, and so on to the middle.**",
+   "Keep four borders. They show the part that is not read yet. After each side, its border moves one step in."
+  ],
+  "code": "function spiral(table)\n    top = 0, bottom = last row, left = 0, right = last column\n    while top <= bottom and left <= right\n        read row top from left to right, then top + 1\n        read column right from top to bottom, then right - 1\n        if top <= bottom\n            read row bottom from right to left, then bottom - 1\n        if left <= right\n            read column left from bottom to top, then left + 1",
+  "run": [
+   {
+    "lines": [
+     4
+    ],
+    "say": "Read the upper row, and move the upper border down: 1, 2, 3, 4.",
+    "rows": [
+     [
+      "table",
+      "*1 *2 *3 *4;5 6 7 8;9 10 11 12"
+     ],
+     [
+      "vars",
+      "top=1 bottom=2 left=0 right=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "Read the right column, and move the right border in: 8, 12.",
+    "rows": [
+     [
+      "table",
+      "~1 ~2 ~3 ~4;5 6 7 *8;9 10 11 *12"
+     ],
+     [
+      "vars",
+      "top=1 bottom=2 left=0 right=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "There is still a lower row. Read it backwards: 11, 10, 9.",
+    "rows": [
+     [
+      "table",
+      "~1 ~2 ~3 ~4;5 6 7 ~8;*9 *10 *11 ~12"
+     ],
+     [
+      "vars",
+      "top=1 bottom=1 left=0 right=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "Read the left column upwards: 5.",
+    "rows": [
+     [
+      "table",
+      "~1 ~2 ~3 ~4;*5 6 7 ~8;~9 ~10 ~11 ~12"
+     ],
+     [
+      "vars",
+      "top=1 bottom=1 left=1 right=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Read the upper row, and move the upper border down: 6, 7.",
+    "rows": [
+     [
+      "table",
+      "~1 ~2 ~3 ~4;~5 *6 *7 ~8;~9 ~10 ~11 ~12"
+     ],
+     [
+      "vars",
+      "top=2 bottom=1 left=1 right=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "top is 2 and bottom is 1. So there is no lower row any more. Without this question, we would read 7 and 6 two times.",
+    "rows": [
+     [
+      "table",
+      "~1 ~2 ~3 ~4;~5 ~6 ~7 ~8;~9 ~10 ~11 ~12"
+     ],
+     [
+      "vars",
+      "top=2 bottom=1 left=1 right=1"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "The result is 1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7.",
+   "Each square is read once: **O(rows × columns)** time. Only four variables are needed, so the memory is O(1), apart from the result."
+  ]
+ },
+ "practice": [
+  [
+   "Rotate Image",
+   "This is the question of this lesson.",
+   [
+    "Where does the first row stand after the turn?",
+    "Mirror along the diagonal first. Write down what you have then.",
+    "Now turn each row around."
+   ]
+  ],
+  [
+   "Spiral Matrix",
+   "This is the question from \"One more trick\".",
+   [
+    "Use four borders: top, bottom, left and right.",
+    "After each side, move one border.",
+    "Check before the lower row and before the left column that they still exist."
+   ]
+  ],
+  [
+   "Range Sum Query - Mutable",
+   "Not a table: a list of numbers that can change, and questions about the sum of a part.",
+   [
+    "With prefix sums, a question is fast, but a change is slow. With a simple list, it is the other way round.",
+    "You want something in the middle: sums of small blocks. One way: blocks of about √n numbers.",
+    "The best way is a Fenwick tree or a segment tree. Both need O(log n) for a change and for a question. The lesson about Fenwick trees shows it step by step."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "A photo has 3 rows. You turn it to the right. Where does the square in row 0, column 1 go?",
+   "options": [
+    "Row 1, column 2",
+    "Row 1, column 0",
+    "Row 2, column 1"
+   ],
+   "why": "(r, c) goes to (c, 2 - r). That is (1, 2)."
+  },
+  {
+   "ask": "Why does c begin at r + 1 in the mirror step?",
+   "options": [
+    "So that each pair is swapped only once",
+    "To save memory",
+    "Because the first row must not move"
+   ],
+   "why": "A second swap would undo the first one."
+  },
+  {
+   "ask": "A table has 1 row and 5 columns. What must a spiral program check?",
+   "options": [
+    "That there is still a row before it goes back",
+    "That the table is square",
+    "Nothing, it always works"
+   ],
+   "why": "If not, it reads the only row a second time, backwards."
+  },
+  {
+   "ask": "How much time does it take to turn a photo with n rows and n columns?",
+   "options": [
+    "O(n²), because there are n² squares",
+    "O(n)",
+    "O(n² log n)"
+   ],
+   "why": "Each square must move, and it moves at most two times."
+  }
+ ]
+}

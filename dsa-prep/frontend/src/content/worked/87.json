@@ -1,0 +1,630 @@
+{
+ "growth": [
+  "n",
+  "log",
+  "log"
+ ],
+ "brief": {
+  "one": "Three small tools replace long loops: halving the power, the rest of a division, and crossing out multiples.",
+  "steps": [
+   "Look at the limits. A billion single steps are too many.",
+   "Ask: can I halve the problem, or make it much smaller with a rest?",
+   "Think about large results: do they still fit into a normal number?"
+  ]
+ },
+ "short": {
+  "pattern": "Make the numbers small quickly: by halving or by taking the rest.",
+  "best": "Square x again and again, and use only the powers that n needs.",
+  "cost": "For n up to a billion, about 30 rounds."
+ },
+ "life": [
+  [
+   "Folding paper",
+   "You fold a sheet 10 times, and it has 1,024 layers. A few doublings make a very large number."
+  ],
+  [
+   "Tiling a floor",
+   "A room has 12 by 18 steps. The largest square tile that fits without cutting has 6 steps. This is the gcd."
+  ],
+  [
+   "Two buses",
+   "One comes every 4 minutes and one every 6. They meet every 12 minutes. This is the lcm."
+  ],
+  [
+   "Safe messages",
+   "When you open a safe website, your computer uses very large powers and prime numbers. Without the fast way, it would never finish."
+  ]
+ ],
+ "pattern": {
+  "title": "Small tools against long loops",
+  "picture": "You want to walk 13 steps, but you have magic shoes. With the first pair you go 1 step, with the next one 2, then 4, then 8. You need only three moves: 8 + 4 + 1 = 13. For a million steps, you need at most 20 moves. Every number can be put together from such doubling steps, because this is how a number is written in bits.",
+  "text": [
+   "**Fast power.** x^13 = x^8 × x^4 × x^1. You get x^2, x^4 and x^8 by squaring again and again. So you need about log₂ n rounds, and not n.",
+   "**gcd: the greatest common divisor.** This is the largest number that divides both. The rule: gcd(a, b) = gcd(b, a % b), until the rest is 0. Look at the picture for 48 and 18.",
+   "**lcm: the least common multiple.** lcm(a, b) = a / gcd(a, b) × b.",
+   "**A sieve for prime numbers.** Don’t test each number. Take a prime number, and cross out all its multiples.",
+   "**The rest of a division (%).** If a task says \"return the answer modulo 1,000,000,007\", take the rest after every single multiplication. The final result is the same, and the numbers stay small."
+  ],
+  "rows": [
+   [
+    "gcd of 48 and 18",
+    "48 *18"
+   ],
+   [
+    "48 % 18 = 12",
+    "18 *12"
+   ],
+   [
+    "18 % 12 = 6",
+    "12 *6"
+   ],
+   [
+    "12 % 6 = 0, so the gcd is",
+    "*6 ~0"
+   ]
+  ],
+  "why": [
+   "**Why may we take the rest for the gcd?** If a number divides 48 and 18, it also divides 48 - 18 - 18 = 12. So the pair 18 and 12 has the same common divisors.",
+   "**Why is this fast?** After two rounds, the first number is less than half as large. So even for a billion, there are only a few dozen rounds."
+  ],
+  "words": [
+   [
+    "Prime number",
+    "It has exactly two divisors: 1 and itself."
+   ],
+   [
+    "gcd",
+    "The greatest number that divides both."
+   ],
+   [
+    "lcm",
+    "The least number that both divide."
+   ],
+   [
+    "Modulo (%)",
+    "The rest of a division: 17 % 5 is 2."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"x to the power of n\", and n is very large",
+    "Fast power."
+   ],
+   [
+    "\"All parts must be **equal**, and nothing is left over\"",
+    "gcd."
+   ],
+   [
+    "\"When do they **meet again**?\"",
+    "lcm."
+   ],
+   [
+    "\"**How many prime numbers** are there up to n?\"",
+    "A sieve."
+   ],
+   [
+    "\"Return the answer modulo 1,000,000,007\"",
+    "Take the rest after each step."
+   ]
+  ],
+  "other": [
+   [
+    "\"In how many ways can you ...\" with small steps",
+    "**Dynamic programming**, and often with modulo."
+   ],
+   [
+    "\"The smallest x with x × x >= n\"",
+    "**Binary search** on the answer."
+   ],
+   [
+    "Only one number must be tested: is it prime?",
+    "A loop up to its **square root** is enough."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Two ropes have 84 and 60 steps. Cut both into pieces of the same length, as long as possible, and nothing may be left. How long is a piece?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The length must divide both numbers, and it should be as large as possible: the gcd, 12."
+   },
+   {
+    "ask": "What is the largest sum of three numbers in a row in this list?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "This is a sliding window."
+   },
+   {
+    "ask": "A number doubles every second. What are its last four digits after a billion seconds?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "This is a power of 2, modulo 10,000. Use fast power."
+   }
+  ]
+ },
+ "story": {
+  "title": "Three to the power of thirteen",
+  "text": [
+   "**Compute 3^13, but with as few multiplications as possible.**",
+   "3^13 means that you multiply 13 times the number 3. We take small numbers here, but think of a power of a billion."
+  ],
+  "rows": [
+   [
+    "vars",
+    "x=3 n=13"
+   ]
+  ],
+  "hand": [
+   "3 × 3 = 9. That is 3^2.",
+   "9 × 9 = 81. That is 3^4.",
+   "81 × 81 = 6,561. That is 3^8.",
+   "8 + 4 + 1 = 13. So the answer is 6,561 × 81 × 3 = 1,594,323."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Multiply again and again",
+   "text": [
+    "Begin with 1, and multiply by x exactly n times."
+   ],
+   "code": "result = 1\nrepeat n times\n    result = result * x\nreturn result",
+   "after": [
+    "**It is correct.**",
+    "**It is slow for a large n.** For n = 2 billion, there are 2 billion multiplications.",
+    "**What is the waste?** We have 3^4 = 81 already. But for 3^8, we multiply by 3 four more times, and one step 81 × 81 would be enough."
+   ],
+   "cost": [
+    "O(n)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Compute one half, and use it twice",
+   "text": [
+    "x^12 is x^6 × x^6. So compute x^6 only once. If n is odd, multiply by x one more time."
+   ],
+   "code": "function power(x, n)\n    if n == 0\n        return 1\n    half = power(x, n / 2, without the rest)\n    if n is even\n        return half * half\n    return half * half * x",
+   "after": [
+    "**It is correct and very fast.** For 2 billion, there are only 31 calls.",
+    "**It needs a little memory** for the open calls, one for each halving.",
+    "**Can we do it without calls?** Yes. We go from the small powers to the large ones, and use the bits of n."
+   ],
+   "cost": [
+    "O(log n)",
+    "O(log n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(log n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "Which powers are cheap?",
+   "x, x^2, x^4, x^8: each one is the square of the one before."
+  ],
+  [
+   "Can we build every n from 1, 2, 4, 8 and so on?",
+   "Yes. This is how n is written in bits: 13 = 8 + 4 + 1."
+  ],
+  [
+   "How do we see which ones we need?",
+   "If n is odd, we need the power that we have now. Then halve n."
+  ],
+  [
+   "What about a negative n?",
+   "x^-n is 1 / x^n. So compute with the positive n, and divide at the end."
+  ]
+ ],
+ "code": "function power(x, n)\n    result = 1\n    while n > 0\n        if n is odd\n            result = result * x\n        x = x * x\n        n = n / 2, without the rest\n    return result",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "We want 3 to the power of 13. In bits, 13 is 1101. That means 8 + 4 + 1.",
+   "rows": [
+    [
+     "n in bits",
+     "1^8 1^4 0^2 *1^1"
+    ],
+    [
+     "vars",
+     "n=13 x=3 result=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "n is 13, and that is odd. So we need this part: x is 3^1 = 3. Multiply it into the result: 3.",
+   "rows": [
+    [
+     "n in bits",
+     "1^8 1^4 0^2 *1^1"
+    ],
+    [
+     "vars",
+     "n=13 x=3 result=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "Now double the step: 3 × 3 = 9, and that is 3^2. n becomes 6.",
+   "rows": [
+    [
+     "n in bits",
+     "1^8 1^4 *0^2 ~1^1"
+    ],
+    [
+     "vars",
+     "n=6 x=9 result=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "n is 6, and that is even. We don’t need 3^2 = 9.",
+   "rows": [
+    [
+     "n in bits",
+     "1^8 1^4 *0^2 ~1^1"
+    ],
+    [
+     "vars",
+     "n=6 x=9 result=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "Now double the step: 9 × 9 = 81, and that is 3^4. n becomes 3.",
+   "rows": [
+    [
+     "n in bits",
+     "1^8 *1^4 ~0^2 ~1^1"
+    ],
+    [
+     "vars",
+     "n=3 x=81 result=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "n is 3, and that is odd. So we need this part: x is 3^4 = 81. Multiply it into the result: 243.",
+   "rows": [
+    [
+     "n in bits",
+     "1^8 *1^4 ~0^2 ~1^1"
+    ],
+    [
+     "vars",
+     "n=3 x=81 result=243"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "Now double the step: 81 × 81 = 6561, and that is 3^8. n becomes 1.",
+   "rows": [
+    [
+     "n in bits",
+     "*1^8 ~1^4 ~0^2 ~1^1"
+    ],
+    [
+     "vars",
+     "n=1 x=6561 result=243"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "n is 1, and that is odd. So we need this part: x is 3^8 = 6561. Multiply it into the result: 1594323.",
+   "rows": [
+    [
+     "n in bits",
+     "*1^8 ~1^4 ~0^2 ~1^1"
+    ],
+    [
+     "vars",
+     "n=1 x=6561 result=1594323"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8
+   ],
+   "say": "The answer is 1594323. We used 3^1, 3^4 and 3^8. Together, that is 3^13.",
+   "rows": [
+    [
+     "n in bits",
+     "*1^8 *1^4 0^2 *1^1"
+    ],
+    [
+     "vars",
+     "result=1594323"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if n is odd",
+   "The last bit of n is 1. So this power is one of the parts."
+  ],
+  [
+   "result = result * x",
+   "x is not the old x any more. It is x to the power of 1, 2, 4, 8 and so on."
+  ],
+  [
+   "x = x * x",
+   "The next power, twice as large. We do this in every round, also if we did not need the last one."
+  ],
+  [
+   "n = n / 2, without the rest",
+   "Go to the next bit. When n is 0, we are done."
+  ]
+ ],
+ "time": [
+  "**Fast power:** n is halved in each round, so there are about log₂ n rounds: **O(log n)**. For 2 billion, that is 31.",
+  "**gcd:** O(log of the smaller number).",
+  "**The sieve:** n/2 + n/3 + n/5 + n/7 and so on. This sum is **O(n log log n)**. For ten million, log log n is less than 5, so it is almost linear."
+ ],
+ "space": [
+  "Fast power with a loop and the gcd need only a few variables: **O(1)**.",
+  "The sieve needs one yes or no for each number: **O(n)**."
+ ],
+ "say": "I use exponentiation by squaring. I go through the bits of n. In each round I square x, and if the current bit is one, I multiply it into the result. So it is O(log n) time and O(1) space. For a negative exponent, I use a 64-bit number first, and then take one divided by the result.",
+ "tips": [
+  [
+   "Read the limits",
+   "n up to 1,000,000,000 means: no loop over n. Look for halving."
+  ],
+  [
+   "Use 64-bit numbers for products",
+   "Two numbers with 10 digits have a product with up to 20 digits. Change the type before you multiply, and not after."
+  ],
+  [
+   "Learn the gcd by heart",
+   "While b is not 0: (a, b) = (b, a % b). Then a is the answer."
+  ],
+  [
+   "For lcm: divide first",
+   "a / gcd × b stays small. a × b / gcd can become too large on the way."
+  ],
+  [
+   "Divisors come in pairs",
+   "If 3 divides 36, then 12 does too. So looking up to the square root is enough."
+  ]
+ ],
+ "skeleton": {
+  "code": "result = start value\nwhile n > 0\n    if n is odd\n        result = result (combined with) step\n    step = step (combined with) step\n    n = n / 2\nreturn result",
+  "change": [
+   [
+    "Power with modulo",
+    "Take the rest after each multiplication."
+   ],
+   [
+    "Multiply without the × sign",
+    "Add in place of multiplying: double the step, and add it if the bit is 1."
+   ],
+   [
+    "A rule such as \"times a, plus b\"",
+    "Combine the rule with itself, and you jump 2, 4, 8 steps."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Taking the minus away from the smallest number",
+   "In 32 bits, the smallest number is -2,147,483,648. Its positive partner does not fit, and the result stays negative.",
+   "Change to a 64-bit number first."
+  ],
+  [
+   "Calling the half two times",
+   "power(n / 2) × power(n / 2) computes the same thing twice. Then it needs O(n) steps again.",
+   "Save the half in a variable."
+  ],
+  [
+   "Treating 1 as a prime number",
+   "You count one too many. 1 has only one divisor.",
+   "Begin the sieve with 2."
+  ],
+  [
+   "Modulo only at the end",
+   "The product becomes too large long before, and its first digits are lost. The rest is wrong.",
+   "Take the rest after each multiplication."
+  ]
+ ],
+ "more": {
+  "title": "The sieve: find all prime numbers",
+  "text": [
+   "**Which numbers from 2 to 30 are prime numbers?**",
+   "Testing each number on its own is much work. Turn the question around: take a prime number, and cross out all its multiples. What is never crossed out is prime.",
+   "We may begin at p × p. Smaller multiples, such as 2 × 5 and 3 × 5, were crossed out by smaller prime numbers already."
+  ],
+  "code": "function primes(n)\n    mark all numbers from 2 to n as prime\n    for p from 2 while p * p <= n\n        if p is still prime\n            for each m = p * p, p * p + p, ... up to n\n                cross out m\n    return all numbers that are not crossed out",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "At the beginning, no number from 2 to 30 is crossed out.",
+    "rows": [
+     [
+      "numbers",
+      "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "2 is a prime number. Begin at 2 × 2 = 4, and cross out each multiple of 2. New: 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30.",
+    "rows": [
+     [
+      "numbers",
+      "*2 3 ~4 5 ~6 7 ~8 9 ~10 11 ~12 13 ~14 15 ~16 17 ~18 19 ~20 21 ~22 23 ~24 25 ~26 27 ~28 29 ~30"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "3 is a prime number. Begin at 3 × 3 = 9, and cross out each multiple of 3. New: 9, 15, 21, 27.",
+    "rows": [
+     [
+      "numbers",
+      "2 *3 ~4 5 ~6 7 ~8 ~9 ~10 11 ~12 13 ~14 ~15 ~16 17 ~18 19 ~20 ~21 ~22 23 ~24 25 ~26 ~27 ~28 29 ~30"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "4 is crossed out already. All its multiples are crossed out too, so go on.",
+    "rows": [
+     [
+      "numbers",
+      "2 3 *4 5 ~6 7 ~8 ~9 ~10 11 ~12 13 ~14 ~15 ~16 17 ~18 19 ~20 ~21 ~22 23 ~24 25 ~26 ~27 ~28 29 ~30"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "5 is a prime number. Begin at 5 × 5 = 25, and cross out each multiple of 5. New: 25.",
+    "rows": [
+     [
+      "numbers",
+      "2 3 ~4 *5 ~6 7 ~8 ~9 ~10 11 ~12 13 ~14 ~15 ~16 17 ~18 19 ~20 ~21 ~22 23 ~24 ~25 ~26 ~27 ~28 29 ~30"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "6 × 6 is more than 30, so we can stop. The ten numbers that are left are the prime numbers.",
+    "rows": [
+     [
+      "numbers",
+      "*2 *3 ~4 *5 ~6 *7 ~8 ~9 ~10 *11 ~12 *13 ~14 ~15 ~16 *17 ~18 *19 ~20 ~21 ~22 *23 ~24 ~25 ~26 ~27 ~28 *29 ~30"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "The time is **O(n log log n)**, almost linear. The memory is O(n).",
+   "We stop when p × p is larger than n. A number up to n that is not prime always has a prime factor up to √n."
+  ]
+ },
+ "practice": [
+  [
+   "Pow(x, n)",
+   "This is the question of this lesson, also with negative n.",
+   [
+    "Square x again and again. Which of these powers does n need?",
+    "For a negative n, compute with the positive one, and return 1 / result.",
+    "Change n to a 64-bit number before you turn its sign around."
+   ]
+  ],
+  [
+   "Count Primes",
+   "This is the question from \"One more trick\". Note: count only the numbers smaller than n.",
+   [
+    "Keep one yes or no for each number.",
+    "For each prime number p, cross out p × p, p × p + p, and so on.",
+    "Count what is left, without 0 and 1."
+   ]
+  ],
+  [
+   "Divide Two Integers",
+   "Divide without ×, / and %.",
+   [
+    "Take away the divisor again and again: correct, but too slow.",
+    "Double the divisor as long as it fits: 3, 6, 12, 24. Take away the largest one, and count how many times 3 it was.",
+    "Repeat with the rest. Take care of the sign, and of the one case where the result is too large."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "About how many rounds does fast power need for n = 1,000?",
+   "options": [
+    "10",
+    "500",
+    "1,000"
+   ],
+   "why": "1,000 can be halved about 10 times until it is 0."
+  },
+  {
+   "ask": "What is the gcd of 24 and 36?",
+   "options": [
+    "12",
+    "6",
+    "72"
+   ],
+   "why": "36 % 24 = 12, and 24 % 12 = 0. So it is 12. The lcm is 72."
+  },
+  {
+   "ask": "Which powers do you multiply for x^10?",
+   "options": [
+    "x^8 and x^2",
+    "x^5 and x^2",
+    "x^8, x^1 and x^1"
+   ],
+   "why": "10 in bits is 1010, and that is 8 + 2."
+  },
+  {
+   "ask": "The sieve is at p = 5. With which number does it begin to cross out?",
+   "options": [
+    "25",
+    "10",
+    "5"
+   ],
+   "why": "10, 15 and 20 were crossed out by 2 and 3 already. And 5 itself is a prime number."
+  }
+ ]
+}

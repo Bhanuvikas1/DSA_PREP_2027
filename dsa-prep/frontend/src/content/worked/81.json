@@ -1,0 +1,624 @@
+{
+ "growth": [
+  "exp",
+  "n",
+  "n"
+ ],
+ "brief": {
+  "one": "On a tree, each node asks its children, and each child gives back a few numbers. For small sets, one number can be a whole set.",
+  "steps": [
+   "Which cases are important for the parent? For example: \"I am taken\" and \"I am not taken\".",
+   "Compute each case from the answers of the children.",
+   "If the question is about \"which ones are used\", write the set as bits."
+  ]
+ },
+ "short": {
+  "pattern": "Two answers for each node, one for each case.",
+  "best": "One walk through the tree, from the bottom to the top.",
+  "cost": "A small step for each node."
+ },
+ "life": [
+  [
+   "A party in a company",
+   "Nobody has fun if their own boss is there. Whom do you invite, so that the party is as good as possible?"
+  ],
+  [
+   "Lamps in a park",
+   "Each path needs a lamp at one end. If there is none at this end, there must be one at the other end."
+  ],
+  [
+   "A family trip",
+   "Each family tells the grandmother two numbers: what it costs if they come, and what it costs if they don’t."
+  ],
+  [
+   "A list for the kitchen",
+   "Five tasks and five friends. You mark which tasks are done. Who did them is not important any more."
+  ]
+ ],
+ "pattern": {
+  "title": "Each child gives two answers",
+  "picture": "Think of a large family. The grandmother wants to plan something for everybody. She doesn’t call all people. She asks only her children: \"What is the best for your part of the family if you come? And what is the best if you don’t come?\" Each child asks its own children the same two questions. So the answers come up from the youngest to the oldest, and nobody has to talk to everybody.",
+  "text": [
+   "A tree is perfect for small questions: **each node with everything below it is a smaller tree**.",
+   "One answer for each node is often **not enough**. If the parent wants to be taken, it must know: \"What is the best in your part **if you are not taken**?\"",
+   "So each node gives back **one number for each case**. Most of the time there are two cases.",
+   "The rule: **with = my value + \"without\" of all children**. And: **without = the better case of each child**, added up.",
+   "**The second idea of this lesson is about sets.** Sometimes you must remember which things are used. If there are at most about 20 things, a set fits into one number: **bit i is 1 if thing i is used**. This is called a **bitmask**.",
+   "With 3 things, there are 2³ = 8 sets. So a normal list with 8 places holds one answer for each set."
+  ],
+  "rows": [
+   [
+    "tree",
+    "6^14/15 4^4/6 *9^9/2 *5^5/0 *1^1/0 . 2^2/0"
+   ]
+  ],
+  "why": [
+   "**Why are two numbers for each node enough?** The parent is connected only with this node. What happens deeper in the tree is not important for it.",
+   "**Why don’t we remember the order for sets?** After the jobs A and B are done, the rest of the plan is the same, no matter who did them first. So only the cheapest way to {A, B} counts."
+  ],
+  "words": [
+   [
+    "Tree DP",
+    "Each node gives a few answers to its parent."
+   ],
+   [
+    "Bitmask",
+    "A number whose bits say what is in the set."
+   ],
+   [
+    "Subtree",
+    "A node with everything below it."
+   ],
+   [
+    "Assignment",
+    "Each helper gets exactly one job."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "A tree, and **neighbours can’t both be taken**",
+    "Two answers for each node: with and without."
+   ],
+   [
+    "Each path of the tree needs something at one end",
+    "Two answers as well."
+   ],
+   [
+    "\"Each one is used **exactly once**\", and n is at most about 20",
+    "A bitmask for the used ones."
+   ],
+   [
+    "\"Visit all places, and the order is free\", with few places",
+    "Bitmask and the last place."
+   ]
+  ],
+  "other": [
+   [
+    "Each node needs only one number, such as its height",
+    "A normal walk through the tree."
+   ],
+   [
+    "n is 1,000, and each one is used once",
+    "A bitmask is far too large. Look for a greedy rule or a matching."
+   ],
+   [
+    "Numbers in a **row** and not in a tree",
+    "Simple DP: take or leave."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "In a tree of villages, you want to build shops, but never in two villages that are neighbours. Which places bring the most?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Each village gives two answers: with a shop, and without one."
+   },
+   {
+    "ask": "How many levels does a tree have?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "One number from each child is enough: its height."
+   },
+   {
+    "ask": "Ten people and ten jobs, and a price for each pair. Who does what?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The set of jobs that are done has only 1,024 possibilities."
+   }
+  ]
+ },
+ "story": {
+  "title": "The party without bosses",
+  "text": [
+   "Each node is a person, and the number says how much fun this person brings. The node above is the boss. **You may not invite a person together with their own boss.** What is the largest sum of fun?",
+   "We use this tree for the next pages."
+  ],
+  "rows": [
+   [
+    "tree",
+    "6 4 9 5 1 . 2"
+   ]
+  ],
+  "hand": [
+   "The first and the third level: 6 + 5 + 1 + 2 = 14.",
+   "Only the second level: 4 + 9 = 13.",
+   "But you can mix: 9 from the right side, and 5 and 1 from the left side. That makes 15.",
+   "So it is wrong to think in whole levels."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Take a node and jump over its children",
+   "text": [
+    "For each node: if we take it, go on with its grandchildren. If not, go on with its children."
+   ],
+   "code": "function best(node)\n    if node is empty\n        return 0\n    take = node.value\n    for each child of node\n        for each grandchild of this child\n            take = take + best(grandchild)\n    leave = best(node.left) + best(node.right)\n    return max(take, leave)",
+   "after": [
+    "**It is correct.**",
+    "**It is slow in high trees.** The grandchildren are asked two times: by the node, and by their own parent. On each level, this gets worse.",
+    "**What is missing?** The child has computed the best for its own children already. It should simply tell us both numbers."
+   ],
+   "cost": [
+    "exponential in the height",
+    "O(height)"
+   ]
+  },
+  {
+   "title": "The same, with a notebook",
+   "text": [
+    "Put the answer for each node into a hash map. If it is asked again, read it."
+   ],
+   "code": "function best(node)\n    if node is empty\n        return 0\n    if node is not in note\n        take = node.value + best of all grandchildren\n        leave = best(node.left) + best(node.right)\n        note[node] = max(take, leave)\n    return note[node]",
+   "after": [
+    "**It is correct and fast.** Each node is solved once.",
+    "**It needs a hash map with all nodes**, and the code with the grandchildren is long and easy to get wrong.",
+    "**What is simpler?** Give back two numbers and not one. Then nobody has to look at grandchildren, and no map is needed."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(height)"
+ ],
+ "idea": [
+  [
+   "What does the parent need to know from me?",
+   "My best sum if I am taken, and my best sum if I am not."
+  ],
+  [
+   "What if I am taken?",
+   "Then my children are not. I add my value and their \"without\" numbers."
+  ],
+  [
+   "What if I am not taken?",
+   "Then each child is free to choose. I add the better number of each child."
+  ],
+  [
+   "In which order?",
+   "First both children, then the node itself. Recursion does this for me."
+  ]
+ ],
+ "code": "function best(node)\n    if node is empty\n        return (0, 0)\n    (withL, withoutL) = best(node.left)\n    (withR, withoutR) = best(node.right)\n    with = node.value + withoutL + withoutR\n    without = max(withL, withoutL) + max(withR, withoutR)\n    return (with, without)",
+ "run": [
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "We go down to the lowest nodes first. Each node gives back two numbers: the best sum WITH this node, and the best sum WITHOUT it. We write them below the node.",
+   "rows": [
+    [
+     "tree",
+     "6 4 9 5 1 . 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The 5 has no children. With it: 5. Without it: 0.",
+   "rows": [
+    [
+     "tree",
+     "6 4 9 *5^5/0 1 . 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The 1 has no children. With it: 1. Without it: 0.",
+   "rows": [
+    [
+     "tree",
+     "6 4 9 ~5^5/0 *1^1/0 . 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "With the 4: the children are forbidden, so 4 + 0 + 0 = 4. Without it: each child can do what is better, so 5 + 1 = 6.",
+   "rows": [
+    [
+     "tree",
+     "6 *4^4/6 9 ~5^5/0 ~1^1/0 . 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The 2 has no children. With it: 2. Without it: 0.",
+   "rows": [
+    [
+     "tree",
+     "6 ~4^4/6 9 ~5^5/0 ~1^1/0 . *2^2/0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "With the 9: the children are forbidden, so 9 + 0 + 0 = 9. Without it: each child can do what is better, so 0 + 2 = 2.",
+   "rows": [
+    [
+     "tree",
+     "6 ~4^4/6 *9^9/2 ~5^5/0 ~1^1/0 . ~2^2/0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "With the 6: the children are forbidden, so 6 + 6 + 2 = 14. Without it: each child can do what is better, so 6 + 9 = 15.",
+   "rows": [
+    [
+     "tree",
+     "*6^14/15 ~4^4/6 ~9^9/2 ~5^5/0 ~1^1/0 . ~2^2/0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8
+   ],
+   "say": "At the top, the better one of 14 and 15 is the answer: 15. We take 9, 5 and 1.",
+   "rows": [
+    [
+     "tree",
+     "6^14/15 4^4/6 *9^9/2 *5^5/0 *1^1/0 . 2^2/0"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "return (0, 0)",
+   "No node, no fun. Both cases are 0. So we need no special code for a missing child."
+  ],
+  [
+   "(withL, withoutL) = best(node.left)",
+   "The child gives back two numbers. In Java or C#, use a small array."
+  ],
+  [
+   "with = node.value + withoutL + withoutR",
+   "This node is taken, so both children must stay out."
+  ],
+  [
+   "without = max(withL, withoutL) + max(withR, withoutR)",
+   "The children may be taken, but they don’t have to be."
+  ],
+  [
+   "return (with, without)",
+   "At the root, take the larger one of both."
+  ]
+ ],
+ "time": [
+  "**Tree:** each node is visited once, and does one small step. That is **O(n)**.",
+  "**Sets:** there are 2ⁿ sets, and for each one we try up to n things. That is **O(2ⁿ × n)**.",
+  "**In numbers:** for 15 things, that is about 500,000 steps. All orders of 15 things would be more than a trillion.",
+  "**The limit for sets** is about n = 20. Each thing more makes it twice as long."
+ ],
+ "space": [
+  "**Tree:** the open calls, O(height). In the worst case, the tree is one long line, and this is O(n).",
+  "**Sets:** a list with 2ⁿ places. For n = 20, that is 1 million."
+ ],
+ "say": "For every node I return two values: the best sum if I take the node, and the best sum if I skip it. If I take it, both children must be skipped. If I skip it, each child gives its better value. One post-order traversal is enough, so it is O(n) time and O(h) space. For small sets with n up to about 20, I would use a bitmask as the state.",
+ "tips": [
+  [
+   "Ask what the parent needs",
+   "This is the best question for each tree. The answer tells you what a node must give back."
+  ],
+  [
+   "Leave the empty node simple",
+   "Give back (0, 0). Then nodes with one child need no extra code."
+  ],
+  [
+   "Learn four small tricks with bits",
+   "Is i in the set? (set >> i) & 1. Add it: set | (1 << i). Remove it: set ^ (1 << i). All n things: (1 << n) - 1."
+  ],
+  [
+   "Small sets are small numbers",
+   "If you add something to a set, its number gets larger. So go through the numbers from 0 up, and everything is ready in time."
+  ],
+  [
+   "Look at the limits",
+   "\"n is at most 12\" or \"at most 16\" is almost always a hint for a bitmask."
+  ]
+ ],
+ "skeleton": {
+  "code": "function solve(node)\n    if node is empty\n        return the answers for nothing\n    a = solve(node.left)\n    b = solve(node.right)\n    return one answer for each case, made from a and b",
+  "change": [
+   [
+    "Many children",
+    "Go through all of them and add up."
+   ],
+   [
+    "Three cases",
+    "For example: has a camera, is seen by a child, is not seen yet."
+   ],
+   [
+    "Sets",
+    "best[set] for all sets from 0 to 2ⁿ - 1, and try each thing that is not in the set."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Whole levels",
+   "You compare \"all even levels\" with \"all odd levels\" and get 14. But 15 is possible.",
+   "Each node decides on its own, with two answers."
+  ],
+  [
+   "\"Without\" means that the children must be taken",
+   "You write without = withL + withR. For a node with a child 1 that has a child 10, you get 1 and not 10.",
+   "Take the better case of each child."
+  ],
+  [
+   "Missing brackets with bits",
+   "set & 1 << i == 0 is read in a different way in many languages.",
+   "Write ((set >> i) & 1) == 0."
+  ],
+  [
+   "A bitmask with 40 things",
+   "2⁴⁰ is about a trillion. This list fits into no computer.",
+   "Only for about 20 things or fewer."
+  ]
+ ],
+ "more": {
+  "title": "A set as a number",
+  "text": [
+   "Three helpers do three jobs, A, B and C. Each helper does exactly one. The prices are: helper 1 wants 4, 2, 8. Helper 2 wants 3, 5, 6. Helper 3 wants 7, 1, 9. **What is the lowest price for all jobs?**",
+   "The helpers come one after the other. We only have to remember **which jobs are done**. The number of done jobs tells us which helper is next."
+  ],
+  "code": "function cheapestPlan(cost)\n    best[empty set] = 0, all others = not possible\n    for each set of jobs, from small to large\n        helper = number of jobs in set\n        for each job that is not in set\n            next = set together with job\n            price = best[set] + cost[helper][job]\n            best[next] = min(best[next], price)\n    return best[set of all jobs]",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "Each set of jobs is one number with three bits. The last bit is job A, the middle one is B, and the first one is C. No job done costs 0. The small number below a set is its lowest price.",
+    "rows": [
+     [
+      "as a number",
+      "000^none 001^A 010^B 011^AB 100^C 101^AC 110^BC 111^ABC"
+     ],
+     [
+      "jobs done, with the lowest price below",
+      "*none^0 ~A ~B ~AB ~C ~AC ~BC ~ABC"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "say": "Now helper 1 takes a job: job A for 4 leads to A with 0 + 4 = 4; job B for 2 leads to B with 0 + 2 = 2; job C for 8 leads to C with 0 + 8 = 8.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "*none^0 A^4 B^2 ~AB C^8 ~AC ~BC ~ABC"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "say": "Done: A. Now helper 2 takes a job: job B for 5 leads to AB with 4 + 5 = 9; job C for 6 leads to AC with 4 + 6 = 10.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "none^0 *A^4 B^2 AB^9 C^8 AC^10 ~BC ~ABC"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "say": "Done: B. Now helper 2 takes a job: job A for 3 leads to AB with 2 + 3 = 5; job C for 6 leads to BC with 2 + 6 = 8.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "none^0 A^4 *B^2 AB^5 C^8 AC^10 BC^8 ~ABC"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "say": "Done: A and B. Now helper 3 takes a job: job C for 9 leads to ABC with 5 + 9 = 14.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "none^0 A^4 B^2 *AB^5 C^8 AC^10 BC^8 ABC^14"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "say": "Done: C. Now helper 2 takes a job: job A for 3 leads to AC with 8 + 3 = 11, but that is not cheaper; job B for 5 leads to BC with 8 + 5 = 13, but that is not cheaper.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "none^0 A^4 B^2 AB^5 *C^8 AC^10 BC^8 ABC^14"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "say": "Done: A and C. Now helper 3 takes a job: job B for 1 leads to ABC with 10 + 1 = 11.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "none^0 A^4 B^2 AB^5 C^8 *AC^10 BC^8 ABC^11"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     7,
+     8
+    ],
+    "say": "Done: B and C. Now helper 3 takes a job: job A for 7 leads to ABC with 8 + 7 = 15, but that is not cheaper.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "none^0 A^4 B^2 AB^5 C^8 AC^10 *BC^8 ABC^11"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "All three jobs are done for 11: helper 1 takes A, helper 2 takes C, and helper 3 takes B. That is 4 + 6 + 1.",
+    "rows": [
+     [
+      "jobs done, with the lowest price below",
+      "none^0 A^4 B^2 AB^5 C^8 AC^10 BC^8 *ABC^11"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "With n jobs, there are 2ⁿ sets with up to n next jobs each: **O(2ⁿ × n)** time, and O(2ⁿ) memory.",
+   "The cheapest job first is a trap: helper 1 would take B for 2. But helper 3 needs B, because everything else is expensive there."
+  ]
+ },
+ "practice": [
+  [
+   "House Robber III",
+   "This is the question of this lesson: the houses form a tree.",
+   [
+    "Which two numbers does a house need from the houses below it?",
+    "With this house: add the \"without\" numbers of both children.",
+    "Without it: add the better number of each child."
+   ]
+  ],
+  [
+   "Partition to K Equal Sum Subsets",
+   "Divide the numbers into k groups with the same sum.",
+   [
+    "What must the sum of each group be? What if this is not a whole number?",
+    "Write the used numbers as bits. How full the current group is follows from their sum: the rest of the division by the group sum.",
+    "From each set that can be reached, add each number that still fits into the current group."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "A node has the value 3. Its two children give back (with, without) = (5, 2) and (4, 6). What does the node give back?",
+   "options": [
+    "(11, 11)",
+    "(12, 9)",
+    "(3, 11)"
+   ],
+   "why": "With: 3 + 2 + 6 = 11. Without: 5 + 6 = 11."
+  },
+  {
+   "ask": "The set is 0101 in bits. Which things are in it, if the last bit is thing 0?",
+   "options": [
+    "0 and 2",
+    "1 and 3",
+    "0 and 1"
+   ],
+   "why": "Count from the right: the bits 0 and 2 are 1."
+  },
+  {
+   "ask": "How many sets are there with 10 things?",
+   "options": [
+    "1,024",
+    "100",
+    "3,628,800"
+   ],
+   "why": "Each thing is in the set or not: 2¹⁰."
+  },
+  {
+   "ask": "n is 1,000, and each thing is used once. Is a bitmask possible?",
+   "options": [
+    "No, there are far too many sets",
+    "Yes, always",
+    "Only with sorting"
+   ],
+   "why": "It works up to about 20 things."
+  }
+ ]
+}

@@ -1,0 +1,619 @@
+{
+ "growth": [
+  "n2",
+  "n2",
+  "n"
+ ],
+ "brief": {
+  "one": "A road is a bridge if there is no other way back. One walk with a number for each town finds them all.",
+  "steps": [
+   "Give each town a number, in the order of your visit.",
+   "For each town, find the smallest number that it can climb back to without the road it came by.",
+   "If a town can’t climb to its parent or higher, the road between them is a bridge."
+  ]
+ },
+ "short": {
+  "pattern": "Which link has no detour?",
+  "best": "One walk with two numbers for each town: its own, and the smallest one it can reach.",
+  "cost": "Each town and each road is looked at once or twice."
+ },
+ "life": [
+  [
+   "The only road to a village",
+   "If snow closes it, nobody can get in or out. A second road would make the village safe."
+  ],
+  [
+   "The internet at home",
+   "One cable goes to your house. If it breaks, you are offline. Big offices have two."
+  ],
+  [
+   "Climbers on a rope",
+   "A second rope on another hook is a way back to safety. With only one hook, everything hangs on it."
+  ],
+  [
+   "One person who knows it all",
+   "If only one colleague knows a customer, the team has a problem when this person is ill."
+  ]
+ ],
+ "pattern": {
+  "title": "Is there another way back?",
+  "picture": "You explore a cave, and you go deeper and deeper. At each room, you write a number on the wall: 1, 2, 3 and so on. Sometimes you find a tunnel to a room that has a number already. Great: if the way behind you falls in, you can still get back there. But if you find no such tunnel in a whole part of the cave, then the one entrance to this part is dangerous. If it falls in, you are lost.",
+  "text": [
+   "A **bridge** is a link that has no detour. If you take it away, the network is divided into two parts.",
+   "The most important sentence: **a link is a bridge exactly if it is not part of any circle.**",
+   "We walk through the network with DFS: always go deeper first, and then come back. Each town gets two numbers:",
+   "**number**: the order of the visit. A smaller number was visited earlier.",
+   "**low**: the smallest number that can be reached from this town or from the towns below it, if we may use **one** extra road back.",
+   "When we come back from a town \"other\" to its parent \"town\", we compare. **If low[other] is larger than number[town], the road is a bridge**: nobody down there knows another way up."
+  ],
+  "rows": [
+   [
+    "graph",
+    "A^1/1 B^2/1 C^3/1 *D^4/4 E^5/4 F^6/4 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+   ]
+  ],
+  "why": [
+   "**Why is one extra road back enough?** We only want to know if the part below can come up at all. low takes the best of all towns below, so nothing is missed.",
+   "**Why don’t we look at the road we came by?** Each road leads back to the parent. If it counted as a way back, nothing would ever be a bridge."
+  ],
+  "words": [
+   [
+    "Bridge",
+    "A link without a detour."
+   ],
+   [
+    "DFS",
+    "Go deeper first, and then come back."
+   ],
+   [
+    "Low number",
+    "The smallest number that is reachable from here and below."
+   ],
+   [
+    "Important town",
+    "If it is blocked, the others are divided. The right word is \"articulation point\"."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"**Critical** connection\", \"if this link fails\"",
+    "Bridges."
+   ],
+   [
+    "\"Which computer must not break?\"",
+    "Important points, almost the same code."
+   ],
+   [
+    "\"Which roads are on **no circle**?\"",
+    "These are the bridges."
+   ],
+   [
+    "\"Groups that stay together if any one link fails\"",
+    "Take all bridges away, and look at the parts."
+   ]
+  ],
+  "other": [
+   [
+    "\"Is everything connected?\"",
+    "A simple **DFS** or union-find."
+   ],
+   [
+    "\"The cheapest way to connect all\"",
+    "A **spanning tree**."
+   ],
+   [
+    "\"Is there a circle?\" in a list of links",
+    "**Union-find** says it at once."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "A city wants to repair one street after the other. Which streets have no detour?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "No detour means bridge. One walk finds all of them."
+   },
+   {
+    "ask": "What is the shortest way from the station to the hotel?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "This is a shortest way: a queue, or Dijkstra."
+   },
+   {
+    "ask": "Which cables of a network need a second cable next to them for safety?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Those without a detour, so the bridges."
+   }
+  ]
+ },
+ "story": {
+  "title": "Roads without a detour",
+  "text": [
+   "Six towns are connected by seven roads: A-B, B-C, A-C, C-D, D-E, E-F and D-F. **Which roads divide the network if they are closed?**",
+   "We use this map for the next pages."
+  ],
+  "rows": [
+   [
+    "graph",
+    "A B C D E F ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+   ]
+  ],
+  "hand": [
+   "A, B and C are a circle. If one of its roads is closed, you go around the other way.",
+   "D, E and F are a circle too.",
+   "Between the two circles is only one road: C-D.",
+   "So C-D is the only bridge."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Close each road once",
+   "text": [
+    "Close one road, and walk through the network. If you don’t reach all towns, the road is a bridge. Then open it again, and take the next one."
+   ],
+   "code": "for each road\n    close it\n    walk from the first town, and count the towns\n    if not all towns were reached\n        road is a bridge\n    open it again",
+   "after": [
+    "**It is correct**, and it follows the question word for word.",
+    "**It is slow.** With 100,000 roads, we walk 100,000 times through the whole network.",
+    "**What is the waste?** All these walks are almost the same."
+   ],
+   "cost": [
+    "O(m × (n + m))",
+    "O(n + m)"
+   ]
+  },
+  {
+   "title": "Mark all circles",
+   "text": [
+    "Walk only once. The roads that lead to new towns make a tree. Each other road closes a circle. For each such road, go up in the tree, and mark all roads of this circle. What is never marked is a bridge."
+   ],
+   "code": "walk once, and remember the parent of each town\nfor each road (a, b) that is not in the tree\n    go from a and b upwards until they meet\n        mark each road on the way\nall tree roads without a mark are bridges",
+   "after": [
+    "**It is correct**, and the idea is right: no circle means bridge.",
+    "**It can still be slow.** Many long circles go over the same roads, and we mark them again and again.",
+    "**What do we really need?** For each part of the tree, only one thing: how far up does its best road lead? This is one number."
+   ],
+   "cost": [
+    "O(m × n)",
+    "O(n + m)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n + m)",
+  "O(n + m)"
+ ],
+ "idea": [
+  [
+   "When is a road no bridge?",
+   "If the part behind it has another road back up."
+  ],
+  [
+   "How do we say \"up\" with numbers?",
+   "Towns that we visited earlier have smaller numbers."
+  ],
+  [
+   "What does each town have to report to its parent?",
+   "The smallest number that it, or anybody below it, can reach."
+  ],
+  [
+   "When does the parent say \"bridge\"?",
+   "If this number is larger than its own. Then nobody below reaches the parent or higher."
+  ]
+ ],
+ "code": "function visit(town, cameBy)\n    number[town] = low[town] = next free number\n    for each road from town, but not cameBy\n        if other has no number yet\n            visit(other, road)\n            low[town] = min(low[town], low[other])\n            if low[other] > number[town]\n                road is a bridge\n        else\n            low[town] = min(low[town], number[other])",
+ "run": [
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": "We begin at A. Below each town you see two numbers: its own number, and its low number. Both are 1.",
+   "rows": [
+    [
+     "graph",
+     "*A^1/1 B C D E F ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": "From A, we go to B. It gets the number 2. At the beginning, its low number is 2 too.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 *B^2/2 C D E F ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": "From B, we go to C. It gets the number 3. At the beginning, its low number is 3 too.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 *C^3/3 D E F ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10
+   ],
+   "say": "C has another road to A. But A has a number already: 1. So this is a second way back, and we have a circle. The low number of C becomes 1.",
+   "rows": [
+    [
+     "graph",
+     "*A^1/1 B^2/2 *C^3/1 D E F ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": "From C, we go to D. It gets the number 4. At the beginning, its low number is 4 too.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 C^3/1 *D^4/4 E F ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": "From D, we go to E. It gets the number 5. At the beginning, its low number is 5 too.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 C^3/1 D^4/4 *E^5/5 F ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "say": "From E, we go to F. It gets the number 6. At the beginning, its low number is 6 too.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 C^3/1 D^4/4 E^5/5 *F^6/6 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10
+   ],
+   "say": "F has another road to D. But D has a number already: 4. So this is a second way back, and we have a circle. The low number of F becomes 4.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 C^3/1 *D^4/4 E^5/5 *F^6/4 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "Back in E. F and the towns behind it can climb up to 4. So E can do it too: its low number becomes 4. The road E-F is no bridge.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 C^3/1 D^4/4 *E^5/4 *F^6/4 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "Back in D. E and the towns behind it can climb up to 4. The road D-E is no bridge.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 C^3/1 *D^4/4 *E^5/4 F^6/4 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "Back in C. The low number of D is 4, and C has the number 3. So from D and behind it, nobody can come back to C or higher on another road. C-D is a bridge.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 B^2/2 *C^3/1 *D^4/4 E^5/4 F^6/4 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "Back in B. C and the towns behind it can climb up to 1. So B can do it too: its low number becomes 1. The road B-C is no bridge.",
+   "rows": [
+    [
+     "graph",
+     "A^1/1 *B^2/1 *C^3/1 D^4/4 E^5/4 F^6/4 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "Back in A. B and the towns behind it can climb up to 1. The road A-B is no bridge.",
+   "rows": [
+    [
+     "graph",
+     "*A^1/1 *B^2/1 C^3/1 D^4/4 E^5/4 F^6/4 ; A-B B-C A-C C-D D-E E-F D-F ; A,B C,D E,F"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "for each road from town, but not cameBy",
+   "We compare the road and not the town. A second road to the same town would be a real detour."
+  ],
+  [
+   "low[town] = min(low[town], low[other])",
+   "What a child can reach, its parent can reach too: it just goes down first."
+  ],
+  [
+   "if low[other] > number[town]",
+   "\"Larger\", and not \"larger or equal\". If other reaches the town itself on a second road, the first road is no bridge."
+  ],
+  [
+   "low[town] = min(low[town], number[other])",
+   "Here is a road to a town that we know already. This is the way back."
+  ]
+ ],
+ "time": [
+  "**Here:** each town is visited once, and each road is looked at from both ends: **O(n + m)** for n towns and m roads.",
+  "**In numbers:** with 100,000 towns and 100,000 roads, that is a few hundred thousand steps. The first try would need about 20 billion."
+ ],
+ "space": [
+  "The map of the roads and two numbers for each town: **O(n + m)**.",
+  "The open calls can go as deep as the number of towns. With a chain of 100,000 towns, this can be too deep in some languages. Then use your own stack."
+ ],
+ "say": "An edge is a bridge exactly if it is not on any cycle. I run one DFS. Each node gets a discovery number and a low value, the smallest number its subtree can reach with one back edge. If the low value of a child is greater than the number of its parent, that edge is a bridge. So it is O(V plus E) time and space.",
+ "tips": [
+  [
+   "Draw it, and write two numbers",
+   "number / low below each town. Do it once by hand, and the code is clear."
+  ],
+  [
+   "Give numbers to the roads",
+   "Then \"not the road I came by\" is right even if two roads connect the same towns."
+  ],
+  [
+   "Learn both comparisons",
+   "Bridge: low of the child > number of the town. Important town: low of the child >= number of the town."
+  ],
+  [
+   "Look at the limits",
+   "With 100 roads, closing each one is fine, and it is much easier. Say this in an interview."
+  ],
+  [
+   "Start in every part",
+   "If the network is not connected, begin a new walk at each town without a number."
+  ]
+ ],
+ "skeleton": {
+  "code": "visit(town, cameBy)\n    number[town] = low[town] = next number\n    for each road except cameBy\n        if other is new\n            visit(other, road)\n            low[town] = min(low[town], low[other])\n            compare low[other] with number[town]\n        else\n            low[town] = min(low[town], number[other])",
+  "change": [
+   [
+    "Important towns",
+    "Compare with >=, and count the children of the first town."
+   ],
+   [
+    "Safe groups",
+    "Take the bridges away. Each part that is left is a group."
+   ],
+   [
+    "One new road",
+    "Make each group one point. The bridges make a tree. Connect the two ends of its longest way."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Going back on the same road",
+   "Then each town reaches its parent, and you find no bridge at all.",
+   "Leave out the road you came by."
+  ],
+  [
+   "Leaving out the parent town and not the road",
+   "Two roads connect C and D. You ignore both, and report a bridge that is none.",
+   "Compare the numbers of the roads."
+  ],
+  [
+   ">= for a bridge",
+   "The part below C has a second road back to C itself, so its low number is equal to the number of C. With >=, you report a bridge although there is a detour.",
+   "Use > for bridges, and >= for important towns."
+  ],
+  [
+   "Comparing too early",
+   "You compare before the visit of the child is finished. Its low number is not ready yet.",
+   "First visit, then take over the low number, and then compare."
+  ]
+ ],
+ "more": {
+  "title": "Which town must not be blocked?",
+  "text": [
+   "Now a town is blocked, and not a road. The roads are A-B, B-C, A-C, C-D, D-E and C-E. **Which town divides the others if it is blocked?**",
+   "The walk is the same, but the comparison is different. If the towns below can climb only to the town itself, this doesn’t help them: the town is blocked. So we need >= and not >. The first town has nothing above it. It is important only if it has two or more children in the walk."
+  ],
+  "code": "function visit(town, cameBy)\n    number[town] = low[town] = next free number\n    children = 0\n    for each road from town, but not cameBy\n        if other has no number yet\n            children = children + 1\n            visit(other, road)\n            low[town] = min(low[town], low[other])\n            if town is not the first and low[other] >= number[town]\n                town is important\n        else\n            low[town] = min(low[town], number[other])\n    if town is the first and children >= 2\n        town is important",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "Again, we begin at A. This time the two circles have one town in common: C.",
+    "rows": [
+     [
+      "graph",
+      "*A^1/1 B C D E ; A-B B-C A-C C-D D-E C-E ; A,B C D,E"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     2
+    ],
+    "say": "The towns A, B and C are visited, and C can climb up to 1. Now we go from C to D. It gets the number 4.",
+    "rows": [
+     [
+      "graph",
+      "A^1/1 B^2/2 C^3/1 *D^4/4 E ; A-B B-C A-C C-D D-E C-E ; A,B C D,E"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     12
+    ],
+    "say": "E has a road back to C, and C has the number 3. So the low number of E is 3.",
+    "rows": [
+     [
+      "graph",
+      "A^1/1 B^2/2 *C^3/1 D^4/4 *E^5/3 ; A-B B-C A-C C-D D-E C-E ; A,B C D,E"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     9
+    ],
+    "say": "Back in D. E can climb up to 3, and that is higher than D with its number 4. So E does not need D.",
+    "rows": [
+     [
+      "graph",
+      "A^1/1 B^2/2 C^3/1 *D^4/3 *E^5/3 ; A-B B-C A-C C-D D-E C-E ; A,B C D,E"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     9,
+     10
+    ],
+    "say": "Back in C. D can climb up to 3, and that is C itself, but not higher. If C is blocked, D and E lose the others. So C is important, although no road here is a bridge.",
+    "rows": [
+     [
+      "graph",
+      "A^1/1 B^2/2 *C^3/1 *D^4/3 E^5/3 ; A-B B-C A-C C-D D-E C-E ; A,B C D,E"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13
+    ],
+    "say": "Back in A. It is the first town, so another rule is used: it has only one child, B. From B we reached all the others. So A is not important.",
+    "rows": [
+     [
+      "graph",
+      "*A^1/1 B^2/1 C^3/1 D^4/3 E^5/3 ; A-B B-C A-C C-D D-E C-E ; A,B C D,E"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "C is important. There is no bridge in this network, because each road is on a circle. So the two questions really are different.",
+   "The time is again **O(n + m)**."
+  ]
+ },
+ "practice": [
+  [
+   "Critical Connections in a Network",
+   "This is the question of this lesson.",
+   [
+    "A connection is critical if it is on no circle.",
+    "Walk once with DFS. Give each server a number, and compute its low number.",
+    "If the low number of a child is larger than the number of its parent, write down the connection."
+   ]
+  ],
+  [
+   "Minimum Number of Days to Disconnect Island",
+   "Each day, you may turn one field of land into water. How many days until there is not exactly one island?",
+   [
+    "Look at a corner of an island. How many neighbours does it have at most? What if you take these away?",
+    "So the answer is never more than 2. It is 0 if there is not exactly one island now.",
+    "It is 1 if one field is enough. The table is small, so you can try each field. Or look for an important field with low numbers."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "A network is one big circle of 10 towns. How many bridges are there?",
+   "options": [
+    "0",
+    "1",
+    "10"
+   ],
+   "why": "Each road has a detour: the other way around."
+  },
+  {
+   "ask": "A network is a tree: 10 towns and 9 roads, without a circle. How many bridges are there?",
+   "options": [
+    "9",
+    "0",
+    "2"
+   ],
+   "why": "No road is on a circle, so each one is a bridge."
+  },
+  {
+   "ask": "A town has the number 4. Its child has the low number 5. What do you know?",
+   "options": [
+    "The road between them is a bridge",
+    "There is a circle through both",
+    "The town is the first one"
+   ],
+   "why": "5 is larger than 4. So nobody below comes back to 4 or higher."
+  },
+  {
+   "ask": "What does the low number of a town say?",
+   "options": [
+    "How far up you can get from here and below",
+    "How many roads the town has",
+    "How far it is to the first town"
+   ],
+   "why": "It is the smallest number of a town that can be reached with one extra road back."
+  }
+ ]
+}

@@ -16,13 +16,13 @@ export function chaptersOf(progress) {
   const lesson = (tab) => dayLink(progress, FIRST_LESSON, tab);
   return [
     {
-      path: 'day', title: 'Your day', intro: 'Home tells you what to do today. You never have to plan anything yourself.',
+      path: 'day', title: 'Your day', intro: 'Set up your plan once on Home. After that, the site tells you what to do each day.',
       features: [
         {
-          id: 'home', title: 'Home', alt: 'Home with the menu, the topic of today, your tasks and your progress',
-          text: `Home shows the topic of today and how far you have come. The menu on the left lists every page of the site. On a phone, it is at the bottom. Further down, your plan has ${lessonsIn(progress)} squares, one for each lesson.`,
-          steps: ['Press Start. It opens the first thing on your list.', 'Do you want to begin later? Choose another start date. It can be today or any later day.'],
-          href: '#/', link: 'Open Home',
+          id: 'home', title: 'Home', alt: 'Home with the settings of the plan, and a list of everything you can do',
+          text: `Home is the page of your plan. You set everything here, and you see every part of the site with one line about it. Below that is how far you are, with ${lessonsIn(progress)} squares, one for each lesson.`,
+          steps: ['Choose your dates and your time under Your settings, and save them.', 'Press the button at the top right to start with the lesson of today.', 'Or choose anything else under Everything you can do. Coloured words show what waits for you.'],
+          tip: 'The menu on the left lists the same pages. On a phone, it is at the bottom.', href: '#/', link: 'Open Home',
         },
         {
           id: 'search', title: 'Search', alt: 'The search with the word graph and its results',
@@ -34,7 +34,7 @@ export function chaptersOf(progress) {
           id: 'todo', title: 'To-do list', alt: 'A list of four tasks with the minutes for each',
           text: 'Every lesson has a short list with the time each task needs. Together they take about two hours.',
           steps: ['Work from top to bottom. The next task is highlighted.', 'Click a task to open it. Tick the box when you are done.', 'At the end, press Mark today done.'],
-          tip: 'Submitting a correct solution ticks its box for you.', href: '#/', link: 'See today\u2019s list',
+          tip: 'Submitting a correct solution ticks its box for you.', href: today, link: 'See today\u2019s list',
         },
         {
           id: 'streak', title: 'Streak', alt: 'Nine days in a row, with the days of this week',
@@ -209,13 +209,13 @@ export function chaptersOf(progress) {
         {
           id: 'time', title: 'A plan for your time', alt: 'The choices for days and hours, and the plan that comes out',
           text: 'Do you have 30 days, or only one hour a day? The site picks the most important lessons that fit into your time.',
-          steps: ['Open My plan. Choose your days, or the date of your interview.', 'Choose how much time you have a day.', 'Look at the new plan on the side, and save it.'],
-          tip: 'You can change it at any time. Finished lessons always stay.', href: '#/plan', link: 'Choose your time',
+          steps: ['Open Home. Under Your settings, choose your days or the last day.', 'Choose how much time you have a day.', 'Look at the new plan on the side, and save it.'],
+          tip: 'You can change it at any time. Finished lessons always stay.', href: '#/', link: 'Choose your time',
         },
         {
-          id: 'order', title: 'My order', alt: 'The list of topics, with buttons to move them',
+          id: 'order', title: 'Order of topics', alt: 'The list of topics, with buttons to move them',
           text: 'You can learn the topics in another order. Your results stay with each topic when it moves.',
-          steps: ['Drag a topic, or use Up and Down.', 'To swap two days, choose Single days.', 'Press Save this order. The site warns you when a topic needs another one first.'],
+          steps: ['On Home, press Change the order.', 'Drag a topic, or use Up and Down.', 'To swap two days, choose Single days.', 'Press Save this order. The site warns you when a topic needs another one first.'],
           tip: 'Go back to the recommended order at any time.', href: '#/plan/order', link: 'Change the order',
         },
         {

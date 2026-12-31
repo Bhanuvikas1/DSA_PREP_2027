@@ -3,6 +3,8 @@ import {
   DAYS, LAST_DAY, PATTERNS, QUESTIONS, dateOf, dayLink, earlierTopic, longDate, nameOfDay, questionOn, sessionOf, slotName, slotOf, todayOf, weakest,
   weekOf,
 } from '../domain/plan.js';
+import { paceOf } from '../domain/schedule.js';
+import { hoursText } from '../domain/setup.js';
 import { itemOf, tickTask, update, useProgress } from '../state/progress.js';
 import Banner from '../components/Banner.jsx';
 import Concept from '../components/Concept.jsx';
@@ -146,11 +148,19 @@ function DayNotes({ day }) {
   );
 }
 
+/** For someone with less than two hours a day. */
+function Pace({ day }) {
+  const progress = useProgress();
+  const pace = paceOf(progress);
+  if (pace >= 1 || progress.days[day]?.done) return null;
+  return <p className="lead">A lesson takes about 2 hours. With {hoursText(progress.dailyMinutes)} a day, you can spread it over {Math.ceil(1 / pace)} days.</p>;
+}
+
 /** The tabs of a day, as { path, label, content }. The first one opens by default. */
 function tabsOf(progress, day, step) {
   const d = DAYS[day];
   const topicDay = questionOn(progress, day);
-  const todo = { path: 'todo', label: 'To do', content: <TodoList day={day} /> };
+  const todo = { path: 'todo', label: 'To do', content: <><Pace day={day} /><div data-tour="todo"><TodoList day={day} /></div></> };
   const notes = { path: 'notes', label: 'Notes', content: <DayNotes day={day} /> };
   const special = <SpecialDay day={day} d={d} step={step} />;
   if (d.kind === 'rest') return [{ path: 'todo', label: 'Rest', content: special }, notes];

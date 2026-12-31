@@ -4,9 +4,7 @@ import {
 } from '../domain/plan.js';
 import { savePlan, useProgress } from '../state/progress.js';
 import { lessonsIn, orderOf, planOf, recommendedPlan } from '../domain/schedule.js';
-import Banner from '../components/Banner.jsx';
-import PlanSetup from '../components/PlanSetup.jsx';
-import { Paged } from '../components/Pager.jsx';
+import { Paged } from './Pager.jsx';
 
 const FIXED_AT_END = 2; // the final contest and the light day close the plan
 
@@ -86,7 +84,8 @@ function Days({ plan, done, firstSlot, change }) {
   );
 }
 
-function Order() {
+/** Where the user moves topics or single days. Nothing changes until it is saved. */
+export default function PlanOrder() {
   const progress = useProgress();
   const [draft, setDraft] = useState(null); // { order }, until it is saved. A null order is the recommended one.
   const [byDay, setByDay] = useState(false);
@@ -99,7 +98,7 @@ function Order() {
   const save = async () => { if (await savePlan({ ...progress, order: draft.order })) setDraft(null); };
   const View = byDay ? Days : Topics;
   return (
-    <div className={byDay ? 'in planpage bydays' : 'in planpage'}>
+    <div className={byDay ? 'planpage bydays' : 'planpage'}>
       <div>
         <div className="seg" role="group" aria-label="What to move">
           <button aria-pressed={!byDay} onClick={() => setByDay(false)}>Whole topics</button>
@@ -130,22 +129,5 @@ function Order() {
         )}
       </aside>
     </div>
-  );
-}
-
-/** How much time the user has, and in which order they learn. */
-export default function PlanPage({ tab }) {
-  const isOrder = tab === 'order';
-  const progress = useProgress();
-  return (
-    <>
-      <Banner
-        title="My plan" tabsLabel="My plan"
-        tabs={[{ href: '#/plan', label: 'My time', open: !isOrder }, { href: '#/plan/order', label: 'My order', open: isOrder }]}
-      >
-        <p>{isOrder ? 'Learn the topics in the order you want.' : 'Tell us how much time you have, and we build the plan for it.'} Your results, notes and explanations always stay.</p>
-      </Banner>
-      <main className="band">{progress.ready && (isOrder ? <Order /> : <PlanSetup />)}</main>
-    </>
   );
 }

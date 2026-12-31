@@ -1,37 +1,12 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { useAccount } from '../state/account.js';
 import { pointsOf } from '../domain/contests.js';
-import { slotOf, streak, todayOf, totals, unitOf } from '../domain/plan.js';
-import { sectionsOf } from '../domain/menu.js';
-import { scientistLink, scientistOf } from '../domain/scientists.js';
-import { useCommunity } from '../state/community.js';
-import { useGroups } from '../state/groups.js';
+import { streak, totals, unitOf } from '../domain/plan.js';
+import { useMenu } from '../state/menu.js';
 import { load, useProgress } from '../state/progress.js';
-import { COLOURS, MODES, colourOf, useLook } from '../state/theme.js';
 import Icon from './Icon.jsx';
-import Portrait from './Portrait.jsx';
+import Look from './Look.jsx';
 import ResetProgress from './ResetProgress.jsx';
 import Search from './Search.jsx';
-
-function Look() {
-  const [mode, setMode] = useLook('mode');
-  const [colour, setColour] = useLook('colour');
-  const scientist = scientistOf();
-  return (
-    <div className="look">
-      <span>Theme</span>
-      <select aria-label="Theme" value={mode} onChange={(e) => setMode(e.target.value)}>
-        {Object.entries(MODES).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
-      </select>
-      <div className="swatches" role="group" aria-label="Colour">
-        {Object.entries(COLOURS).map(([key, name]) => (
-          <button key={key} data-colour={key === 'month' ? colourOf(scientist) : key} aria-label={name} title={name} aria-pressed={colour === key} onClick={() => setColour(key)} />
-        ))}
-      </div>
-      <a className="ofmonth" href={scientistLink(scientist)}><Portrait scientist={scientist} /><span>{scientist.month}<b>{scientist.name}</b></span></a>
-    </div>
-  );
-}
 
 const News = ({ of: [count, what] = [0] }) => count > 0 && <b className="badge" aria-label={`${count} ${what}`}>{count > 99 ? '99+' : count}</b>;
 
@@ -66,16 +41,6 @@ function Section({ section, page, news, isOpen, toggle }) {
       )}
     </div>
   );
-}
-
-function useMenu() {
-  const progress = useProgress();
-  const account = useAccount();
-  const news = {
-    groups: [(useGroups() ?? []).reduce((sum, g) => sum + g.unreadCount, 0), 'unread messages'],
-    community: [useCommunity().waiting.length, 'problems wait for you'],
-  };
-  return { news, sections: sectionsOf(`day/${slotOf(progress, todayOf(progress))}`, account) };
 }
 
 /** Every page of the menu, beside the page. Only wide screens show it. */

@@ -1,7 +1,7 @@
 // The guided tour: its stops, who sees it by itself, and where its card goes. No React in here.
 import { CONTEST_MINUTES, OPEN_AT } from './contests.js';
 import { CARDS_A_DAY } from './drill.js';
-import { dayLink, unitOf } from './plan.js';
+import { dayLink, todayOf, unitOf } from './plan.js';
 import { lessonsIn } from './schedule.js';
 import { BUCKETS } from './revision.js';
 
@@ -16,10 +16,11 @@ export const stopsOf = (progress, hasGroups = true) => {
       href: '#/', target: null, title: 'Welcome! Let us show you around',
       text: `This site prepares you for coding interviews, a little every day. The tour shows you every part in about four minutes. You can leave it at any time.`,
     },
-    { href: '#/', target: 'today', title: 'Your day starts here', text: 'Home always shows the topic of today. Press Start to begin. If you want to start later, choose another start date further down, under Your plan.' },
-    { href: '#/', target: 'todo', title: 'Follow the list', text: 'These are your tasks for today. Work from top to bottom, and mark the day as done at the end.' },
+    { href: '#/', target: 'plan', title: 'First, set up your plan', text: 'Choose your start date, how many days you have, and your time a day. The site picks the most important lessons for you. You can change it at any time, and nothing changes until you save it.' },
+    { href: '#/', target: 'options', title: 'Everything you can do', text: 'Every part of the site is listed here, with what waits for you today. Come back to Home when you don\u2019t know where to go.' },
     { href: '#/', target: 'numbers', title: 'See how far you are', text: 'Here you see the problems you have solved, your points, and the days you have finished.' },
     { href: '#/', target: 'streak', title: 'Keep your streak', text: 'It counts the days in a row that you have finished. Rest days never break it. If you miss a day, finish it later and the streak is repaired.' },
+    { href: dayLink(progress, todayOf(progress)), target: 'todo', title: 'Your day', text: 'Today opens the lesson of the day with its tasks. Work from top to bottom, and mark the day as done at the end.' },
     { href: '#/start', target: 'banner', title: 'New to all of this?', text: 'Ten short pages explain the basics from zero, such as lists, loops and Big-O. Read them before day 1.' },
     { href: '#/days', target: 'banner', title: `All ${lessonsIn(progress)} ${unitOf(progress)}s`, text: 'This is the whole plan. Open any part of it, or search for a topic or a problem.' },
     { href: concept, target: 'concept', title: 'First, learn the idea', text: 'Every topic is explained in ten short pages, in simple words. You see an everyday example, the steps, the code, and the mistakes people make.' },
@@ -38,7 +39,6 @@ export const stopsOf = (progress, hasGroups = true) => {
     { href: '#/design', target: 'banner', title: 'Learn system design too', text: 'Once a week you learn how large systems are built. Each session has a simple explanation, videos and articles.' },
     ...(hasGroups ? [{ href: '#/groups', target: 'banner', title: 'Study with friends', text: 'Create a group and send your friends the link. You see how far everyone is, and you can chat and share problems.' }] : []),
     { href: '#/community', target: 'banner', title: 'Problems from other learners', text: 'Solve questions that other users wrote, or add your own. The owner of the site checks each one before it appears.' },
-    { href: '#/plan', target: 'banner', title: 'Make the plan fit your time', text: 'Choose how many days and hours you have, and the site picks the most important lessons for you. Under My order you can also learn another topic first.' },
     { href: '#/feedback', target: 'banner', title: 'Tell us what you think', text: 'Send us your ideas here. If a lesson or a problem has a mistake, use the button under it.' },
     { href: '#/', target: 'menu', title: 'Everything is in the menu', text: 'Every page is listed here, and Search finds any lesson or problem. You can also change the colours, or reset your progress and start again. The site guide under Help explains every part, with pictures.' },
   ];

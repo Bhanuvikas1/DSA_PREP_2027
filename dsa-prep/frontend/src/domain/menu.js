@@ -2,7 +2,7 @@
 
 /** The menu as { title, icon, pages }, where a page is [address, name, icon, what it is for]. One page opens without a list. */
 export const sectionsOf = (today, { loginRequired, ownsSite }) => [
-  { title: 'Home', icon: 'home', pages: [['', 'Home', 'home']] },
+  { title: 'Home', icon: 'home', pages: [['', 'Home', 'home', 'Your plan, its settings, and everything you can do']] },
   {
     title: 'Learn', icon: 'article', pages: [
       [today, 'Today', 'today', 'The lesson of today'], ['start', 'Start here', 'start', 'The basics, from zero'],
@@ -16,10 +16,10 @@ export const sectionsOf = (today, { loginRequired, ownsSite }) => [
       ['community', 'Community problems', 'community', 'Written by other users'],
     ],
   },
-  ...(loginRequired ? [{ title: 'Friends', icon: 'groups', pages: [['groups', 'Study groups', 'groups']] }] : []),
+  ...(loginRequired ? [{ title: 'Friends', icon: 'groups', pages: [['groups', 'Study groups', 'groups', 'Chat and solve with friends']] }] : []),
   {
     title: 'You', icon: 'account', pages: [
-      ['plan', 'My plan', 'plan', 'Your days and hours'], ...(loginRequired ? [['profile', 'My profile', 'profile', 'Share your progress']] : []),
+      ...(loginRequired ? [['profile', 'My profile', 'profile', 'Share your progress']] : []),
       ['account', loginRequired ? 'Account' : 'Backup', 'account', 'Your data'],
       ...(ownsSite ? [['messages', 'Messages', 'messages', 'From your users'], ['statistics', 'Statistics', 'statistics', 'Users and server']] : []),
     ],

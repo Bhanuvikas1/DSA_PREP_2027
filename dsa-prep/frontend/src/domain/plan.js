@@ -132,7 +132,7 @@ const utcDay = (d) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864
 export const daysBetween = (a, b) => utcDay(b) - utcDay(a);
 export const isoOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 /** The date on which a lesson begins, or null for an extra lesson. */
-export const dateOf = (progress, id) => (isExtra(progress, id) ? null : addDays(parseDate(progress.startDate), firstDayOf(progress, slotOf(progress, id))));
+export const dateOf = (progress, id) => (!id || isExtra(progress, id) ? null : addDays(parseDate(progress.startDate), firstDayOf(progress, slotOf(progress, id))));
 /** The last date of the plan. */
 export const endOf = (progress) => addDays(parseDate(progress.startDate), lastDayOf(progress, lessonsIn(progress)));
 const NO_DATE = 'any time';
@@ -252,6 +252,14 @@ export const finishedLessons = (progress) => orderOf(progress)
 export function nextFreeDate(progress) {
   if (daysSinceStart(progress) < 0) return parseDate(progress.startDate);
   return addDays(new Date(), progress.days[todayOf(progress)]?.done ? 1 : 0);
+}
+
+/** The date of the next unfinished lesson. After a break that the user planned, it is later than the next free date. */
+export function continueDate(progress) {
+  const free = nextFreeDate(progress);
+  const done = new Set(finishedLessons(progress));
+  const next = dateOf(progress, lessonsOf(progress).find((id) => !done.has(id)));
+  return next && next > free ? next : free;
 }
 
 /** How the two hours of a lesson split up, as [minutes, label]. */

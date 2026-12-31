@@ -1,0 +1,744 @@
+{
+ "growth": [
+  "n3",
+  "n2",
+  "n2"
+ ],
+ "brief": {
+  "one": "Fix one item. Then only a question about two items is left.",
+  "steps": [
+   "Sort the list.",
+   "Take each item once as the fixed one.",
+   "Search the other two with a finger on each side of the rest."
+  ]
+ },
+ "short": {
+  "pattern": "Three unknown items are hard. One fixed item and two fingers are easy.",
+  "best": "Sort, fix one, and let two fingers find the other two. Skip equal items.",
+  "cost": "One walk for each fixed item: n walks of up to n steps."
+ },
+ "life": [
+  [
+   "A meal for exactly 20 euros",
+   "You want a starter, a main dish and a dessert for 20 euros. Choose the starter first. If it costs 5, you only have to find a main dish and a dessert for 15."
+  ],
+  [
+   "A table for three friends",
+   "Three friends look for an evening when all are free. Take one evening of Ana, and check only the two others. Then take the next evening."
+  ],
+  [
+   "A bill with three payments",
+   "Three payments together must explain a difference of 0 in the books. The accountant picks one payment, and searches two others that cancel it."
+  ],
+  [
+   "Opening a lock with three wheels",
+   "You don’t turn all wheels at the same time. You leave the first wheel on one number, and try the two others. Then you go to the next number."
+  ]
+ ],
+ "pattern": {
+  "title": "Make a big question smaller",
+  "picture": "You play with cards that have plus and minus numbers. You need three cards that add up to 0. This is hard to see. So you lay one card on the table, for example -5. Now you only need two cards that add up to 5. And you know how to find two cards: that was the last lesson.",
+  "text": [
+   "Many hard questions become easy if you **fix one part** and ask what is left.",
+   "Here we look for three numbers with the sum 0. We fix the first one. Let it be -5.",
+   "The other two must add up to 5, because -5 + 5 = 0. This is the question with the two books: sort, put a finger on each end, and walk inwards.",
+   "Then we fix the next number and do the same again.",
+   "One new problem comes up: if a number is there twice, we could find the same group twice. Because the list is sorted, equal numbers are **neighbours**. So we can simply skip them."
+  ],
+  "rows": [
+   [
+    "cards, sorted",
+    "*-5^fixed -2 -2 *1^left 1 *4^right"
+   ],
+   [
+    "the sum",
+    "0"
+   ]
+  ],
+  "why": [
+   "Each group of three has a smallest number. We take every number once as this smallest number. For each one, the two fingers find every pair that fits, as we saw in the last lesson. So no group can be missed.",
+   "Why do the fingers only look to the **right** of the fixed card? Because the smaller cards were fixed before. All groups with them are already found."
+  ],
+  "words": [
+   [
+    "To fix",
+    "To choose one item and leave it there while you look for the rest."
+   ],
+   [
+    "Triplet",
+    "A group of three."
+   ],
+   [
+    "Duplicate",
+    "The same thing a second time."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Find three numbers with this sum\"",
+    "Sort, fix one, and use two fingers for the others."
+   ],
+   [
+    "\"Find the three numbers closest to a target\"",
+    "The same walk. Keep the best sum while you go."
+   ],
+   [
+    "\"Each group only once\"",
+    "Sort first. Then equal items are neighbours, and you can skip them."
+   ],
+   [
+    "\"Four numbers\"",
+    "Fix two with two loops, and use two fingers for the other two."
+   ]
+  ],
+  "other": [
+   [
+    "\"Find **two** numbers with this sum, and return the positions\"",
+    "You need nothing fixed. Use a **map**, as in the lesson about Two Sum."
+   ],
+   [
+    "\"Any number of items that add up to a target\"",
+    "You don’t know how many to fix. This is **backtracking** or **dynamic programming**, later in the plan."
+   ],
+   [
+    "\"Three neighbours in the list\"",
+    "Don’t sort, because then the neighbours are lost. Use a **window** of three."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Find three products that cost exactly 100 euros together.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Fix one product. Then find two for the rest of the money."
+   },
+   {
+    "ask": "Find the three neighbouring days with the most rain.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "The days must be neighbours, so you can’t sort. A window of three days is enough."
+   },
+   {
+    "ask": "Can three of these sticks form a triangle? Count all such groups.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Sort, fix the longest stick, and use two fingers for the two others."
+   }
+  ]
+ },
+ "story": {
+  "title": "Three cards that add up to zero",
+  "text": [
+   "On the table there are six cards. **Find all groups of three cards with the sum 0.** If two groups have the same numbers, count them only once.",
+   "We use these six cards for the next pages."
+  ],
+  "rows": [
+   [
+    "cards",
+    "1 -2 4 -5 1 -2"
+   ],
+   [
+    "the groups",
+    "-5,1,4 -2,-2,4 -2,1,1"
+   ]
+  ],
+  "hand": [
+   "Lay the -5 on the table. You need 5 more. 1 + 4 = 5, so -5, 1, 4 is a group.",
+   "There is a second 1. It gives -5, 1, 4 again. We don’t want it twice.",
+   "Lay a -2 on the table. You need 2 more. The other -2 and the 4 make 2. The two 1 make 2 as well.",
+   "So there are three groups: -5 1 4, then -2 -2 4, and -2 1 1."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try every group of three",
+   "text": [
+    "Three loops, one for each card. To avoid the same group twice, sort each group and put it into a set."
+   ],
+   "code": "found = new set\nfor i from 0 to length(a) - 1\n    for j from i + 1 to length(a) - 1\n        for k from j + 1 to length(a) - 1\n            if a[i] + a[j] + a[k] == 0\n                add sorted [a[i], a[j], a[k]] to found",
+   "after": [
+    "**It is correct**, and easy to write.",
+    "**It is very slow.** For 3,000 cards there are about 4.5 billion groups.",
+    "**What is the waste?** If two cards are fixed, there is only one number that fits as the third. But we try all cards for it."
+   ],
+   "cost": [
+    "O(n³)",
+    "O(1), and the set of groups"
+   ]
+  },
+  {
+   "title": "Two loops and a set",
+   "text": [
+    "Fix one card. For the other two, use the partner idea from Two Sum: keep the cards that you have seen, and ask for the missing one."
+   ],
+   "code": "found = new set\nfor i from 0 to length(a) - 1\n    seen = new set\n    for j from i + 1 to length(a) - 1\n        need = 0 - a[i] - a[j]\n        if need is in seen\n            add sorted [a[i], a[j], need] to found\n        add a[j] to seen",
+   "after": [
+    "**One loop less.** This is the important step, and the time is already good.",
+    "**But it needs more memory.** For each fixed card, we fill a new set with up to n cards.",
+    "**And the same group comes several times.** We have to sort each group and compare it with all others. That is slow and easy to get wrong."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n²)",
+  "O(1), without the answer and the sorting"
+ ],
+ "idea": [
+  [
+   "One card is fixed. What is left?",
+   "Two cards with a given sum. I know two ways for this: a map, or two fingers on a sorted list."
+  ],
+  [
+   "The list is not sorted. Can I sort it?",
+   "Yes. The question asks for the numbers, not for their positions. Sorting takes O(n log n), and this is less than the search itself."
+  ],
+  [
+   "What do I get for free from sorting?",
+   "Equal cards are neighbours. So I don’t need a set to find repeated groups. I compare with the card before."
+  ],
+  [
+   "Where exactly do I skip?",
+   "At two places. Skip a fixed card that is equal to the last fixed card. And after a match, skip equal cards at the left finger."
+  ]
+ ],
+ "code": "function threeSum(a)\n    sort a\n    found = new list\n    for i from 0 to length(a) - 3\n        if i > 0 and a[i] == a[i - 1]\n            continue\n        l = i + 1\n        r = length(a) - 1\n        while l < r\n            sum = a[i] + a[l] + a[r]\n            if sum < 0\n                l = l + 1\n            else if sum > 0\n                r = r - 1\n            else\n                add [a[i], a[l], a[r]] to found\n                l = l + 1\n                while l < r and a[l] == a[l - 1]\n                    l = l + 1\n    return found",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "First we sort the cards. Now equal cards are neighbours, and the two fingers will work.",
+   "rows": [
+    [
+     "cards, sorted",
+     "-5 -2 -2 1 1 4"
+    ],
+    [
+     "found",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "We fix -5. The other two cards must add up to 5. The fingers start right after the fixed card and at the end.",
+   "rows": [
+    [
+     "cards, sorted",
+     "*-5^fixed *-2^left -2 1 1 *4^right"
+    ],
+    [
+     "found",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12
+   ],
+   "say": "-5 - 2 + 4 = -3. Too small, so the left finger moves.",
+   "rows": [
+    [
+     "cards, sorted",
+     "*-5^fixed *-2^left -2 1 1 *4^right"
+    ],
+    [
+     "found",
+     "_"
+    ],
+    [
+     "vars",
+     "sum=-3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12
+   ],
+   "say": "-5 - 2 + 4 = -3. Too small, so the left finger moves.",
+   "rows": [
+    [
+     "cards, sorted",
+     "*-5^fixed ~-2 *-2^left 1 1 *4^right"
+    ],
+    [
+     "found",
+     "_"
+    ],
+    [
+     "vars",
+     "sum=-3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    16,
+    17,
+    18,
+    19
+   ],
+   "say": "-5 + 1 + 4 = 0. We found a group. The left finger moves on, and it skips the second 1, because it would give the same group again.",
+   "rows": [
+    [
+     "cards, sorted",
+     "*-5^fixed ~-2 ~-2 *1^left 1 *4^right"
+    ],
+    [
+     "found",
+     "-5,1,4"
+    ],
+    [
+     "vars",
+     "sum=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "We fix -2. The other two cards must add up to 2. The fingers start right after the fixed card and at the end.",
+   "rows": [
+    [
+     "cards, sorted",
+     "~-5 *-2^fixed *-2^left 1 1 *4^right"
+    ],
+    [
+     "found",
+     "-5,1,4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    16,
+    17
+   ],
+   "say": "-2 - 2 + 4 = 0. We found a group. The left finger moves on.",
+   "rows": [
+    [
+     "cards, sorted",
+     "~-5 *-2^fixed *-2^left 1 1 *4^right"
+    ],
+    [
+     "found",
+     "-5,1,4 -2,-2,4"
+    ],
+    [
+     "vars",
+     "sum=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    13,
+    14
+   ],
+   "say": "-2 + 1 + 4 = 3. Too large, so the right finger moves.",
+   "rows": [
+    [
+     "cards, sorted",
+     "~-5 *-2^fixed ~-2 *1^left 1 *4^right"
+    ],
+    [
+     "found",
+     "-5,1,4 -2,-2,4"
+    ],
+    [
+     "vars",
+     "sum=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    16,
+    17
+   ],
+   "say": "-2 + 1 + 1 = 0. We found a group. The left finger moves on.",
+   "rows": [
+    [
+     "cards, sorted",
+     "~-5 *-2^fixed ~-2 *1^left *1^right ~4"
+    ],
+    [
+     "found",
+     "-5,1,4 -2,-2,4 -2,1,1"
+    ],
+    [
+     "vars",
+     "sum=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "The next card is -2 again. It would give the same groups as before. Skip it.",
+   "rows": [
+    [
+     "cards, sorted",
+     "~-5 ~-2 *-2^fixed 1 1 4"
+    ],
+    [
+     "found",
+     "-5,1,4 -2,-2,4 -2,1,1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "We fix 1. The other two cards must add up to -1. The fingers start right after the fixed card and at the end.",
+   "rows": [
+    [
+     "cards, sorted",
+     "~-5 ~-2 ~-2 *1^fixed *1^left *4^right"
+    ],
+    [
+     "found",
+     "-5,1,4 -2,-2,4 -2,1,1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    13,
+    14
+   ],
+   "say": "1 + 1 + 4 = 6. Too large, so the right finger moves.",
+   "rows": [
+    [
+     "cards, sorted",
+     "~-5 ~-2 ~-2 *1^fixed *1^left *4^right"
+    ],
+    [
+     "found",
+     "-5,1,4 -2,-2,4 -2,1,1"
+    ],
+    [
+     "vars",
+     "sum=6"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "sort a",
+   "This makes the two fingers possible, and it puts equal cards next to each other."
+  ],
+  [
+   "if i > 0 and a[i] == a[i - 1]",
+   "We compare with the card **before**, not with the next one. So the first -2 is still used, and it can take the second -2 as its partner."
+  ],
+  [
+   "l = i + 1",
+   "Only cards after the fixed one. The groups with earlier cards are already found."
+  ],
+  [
+   "while l < r and a[l] == a[l - 1]",
+   "After a match, an equal left card would need the same right card. That is the same group again."
+  ]
+ ],
+ "time": [
+  "**Look at the loops.** The outer loop fixes each card once: n rounds. In each round, the two fingers walk over the rest: at most n steps. n rounds of n steps are n², so the time is O(n²).",
+  "**There are three loops in the code. Why is it not n³?** The small loop that skips equal cards moves the same left finger. The two fingers together still make at most n steps in one round.",
+  "**And the sorting?** It takes O(n log n). For 3,000 cards that is about 36,000 steps, and n² is 9 million. So we can forget the sorting."
+ ],
+ "space": [
+  "We need three positions and one sum. That is O(1). The list of answers doesn’t count, because the question asks for it.",
+  "Sorting can need some memory of its own: O(log n) or O(n), depending on the language. It is good to say this in an interview."
+ ],
+ "say": "I sort the array, fix one number, and find the other two with two pointers. Sorting also lets me skip duplicates by comparing with the previous element. That is O(n²) time, and O(1) extra space apart from sorting and the output.",
+ "tips": [
+  [
+   "\"I need k things.\" Fix some, until two are left",
+   "For three things, fix one. For four things, fix two. The last two are always the two fingers."
+  ],
+  [
+   "First write it without skipping",
+   "Get the right groups first. Then add the two places where you skip. This makes mistakes easier to find."
+  ],
+  [
+   "Say what is left after you fix one",
+   "\"The others must add up to 0 - a[i].\" This sentence is your inner problem."
+  ],
+  [
+   "Choose which one to fix",
+   "Often it is the smallest. For triangles it is the largest. For \"the middle one of three\", fix the middle."
+  ],
+  [
+   "Test with equal numbers",
+   "0 0 0 0 must give exactly one group. -1 -1 2 must be found."
+  ]
+ ],
+ "skeleton": {
+  "code": "sort a\nfor i from 0 to length(a) - 3\n    if i > 0 and a[i] == a[i - 1]\n        continue                // only if groups must be different\n    l = i + 1\n    r = length(a) - 1\n    while l < r\n        // compare a[i] + a[l] + a[r] with the target\n        // move l or r",
+  "change": [
+   [
+    "\"All different groups\"",
+    "Skip equal cards at both places."
+   ],
+   [
+    "\"The closest sum\"",
+    "Keep the best sum. No skipping is needed."
+   ],
+   [
+    "\"How many groups are smaller than the target\"",
+    "If the sum is small enough, all cards between the fingers work too. Add r - l at once."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Forgetting to sort",
+   "The fingers move in the wrong direction, and groups are missing.",
+   "Sort in the first line."
+  ],
+  [
+   "Comparing with the next card instead of the one before",
+   "If you skip when a[i] == a[i + 1], you lose the group -2 -2 4. The first -2 is skipped before it can use the second one.",
+   "Compare with a[i - 1], and only if i > 0."
+  ],
+  [
+   "Not moving after a match",
+   "The sum stays 0, the fingers stay where they are, and the program never stops.",
+   "Move at least one finger after each match."
+  ],
+  [
+   "Adding large numbers in a small number type",
+   "With four numbers near 1 billion, the sum becomes negative in many languages.",
+   "Use a 64-bit number for the sum."
+  ]
+ ],
+ "more": {
+  "title": "As close as possible to a target",
+  "text": [
+   "A new question: which three products cost **as close as possible to 20 euros** together? Maybe there is no group with exactly 20.",
+   "The walk is the same. Too little means the left finger moves, and too much means the right finger moves. The new part is small: at each step, ask if this sum is closer than the best one so far. The lines | | mean the distance without a sign: |17 - 20| = 3."
+  ],
+  "code": "function closest(a, target)\n    sort a\n    best = a[0] + a[1] + a[2]\n    for i from 0 to length(a) - 3\n        l = i + 1\n        r = length(a) - 1\n        while l < r\n            sum = a[i] + a[l] + a[r]\n            if |sum - target| < |best - target|\n                best = sum\n            if sum < target\n                l = l + 1\n            else\n                r = r - 1\n    return best",
+  "run": [
+   {
+    "lines": [
+     3
+    ],
+    "say": "We need a first value to compare with. We take the first three: 2 + 5 + 6 = 13.",
+    "rows": [
+     [
+      "prices, sorted",
+      "2 5 6 11 14"
+     ],
+     [
+      "vars",
+      "target=20 best=13"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     10,
+     14
+    ],
+    "say": "2 + 5 + 14 = 21. This is 1 away from 20. It is closer than before, so we keep it. We want less, so the right finger moves.",
+    "rows": [
+     [
+      "prices, sorted",
+      "*2^fixed *5^left 6 11 *14^right"
+     ],
+     [
+      "vars",
+      "target=20 sum=21 best=21"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     12
+    ],
+    "say": "2 + 5 + 11 = 18. This is 2 away from 20. It is not closer than the best. We want more, so the left finger moves.",
+    "rows": [
+     [
+      "prices, sorted",
+      "*2^fixed *5^left 6 *11^right 14"
+     ],
+     [
+      "vars",
+      "target=20 sum=18 best=21"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     12
+    ],
+    "say": "2 + 6 + 11 = 19. This is 1 away from 20. It is not closer than the best. We want more, so the left finger moves.",
+    "rows": [
+     [
+      "prices, sorted",
+      "*2^fixed 5 *6^left *11^right 14"
+     ],
+     [
+      "vars",
+      "target=20 sum=19 best=21"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     14
+    ],
+    "say": "5 + 6 + 14 = 25. This is 5 away from 20. It is not closer than the best. We want less, so the right finger moves.",
+    "rows": [
+     [
+      "prices, sorted",
+      "2 *5^fixed *6^left 11 *14^right"
+     ],
+     [
+      "vars",
+      "target=20 sum=25 best=21"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     14
+    ],
+    "say": "5 + 6 + 11 = 22. This is 2 away from 20. It is not closer than the best. We want less, so the right finger moves.",
+    "rows": [
+     [
+      "prices, sorted",
+      "2 *5^fixed *6^left *11^right 14"
+     ],
+     [
+      "vars",
+      "target=20 sum=22 best=21"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     14
+    ],
+    "say": "6 + 11 + 14 = 31. This is 11 away from 20. It is not closer than the best. We want less, so the right finger moves.",
+    "rows": [
+     [
+      "prices, sorted",
+      "2 5 *6^fixed *11^left *14^right"
+     ],
+     [
+      "vars",
+      "target=20 sum=31 best=21"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "The time is still O(n²), and the memory is O(1). If you ever hit the target exactly, you can stop at once, because nothing is closer than 0."
+  ]
+ },
+ "practice": [
+  [
+   "3Sum",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "What is left if you fix one number?",
+    "Sort the list. How do you find two numbers with a given sum in it?",
+    "Skip a fixed number that is equal to the one before. After a match, skip equal numbers at the left finger."
+   ]
+  ],
+  [
+   "3Sum Closest",
+   "This is the question from \"One more trick\".",
+   [
+    "Which value do you compare, the sum or the distance to the target?",
+    "Start with the first three numbers as the best sum.",
+    "Move the left finger if the sum is too small, and the right one if it is too large. Compare at each step."
+   ]
+  ],
+  [
+   "4Sum",
+   "One more number. So fix two instead of one.",
+   [
+    "How many numbers must you fix until two are left?",
+    "Now there are three places where you must skip equal numbers.",
+    "For the second fixed number, skip only if j > i + 1. Use a 64-bit number for the sum."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "You fixed -4. What must the other two add up to, if the target is 0?",
+   "options": [
+    "4",
+    "-4",
+    "0"
+   ],
+   "why": "-4 + 4 = 0."
+  },
+  {
+   "ask": "The cards are -2 -2 4 1. You fix the first -2. May you use the second -2 as a partner?",
+   "options": [
+    "Yes, it is another card",
+    "No, equal cards are always skipped",
+    "Only if there are three of them"
+   ],
+   "why": "You skip an equal card only when it would be fixed **again**. As a partner, it is a normal card."
+  },
+  {
+   "ask": "Why may we sort here, but not in Two Sum?",
+   "options": [
+    "Here we return the numbers, not their positions",
+    "Here the list is shorter",
+    "Sorting is always allowed"
+   ],
+   "why": "Sorting changes the positions. If the question asks for positions, you lose them."
+  },
+  {
+   "ask": "You want five numbers with a given sum, and you use this pattern. How many do you fix?",
+   "options": [
+    "3",
+    "2",
+    "4"
+   ],
+   "why": "Fix three, and the two fingers find the last two. The time is then O(n⁴)."
+  }
+ ]
+}

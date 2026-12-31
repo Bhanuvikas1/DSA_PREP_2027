@@ -95,6 +95,102 @@
   "minutes": 28,
   "day": 4
  },
+ "n1051": {
+  "title": "The Angry Neighbour",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 5
+ },
+ "n1052": {
+  "title": "Cats, Dogs and One Bird",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 5
+ },
+ "n1053": {
+  "title": "One Empty Seat",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 5
+ },
+ "n1054": {
+  "title": "Which Lamp Can Go?",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 5
+ },
+ "n1081": {
+  "title": "The Folded Strip",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 8
+ },
+ "n1082": {
+  "title": "The Shrinking Necklace",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 8
+ },
+ "n1083": {
+  "title": "Two Candles for the Night",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 8
+ },
+ "n1084": {
+  "title": "The Highest Hammock",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 8
+ },
+ "n1091": {
+  "title": "The Child in the Middle",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 9
+ },
+ "n1092": {
+  "title": "Three Gifts, One Voucher",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 9
+ },
+ "n1093": {
+  "title": "Two Against One",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 9
+ },
+ "n1094": {
+  "title": "One from Each Shop",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 9
+ },
+ "n1101": {
+  "title": "Tidy Shelf, Either Way",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 10
+ },
+ "n1102": {
+  "title": "The Sorting Robot",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 10
+ },
+ "n1103": {
+  "title": "The Deepest Puddle",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 10
+ },
+ "n1104": {
+  "title": "Two Hills and a Lake",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 10
+ },
  "n1181": {
   "title": "The Patient Buyers",
   "difficulty": "Easy",

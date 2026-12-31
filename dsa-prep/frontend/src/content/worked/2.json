@@ -104,7 +104,7 @@
    ],
    [
     "\"A range of neighbours with sum X\"",
-    "It is not about two numbers. Use prefix sums, on day 4."
+    "It is not about two numbers. Use **prefix sums**. They have their own lesson."
    ]
   ],
   "game": [

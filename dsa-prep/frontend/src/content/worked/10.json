@@ -1,0 +1,644 @@
+{
+ "growth": [
+  "n2",
+  "n",
+  "n"
+ ],
+ "brief": {
+  "one": "Finish the side that you know enough about. The other side can wait.",
+  "steps": [
+   "Put a finger on each end, and remember the best value seen from each side.",
+   "The weaker side decides. So this side is certain, even if you don’t know the rest.",
+   "Finish the item there, and move this finger."
+  ]
+ },
+ "short": {
+  "pattern": "The lower side decides how high the water can rise.",
+  "best": "Compare the highest walls of both sides, finish the lower side, and move on.",
+  "cost": "Each wall is finished once, and you remember only two heights."
+ },
+ "life": [
+  [
+   "A bathtub with one low side",
+   "Water runs out over the lowest edge. It doesn’t matter how high the other sides are."
+  ],
+  [
+   "A chain",
+   "A chain is only as strong as its weakest part. If you know the weakest part, you don’t have to test the others to know how much it can carry."
+  ],
+  [
+   "Washing clothes",
+   "You take one piece after another: white to the left, dark to the right, coloured in the middle. Each piece is in its place after one look. This is the second idea of this lesson."
+  ],
+  [
+   "Selling a used bike",
+   "You want 300 euros, and the best offer so far is 200. The price is limited by the offer. It doesn’t help if you ask for 500."
+  ]
+ ],
+ "pattern": {
+  "title": "The lower side decides",
+  "picture": "It rains on a row of walls. Water stays between the higher ones. Stand on one low wall and look left and right. On the left the highest wall is 2, and on the right it is 3. How high can the water rise here? To 2. Above that, it runs away over the left side.",
+  "text": [
+   "For one place, you need two numbers: the **highest wall on its left** and the **highest wall on its right**. The wall at the place itself counts on both sides.",
+   "The water rises to the **lower** of these two. Then take away the height of the wall under it.",
+   "Look at the second wall in the picture. Left highest: 2. Right highest: 3. The lower one is 2. The wall itself is 0. So 2 - 0 = 2 units of water stay.",
+   "Now the trick with two fingers: if the left side is lower, you **don’t need the exact number** for the right side. You only need to know that it is at least as high."
+  ],
+  "rows": [
+   [
+    "walls",
+    "*2 *0^here *3 1 0 2"
+   ],
+   [
+    "water over each wall",
+    "0 *2 0 1 2 0"
+   ]
+  ],
+  "why": [
+   "Imagine that the left finger has seen a highest wall of 2, and the right finger has already seen a wall of 3. There may be even higher walls that we haven’t seen. But this can’t change anything: the water at the left finger already runs away at 2.",
+   "So on each step, one side is **certain**. We finish this place and never come back. This is the same way of thinking as in the last two lessons: find the item that you can finish now, and explain why."
+  ],
+  "words": [
+   [
+    "Maximum so far",
+    "The largest value that you have seen until now."
+   ],
+   [
+    "In place",
+    "You change the list itself and don’t make a second one."
+   ],
+   [
+    "Partition",
+    "To put items into groups that stand next to each other."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"What stays between two borders?\"",
+    "For each place, you need the best value on both sides. The lower one decides."
+   ],
+   [
+    "\"The answer for each place depends on its left and its right side\"",
+    "Prepare the best values from both sides, or use two fingers."
+   ],
+   [
+    "\"Sort 0, 1 and 2\" or \"put these items on one side\"",
+    "Keep groups with moving borders, and swap each item into its group."
+   ],
+   [
+    "\"Without a second list\" or \"in place\"",
+    "Use positions as borders inside the same list."
+   ]
+  ],
+  "other": [
+   [
+    "\"The **two** walls that hold the most water\"",
+    "This is from the lesson about two pointers. You choose only two walls there. Here all walls count together."
+   ],
+   [
+    "\"For each item, the next larger one\"",
+    "Here you need the nearest one, not the highest one. Use a **stack**."
+   ],
+   [
+    "\"Sort any numbers\"",
+    "Three groups work only for three kinds. For many different values, use normal sorting."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "For each house, how much snow stays between the higher houses on both sides?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The lower of the two highest neighbours decides. This is the same question as the water."
+   },
+   {
+    "ask": "Move all broken eggs to the end of the box, without a second box.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Two groups inside one list. Keep a border and swap."
+   },
+   {
+    "ask": "For each day, how long do you wait for a warmer day?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "You need the nearest warmer day, not the warmest one. That is a stack."
+   }
+  ]
+ },
+ "story": {
+  "title": "How much rain stays?",
+  "text": [
+   "Six walls stand next to each other. Each one is one unit wide. After the rain, **how many units of water stay between the walls?** At both ends of the row, water runs away.",
+   "We use these walls for the next pages."
+  ],
+  "rows": [
+   [
+    "walls",
+    "2^0 0^1 3^2 1^3 0^4 2^5"
+   ],
+   [
+    "water over each wall",
+    "0 2 0 1 2 0"
+   ],
+   [
+    "the answer",
+    "5"
+   ]
+  ],
+  "hand": [
+   "Wall 0 stands at the end. No water stays on it.",
+   "Wall 1 is 0 high. Left highest 2, right highest 3. The water rises to 2. That is 2 units.",
+   "Wall 2 is the highest. No water stays on it.",
+   "Wall 3 is 1 high. Left highest 3, right highest 2. The water rises to 2. That is 1 unit.",
+   "Wall 4 is 0 high, with the same sides. That is 2 units. Together: 2 + 1 + 2 = 5."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Look left and right from each wall",
+   "text": [
+    "Do exactly what you did by hand. For each wall, search the highest wall on both sides."
+   ],
+   "code": "water = 0\nfor i from 0 to length(h) - 1\n    left = largest of h[0..i]\n    right = largest of h[i..length(h) - 1]\n    water = water + min(left, right) - h[i]",
+   "after": [
+    "**It is correct**, and it is a good start in an interview.",
+    "**It is slow.** For each wall, you walk through the whole row. That is n × n steps.",
+    "**What is the waste?** The highest wall on the left of wall 5 is almost the same question as for wall 4. Only one wall is new."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Prepare the highest walls",
+   "text": [
+    "Walk once from the left, and write down the highest wall so far. Walk once from the right, and do the same. Then each place is one small calculation."
+   ],
+   "code": "left[0] = h[0]\nfor i from 1 to length(h) - 1\n    left[i] = max(left[i - 1], h[i])\nright[length(h) - 1] = h[length(h) - 1]\nfor i from length(h) - 2 down to 0\n    right[i] = max(right[i + 1], h[i])\nwater = 0\nfor i from 0 to length(h) - 1\n    water = water + min(left[i], right[i]) - h[i]",
+   "after": [
+    "**Now it is fast.** Three walks are still O(n). This is the idea \"prepare once\" from the lesson about prefix sums.",
+    "**It needs two more lists**, each as long as the row of walls.",
+    "**This is a very good answer.** If you can explain only this one, that is fine. The last step only saves memory."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "We store two lists, but what do we use?",
+   "For each place only the **smaller** of the two numbers. The larger one is never used."
+  ],
+  [
+   "Can I know which one is smaller, without both numbers?",
+   "Yes. Walk from both ends. If the left maximum is 2, and on the right I have already seen a 3, then the right maximum is at least 3. So the left one is the smaller one."
+  ],
+  [
+   "Which finger moves?",
+   "The finger on the lower side, because its place is finished."
+  ],
+  [
+   "What do I have to remember?",
+   "Only the highest wall seen from the left, and the highest wall seen from the right. Two numbers instead of two lists."
+  ]
+ ],
+ "code": "function trappedWater(h)\n    l = 0\n    r = length(h) - 1\n    leftMax = 0\n    rightMax = 0\n    water = 0\n    while l <= r\n        leftMax = max(leftMax, h[l])\n        rightMax = max(rightMax, h[r])\n        if leftMax <= rightMax\n            water = water + leftMax - h[l]\n            l = l + 1\n        else\n            water = water + rightMax - h[r]\n            r = r - 1\n    return water",
+ "run": [
+  {
+   "lines": [
+    2,
+    3,
+    6
+   ],
+   "say": "One finger is on the first wall, and one is on the last. We have not seen any wall yet.",
+   "rows": [
+    [
+     "walls",
+     "*2^left 0 3 1 0 *2^right"
+    ],
+    [
+     "water over each wall",
+     "· · · · · ·"
+    ],
+    [
+     "vars",
+     "leftMax=0 rightMax=0 water=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12
+   ],
+   "say": "The highest wall from the left is 2, and from the right it is 2. Both are equal, so we take the left side. Over wall 0, the water rises to 2. The wall is 2 high, so 0 units stay. Then this finger moves.",
+   "rows": [
+    [
+     "walls",
+     "*2^left 0 3 1 0 *2^right"
+    ],
+    [
+     "water over each wall",
+     "0 · · · · ·"
+    ],
+    [
+     "vars",
+     "leftMax=2 rightMax=2 water=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12
+   ],
+   "say": "The highest wall from the left is 2, and from the right it is 2. Both are equal, so we take the left side. Over wall 1, the water rises to 2. The wall is 0 high, so 2 units stay. Then this finger moves.",
+   "rows": [
+    [
+     "walls",
+     "~2 *0^left 3 1 0 *2^right"
+    ],
+    [
+     "water over each wall",
+     "0 2 · · · ·"
+    ],
+    [
+     "vars",
+     "leftMax=2 rightMax=2 water=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14,
+    15
+   ],
+   "say": "The highest wall from the left is 3, and from the right it is 2. The right side is lower, so it decides. Over wall 5, the water rises to 2. The wall is 2 high, so 0 units stay. Then this finger moves.",
+   "rows": [
+    [
+     "walls",
+     "~2 ~0 *3^left 1 0 *2^right"
+    ],
+    [
+     "water over each wall",
+     "0 2 · · · 0"
+    ],
+    [
+     "vars",
+     "leftMax=3 rightMax=2 water=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14,
+    15
+   ],
+   "say": "The highest wall from the left is 3, and from the right it is 2. The right side is lower, so it decides. Over wall 4, the water rises to 2. The wall is 0 high, so 2 units stay. Then this finger moves.",
+   "rows": [
+    [
+     "walls",
+     "~2 ~0 *3^left 1 *0^right ~2"
+    ],
+    [
+     "water over each wall",
+     "0 2 · · 2 0"
+    ],
+    [
+     "vars",
+     "leftMax=3 rightMax=2 water=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14,
+    15
+   ],
+   "say": "The highest wall from the left is 3, and from the right it is 2. The right side is lower, so it decides. Over wall 3, the water rises to 2. The wall is 1 high, so 1 unit stays. Then this finger moves.",
+   "rows": [
+    [
+     "walls",
+     "~2 ~0 *3^left *1^right ~0 ~2"
+    ],
+    [
+     "water over each wall",
+     "0 2 · 1 2 0"
+    ],
+    [
+     "vars",
+     "leftMax=3 rightMax=2 water=5"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12
+   ],
+   "say": "The highest wall from the left is 3, and from the right it is 3. Both are equal, so we take the left side. Over wall 2, the water rises to 3. The wall is 3 high, so 0 units stay. Then this finger moves.",
+   "rows": [
+    [
+     "walls",
+     "~2 ~0 *3^both ~1 ~0 ~2"
+    ],
+    [
+     "water over each wall",
+     "0 2 0 1 2 0"
+    ],
+    [
+     "vars",
+     "leftMax=3 rightMax=3 water=5"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "leftMax = max(leftMax, h[l])",
+   "First take the wall under the finger into account. Then leftMax - h[l] can never be negative."
+  ],
+  [
+   "if leftMax <= rightMax",
+   "The left side is not higher. So it decides the water at l, and we can finish this place."
+  ],
+  [
+   "water = water + leftMax - h[l]",
+   "The water rises to leftMax. The wall itself takes h[l] of it."
+  ],
+  [
+   "while l <= r",
+   "With <=, the last place is finished too. Here we finish single places, and we don’t look for a pair."
+  ]
+ ],
+ "time": [
+  "**Each step finishes one wall.** With n walls, there are exactly n steps, and each step is a few small operations. The time is O(n).",
+  "The way with two lists is also O(n). It walks three times instead of once, but three times n still grows like n. We leave out such fixed factors.",
+  "The first way is O(n²). For 100,000 walls that is 10 billion steps, and the other two need less than a million."
+ ],
+ "space": [
+  "We remember two positions, two heights and one sum. It doesn’t matter how long the row is, so the memory is O(1).",
+  "The way with two lists needs 2n places, so O(n). In an interview, say both, and then say that the two fingers save the memory."
+ ],
+ "say": "Water at each index is the minimum of the left and right maximum, minus the height. With two pointers, the side with the smaller maximum is already decided, so I can settle it and move on. That gives O(n) time and O(1) space.",
+ "tips": [
+  [
+   "First solve it for one single place",
+   "Don’t think about the whole row. Ask: what do I need to know for this one place? Here it is two maximums."
+  ],
+  [
+   "Say the way with two lists first",
+   "It is easy to explain, and it is already O(n). Then ask yourself if you can save the memory."
+  ],
+  [
+   "For groups in one list, say what each group means",
+   "\"Everything before low is 0. Everything after high is 2.\" After each step, check if the sentence is still true."
+  ],
+  [
+   "Look at new items before you move on",
+   "If you swap in an item that you have never seen, you must look at it."
+  ],
+  [
+   "Test easy rows",
+   "Walls that only go up hold no water. A single wall holds no water. 2 0 2 holds 2."
+  ]
+ ],
+ "skeleton": {
+  "code": "l = 0\nr = length(a) - 1\nwhile l <= r\n    update the best value of the left side with a[l]\n    update the best value of the right side with a[r]\n    if the left side decides\n        // finish place l\n        l = l + 1\n    else\n        // finish place r\n        r = r - 1",
+  "change": [
+   [
+    "The best value",
+    "The maximum for water. For other questions, the minimum or a sum."
+   ],
+   [
+    "Which side decides",
+    "The weaker one: for water, the lower maximum."
+   ],
+   [
+    "What you do when a place is finished",
+    "Add the water, or compare it with the best result."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Using the higher side",
+   "Over wall 1, you get 3 instead of 2. The water would have to stand higher than the left border.",
+   "Always take the smaller one of the two maximums."
+  ],
+  [
+   "Calculating the water before you update the maximum",
+   "At wall 2, leftMax is still 2, and you add 2 - 3 = -1.",
+   "Update the maximum first."
+  ],
+  [
+   "Comparing neighbours instead of maximums",
+   "A place between 3 and 2 with a low wall next to it gets too little water.",
+   "Look at the highest wall of the whole side, not at the next wall."
+  ],
+  [
+   "Moving mid after a swap with high",
+   "In the list 2 0 1 2 0 1, the number that comes back from the right is never checked. It can stay in the wrong group.",
+   "After a swap with high, let mid stay."
+  ]
+ ],
+ "more": {
+  "title": "Sort three kinds in one walk",
+  "text": [
+   "A post office has three kinds of letters: 0 for the city, 1 for the country, and 2 for the world. **Sort them, without a second list and in one walk.**",
+   "Think of the laundry: keep a left group for 0 and a right group for 2. low is the next free place of the left group, high is the next free place of the right group, and mid is the letter that you look at now. Everything between mid and high is not checked yet."
+  ],
+  "code": "function sortThree(a)\n    low = 0\n    mid = 0\n    high = length(a) - 1\n    while mid <= high\n        if a[mid] == 0\n            swap a[low] and a[mid]\n            low = low + 1\n            mid = mid + 1\n        else if a[mid] == 2\n            swap a[mid] and a[high]\n            high = high - 1\n        else\n            mid = mid + 1",
+  "run": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "say": "0 goes to the left, 1 stays in the middle, and 2 goes to the right. Nothing is checked yet.",
+    "rows": [
+     [
+      "letters",
+      "*2^low/mid 0 1 2 0 1^high"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     10,
+     11,
+     12
+    ],
+    "say": "We looked at a 2. It goes to the front of the right group. The 1 that comes back is new, so mid stays and looks at it next.",
+    "rows": [
+     [
+      "letters",
+      "*1^low/mid 0 1 2 0^high ~2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13,
+     14
+    ],
+    "say": "We looked at a 1. It is already in the right group, so only mid moves.",
+    "rows": [
+     [
+      "letters",
+      "~1^low *0^mid 1 2 0^high ~2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "say": "We looked at a 0. It goes to the end of the left group. low and mid both move.",
+    "rows": [
+     [
+      "letters",
+      "~0 ~1^low *1^mid 2 0^high ~2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13,
+     14
+    ],
+    "say": "We looked at a 1. It is already in the right group, so only mid moves.",
+    "rows": [
+     [
+      "letters",
+      "~0 ~1^low ~1 *2^mid 0^high ~2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     10,
+     11,
+     12
+    ],
+    "say": "We looked at a 2. It goes to the front of the right group. The 0 that comes back is new, so mid stays and looks at it next.",
+    "rows": [
+     [
+      "letters",
+      "~0 ~1^low ~1 *0^mid/high ~2 ~2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "say": "We looked at a 0. It goes to the end of the left group. low and mid both move.",
+    "rows": [
+     [
+      "letters",
+      "~0 ~0 ~1^low ~1^high *2^mid ~2"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "In each step, either mid moves to the right or high moves to the left. So the unchecked part gets smaller by one, and after n steps it is empty. The time is O(n), and the memory is O(1). Normal sorting would take O(n log n)."
+  ]
+ },
+ "practice": [
+  [
+   "Trapping Rain Water",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "How high can the water rise over one single wall?",
+    "Write the way with two lists first.",
+    "Then use two fingers. The side with the lower maximum is certain."
+   ]
+  ],
+  [
+   "Sort Colors",
+   "This is the question from \"One more trick\".",
+   [
+    "Which groups do you keep, and what does each border mean?",
+    "A 0 goes to low, and a 2 goes to high. What do you do with a 1?",
+    "After a swap with high, look at the same place again."
+   ]
+  ],
+  [
+   "Move Zeroes",
+   "Only two groups. But the other numbers must keep their order.",
+   [
+    "Which position is the next free place for a number that is not 0?",
+    "Walk from left to right with one finger. The second one marks the free place.",
+    "If the number is not 0, swap it to the free place, and move the mark."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "The walls are 3 1 2. How much water stays over the wall in the middle?",
+   "options": [
+    "1",
+    "2",
+    "0"
+   ],
+   "why": "Left highest 3, right highest 2. The water rises to 2, and the wall is 1 high. 2 - 1 = 1."
+  },
+  {
+   "ask": "The left maximum is 4, and the right maximum is 6. Which place can you finish now?",
+   "options": [
+    "The one at the left finger",
+    "The one at the right finger",
+    "None, because there may be higher walls"
+   ],
+   "why": "On the left, the water runs away at 4. A higher wall on the right doesn’t change that."
+  },
+  {
+   "ask": "The walls are 1 2 3 4 5. How much water stays?",
+   "options": [
+    "0",
+    "4",
+    "10"
+   ],
+   "why": "For each wall, the highest wall on its left is the wall itself. So everything runs away to the left."
+  },
+  {
+   "ask": "You swap a 2 to the right side. Why does mid stay?",
+   "options": [
+    "The item that came back was not checked yet",
+    "Because 2 is the largest number",
+    "To save one step"
+   ],
+   "why": "It can be a 0, a 1 or a 2. You must look at it before you move on."
+  }
+ ]
+}

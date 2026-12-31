@@ -444,7 +444,7 @@
   "title": "Count the ranges with a given sum",
   "text": [
    "Now a harder question: **how many ranges have the sum 2?** The list is 1, 2, -1, 1. You don’t know where the ranges start or end.",
-   "You know the total now. A range that ends here has the sum 2 if the total before it was exactly \"total now - 2\". So the question becomes: **how many times have I seen that total?** A map can answer this. It is the partner idea from day 2."
+   "You know the total now. A range that ends here has the sum 2 if the total before it was exactly \"total now - 2\". So the question becomes: **how many times have I seen that total?** A map can answer this. It is the partner idea from Two Sum."
   ],
   "code": "function countWithSum(a, k)\n    seen = new map\n    seen[0] = 1\n    total = 0\n    found = 0\n    for each x in a\n        total = total + x\n        found = found + (seen[total - k] or 0)\n        seen[total] = (seen[total] or 0) + 1\n    return found",
   "run": [

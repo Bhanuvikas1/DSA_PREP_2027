@@ -147,19 +147,24 @@ export default function HomePage({ opensOrder }) {
   const progress = useProgress();
   const day = todayOf(progress);
   const isNew = progress.ready && daysSinceStart(progress) <= 0 && !totals(progress).daysDone && !totals(progress).solved;
+  const settings = <PlanSettings key={opensOrder ? 'order' : 'plan'} opensOrder={opensOrder} />;
+  const results = (
+    <section>
+      <h2>How far you are</h2>
+      <div className="trio">
+        <Numbers />
+        <Today />
+        <Streak day={day} />
+      </div>
+    </section>
+  );
   return (
     <>
       <Welcome isNew={isNew} />
       <main className="band home">
         <div className="in">
           <CatchUp />
-          <PlanSettings key={opensOrder ? 'order' : 'plan'} opensOrder={opensOrder} />
-          <h2>How far you are</h2>
-          <div className="trio">
-            <Numbers />
-            <Today />
-            <Streak day={day} />
-          </div>
+          {isNew ? <>{settings}{results}</> : <>{results}{settings}</>}
           <Options />
           <Part title="Every day of your plan"><PlanGrid /></Part>
           <Patterns />

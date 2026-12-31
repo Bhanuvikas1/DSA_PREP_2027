@@ -20,7 +20,7 @@ export function chaptersOf(progress) {
       features: [
         {
           id: 'home', title: 'Home', alt: 'Home with a greeting, the five stages, the settings of the plan, and a list of everything you can do',
-          text: `Home is the page of your plan. At the top you see the five stages of your road, and where you are. You set everything here, and you see every part of the site with one line about it. Below that is how far you are, with ${lessonsIn(progress)} squares, one for each lesson.`,
+          text: `Home is the page of your plan. At the top you see the five stages of your road, and how far you are. Below that you set up your plan, and you see every part of the site with one line about it. At the end are all ${lessonsIn(progress)} lessons as squares.`,
           steps: ['Choose your dates and your time under Your settings, and save them.', 'Press the button at the top right to start with the lesson of today.', 'Or choose anything else under Everything you can do. Coloured words show what waits for you.'],
           tip: 'The menu on the left lists the same pages. On a phone, it is at the bottom.', href: '#/', link: 'Open Home',
         },

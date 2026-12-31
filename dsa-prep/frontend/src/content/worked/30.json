@@ -1,0 +1,637 @@
+{
+ "growth": [
+  "n",
+  "n",
+  "n"
+ ],
+ "brief": {
+  "one": "Put a helper node in front of the list. Then the first node is no special case any more.",
+  "steps": [
+   "Put a helper node in front.",
+   "Walk to the node BEFORE the place where something changes.",
+   "Change the arrow, and return the node after the helper."
+  ]
+ },
+ "short": {
+  "pattern": "To change a list at some place, you need the node before this place. The helper gives even the first node somebody before it.",
+  "best": "Two pointers with a fixed distance find a place from the end in one walk.",
+  "cost": "One walk, one helper node and two pointers."
+ },
+ "life": [
+  [
+   "A row of people holding hands",
+   "To take one person out, the person before must let go and take the next hand. But who does it for the first person? A helper stands in front of the row, and then everybody has somebody before them."
+  ],
+  [
+   "An engine in front of a train",
+   "The engine carries no passengers. But every wagon, even the first one, hangs behind something. So you can take out any wagon in the same way."
+  ],
+  [
+   "Two friends with a rope",
+   "They walk with a rope of 3 metres between them. When the first one reaches the wall, the second one stands exactly 3 metres before it."
+  ],
+  [
+   "Two queues become one",
+   "At the airport, two sorted lines become one. Look only at the first person of each line, and choose one of them."
+  ]
+ ],
+ "pattern": {
+  "title": "A helper in front of the list",
+  "picture": "People stand in a row and hold hands. You want to take one of them out. The person before them must let go and take the hand of the next one. This is easy for everybody, except for the first person: nobody stands before them. So you put a helper in front of the row.",
+  "text": [
+   "To take a node out of a list, you change the arrow of the node **before** it. So you must stop one node earlier than you think.",
+   "The first node has no node before it. So many people write an extra \"if\" for this case. And this is the place where most mistakes happen.",
+   "The **dummy** node is a helper. It stands in front of the first node, and its value doesn’t matter. Now every real node has a node before it, and one rule works for all.",
+   "At the end, dummy.next is the head of your list. This is right even if the old head is gone.",
+   "The second idea of this lesson: **two pointers with a fixed distance**. They help if a question counts from the end."
+  ],
+  "rows": [
+   [
+    "list",
+    "*D^dummy → 5 → 2 → 8 → 6 → 3 → end"
+   ]
+  ],
+  "why": [
+   "**Why does the fixed distance work?** You don’t know how long the list is. But when the first pointer is past the end, the second one is exactly k + 1 steps behind it. So it stands before the kth node from the end. You found the place from the end, although you only walked forward.",
+   "**Why is k + 1 right, and not k?** With k, you would stand on the node that must go. But you need the node before it."
+  ],
+  "words": [
+   [
+    "Dummy",
+    "A helper node in front of the list. Its value is never used."
+   ],
+   [
+    "Tail",
+    "The last node of the list that you are building."
+   ],
+   [
+    "Relink",
+    "To change arrows, so that nodes have a new order."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "The **first** node can be removed or changed",
+    "Use a dummy node, and return dummy.next."
+   ],
+   [
+    "\"The nth node **from the end**\"",
+    "Two pointers with a fixed distance."
+   ],
+   [
+    "\"**Merge** two sorted lists\"",
+    "Build a new chain behind a dummy node."
+   ],
+   [
+    "\"Change only the nodes from place l to place r\"",
+    "Walk from the dummy to the node before l."
+   ]
+  ],
+  "other": [
+   [
+    "Only the **middle** or a circle is asked",
+    "Nothing changes in the list. Use the **slow and fast** runners."
+   ],
+   [
+    "You must find a node by its key in O(1)",
+    "A list alone is too slow. Use a **map and a list** together."
+   ],
+   [
+    "Merge many arrays, not lists",
+    "You need positions, and no helper node."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Remove all nodes with the value 7 from a linked list. The first nodes can also have a 7.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The head can disappear. With a dummy node, one rule is enough."
+   },
+   {
+    "ask": "Return the sum of all values in a linked list.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "You only walk and add. No arrow changes."
+   },
+   {
+    "ask": "Change the places of the first and the second node, the third and the fourth, and so on.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The head changes, and you need the node before each pair."
+   }
+  ]
+ },
+ "story": {
+  "title": "Take out the kth node from the end",
+  "text": [
+   "You get a linked list and a number k. **Take out the kth node, counted from the end**, and return the head. The last node has place 1. Here k is 2.",
+   "We use this list for the next pages."
+  ],
+  "rows": [
+   [
+    "list",
+    "5^5 → 2^4 → 8^3 → *6^2 → 3^1"
+   ],
+   [
+    "the answer",
+    "5 → 2 → 8 → 3"
+   ]
+  ],
+  "hand": [
+   "Count from the end: 3 has place 1, and 6 has place 2.",
+   "So the 6 must go.",
+   "The node before it is the 8. Its arrow must now point to the 3.",
+   "And if k were 5? Then the 5 must go. It is the head, and no node stands before it."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Copy everything",
+   "text": [
+    "Copy all nodes to an array. There you can count from the end easily. Then build the arrows again, without this node."
+   ],
+   "code": "nodes = all nodes of the list, in an array\nremove the item at position length(nodes) - k\nconnect each node of the array with the next one\nreturn the first node, or none",
+   "after": [
+    "**It is correct**, and it needs only O(n) steps.",
+    "**What is the waste?** We need room for all n nodes, and we write all arrows again. But only one arrow must change."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "Count first, and then walk again",
+   "text": [
+    "Walk once to count the nodes. Now you know the place from the front: it is n - k. Walk a second time to the node before it."
+   ],
+   "code": "n = number of nodes\nif k == n\n    return head.next\nnode = head\nrepeat n - k - 1 times\n    node = node.next\nnode.next = node.next.next\nreturn head",
+   "after": [
+    "**This is good.** No extra memory.",
+    "**But look at the \"if\".** The head needs its own rule. If you forget it, the program fails.",
+    "**What can be better?** One walk instead of two, and no special case."
+   ],
+   "cost": [
+    "O(n)",
+    "O(1)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "Which node must I find?",
+   "Not the one that goes, but the one before it. Its arrow changes."
+  ],
+  [
+   "What if the head must go?",
+   "Then there is no node before it. So I put one there: the dummy."
+  ],
+  [
+   "How can I count from the end, if I can only walk forward?",
+   "I send one pointer ahead. When it falls off the end, the other one is a fixed distance behind."
+  ],
+  [
+   "How large must the distance be?",
+   "To stand on the kth node from the end, k. To stand before it, k + 1. Here that is 3."
+  ]
+ ],
+ "code": "function removeFromEnd(head, k)\n    dummy = new ListNode(0, head)\n    front = dummy\n    back = dummy\n    repeat k + 1 times\n        front = front.next\n    while front is not none\n        front = front.next\n        back = back.next\n    back.next = back.next.next\n    return dummy.next",
+ "run": [
+  {
+   "lines": [
+    2,
+    3,
+    4
+   ],
+   "say": "We put a helper node D in front of the list. Both pointers start there.",
+   "rows": [
+    [
+     "list",
+     "*D^back/front → 5 → 2 → 8 → 6 → 3 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "front goes 3 steps ahead. Now the distance between the two pointers is 3, and it stays like this.",
+   "rows": [
+    [
+     "list",
+     "*D^back → 5 → 2 → *8^front → 6 → 3 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9
+   ],
+   "say": "Both go one step. front is at 6, and back is at 5.",
+   "rows": [
+    [
+     "list",
+     "D → *5^back → 2 → 8 → *6^front → 3 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9
+   ],
+   "say": "Both go one step. front is at 3, and back is at 2.",
+   "rows": [
+    [
+     "list",
+     "D → 5 → *2^back → 8 → 6 → *3^front → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9
+   ],
+   "say": "Both go one step. front is past the end. back is at 8. The node after it is the one that must go: 6.",
+   "rows": [
+    [
+     "list",
+     "D → 5 → 2 → *8^back → 6 → 3 → *end^front"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10
+   ],
+   "say": "The arrow of 8 now jumps over 6 and points to 3. The 6 is out of the list.",
+   "rows": [
+    [
+     "list",
+     "D → 5 → 2 → *8^back → 3 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    11
+   ],
+   "say": "The helper node has done its work. We return the node after it, the 5.",
+   "rows": [
+    [
+     "answer",
+     "*5^head → 2 → 8 → 3 → end"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "dummy = new ListNode(0, head)",
+   "A new node with the value 0. Its arrow points to the old head."
+  ],
+  [
+   "repeat k + 1 times",
+   "One step more than k, because we want to stop before the node that goes."
+  ],
+  [
+   "while front is not none",
+   "front must really be past the end, and not only at the last node."
+  ],
+  [
+   "back.next = back.next.next",
+   "Jump over one node. The node itself doesn’t change, but nobody points to it any more."
+  ],
+  [
+   "return dummy.next",
+   "Never return head here. The old head can be the node that we took out."
+  ]
+ ],
+ "time": [
+  "front walks along the list once, and that is n + 1 steps with the helper. back walks a part of this way. So it is **O(n)**.",
+  "The way with two walks is also O(n). The new one is not faster in big O. But it needs only one walk, and it has no special case. In an interview, this second point is worth more."
+ ],
+ "space": [
+  "One helper node and two pointers. This doesn’t grow with the list: **O(1)**.",
+  "Merging two lists also needs O(1). We don’t copy the nodes, we only hang them behind each other."
+ ],
+ "say": "I use a dummy node so that removing the head is not a special case. One pointer goes k + 1 steps ahead, then both move together. When the first one is past the end, the second one stands just before the node to remove. One pass, O(n) time, O(1) space.",
+ "tips": [
+  [
+   "Ask first: \"Can the head change?\"",
+   "If yes, or if you are not sure, begin with a dummy node. It costs nothing."
+  ],
+  [
+   "Look for the node before",
+   "In a list you always change the arrow of the node before the place."
+  ],
+  [
+   "Find the distance with a tiny example",
+   "Take 2 nodes and k = 2. The head must go. So back must stay at the dummy, and front must be past the end: 3 steps. That is k + 1."
+  ],
+  [
+   "When you build a list, keep the tail",
+   "Hang the new node behind the tail, and then move the tail. If you forget to move it, you write over the last node."
+  ],
+  [
+   "Write down which arrows change",
+   "For a part from l to r there are only two outer arrows: into the part, and out of it."
+  ]
+ ],
+ "skeleton": {
+  "code": "dummy = new ListNode(0, head)\nbefore = dummy\nwalk with before to the node in front of the place\nchange before.next\nreturn dummy.next",
+  "change": [
+   [
+    "Place from the end",
+    "Two pointers with a distance of k + 1."
+   ],
+   [
+    "Merge two lists",
+    "Start with an empty dummy, and hang nodes behind the tail."
+   ],
+   [
+    "Turn a part around",
+    "before stays, and the nodes after it are turned."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Going only k steps ahead",
+   "Then back stands on the 6 and not on the 8. You take out the 3 instead of the 6.",
+   "Go k + 1 steps ahead from the dummy."
+  ],
+  [
+   "Returning head",
+   "If the head was taken out, you return the node that should be gone.",
+   "Return dummy.next."
+  ],
+  [
+   "Forgetting tail = tail.next when you merge",
+   "Each new node takes the place of the last one. At the end, only a small part of the list is left.",
+   "Move the tail after each node."
+  ],
+  [
+   "Forgetting the rest of a list",
+   "You merge 2 5 9 and 3 4 7. After the 7, list b is empty, and the 9 is missing.",
+   "After the loop, hang the rest of the other list behind the tail."
+  ]
+ ],
+ "more": {
+  "title": "Two sorted lists become one",
+  "text": [
+   "You have two sorted lists. **Make one sorted list from them.** The smallest node that is left always stands at the front of one of the two lists. So compare only the two fronts.",
+   "And which node is the first one of the new list? We don’t know it before we start. The dummy solves this: we hang everything behind it."
+  ],
+  "code": "function merge(a, b)\n    dummy = new ListNode(0)\n    tail = dummy\n    while a is not none and b is not none\n        if a.val <= b.val\n            tail.next = a\n            a = a.next\n        else\n            tail.next = b\n            b = b.next\n        tail = tail.next\n    if a is not none\n        tail.next = a\n    else\n        tail.next = b\n    return dummy.next",
+  "run": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "say": "The new list begins with a helper node D. tail is its last node.",
+    "rows": [
+     [
+      "list a",
+      "*2^a → 5 → 9 → end"
+     ],
+     [
+      "list b",
+      "*3^b → 4 → 7 → end"
+     ],
+     [
+      "new list",
+      "*D^tail"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     11
+    ],
+    "say": "2 is smaller than 3. So we hang the 2 behind the tail.",
+    "rows": [
+     [
+      "list a",
+      "*5^a → 9 → end"
+     ],
+     [
+      "list b",
+      "*3^b → 4 → 7 → end"
+     ],
+     [
+      "new list",
+      "D → *2^tail"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11
+    ],
+    "say": "3 is smaller than 5. So we hang the 3 behind the tail.",
+    "rows": [
+     [
+      "list a",
+      "*5^a → 9 → end"
+     ],
+     [
+      "list b",
+      "*4^b → 7 → end"
+     ],
+     [
+      "new list",
+      "D → 2 → *3^tail"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11
+    ],
+    "say": "4 is smaller than 5. So we hang the 4 behind the tail.",
+    "rows": [
+     [
+      "list a",
+      "*5^a → 9 → end"
+     ],
+     [
+      "list b",
+      "*7^b → end"
+     ],
+     [
+      "new list",
+      "D → 2 → 3 → *4^tail"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     11
+    ],
+    "say": "5 is smaller than 7. So we hang the 5 behind the tail.",
+    "rows": [
+     [
+      "list a",
+      "*9^a → end"
+     ],
+     [
+      "list b",
+      "*7^b → end"
+     ],
+     [
+      "new list",
+      "D → 2 → 3 → 4 → *5^tail"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11
+    ],
+    "say": "7 is smaller than 9. So we hang the 7 behind the tail.",
+    "rows": [
+     [
+      "list a",
+      "*9^a → end"
+     ],
+     [
+      "list b",
+      "*end^b"
+     ],
+     [
+      "new list",
+      "D → 2 → 3 → 4 → 5 → *7^tail"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     12,
+     13
+    ],
+    "say": "One list is empty. The rest of the other one is sorted already, so one arrow is enough: 9 hangs behind the tail.",
+    "rows": [
+     [
+      "new list",
+      "D → 2 → 3 → 4 → 5 → 7 → 9 → end"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     16
+    ],
+    "say": "We return the node after D. That is the 2.",
+    "rows": [
+     [
+      "answer",
+      "*2^head → 3 → 4 → 5 → 7 → 9 → end"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Each step places one node, so it is O(n + m), and we need only O(1) memory. You will need this again in the lesson about **merge sort**: it is the heart of it."
+  ]
+ },
+ "practice": [
+  [
+   "Merge Two Sorted Lists",
+   "This is the question from \"One more trick\".",
+   [
+    "Where is the smallest node of all? At the front of one of the lists.",
+    "Start with a dummy node, and hang the smaller front behind the tail.",
+    "When one list is empty, one arrow adds the whole rest of the other one."
+   ]
+  ],
+  [
+   "Remove Nth Node From End of List",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "Which node do you need, if one node must go?",
+    "Send one pointer ahead. How far, so that the other one stops before the node?",
+    "Start both at the dummy, with a distance of n + 1."
+   ]
+  ],
+  [
+   "Reverse Linked List II",
+   "A dummy node together with turning arrows around.",
+   [
+    "The part can begin at the head. What helps you there?",
+    "Walk to the node before the part. It stays where it is.",
+    "Turn around the nodes from left to right. Then connect: the node before points to the new first node of the part, and the old first node points to the rest."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "What is the dummy node good for?",
+   "options": [
+    "Every real node has a node before it",
+    "It makes the list sorted",
+    "It counts the nodes"
+   ],
+   "why": "So the head is no special case, and one rule works for all nodes."
+  },
+  {
+   "ask": "You want to take out the 3rd node from the end. How many steps does the first pointer go ahead from the dummy?",
+   "options": [
+    "4",
+    "3",
+    "2"
+   ],
+   "why": "k + 1 = 4. So the second pointer stops before the 3rd node from the end."
+  },
+  {
+   "ask": "Why do we return dummy.next and not head?",
+   "options": [
+    "The old head may be gone",
+    "dummy.next is faster",
+    "head is always none at the end"
+   ],
+   "why": "If the head was taken out or changed, only dummy.next is right."
+  },
+  {
+   "ask": "You merge two sorted lists, and one of them is empty now. What do you do?",
+   "options": [
+    "Hang the whole rest of the other list behind the tail",
+    "Stop, the list is ready",
+    "Compare all nodes that are left"
+   ],
+   "why": "The rest is sorted already, and it is not smaller than the tail. One arrow is enough."
+  }
+ ]
+}

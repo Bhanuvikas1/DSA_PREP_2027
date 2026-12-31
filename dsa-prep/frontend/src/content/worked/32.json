@@ -1,0 +1,750 @@
+{
+ "growth": [
+  "n2",
+  "n2",
+  "nlog"
+ ],
+ "brief": {
+  "one": "Cut the list in half, sort both halves in the same way, and merge two sorted halves with one walk.",
+  "steps": [
+   "Cut the list in the middle, until each piece has only one item.",
+   "Merge two sorted pieces: always take the smaller front item.",
+   "Go on until everything is one sorted list again."
+  ]
+ },
+ "short": {
+  "pattern": "Sorting is slow, but merging two sorted lists is fast. So do most of the work by merging.",
+  "best": "Sort the left half, sort the right half, and merge.",
+  "cost": "About log n levels, and one walk over all items on each level: n × log n."
+ },
+ "life": [
+  [
+   "A pile of exam papers",
+   "Four teachers each sort a quarter of the pile. Then they put two sorted piles together, and again two. This is much faster than one teacher alone."
+  ],
+  [
+   "Two sorted decks of cards",
+   "You see only the two top cards. The smaller one is the next card, always. You never need to look deeper."
+  ],
+  [
+   "Searching in many offices",
+   "Each office sorts its own letters. The head office only merges the sorted boxes."
+  ],
+  [
+   "A big question",
+   "Cut it into two smaller questions of the same kind. Answer both. Then put the answers together. This idea is called \"divide and conquer\"."
+  ]
+ ],
+ "pattern": {
+  "title": "Cut, solve, put together",
+  "picture": "You must sort a big pile of exam papers. You give one half to a friend. Both of you sort your half. Then you lay the two sorted piles next to each other, and always take the smaller one of the two top papers. And how does your friend sort their half? In the same way: with another friend.",
+  "text": [
+   "**Merging is easy.** If two piles are sorted, the smallest paper of all is on top of one of them. So one look at two papers tells you which one is next. For n papers you need only n such looks.",
+   "**But who sorts the halves?** The same function. It cuts its pile again and merges again. A function that calls itself is called a **recursive** function.",
+   "**When does it stop?** A pile with one paper is sorted already. There is nothing to do.",
+   "So merge sort doesn’t really \"sort\" anywhere. It only cuts and merges, and at the end everything is sorted.",
+   "This way of thinking is called **divide and conquer**: cut the problem, solve the parts, and combine the answers. It works for many questions, not only for sorting."
+  ],
+  "rows": [
+   [
+    "left",
+    "*2 5 8"
+   ],
+   [
+    "right",
+    "*1 6 7"
+   ],
+   [
+    "together",
+    "1^next"
+   ]
+  ],
+  "why": [
+   "**Why is it so much faster?** Simple sorting compares each item with nearly all others. In a merge, each item is compared only with the front of the other pile. All others behind it are larger, and we know this without looking.",
+   "**A gift for free:** when we merge, all items of the left half stood before all items of the right half. So we can also **count** things between left and right. Many hard questions use this."
+  ],
+  "words": [
+   [
+    "Merge",
+    "To make one sorted list from two sorted lists."
+   ],
+   [
+    "Recursive",
+    "A function that calls itself, with a smaller question."
+   ],
+   [
+    "Divide and conquer",
+    "Cut the problem, solve the parts, and combine the answers."
+   ],
+   [
+    "Stable",
+    "A sort is stable if equal items keep their old order."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Sort in **O(n log n)**, without a ready-made function\"",
+    "Merge sort is safe: it is never slower than that."
+   ],
+   [
+    "\"Sort a **linked list**\"",
+    "Merging needs no jumps, only the two front nodes."
+   ],
+   [
+    "\"Count pairs i < j where the left one is **larger**\"",
+    "Count while you merge."
+   ],
+   [
+    "Equal items must **keep their order**",
+    "Merge sort is stable, if you take the left one first."
+   ]
+  ],
+  "other": [
+   [
+    "You only need the kth largest item",
+    "Don’t sort everything. Use **quickselect**."
+   ],
+   [
+    "The numbers are small, for example from 0 to 100",
+    "**Count** how often each one appears. That is O(n)."
+   ],
+   [
+    "Only sorting is a small step of your question",
+    "Use the sort function of your language."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "For each number of a list, how many smaller numbers stand after it? Up to 100,000 numbers.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "You compare left with right. Count while you merge."
+   },
+   {
+    "ask": "Find the largest number in a list.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "One walk is enough. Sorting would be too much work."
+   },
+   {
+    "ask": "Sort a linked list with a million nodes, by changing only arrows.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Cut it in the middle, sort both halves, and merge them."
+   }
+  ]
+ },
+ "story": {
+  "title": "Sort 8 cards",
+  "text": [
+   "You have 8 cards with numbers. **Sort them from small to large.** You may not use a ready-made sort function.",
+   "We use these cards for the next pages."
+  ],
+  "rows": [
+   [
+    "cards",
+    "6 3 8 1 5 2 7 4"
+   ],
+   [
+    "the answer",
+    "1 2 3 4 5 6 7 8"
+   ]
+  ],
+  "hand": [
+   "Look at the left half: 6 3 8 1. Sorted, it is 1 3 6 8.",
+   "The right half: 5 2 7 4. Sorted, it is 2 4 5 7.",
+   "Now compare only the fronts. 1 or 2? Take 1. Then 3 or 2? Take 2. Then 3 or 4? Take 3.",
+   "After 8 small steps, all cards are in order."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Always look for the smallest",
+   "text": [
+    "Look at all cards and find the smallest one. Put it in front. Then look for the smallest one of the rest, and so on."
+   ],
+   "code": "for i from 0 to n - 1\n    best = i\n    for j from i + 1 to n - 1\n        if a[j] < a[best]\n            best = j\n    swap a[i] and a[best]",
+   "after": [
+    "**It is correct**, and it needs no extra memory.",
+    "**It is slow.** For 8 cards we make 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 comparisons. For 100,000 cards it is about 5 billion.",
+    "**What is the waste?** In each round we look at all cards again, and forget everything that we saw."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Cut once, then merge",
+   "text": [
+    "Sort only the left half in the slow way, and then the right half. Then merge both halves with one walk."
+   ],
+   "code": "sort the left half in the slow way\nsort the right half in the slow way\nmerge both halves",
+   "after": [
+    "**Count again.** Each half has 4 cards, so it needs 3 + 2 + 1 = 6 comparisons. Two halves: 12. The merge needs at most 7. Together 19 instead of 28.",
+    "**For many cards, one cut saves half of the work.** That is good, but it is still O(n²).",
+    "**And now the big idea:** if one cut saves half of the work, why do we cut only once?"
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n log n)",
+  "O(n)"
+ ],
+ "idea": [
+  [
+   "One cut saved half of the work. What about the two halves?",
+   "I can cut them too. And then their halves again."
+  ],
+  [
+   "How long can I go on?",
+   "Until a piece has only one card. One card is always sorted."
+  ],
+  [
+   "Then who sorts?",
+   "Nobody! Only the merging is left: 1 card with 1 card, 2 with 2, and 4 with 4."
+  ],
+  [
+   "How much work is one level?",
+   "On each level, every card is moved once. So 8 cards need 8 steps for each level, and there are only 3 levels."
+  ]
+ ],
+ "code": "function sort(a, tmp, lo, hi)\n    if hi - lo < 2\n        return\n    mid = floor((lo + hi) / 2)\n    sort(a, tmp, lo, mid)\n    sort(a, tmp, mid, hi)\n    i = lo\n    j = mid\n    for k from lo to hi - 1\n        if j == hi or i < mid and a[i] <= a[j]\n            tmp[k] = a[i]\n            i = i + 1\n        else\n            tmp[k] = a[j]\n            j = j + 1\n    copy tmp[lo .. hi - 1] back to a",
+ "run": [
+  {
+   "lines": [
+    4,
+    5,
+    6
+   ],
+   "say": "We cut the pile in the middle, then each half again, and again. At the end, each pile has only one card. One card alone is always sorted.",
+   "rows": [
+    [
+     "1 pile",
+     "6 3 8 1 5 2 7 4"
+    ],
+    [
+     "2 piles",
+     "6 3 8 1 | 5 2 7 4"
+    ],
+    [
+     "4 piles",
+     "6 3 | 8 1 | 5 2 | 7 4"
+    ],
+    [
+     "8 piles",
+     "6 | 3 | 8 | 1 | 5 | 2 | 7 | 4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    16
+   ],
+   "say": "Two piles with one card: 6 and 3. The smaller one goes first: 3 6.",
+   "rows": [
+    [
+     "left",
+     "6"
+    ],
+    [
+     "right",
+     "3"
+    ],
+    [
+     "together",
+     "*3 *6"
+    ],
+    [
+     "all cards",
+     "*3 *6 8 1 5 2 7 4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    16
+   ],
+   "say": "Two piles with one card: 8 and 1. The smaller one goes first: 1 8.",
+   "rows": [
+    [
+     "left",
+     "8"
+    ],
+    [
+     "right",
+     "1"
+    ],
+    [
+     "together",
+     "*1 *8"
+    ],
+    [
+     "all cards",
+     "3 6 *1 *8 5 2 7 4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    16
+   ],
+   "say": "Two sorted piles: 3 6 and 1 8. We always take the smaller front card. Together: 1 3 6 8.",
+   "rows": [
+    [
+     "left",
+     "3 6"
+    ],
+    [
+     "right",
+     "1 8"
+    ],
+    [
+     "together",
+     "*1 *3 *6 *8"
+    ],
+    [
+     "all cards",
+     "*1 *3 *6 *8 5 2 7 4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    16
+   ],
+   "say": "Two piles with one card: 5 and 2. The smaller one goes first: 2 5.",
+   "rows": [
+    [
+     "left",
+     "5"
+    ],
+    [
+     "right",
+     "2"
+    ],
+    [
+     "together",
+     "*2 *5"
+    ],
+    [
+     "all cards",
+     "1 3 6 8 *2 *5 7 4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    16
+   ],
+   "say": "Two piles with one card: 7 and 4. The smaller one goes first: 4 7.",
+   "rows": [
+    [
+     "left",
+     "7"
+    ],
+    [
+     "right",
+     "4"
+    ],
+    [
+     "together",
+     "*4 *7"
+    ],
+    [
+     "all cards",
+     "1 3 6 8 2 5 *4 *7"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    16
+   ],
+   "say": "Two sorted piles: 2 5 and 4 7. We always take the smaller front card. Together: 2 4 5 7.",
+   "rows": [
+    [
+     "left",
+     "2 5"
+    ],
+    [
+     "right",
+     "4 7"
+    ],
+    [
+     "together",
+     "*2 *4 *5 *7"
+    ],
+    [
+     "all cards",
+     "1 3 6 8 *2 *4 *5 *7"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    16
+   ],
+   "say": "Two sorted piles: 1 3 6 8 and 2 4 5 7. We always take the smaller front card. Together: 1 2 3 4 5 6 7 8.",
+   "rows": [
+    [
+     "left",
+     "1 3 6 8"
+    ],
+    [
+     "right",
+     "2 4 5 7"
+    ],
+    [
+     "together",
+     "*1 *2 *3 *4 *5 *6 *7 *8"
+    ],
+    [
+     "all cards",
+     "*1 *2 *3 *4 *5 *6 *7 *8"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if hi - lo < 2",
+   "The piece goes from lo to hi, and hi doesn’t belong to it. So hi - lo is the number of cards. With 0 or 1 card, we are done."
+  ],
+  [
+   "sort(a, tmp, lo, mid)",
+   "We trust that this sorts the left half. You don’t need to think about how. It is the same function with a smaller question."
+  ],
+  [
+   "if j == hi or i < mid and a[i] <= a[j]",
+   "Take the left card if the right pile is empty, or if the left card is not larger. The \"or equal\" makes the sort stable."
+  ],
+  [
+   "copy tmp[lo .. hi - 1] back to a",
+   "We can’t merge directly inside a, because we would write over cards that we still need. So we use one helper list for all merges."
+  ]
+ ],
+ "time": [
+  "**Count the levels.** 8 cards: pieces of 4, then 2, then 1. So there are 3 levels. If you double the cards, you get only one more level. This number is called **log n**. For a million cards it is about 20.",
+  "**Count the work for one level.** On each level, all n cards are merged once. That is n steps.",
+  "**Together:** n steps on each of log n levels, so **O(n log n)**. For a million cards that is about 20 million steps. The slow way would need 500 billion.",
+  "And it is always the same. It doesn’t matter if the cards were sorted before or not."
+ ],
+ "space": [
+  "The helper list tmp has room for n cards: **O(n)**.",
+  "The calls wait for each other, but at most log n calls wait at the same time. That is small.",
+  "For a **linked list** you need no helper list, because you only change arrows. Only the waiting calls are left: O(log n)."
+ ],
+ "say": "Merge sort splits the array in half, sorts both halves recursively and merges them in linear time. There are log n levels with n work each, so it is O(n log n) in every case. It needs O(n) extra space, and it is stable because I take from the left on ties.",
+ "tips": [
+  [
+   "Trust the function",
+   "Don’t follow all calls in your head. Say: \"Now both halves are sorted. How do I put them together?\""
+  ],
+  [
+   "First write the end of the recursion",
+   "What is the smallest question, with an answer that you know at once? Here: 0 or 1 item."
+  ],
+  [
+   "Use one helper list for all merges",
+   "A new list in each call works too, but it is slower."
+  ],
+  [
+   "Think about \"or equal\"",
+   "If the left one goes first when both are equal, the old order stays."
+  ],
+  [
+   "For counting: what do I know at the moment of the merge?",
+   "All left items stood before all right items, and both halves are sorted. Use these two facts."
+  ]
+ ],
+ "skeleton": {
+  "code": "function solve(lo, hi)\n    if there are fewer than 2 items\n        return the easy answer\n    mid = the middle\n    left = solve(lo, mid)\n    right = solve(mid, hi)\n    merge both halves, and count what lies between them\n    return left + right + what you counted",
+  "change": [
+   [
+    "Sort a linked list",
+    "Find the middle with slow and fast, cut there, and merge with a helper node."
+   ],
+   [
+    "Count pairs",
+    "Add up the pairs inside the left half, inside the right half, and between them."
+   ],
+   [
+    "Merge many lists",
+    "Merge two and two, until one is left."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Forgetting the end of the recursion",
+   "A piece with 1 card is cut into 0 cards and 1 card, and again, and again. The program never stops, until it crashes.",
+   "Return at once if there are fewer than 2 items."
+  ],
+  [
+   "Merging directly inside the list",
+   "You merge 3 6 and 1 8. The 1 goes to the first place and writes over the 3. The 3 is lost.",
+   "Write to tmp first, and then copy back."
+  ],
+  [
+   "Forgetting the rest of a pile",
+   "You merge 1 3 6 8 and 2 4 5 7. When the right pile is empty, the 8 is still waiting.",
+   "Go on until both piles are empty."
+  ],
+  [
+   "Cutting a linked list without a real cut",
+   "The last node of the left half still points to the right half. So the left half never gets smaller, and the program never stops.",
+   "Set the arrow at the end of the left half to none."
+  ]
+ ],
+ "more": {
+  "title": "Count while you merge",
+  "text": [
+   "How far is a list from being sorted? Count all pairs in which a **larger** card stands **before** a smaller one. The slow way tests all pairs.",
+   "Now look at one merge. The left half is 2 5 8 and the right half is 1 6 7. When we take a card from the right, all cards that still wait on the left are larger. And they all stood before it. So we can count them **all at once**."
+  ],
+  "code": "count = 0\nwhile i < length(left) or j < length(right)\n    if j == length(right) or i < length(left) and left[i] <= right[j]\n        take left[i]\n        i = i + 1\n    else\n        take right[j]\n        count = count + length(left) - i\n        j = j + 1",
+  "run": [
+   {
+    "lines": [
+     7,
+     8,
+     9
+    ],
+    "say": "Take the 1 from the right. 3 left cards are still waiting: 2, 5, 8. They are all larger and stood before the 1. So we count 3.",
+    "rows": [
+     [
+      "left",
+      "*2 5 8"
+     ],
+     [
+      "right",
+      "*1 6 7"
+     ],
+     [
+      "together",
+      "1"
+     ],
+     [
+      "vars",
+      "count=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "Take the 2 from the left. It jumps over nobody, so we count nothing.",
+    "rows": [
+     [
+      "left",
+      "*2 5 8"
+     ],
+     [
+      "right",
+      "~1 *6 7"
+     ],
+     [
+      "together",
+      "1 2"
+     ],
+     [
+      "vars",
+      "count=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "Take the 5 from the left. It jumps over nobody, so we count nothing.",
+    "rows": [
+     [
+      "left",
+      "~2 *5 8"
+     ],
+     [
+      "right",
+      "~1 *6 7"
+     ],
+     [
+      "together",
+      "1 2 5"
+     ],
+     [
+      "vars",
+      "count=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7,
+     8,
+     9
+    ],
+    "say": "Take the 6 from the right. 1 left card is still waiting: 8. It is larger and stood before the 6. So we count 1.",
+    "rows": [
+     [
+      "left",
+      "~2 ~5 *8"
+     ],
+     [
+      "right",
+      "~1 *6 7"
+     ],
+     [
+      "together",
+      "1 2 5 6"
+     ],
+     [
+      "vars",
+      "count=4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7,
+     8,
+     9
+    ],
+    "say": "Take the 7 from the right. 1 left card is still waiting: 8. It is larger and stood before the 7. So we count 1.",
+    "rows": [
+     [
+      "left",
+      "~2 ~5 *8"
+     ],
+     [
+      "right",
+      "~1 ~6 *7"
+     ],
+     [
+      "together",
+      "1 2 5 6 7"
+     ],
+     [
+      "vars",
+      "count=5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "Take the 8 from the left. It jumps over nobody, so we count nothing.",
+    "rows": [
+     [
+      "left",
+      "~2 ~5 *8"
+     ],
+     [
+      "right",
+      "~1 ~6 ~7"
+     ],
+     [
+      "together",
+      "1 2 5 6 7 8"
+     ],
+     [
+      "vars",
+      "count=5"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "There are 5 pairs between the two halves. Do this in every merge of merge sort, and add everything up. Then you have counted all pairs of the whole list, in O(n log n) instead of O(n²)."
+  ]
+ },
+ "practice": [
+  [
+   "Sort an Array",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "What is the smallest list that is always sorted?",
+    "Cut in the middle, call the function for both halves, and then merge.",
+    "Use one helper list. Take the left item if it is not larger than the right one."
+   ]
+  ],
+  [
+   "Sort List",
+   "The same idea for a linked list.",
+   [
+    "You can’t jump to the middle. Which two runners find it?",
+    "Cut the list there: the last node of the left half must point to none. For two nodes, the left half must have one node, so let fast start one step ahead.",
+    "Sort both halves, and merge them behind a helper node."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "You merge two sorted piles. Where can the smallest card be?",
+   "options": [
+    "On top of one of the two piles",
+    "Anywhere in the left pile",
+    "In the middle of one pile"
+   ],
+   "why": "Each pile is sorted, so its smallest card is on top. The smallest one of all must be one of these two."
+  },
+  {
+   "ask": "You have 16 cards. How many levels of merging are there?",
+   "options": [
+    "4",
+    "8",
+    "16"
+   ],
+   "why": "Pieces of 1 become 2, then 4, then 8, then 16. These are 4 levels."
+  },
+  {
+   "ask": "Why do we stop at one card?",
+   "options": [
+    "One card is always sorted",
+    "One card can’t be merged",
+    "The memory is full"
+   ],
+   "why": "It is the smallest question, and we know its answer without any work."
+  },
+  {
+   "ask": "In a merge, you take a card from the right pile, and 3 cards are waiting on the left. What do you know?",
+   "options": [
+    "All 3 are larger and stood before it",
+    "All 3 are smaller",
+    "Nothing about them"
+   ],
+   "why": "The first of the three is larger, and the others behind it are at least as large. The left half stood before the right half."
+  }
+ ]
+}

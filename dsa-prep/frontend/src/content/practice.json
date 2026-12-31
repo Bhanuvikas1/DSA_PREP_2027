@@ -478,5 +478,125 @@
   "difficulty": "Hard",
   "minutes": 35,
   "day": 26
+ },
+ "n1291": {
+  "title": "One Third of the Way",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 29
+ },
+ "n1292": {
+  "title": "Minutes to the Last Stop",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 29
+ },
+ "n1293": {
+  "title": "Second Half First",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 29
+ },
+ "n1294": {
+  "title": "Lost in the Museum",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 29
+ },
+ "n1301": {
+  "title": "Nobody Smaller Behind",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 30
+ },
+ "n1302": {
+  "title": "Please Come to the Front",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 30
+ },
+ "n1303": {
+  "title": "Time for a Break",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 30
+ },
+ "n1304": {
+  "title": "Two Lanes Become One",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 30
+ },
+ "n1311": {
+  "title": "Leaving the Queue",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 31
+ },
+ "n1312": {
+  "title": "Votes That Can Change",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 31
+ },
+ "n1313": {
+  "title": "The Toy Shelf",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 31
+ },
+ "n1314": {
+  "title": "May I Stand Next to You?",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 31
+ },
+ "n1321": {
+  "title": "Down into the Valley",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 32
+ },
+ "n1322": {
+  "title": "Sorted by the Last Digit",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 32
+ },
+ "n1323": {
+  "title": "Big Drops",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 32
+ },
+ "n1324": {
+  "title": "All Possible Profits",
+  "difficulty": "Hard",
+  "minutes": 40,
+  "day": 32
+ },
+ "n1331": {
+  "title": "Equal Points, Equal Chance",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 33
+ },
+ "n1332": {
+  "title": "Taxis for Everyone",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 33
+ },
+ "n1333": {
+  "title": "Fair Judges",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 33
+ },
+ "n1334": {
+  "title": "As Few Bags as Possible",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 33
  }
 }

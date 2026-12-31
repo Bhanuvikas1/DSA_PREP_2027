@@ -11,7 +11,8 @@ export const sectionsOf = (today, { loginRequired, ownsSite }) => [
   },
   {
     title: 'Practise', icon: 'contests', pages: [
-      ['contests', 'Contests', 'contests', 'Three problems, 70 minutes'], ['drill', 'Guess the pattern', 'drill', 'A five-minute game'],
+      ['contests', 'Contests', 'contests', 'Three problems, 70 minutes'], ['interview', 'Interview practice', 'interview', 'Mixed questions before an interview'],
+      ['drill', 'Guess the pattern', 'drill', 'A five-minute game'],
       ['revision', 'Revision', 'revision', 'Problems to solve again'], ['solved', 'Solved problems', 'solved', 'Your code and your ideas'],
       ['community', 'Community problems', 'community', 'Written by other users'],
     ],

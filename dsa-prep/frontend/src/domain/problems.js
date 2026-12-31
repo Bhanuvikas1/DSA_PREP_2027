@@ -18,7 +18,7 @@ export function aboutProblem(progress, id) {
   const written = communityProblem(id);
   if (written) return { title: written.title, difficulty: written.difficulty, topics: [written.pattern], href: communityLink(written.id) };
   const extra = PRACTICE[id];
-  if (extra) return { title: extra.title, difficulty: extra.difficulty, topics: [extra.pattern], href: practiceLink(id) };
+  if (extra) return { title: extra.title, difficulty: extra.difficulty, topics: extra.topics, href: practiceLink(id) };
   const p = PROBLEMS[id];
   return { title: p.title, difficulty: p.difficulty, topics: [p.pattern], href: dayLink(progress, dayOfProblem(progress, id), p.topic ? 'question' : 'problems') };
 }

@@ -406,5 +406,77 @@
   "difficulty": "Medium",
   "minutes": 28,
   "day": 23
+ },
+ "n1241": {
+  "title": "The Missing Lamp",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 24
+ },
+ "n1242": {
+  "title": "The Larger Half of the Cards",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 24
+ },
+ "n1243": {
+  "title": "Above the Clouds",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 24
+ },
+ "n1244": {
+  "title": "The Next Bus on the Round List",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 24
+ },
+ "n1251": {
+  "title": "Filling the Pool",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 25
+ },
+ "n1252": {
+  "title": "The Largest Letters",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 25
+ },
+ "n1253": {
+  "title": "The Smallest Battery",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 25
+ },
+ "n1254": {
+  "title": "Machines That Need a Break",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 25
+ },
+ "n1261": {
+  "title": "Teams of Similar Age",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 26
+ },
+ "n1262": {
+  "title": "What Did the Price Do?",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 26
+ },
+ "n1263": {
+  "title": "Trucks with Few Places",
+  "difficulty": "Hard",
+  "minutes": 32,
+  "day": 26
+ },
+ "n1264": {
+  "title": "Red or Blue, but Not Both",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 26
  }
 }

@@ -1,0 +1,506 @@
+{
+ "growth": [
+  "n",
+  "log",
+  "log"
+ ],
+ "brief": {
+  "one": "The list was cut and turned. But one of the two halves is always in perfect order.",
+  "steps": [
+   "Look at the middle. Find out which side is in order.",
+   "Check if your number must be in this side. Its two ends tell you.",
+   "Go on with this side, or with the other one."
+  ]
+ },
+ "short": {
+  "pattern": "There is only one cut, so it can damage only one half.",
+  "best": "First ask \"which half is in order?\", and then \"is x in it?\"",
+  "cost": "Half of the places are gone in each step, as in a normal binary search."
+ },
+ "life": [
+  [
+   "A pile of cards after cutting",
+   "The cards were sorted. Then somebody took the upper part and put it under the rest. Now there are two sorted parts, one after the other."
+  ],
+  [
+   "A book that was bound wrongly",
+   "The book begins with page 120, goes on to page 200, and then comes page 1. You look for page 150. You open the middle and see page 190. You still know where to go."
+  ],
+  [
+   "A clock",
+   "The hours go 9, 10, 11, 12, 1, 2, 3. There is one jump. All the rest is in order."
+  ],
+  [
+   "Walking up a hill in the fog",
+   "You can’t see the top. But if the next step goes up, there must be a top in this direction. This is the idea of the extra question."
+  ]
+ ],
+ "pattern": {
+  "title": "One half is always in order",
+  "picture": "Books stand in a row, sorted by number. Somebody takes the front part and puts it at the back. Now the row begins with 6 and goes up to 11, and then it jumps down to 1. You stand in the middle of the row. On one side of you is the jump. On the other side, everything is perfect.",
+  "text": [
+   "Normal binary search says: \"My number is smaller, so I go left.\" Here that can be wrong, because small numbers can be on the right.",
+   "But there is only **one jump** in the whole row. When we cut the row in the middle, the jump is on one side. So the other side is in order.",
+   "**How do we see which side is in order?** Compare the left end with the middle. If the left end is not larger, the left side goes up without a jump. If it is larger, the jump is on the left, and so the right side is in order.",
+   "In the picture, the middle is 11 and the left end is 6. So the left side is in order, from 6 to 11.",
+   "For a part in order, the two ends tell us everything. Is 3 between 6 and 11? No. So we go to the other side."
+  ],
+  "rows": [
+   [
+    "books",
+    "*6 *8 *9 *11^middle 1 3 4"
+   ]
+  ],
+  "why": [
+   "For the ordered side, we know **for sure** if x is in it: x must be between its two ends. If it is not, x can only be on the other side, or nowhere.",
+   "And the other side? It is again a sorted row with at most one jump. So the same question works again, with half of the places."
+  ],
+  "words": [
+   [
+    "Rotated",
+    "The list was cut at one place, and the two parts changed their places."
+   ],
+   [
+    "Peak",
+    "An item that is larger than its neighbours, like the top of a hill."
+   ],
+   [
+    "Half in order",
+    "The numbers go up from its left end to its right end, without a jump."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"A sorted list was **rotated**\"",
+    "One half is in order. Ask which one."
+   ],
+   [
+    "\"Find the smallest number in a rotated list\"",
+    "Compare the middle with the **right** end."
+   ],
+   [
+    "\"Find a peak\"",
+    "Compare the middle with its neighbour, and go uphill."
+   ],
+   [
+    "\"In O(log n)\", but the list is not fully sorted",
+    "Look for one question that tells you which half to forget."
+   ]
+  ],
+  "other": [
+   [
+    "The list is sorted from the beginning to the end",
+    "Use the normal **binary search** for borders."
+   ],
+   [
+    "The list has no order at all",
+    "No half tells you anything. Walk, or use a **map**."
+   ],
+   [
+    "\"Rotate this list by k places\"",
+    "Here you must move all items. Use the trick with three times turning around, or a second list."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "The list 50 70 90 10 30 was sorted and then turned. Find the 30 quickly.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Sorted, with one jump. One half is always in order."
+   },
+   {
+    "ask": "Find the 30 in 50 10 90 70 30.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "There is no order at all. You must look at all numbers."
+   },
+   {
+    "ask": "The heights of a path go up and then down. Find the top.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "One look at the next step tells you which side to forget."
+   }
+  ]
+ },
+ "story": {
+  "title": "Find the book",
+  "text": [
+   "The books were sorted by number. Then somebody cut the row at one place and changed the two parts. All numbers are different. **At which position is book 3?** If it is not there, the answer is -1.",
+   "We use this row for the next pages."
+  ],
+  "rows": [
+   [
+    "books",
+    "6^0 8^1 9^2 11^3 1^4 *3^5 4^6"
+   ],
+   [
+    "the answer",
+    "5"
+   ]
+  ],
+  "hand": [
+   "The middle is position 3, with book 11.",
+   "The left side is 6 8 9 11. It is in order. Book 3 is smaller than 6, so it is not there.",
+   "So it must be on the right: 1 3 4.",
+   "The middle of this part is book 3. Found, with 2 looks."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Walk along the row",
+   "text": [
+    "Look at each book until you find the right one."
+   ],
+   "code": "for i from 0 to length(a) - 1\n    if a[i] == x\n        return i\nreturn -1",
+   "after": [
+    "**It is correct.**",
+    "**It is slow for a long row**, and it doesn’t use the order at all.",
+    "**What is the waste?** The row is almost sorted. There is only one jump. We should be able to use this."
+   ],
+   "cost": [
+    "O(n)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "First find the cut, then search",
+   "text": [
+    "Find the smallest book first. There the second part begins. Now you have two sorted parts. Choose the right one, and use the normal binary search in it."
+   ],
+   "code": "lo = 0\nhi = length(a) - 1\nwhile lo < hi\n    mid = lo + floor((hi - lo) / 2)\n    if a[mid] <= a[hi]\n        hi = mid\n    else\n        lo = mid + 1\ncut = lo\nif x <= a[length(a) - 1]\n    return binary search for x from cut to the end\nreturn binary search for x from 0 to cut - 1",
+   "after": [
+    "**This is already fast**, and it is easy to explain. In an interview it is a very good answer.",
+    "**What can be better?** We search two times, and we need more code. Can we decide in each step at once where x must be?"
+   ],
+   "cost": [
+    "O(log n)",
+    "O(1)"
+   ]
+  }
+ ],
+ "best": [
+  "O(log n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "What makes this list different from a sorted one?",
+   "There is one jump down. Everything else goes up."
+  ],
+  [
+   "I look at the middle. Where is the jump?",
+   "If the left end is larger than the middle, the jump is on the left. If not, the left side is in order."
+  ],
+  [
+   "What can I say about a side in order?",
+   "I know its smallest and its largest number. So I know if x can be in it."
+  ],
+  [
+   "And if x is not in it?",
+   "Then I forget this whole side. The rest has again at most one jump, so I do the same again."
+  ]
+ ],
+ "code": "function find(a, x)\n    lo = 0\n    hi = length(a) - 1\n    while lo <= hi\n        mid = lo + floor((hi - lo) / 2)\n        if a[mid] == x\n            return mid\n        if a[lo] <= a[mid]\n            if a[lo] <= x and x < a[mid]\n                hi = mid - 1\n            else\n                lo = mid + 1\n        else\n            if a[mid] < x and x <= a[hi]\n                lo = mid + 1\n            else\n                hi = mid - 1\n    return -1",
+ "run": [
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "say": "We look for the 3. It can be anywhere.",
+   "rows": [
+    [
+     "books",
+     "6^lo 8 9 11 1 3 4^hi"
+    ],
+    [
+     "vars",
+     "x=3 lo=0 hi=6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": "The middle is 11. The left end is 6, and that is not larger. So the left part is in order, from 6 to 11. Is the 3 in it? No. So it can only be in the other part.",
+   "rows": [
+    [
+     "books",
+     "6^lo 8 9 *11^mid 1 3 4^hi"
+    ],
+    [
+     "vars",
+     "x=3 lo=0 hi=6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": "We go on with the right part. 3 places are left.",
+   "rows": [
+    [
+     "books",
+     "~6 ~8 ~9 ~11 1^lo 3 4^hi"
+    ],
+    [
+     "vars",
+     "x=3 lo=4 hi=6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "say": "The middle is position 5. There is the 3. We are done.",
+   "rows": [
+    [
+     "books",
+     "~6 ~8 ~9 ~11 1^lo *3^mid 4^hi"
+    ],
+    [
+     "vars",
+     "x=3 lo=4 hi=6"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "while lo <= hi",
+   "We look for an exact number, and we test the middle directly. So also the last single place must be tested. That is why we need <= here."
+  ],
+  [
+   "if a[lo] <= a[mid]",
+   "Is the left side in order? The \"or equal\" is important: with two places left, lo and mid are the same place."
+  ],
+  [
+   "if a[lo] <= x and x < a[mid]",
+   "Is x between the two ends? The left end counts. The middle doesn’t, because we have tested it already."
+  ],
+  [
+   "if a[mid] < x and x <= a[hi]",
+   "The same question for the right side."
+  ],
+  [
+   "hi = mid - 1",
+   "mid was tested, so we can leave it out on both sides."
+  ]
+ ],
+ "time": [
+  "**Each round forgets at least half of the places.** That is the same as in a normal binary search. So a million books need about 20 rounds: O(log n).",
+  "In each round we make a few more comparisons. But their number is fixed, so it doesn’t change O(log n).",
+  "**One warning:** if numbers can be equal, as in 3 3 3 1 3, you can’t always see which side is in order. Then the worst case is O(n)."
+ ],
+ "space": [
+  "We keep only lo, hi and mid. That is O(1)."
+ ],
+ "say": "After a rotation there is only one drop, so at least one half around mid is sorted. I compare a[lo] with a[mid] to see which one. If the target lies between the ends of the sorted half, I go there, otherwise to the other half. O(log n) time, O(1) space.",
+ "tips": [
+  [
+   "Draw it as two hills",
+   "The first part goes up, then comes a jump down, and the second part goes up again. All numbers of the second part are smaller."
+  ],
+  [
+   "First ask \"which side is in order?\"",
+   "And only then \"is x in it?\". Never compare x with the middle first."
+  ],
+  [
+   "For the smallest number, compare with the right end",
+   "If the middle is larger than the right end, the jump is on the right. This also works if the list was not turned at all."
+  ],
+  [
+   "Decide for one form of the loop",
+   "Searching an exact number: lo <= hi, and leave out mid. Searching a border: lo < hi, and hi = mid."
+  ],
+  [
+   "Test the list without a cut, and lists with 1 and 2 numbers",
+   "Most mistakes show up there."
+  ]
+ ],
+ "skeleton": {
+  "code": "while lo <= hi\n    mid = lo + floor((hi - lo) / 2)\n    if a[mid] == x\n        return mid\n    if the left side is in order\n        go left if x is between a[lo] and a[mid], else go right\n    else\n        go right if x is between a[mid] and a[hi], else go left\nreturn -1",
+  "change": [
+   [
+    "Smallest number",
+    "Compare a[mid] with a[hi], and search for a border."
+   ],
+   [
+    "A peak",
+    "Compare a[mid] with a[mid + 1], and go uphill."
+   ],
+   [
+    "Equal numbers",
+    "If a[lo], a[mid] and a[hi] are the same, move lo and hi one step inside."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Writing a[lo] < a[mid] without \"or equal\"",
+   "For the list 3 1 and x = 1, lo and mid are the same place. You think that the right side is in order, look for the 1 between 3 and 1, and go left. The answer is -1.",
+   "Write a[lo] <= a[mid]."
+  ],
+  [
+   "Comparing only x and the middle",
+   "The middle is 11, and x is 3. You go left, because 3 is smaller. But the 3 is on the right.",
+   "First find the side in order."
+  ],
+  [
+   "Forgetting the end of a side",
+   "With a[lo] < x, you never find the number that stands exactly at lo.",
+   "Count the outer end: a[lo] <= x, and x <= a[hi]."
+  ],
+  [
+   "Comparing with the left end to find the smallest",
+   "For a list that was never turned, as in 1 2 3, you go to the wrong side.",
+   "Compare with the right end."
+  ]
+ ],
+ "more": {
+  "title": "Go uphill in the fog",
+  "text": [
+   "A path has different heights, and no two neighbours are equal. **Find a top**: a place that is higher than its neighbours. Outside of the path it goes down on both sides.",
+   "You can’t see far. But look at the next step. If it goes up, there **must** be a top on the right: either it goes up until the end, or it goes down somewhere, and there is a top. So the list doesn’t need to be sorted at all."
+  ],
+  "code": "function findTop(a)\n    lo = 0\n    hi = length(a) - 1\n    while lo < hi\n        mid = lo + floor((hi - lo) / 2)\n        if a[mid] > a[mid + 1]\n            hi = mid\n        else\n            lo = mid + 1\n    return lo",
+  "run": [
+   {
+    "lines": [
+     5,
+     6,
+     7
+    ],
+    "say": "We stand on 7, and the next step is 6. It goes down. So there is a top here or on the left.",
+    "rows": [
+     [
+      "heights",
+      "2^lo 5 *7^mid 6 3 1^hi"
+     ],
+     [
+      "vars",
+      "lo=0 hi=5 mid=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     9
+    ],
+    "say": "We stand on 5, and the next step is 7. It goes up. So there is a top on the right.",
+    "rows": [
+     [
+      "heights",
+      "2^lo *5^mid 7^hi ~6 ~3 ~1"
+     ],
+     [
+      "vars",
+      "lo=0 hi=2 mid=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     10
+    ],
+    "say": "Only one place is left. The top is 7, at position 2.",
+    "rows": [
+     [
+      "heights",
+      "~2 ~5 *7^lo/hi ~6 ~3 ~1"
+     ],
+     [
+      "vars",
+      "lo=2 hi=2"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Half of the path is gone in each step, so it is O(log n). If there are several tops, you find one of them, and that is enough."
+  ]
+ },
+ "practice": [
+  [
+   "Search in Rotated Sorted Array",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "One side of the middle is in order. How do you see which one?",
+    "For this side, its two ends tell you if x can be in it.",
+    "If yes, go there. If not, go to the other side. Write down the four cases first."
+   ]
+  ],
+  [
+   "Find Minimum in Rotated Sorted Array",
+   "This is the first part of the second try.",
+   [
+    "Where is the smallest number? Directly after the jump.",
+    "Compare the middle with the right end. What does it mean if the middle is larger?",
+    "Larger: the jump is on the right, so lo = mid + 1. If not: hi = mid, because the middle can be the smallest."
+   ]
+  ],
+  [
+   "Find Peak Element",
+   "This is the question from \"One more trick\".",
+   [
+    "You don’t need the highest top. Any top is fine.",
+    "Look at the middle and its right neighbour. In which direction does it go up?",
+    "Up: lo = mid + 1. Down: hi = mid."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "The list is 5 7 9 1 2 3 4, and the middle is the 1. Which side is in order?",
+   "options": [
+    "The right side",
+    "The left side",
+    "Both sides"
+   ],
+   "why": "The left end 5 is larger than 1. So the jump is on the left, and the right side 1 2 3 4 is in order."
+  },
+  {
+   "ask": "In this list you look for the 7. The middle is the 1. Where do you go?",
+   "options": [
+    "To the left",
+    "To the right",
+    "You can’t know"
+   ],
+   "why": "The right side goes from 1 to 4. The 7 is not in it, so it can only be on the left."
+  },
+  {
+   "ask": "To find the smallest number, you compare the middle with the right end. The middle is larger. What now?",
+   "options": [
+    "lo = mid + 1",
+    "hi = mid",
+    "hi = mid - 1"
+   ],
+   "why": "The jump is on the right of the middle. And the middle itself is not the smallest, because the right end is smaller."
+  },
+  {
+   "ask": "You stand on a path, and the next step goes up. What do you know?",
+   "options": [
+    "There is a top on the right",
+    "The highest top is on the right",
+    "There is no top on the left"
+   ],
+   "why": "You know that some top is there. It doesn’t have to be the highest one, and there can be others on the left."
+  }
+ ]
+}

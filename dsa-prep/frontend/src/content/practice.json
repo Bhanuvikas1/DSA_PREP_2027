@@ -598,5 +598,125 @@
   "difficulty": "Hard",
   "minutes": 35,
   "day": 33
+ },
+ "n1361": {
+  "title": "The Only Child",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 36
+ },
+ "n1362": {
+  "title": "The Last Drop",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 36
+ },
+ "n1363": {
+  "title": "Stronger than the Whole Team",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 36
+ },
+ "n1364": {
+  "title": "Stop the Ants",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 36
+ },
+ "n1371": {
+  "title": "First against Last",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 37
+ },
+ "n1372": {
+  "title": "In the Middle of Each Row",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 37
+ },
+ "n1373": {
+  "title": "The Rising Rows",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 37
+ },
+ "n1374": {
+  "title": "The Strongest Pair in a Row",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 37
+ },
+ "n1381": {
+  "title": "Up Is Slow, Down Is Fast",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 38
+ },
+ "n1382": {
+  "title": "The Longest Chain of Lights",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 38
+ },
+ "n1383": {
+  "title": "As Many Boys as Girls",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 38
+ },
+ "n1384": {
+  "title": "A Trip for Pairs",
+  "difficulty": "Hard",
+  "minutes": 40,
+  "day": 38
+ },
+ "n1391": {
+  "title": "How Many Looks?",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 39
+ },
+ "n1392": {
+  "title": "The Largest Hole",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "day": 39
+ },
+ "n1393": {
+  "title": "The Next Buses",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 39
+ },
+ "n1394": {
+  "title": "Room to Change",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 39
+ },
+ "n1401": {
+  "title": "The Cup",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 40
+ },
+ "n1402": {
+  "title": "Four Kinds of Nodes",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 40
+ },
+ "n1403": {
+  "title": "Trees in Brackets",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 40
+ },
+ "n1404": {
+  "title": "Many Trees in One File",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 40
  }
 }

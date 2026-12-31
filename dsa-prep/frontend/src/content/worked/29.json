@@ -1,0 +1,625 @@
+{
+ "growth": [
+  "n2",
+  "n",
+  "n"
+ ],
+ "brief": {
+  "one": "Each node knows only the next one. So remember the next node before you change an arrow.",
+  "steps": [
+   "Remember the node that comes next.",
+   "Turn the arrow around, to the node before.",
+   "Go one step on, and do the same again."
+  ]
+ },
+ "short": {
+  "pattern": "You walk along arrows, and you can change them. If you lose an arrow, the rest of the list is lost.",
+  "best": "Save next, turn the arrow, move prev, move cur.",
+  "cost": "One walk, and only three pointers. No copy of the list."
+ },
+ "life": [
+  [
+   "A treasure hunt",
+   "Each note tells you where the next note is. You can’t go to note 5 directly. And if you lose one note, you never find the rest."
+  ],
+  [
+   "A line of children",
+   "Each child puts a hand on the shoulder of the child in front. The teacher says \"turn around!\". Now each child puts a hand on the other neighbour."
+  ],
+  [
+   "Two runners on a track",
+   "One runner is two times as fast. When the fast one has finished, the slow one is exactly in the middle."
+  ],
+  [
+   "Lost on a round track",
+   "On a round track, the fast runner comes from behind and meets the slow one again. On a straight road, this never happens."
+  ]
+ ],
+ "pattern": {
+  "title": "A chain of arrows",
+  "picture": "In an array, all items stand side by side, like houses in a street. You can go to house 5 directly. A linked list is different. The items lie anywhere, and each one has only an arrow to the next one, like the notes of a treasure hunt.",
+  "text": [
+   "One item with its arrow is called a **node**. It has two parts: a value (node.val) and the arrow (node.next).",
+   "You get only the first node, the **head**. The arrow of the last node points to nothing. We write **none** for that.",
+   "So you can only walk forward, step by step. To see the 4th node, you must walk past the first three.",
+   "But a list has one big strength: to change the order, you **don’t move any item. You only change arrows.** This is one small step.",
+   "Most questions about lists need one of two ideas. The first one is **turning arrows around**. The second one is **two runners** with different speeds."
+  ],
+  "rows": [
+   [
+    "list",
+    "*4^head → 7 → 1 → 9 → end"
+   ]
+  ],
+  "why": [
+   "**Turning works** because at each moment there are only two chains: a finished one that is turned already, and the rest, which is not touched. prev holds the first one, and cur holds the second one. So nothing is ever lost.",
+   "**Two runners work** because the fast one makes exactly two steps for one step of the slow one. When fast has made n steps, slow has made n / 2."
+  ],
+  "words": [
+   [
+    "Node",
+    "One item of a list: a value and an arrow to the next node."
+   ],
+   [
+    "Head",
+    "The first node. Who has the head, has the whole list."
+   ],
+   [
+    "None",
+    "No node. The arrow of the last node points there. Many languages call it null."
+   ],
+   [
+    "Pointer",
+    "A variable that tells you at which node you stand."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"**Reverse** the list\", or a part of it",
+    "Turn the arrows around, one after the other."
+   ],
+   [
+    "\"Find the **middle**\"",
+    "Two runners, and one is two times as fast."
+   ],
+   [
+    "\"Does the list have a **circle**?\"",
+    "Two runners. In a circle they meet."
+   ],
+   [
+    "\"Use O(1) extra memory\" for a list",
+    "You may not copy the list. So you must change arrows."
+   ]
+  ],
+  "other": [
+   [
+    "You need the item at position i again and again",
+    "Copy the values to an **array**."
+   ],
+   [
+    "The first node can change or disappear",
+    "Use a **helper node** in front. This is the idea of the lesson about dummy heads."
+   ],
+   [
+    "Two sorted arrays, not lists",
+    "Use normal **two pointers** with positions."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Turn around the first half of a linked list, without extra memory.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Find the middle with two runners, and turn arrows around."
+   },
+   {
+    "ask": "In a linked list, find the value that appears most often.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "Here you must count. Walk over the list with a map."
+   },
+   {
+    "ask": "Do the arrows of a list ever lead back to an old node? Use O(1) memory.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Two runners meet if there is a circle."
+   }
+  ]
+ },
+ "story": {
+  "title": "Turn the list around",
+  "text": [
+   "You get the head of a linked list. **Turn the list around, and return the new head.** The last node becomes the first one.",
+   "We use this list for the next pages."
+  ],
+  "rows": [
+   [
+    "list",
+    "*4^head → 7 → 1 → 9 → end"
+   ],
+   [
+    "the answer",
+    "*9^head → 1 → 7 → 4 → end"
+   ]
+  ],
+  "hand": [
+   "Look at the 4. Its arrow points to 7. In the answer, it must point to nothing.",
+   "The arrow of 7 must point to 4, the arrow of 1 to 7, and the arrow of 9 to 1.",
+   "So each arrow must point to the node before it.",
+   "No value has moved. Only 4 arrows have changed."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Walk again for each value",
+   "text": [
+    "Build a new list. For its first node, walk to the last node of the old list. For the second one, walk to the last but one, and so on."
+   ],
+   "code": "n = number of nodes\nfor i from n - 1 down to 0\n    node = head\n    repeat i times\n        node = node.next\n    add a new node with node.val to the answer",
+   "after": [
+    "**It is correct.**",
+    "**It is very slow.** For 4 nodes we make 3 + 2 + 1 = 6 steps, and that is fine. For 100,000 nodes it is about 5 billion steps.",
+    "**What is the waste?** We walk along the first nodes again and again. We have seen their values already."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "Write down the values",
+   "text": [
+    "Walk once, and write all values into an array. Then walk a second time, and take the values from the end of the array."
+   ],
+   "code": "values = []\nnode = head\nwhile node is not none\n    add node.val to values\n    node = node.next\nnode = head\nwhile node is not none\n    node.val = remove the last item of values\n    node = node.next\nreturn head",
+   "after": [
+    "**This is fast.** Two walks are enough.",
+    "**What can be better?** The array has room for all n values. And we move values, although a list can change its order with arrows alone."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "What must change at one node?",
+   "Only its arrow. It must point to the node before it."
+  ],
+  [
+   "Does a node know the node before it?",
+   "No. So I must carry it with me. I call it prev."
+  ],
+  [
+   "I turn the arrow of 4. How do I get to the 7 now?",
+   "I can’t! The arrow was the only way. So I must save the next node before I turn the arrow."
+  ],
+  [
+   "How many things must I remember?",
+   "Three nodes: the one before, the current one and the next one. That is all."
+  ]
+ ],
+ "code": "function reverse(head)\n    prev = none\n    cur = head\n    while cur is not none\n        next = cur.next\n        cur.next = prev\n        prev = cur\n        cur = next\n    return prev",
+ "run": [
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "say": "Nothing is turned yet. prev is \"none\", which means: no node. cur stands on the first node.",
+   "rows": [
+    [
+     "turned",
+     "*end^prev"
+    ],
+    [
+     "still to do",
+     "*4^cur → 7 → 1 → 9 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "First remember what comes after 4: the 7. Then turn the arrow of 4. Now it points to nothing, because it will be the last node.",
+   "rows": [
+    [
+     "turned",
+     "*end^prev"
+    ],
+    [
+     "still to do",
+     "*4^cur → 7^next → 1 → 9 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Both pointers go one step on. 1 node is turned.",
+   "rows": [
+    [
+     "turned",
+     "*4^prev → end"
+    ],
+    [
+     "still to do",
+     "*7^cur → 1 → 9 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "First remember what comes after 7: the 1. Then turn the arrow of 7. Now it points to the 4.",
+   "rows": [
+    [
+     "turned",
+     "*4^prev → end"
+    ],
+    [
+     "still to do",
+     "*7^cur → 1^next → 9 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Both pointers go one step on. 2 nodes are turned.",
+   "rows": [
+    [
+     "turned",
+     "*7^prev → 4 → end"
+    ],
+    [
+     "still to do",
+     "*1^cur → 9 → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "First remember what comes after 1: the 9. Then turn the arrow of 1. Now it points to the 7.",
+   "rows": [
+    [
+     "turned",
+     "*7^prev → 4 → end"
+    ],
+    [
+     "still to do",
+     "*1^cur → 9^next → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Both pointers go one step on. 3 nodes are turned.",
+   "rows": [
+    [
+     "turned",
+     "*1^prev → 7 → 4 → end"
+    ],
+    [
+     "still to do",
+     "*9^cur → end"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "First remember what comes after 9: nothing. Then turn the arrow of 9. Now it points to the 1.",
+   "rows": [
+    [
+     "turned",
+     "*1^prev → 7 → 4 → end"
+    ],
+    [
+     "still to do",
+     "*9^cur → end^next"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "Both pointers go one step on. 4 nodes are turned.",
+   "rows": [
+    [
+     "turned",
+     "*9^prev → 1 → 7 → 4 → end"
+    ],
+    [
+     "still to do",
+     "*end^cur"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "cur is \"none\", so all arrows are turned. prev stands on 9, and this is the new first node.",
+   "rows": [
+    [
+     "turned",
+     "*9^prev → 1 → 7 → 4 → end"
+    ],
+    [
+     "still to do",
+     "*end^cur"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "prev = none",
+   "Before the first node there is nothing. So the first arrow will point to nothing, and this is right: it becomes the last node."
+  ],
+  [
+   "next = cur.next",
+   "Save the rest of the list. After the next line, this arrow is gone."
+  ],
+  [
+   "cur.next = prev",
+   "This is the real work. All other lines only prepare it."
+  ],
+  [
+   "prev = cur",
+   "First move prev, and then cur. The other way round, you lose the current node."
+  ],
+  [
+   "return prev",
+   "cur has walked past the end. The last real node is prev, and it is the new head."
+  ]
+ ],
+ "time": [
+  "We visit each node exactly once, and do four small things there. For n nodes that is 4 × n steps: **O(n)**.",
+  "It can’t be faster, because every arrow must change, and there are n of them.",
+  "**The two runners** are also O(n): the fast one makes at most n steps, and the slow one n / 2."
+ ],
+ "space": [
+  "We need three variables: prev, cur and next. They need the same room for 4 nodes and for 4 million nodes. That is **O(1)**.",
+  "**One warning:** you can also write this with a function that calls itself. This is short, but each call waits for the next one. So it needs O(n) memory, and a very long list can crash the program."
+ ],
+ "say": "I walk through the list once with prev and cur. At each node I save next, point cur.next to prev, and move both pointers. At the end prev is the new head. O(n) time and O(1) space.",
+ "tips": [
+  [
+   "Draw boxes and arrows",
+   "Draw three nodes, and change the arrows by hand. Then write down the order of your steps. That is your code."
+  ],
+  [
+   "Before you change an arrow, ask: \"What do I lose?\"",
+   "If only this arrow leads to a node, save the node first."
+  ],
+  [
+   "Always the same order",
+   "Save, turn, move prev, move cur. Learn these four steps by heart."
+  ],
+  [
+   "Check before you take two steps",
+   "fast.next.next is only allowed if fast and fast.next are real nodes."
+  ],
+  [
+   "Test with 0, 1 and 2 nodes",
+   "With an even number of nodes, also check which of the two middle nodes you get."
+  ],
+  [
+   "Big questions are small ones together",
+   "Find the middle, turn a part around, merge two lists: with these three tools you can build most answers."
+  ]
+ ],
+ "skeleton": {
+  "code": "prev = none\ncur = head\nwhile cur is not none\n    next = cur.next\n    change the arrow of cur\n    prev = cur\n    cur = next",
+  "change": [
+   [
+    "Turn only a part",
+    "Stop after a fixed number of nodes, and connect both ends with the rest."
+   ],
+   [
+    "Find the middle",
+    "No arrow changes. Use slow and fast."
+   ],
+   [
+    "Find a circle",
+    "Use slow and fast, and stop when both are at the same node."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Turning the arrow without saving next",
+   "After cur.next = prev, cur.next leads back. You walk to the old node, and the 7, 1 and 9 are lost.",
+   "First next = cur.next."
+  ],
+  [
+   "Returning head",
+   "The old head 4 is now the last node. You return a list with only one node.",
+   "Return prev."
+  ],
+  [
+   "Checking only fast.next",
+   "With an even number of nodes, fast becomes none. Then fast.next stops the program with an error.",
+   "First check fast, and then fast.next."
+  ],
+  [
+   "Forgetting to cut a list in two",
+   "You turn the second half around, but the last node of the first half still points into it. Later you walk in a circle for ever.",
+   "Set the arrow of the last node of the first half to none."
+  ]
+ ],
+ "more": {
+  "title": "Two runners",
+  "text": [
+   "**Find the middle of a list.** You could count all nodes and then walk to the half. But there is a nice trick with only one walk.",
+   "Two runners start together. The slow one makes 1 step, and the fast one makes 2. When the fast one reaches the end, the slow one is in the middle."
+  ],
+  "code": "function middle(head)\n    slow = head\n    fast = head\n    while fast is not none and fast.next is not none\n        slow = slow.next\n        fast = fast.next.next\n    return slow",
+  "run": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "say": "Both runners start at the first node.",
+    "rows": [
+     [
+      "list",
+      "*3^slow/fast → 8 → 5 → 2 → 6 → end"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6
+    ],
+    "say": "The slow one takes one step, and the fast one takes two. Slow is at 8, and fast is at 5.",
+    "rows": [
+     [
+      "list",
+      "3 → *8^slow → *5^fast → 2 → 6 → end"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6
+    ],
+    "say": "The slow one takes one step, and the fast one takes two. Slow is at 5, and fast is at 6.",
+    "rows": [
+     [
+      "list",
+      "3 → 8 → *5^slow → 2 → *6^fast → end"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "After fast there is no other node, so it stops. Slow has made half of the steps. The middle is 5.",
+    "rows": [
+     [
+      "list",
+      "3 → 8 → *5^slow → 2 → *6^fast → end"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "**The same runners find a circle.** If the arrows lead in a circle, the fast runner never reaches an end. It comes from behind, and in each round it gets one step closer to the slow one. So it can’t jump over it, and they must meet.",
+   "With an even number of nodes there are two middle nodes. This code stops at the second one."
+  ]
+ },
+ "practice": [
+  [
+   "Reverse Linked List",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "Which two nodes do you need at each moment? The current one, and the one before.",
+    "Save the next node before you change the arrow.",
+    "Save, turn, move prev, move cur. At the end, return prev."
+   ]
+  ],
+  [
+   "Middle of the Linked List",
+   "This is the question from \"One more trick\".",
+   [
+    "Can you do it without counting?",
+    "One runner makes 1 step, and the other one makes 2.",
+    "Stop when fast is none, or when fast.next is none."
+   ]
+  ],
+  [
+   "Linked List Cycle",
+   "The two runners again, but now they can meet.",
+   [
+    "What happens to a fast runner if the way has an end?",
+    "And what happens if the way is a circle?",
+    "If fast reaches the end, there is no circle. If both stand at the same node after a step, there is one."
+   ]
+  ],
+  [
+   "Reorder List",
+   "Here you need three tools: the middle, turning around, and joining two lists.",
+   [
+    "The answer takes one node from the front and one from the back, again and again. Which half gives the nodes from the back?",
+    "You can’t walk back in the second half. But you can turn it around.",
+    "Find the middle, cut the list there, turn the second half around, and then take one node from each list in turn."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "You turn the arrow of a node around, but you have not saved the next node. What happens?",
+   "options": [
+    "The rest of the list is lost",
+    "Nothing, you can go on",
+    "The list becomes a circle"
+   ],
+   "why": "The arrow was the only way to the next node. Nobody else knows where it is."
+  },
+  {
+   "ask": "All arrows are turned, and cur is none. Which node is the new head?",
+   "options": [
+    "prev",
+    "cur",
+    "the old head"
+   ],
+   "why": "prev stands on the last real node. In the new order, this is the first one."
+  },
+  {
+   "ask": "A list has 9 nodes. The fast runner stands on the last one. Where is the slow one?",
+   "options": [
+    "On the 5th node",
+    "On the 4th node",
+    "On the 9th node"
+   ],
+   "why": "Fast has made 8 steps, so slow has made 4. It started on the 1st node, so it is on the 5th one."
+  },
+  {
+   "ask": "Why do two runners always meet in a circle?",
+   "options": [
+    "The fast one gets one step closer each time",
+    "They have the same speed",
+    "The circle is always small"
+   ],
+   "why": "The distance gets smaller by exactly 1 each time, so it must become 0. The fast one can’t jump over the slow one."
+  }
+ ]
+}

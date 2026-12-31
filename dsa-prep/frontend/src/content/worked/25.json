@@ -1,0 +1,577 @@
+{
+ "growth": [
+  "nk",
+  "nk",
+  "nlog"
+ ],
+ "brief": {
+  "one": "You can’t calculate the answer directly. But you can guess one and check it quickly.",
+  "steps": [
+   "Write down the smallest and the largest possible answer.",
+   "Guess the middle, and check: is it enough?",
+   "Enough: try smaller. Not enough: go larger. Half of the answers are gone each time."
+  ]
+ },
+ "short": {
+  "pattern": "If one speed is enough, every higher speed is enough too.",
+  "best": "Search in the possible answers, and test each guess with a simple loop.",
+  "cost": "The time of one check, times the few guesses."
+ },
+ "life": [
+  [
+   "How fast must I read?",
+   "You have a book and 5 days. 10 pages a day? Too slow. 100 pages? Easily enough. 50? You go on guessing until you find the slowest speed that works."
+  ],
+  [
+   "How hot must the oven be?",
+   "At 100 degrees, the bread is not done after an hour. At 220 it is. You try 160. Each try tells you in which direction to go."
+  ],
+  [
+   "Which shoe size fits?",
+   "Size 38 is too small, and size 42 is large enough. So you try 40. You don’t begin with size 20."
+  ],
+  [
+   "How large must the moving van be?",
+   "With a small van you drive ten times. With a huge one you drive once. You want the smallest van with which three trips are enough."
+  ]
+ ],
+ "pattern": {
+  "title": "Guess the answer, and check it",
+  "picture": "You have to read a book in some days, and you want to read as slowly as possible. It is hard to calculate the right speed. But if I tell you a speed, you can easily check it: count the days. So play the game \"guess my number\" with the speed.",
+  "text": [
+   "In the first lesson about binary search, we searched for a place in a list. Now there is no sorted list. We search in **all possible answers**: 1 page a day, 2 pages, 3 pages and so on.",
+   "Ask each speed: **\"Are you enough?\"** Slow speeds say no. From some speed on, all say yes. You know this picture: no, no, no, yes, yes.",
+   "We want the first yes. So binary search works, also without a list.",
+   "What we need is a **check**: a small function that takes one guess and says yes or no. It is almost always a simple loop."
+  ],
+  "rows": [
+   [
+    "speed",
+    "1 2 3 *4 5 6 7 8 9"
+   ],
+   [
+    "enough?",
+    "~no ~no ~no *yes yes yes yes yes yes"
+   ]
+  ],
+  "why": [
+   "If 5 pages a day are enough, then 6 pages are enough too. **More is never worse.** So after the first yes there is never a no again. This is the only thing that binary search needs.",
+   "If you are not sure about this, don’t use the pattern. For \"exactly 5 days\", for example, the answers can be no, yes, no."
+  ],
+  "words": [
+   [
+    "Search on the answer",
+    "Binary search in the possible answers and not in a list."
+   ],
+   [
+    "Check",
+    "A function that says yes or no for one guess."
+   ],
+   [
+    "Round up (ceil)",
+    "7 / 3 is 2.33. Rounded up, it is 3. A started day counts as a whole day."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The **smallest** speed, size or time that is **enough**\"",
+    "Guess it, and check if it is enough."
+   ],
+   [
+    "\"The **largest** distance or size that is still **possible**\"",
+    "The same with the last yes."
+   ],
+   [
+    "Checking an answer is easy, but finding it is hard",
+    "This is the best sign of all."
+   ],
+   [
+    "Limits up to a billion in the answer",
+    "You can’t try all of them. But 30 guesses are enough."
+   ]
+  ],
+  "other": [
+   [
+    "\"How many ways are there to...\"",
+    "You count, and there is no yes or no. Often this is **dynamic programming**."
+   ],
+   [
+    "More is sometimes better and sometimes worse",
+    "Then the answers jump between yes and no, and you can’t forget a half."
+   ],
+   [
+    "The list is sorted, and you look for a number in it",
+    "Then search directly in the list."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "What is the smallest number of cooks so that all meals are ready in 30 minutes?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "More cooks are never slower. For one number of cooks, you can count the time."
+   },
+   {
+    "ask": "In how many ways can 5 cooks share 8 meals?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "You count ways. There is no \"enough\" here."
+   },
+   {
+    "ask": "Ropes of different lengths are cut into 20 equal pieces. How long can a piece be at most?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Shorter pieces are always possible if longer ones are. Look for the last yes."
+   }
+  ]
+ },
+ "story": {
+  "title": "Read as slowly as possible",
+  "text": [
+   "A book has 3 chapters with 4, 9 and 6 pages. You read the same number of pages each day. But on one day you read only in **one** chapter. If it ends early, you stop for this day. **What is the slowest speed with which you finish in 6 days?**",
+   "We use this book for the next pages."
+  ],
+  "rows": [
+   [
+    "chapters",
+    "4^pages 9^pages 6^pages"
+   ],
+   [
+    "the answer",
+    "4 pages a day"
+   ]
+  ],
+  "hand": [
+   "With 9 pages a day, each chapter takes 1 day. That is 3 days. Fine, but too fast.",
+   "With 3 pages a day: 2 + 3 + 2 = 7 days. Too slow.",
+   "Why 2 days for the 4 pages? 3 on the first day and 1 on the second.",
+   "With 4 pages a day: 1 + 3 + 2 = 6 days. That is exactly enough."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try each speed",
+   "text": [
+    "Begin with 1 page a day. If it is too slow, try 2, then 3, and so on."
+   ],
+   "code": "speed = 1\nwhile true\n    needed = 0\n    for each pages in chapters\n        needed = needed + ceil(pages / speed)\n    if needed <= days\n        return speed\n    speed = speed + 1",
+   "after": [
+    "**It is correct.** The first speed that works is the slowest one.",
+    "**It is slow for large numbers.** If a chapter has a billion pages, you may test a billion speeds.",
+    "**What is the waste?** If speed 500 is too slow, 501 is probably too slow as well. We go forward in tiny steps."
+   ],
+   "cost": [
+    "O(n × k), for speeds up to k",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Begin at the average",
+   "text": [
+    "All pages together are 19. In 6 days, you need at least 19 / 6 pages a day, rounded up. That is 4. So why begin at 1?"
+   ],
+   "code": "speed = ceil(sum of chapters / days)\nwhile true\n    needed = 0\n    for each pages in chapters\n        needed = needed + ceil(pages / speed)\n    if needed <= days\n        return speed\n    speed = speed + 1",
+   "after": [
+    "**This is a good idea.** In our example, we have the answer at once.",
+    "**But it doesn’t always help.** Take one chapter with 1,000 pages and 999 chapters with 1 page, and 1,000 days. The average says 2 pages a day. But you need 1,000, because each chapter may take only one day.",
+    "**What is still the waste?** We go up in steps of 1."
+   ],
+   "cost": [
+    "O(n × k) in the worst case",
+    "O(1)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n log k)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "I test the speed 50, and it is enough. What do I know about 51, 52 and so on?",
+   "They are enough too. I never have to test them."
+  ],
+  [
+   "I test 20, and it is too slow. What about 1 to 19?",
+   "They are even slower. I can forget them all."
+  ],
+  [
+   "So one test can remove many speeds. Which speed removes the most?",
+   "The one in the middle. It removes half, whatever the answer is."
+  ],
+  [
+   "Where do I begin and end?",
+   "The slowest speed that makes sense is 1. With the longest chapter as the speed, each chapter takes one day, so faster is useless."
+  ]
+ ],
+ "code": "function slowestSpeed(chapters, days)\n    lo = 1\n    hi = largest of chapters\n    while lo < hi\n        speed = lo + floor((hi - lo) / 2)\n        needed = 0\n        for each pages in chapters\n            needed = needed + ceil(pages / speed)\n        if needed <= days\n            hi = speed\n        else\n            lo = speed + 1\n    return lo",
+ "run": [
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "say": "We don’t search in the chapters. We search in the possible speeds, from 1 to 9 pages a day. With 9 pages, each chapter takes one day. Faster doesn’t help.",
+   "rows": [
+    [
+     "speeds",
+     "1^lo 2 3 4 5 6 7 8 9^hi"
+    ],
+    [
+     "chapters",
+     "4 9 6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We test 5 pages a day. The chapters take 1 + 2 + 2 = 5 days. We have 6. That is enough. So the answer is 5 or less.",
+   "rows": [
+    [
+     "speeds",
+     "1^lo 2 3 4 *5^mid 6 7 8 9^hi"
+    ],
+    [
+     "chapters",
+     "4 9 6"
+    ],
+    [
+     "days for each",
+     "1 2 2"
+    ],
+    [
+     "vars",
+     "needed=5 allowed=6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    11,
+    12
+   ],
+   "say": "We test 3 pages a day. The chapters take 2 + 3 + 2 = 7 days. We have 6. That is too long. So the answer is more than 3.",
+   "rows": [
+    [
+     "speeds",
+     "1^lo 2 *3^mid 4 5^hi ~6 ~7 ~8 ~9"
+    ],
+    [
+     "chapters",
+     "4 9 6"
+    ],
+    [
+     "days for each",
+     "2 3 2"
+    ],
+    [
+     "vars",
+     "needed=7 allowed=6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We test 4 pages a day. The chapters take 1 + 3 + 2 = 6 days. We have 6. That is enough. So the answer is 4 or less.",
+   "rows": [
+    [
+     "speeds",
+     "~1 ~2 ~3 *4^lo/mid 5^hi ~6 ~7 ~8 ~9"
+    ],
+    [
+     "chapters",
+     "4 9 6"
+    ],
+    [
+     "days for each",
+     "1 3 2"
+    ],
+    [
+     "vars",
+     "needed=6 allowed=6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    13
+   ],
+   "say": "Only one speed is left: 4 pages a day. That is the slowest speed that is enough.",
+   "rows": [
+    [
+     "speeds",
+     "~1 ~2 ~3 *4^lo/hi ~5 ~6 ~7 ~8 ~9"
+    ],
+    [
+     "vars",
+     "answer=4"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "lo = 1",
+   "Not 0. With 0 pages a day you never finish, and you would divide by zero."
+  ],
+  [
+   "hi = largest of chapters",
+   "With this speed, each chapter needs one day. It can’t be better."
+  ],
+  [
+   "needed = needed + ceil(pages / speed)",
+   "Round up, because a started day is a full day. With whole numbers you can write (pages + speed - 1) / speed."
+  ],
+  [
+   "hi = speed",
+   "This speed is enough, so it can be the answer. Keep it."
+  ],
+  [
+   "lo = speed + 1",
+   "This speed is too slow, so leave it out."
+  ]
+ ],
+ "time": [
+  "**One check** walks over all n chapters: O(n).",
+  "**How many checks?** The number of possible speeds is cut in half each time. For speeds up to k, that is log k checks. For a billion speeds, it is only 30.",
+  "**Together:** O(n × log k). With 10,000 chapters and a billion pages: 300,000 steps. The first way could need 10,000 billion."
+ ],
+ "space": [
+  "We keep only a few numbers: O(1).",
+  "The possible speeds are not stored anywhere. They exist only in our mind, between lo and hi."
+ ],
+ "say": "If a speed works, every higher speed works too, so I can binary search on the speed. For each guess I count the days in O(n). The range is from 1 to the largest chapter, so O(n log max) time and O(1) space.",
+ "tips": [
+  [
+   "Ask yourself: \"If I had the answer, could I check it easily?\"",
+   "If yes, think about this pattern at once."
+  ],
+  [
+   "Write the check as its own function",
+   "Then the search always looks the same, and you can test the check alone."
+  ],
+  [
+   "Say why more is never worse",
+   "In an interview, this one sentence is the proof."
+  ],
+  [
+   "Choose lo and hi with care",
+   "lo is the smallest answer that makes sense, and hi is one that is surely enough."
+  ],
+  [
+   "For \"the largest that is possible\", round the middle up",
+   "Then you write lo = mid and hi = mid - 1. If you round down, the loop never ends."
+  ]
+ ],
+ "skeleton": {
+  "code": "lo = smallest answer that makes sense\nhi = an answer that is surely enough\nwhile lo < hi\n    guess = lo + floor((hi - lo) / 2)\n    if isEnough(guess)\n        hi = guess\n    else\n        lo = guess + 1\nreturn lo",
+  "change": [
+   [
+    "isEnough",
+    "Count the days, the trips or the pieces for this guess."
+   ],
+   [
+    "lo and hi",
+    "Think about the smallest and the largest possible answer."
+   ],
+   [
+    "The largest instead of the smallest",
+    "Round up, then lo = guess, or hi = guess - 1."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Starting at 0",
+   "You divide by zero, and the program stops.",
+   "Begin with the smallest answer that makes sense."
+  ],
+  [
+   "Rounding down",
+   "7 pages with speed 5 are 2 days and not 1. Your speed is too slow.",
+   "Round up: (pages + speed - 1) / speed."
+  ],
+  [
+   "Dividing the whole sum",
+   "19 / 4 rounded up is 5 days. But you really need 6, because each chapter is rounded for itself.",
+   "Round for each chapter, and then add."
+  ],
+  [
+   "For a van: beginning below the heaviest box",
+   "A van for 3 can never carry the box with 5. But a simple check doesn’t see it, and says yes for a van that is too small.",
+   "Begin with lo = largest of boxes."
+  ]
+ ],
+ "more": {
+  "title": "The smallest van",
+  "text": [
+   "Now a second question with the same plan. Boxes stand in a row and must be brought away **in this order**. You drive at most 3 times. **How much must the van be able to carry?**",
+   "What changes? Only the check. For one guess, load the van until the next box doesn’t fit. Then a new trip begins. Count the trips."
+  ],
+  "code": "function smallestVan(boxes, trips)\n    lo = largest of boxes\n    hi = sum of boxes\n    while lo < hi\n        limit = lo + floor((hi - lo) / 2)\n        count = 1\n        load = 0\n        for each box in boxes\n            if load + box > limit\n                count = count + 1\n                load = 0\n            load = load + box\n        if count <= trips\n            hi = limit\n        else\n            lo = limit + 1\n    return lo",
+  "run": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "say": "The van must carry at least 5, because one box is so heavy. And with 15, one trip is enough for everything. So the answer is between 5 and 15.",
+    "rows": [
+     [
+      "boxes",
+      "2 5 3 4 1"
+     ],
+     [
+      "vars",
+      "lo=5 hi=15"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13,
+     14
+    ],
+    "say": "We test a van for 10. We load it until the next box doesn’t fit: 2 + 5 + 3, then 4 + 1. That is 2 trips. Enough! Maybe a smaller van works too.",
+    "rows": [
+     [
+      "loads",
+      "*2^trip_1 *5 *3 4^trip_2 1"
+     ],
+     [
+      "vars",
+      "lo=5 hi=15 limit=10 trips=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13,
+     14
+    ],
+    "say": "We test a van for 7. We load it until the next box doesn’t fit: 2 + 5, then 3 + 4, then 1. That is 3 trips. Enough! Maybe a smaller van works too.",
+    "rows": [
+     [
+      "loads",
+      "*2^trip_1 *5 3^trip_2 4 *1^trip_3"
+     ],
+     [
+      "vars",
+      "lo=5 hi=10 limit=7 trips=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     15,
+     16
+    ],
+    "say": "We test a van for 6. We load it until the next box doesn’t fit: 2, then 5, then 3, then 4 + 1. That is 4 trips. Too many. We need a larger van.",
+    "rows": [
+     [
+      "loads",
+      "*2^trip_1 5^trip_2 *3^trip_3 4^trip_4 1"
+     ],
+     [
+      "vars",
+      "lo=5 hi=7 limit=6 trips=4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     17
+    ],
+    "say": "The smallest van that is enough carries 7.",
+    "rows": [
+     [
+      "loads",
+      "*2^trip_1 *5 3^trip_2 4 *1^trip_3"
+     ],
+     [
+      "vars",
+      "answer=7"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "One check is O(n), and there are log(sum of boxes) guesses. So the time is O(n × log(sum)), and the memory is O(1)."
+  ]
+ },
+ "practice": [
+  [
+   "Koko Eating Bananas",
+   "The bananas are the pages, and the hours are the days.",
+   [
+    "For one speed, how long does one pile take? Think about rounding.",
+    "If a speed is enough, a higher speed is enough too.",
+    "Search from 1 to the largest pile. Use a large number type for the hours."
+   ]
+  ],
+  [
+   "Capacity To Ship Packages Within D Days",
+   "This is the van from \"One more trick\".",
+   [
+    "For one capacity, count the days: load as long as it fits.",
+    "What is the smallest capacity that makes sense? The heaviest package.",
+    "The largest one is the sum of all packages. Search for the first capacity that is enough."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "Chapters have 5 and 8 pages, and you read 4 pages a day. How many days do you need?",
+   "options": [
+    "4",
+    "3",
+    "5"
+   ],
+   "why": "5 pages need 2 days, and 8 pages need 2 days. Each chapter is rounded up for itself."
+  },
+  {
+   "ask": "Speed 12 is enough. What do you know?",
+   "options": [
+    "The answer is 12 or less",
+    "The answer is 12",
+    "The answer is more than 12"
+   ],
+   "why": "12 can be the answer, but a slower speed could be enough too."
+  },
+  {
+   "ask": "The answer is between 1 and 1,000,000. About how many guesses do you need?",
+   "options": [
+    "20",
+    "1,000",
+    "1,000,000"
+   ],
+   "why": "Each guess removes half. After 20 guesses, one number is left."
+  },
+  {
+   "ask": "What must be true so that you can search on the answer?",
+   "options": [
+    "After the first yes, there is never a no again",
+    "The input list is sorted",
+    "All numbers are different"
+   ],
+   "why": "The list can be in any order. Only the answers of the check must change just once."
+  }
+ ]
+}

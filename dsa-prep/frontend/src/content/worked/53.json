@@ -1,0 +1,810 @@
+{
+ "growth": [
+  "exp",
+  "exp",
+  "exp"
+ ],
+ "brief": {
+  "one": "Ask one question after the other: take it or leave it? Try one answer completely, then go back and try the other one.",
+  "steps": [
+   "Make a choice.",
+   "Go on with the next question.",
+   "Undo the choice, and try the other one."
+  ]
+ },
+ "short": {
+  "pattern": "All possibilities form a tree. Each question is a crossing, and each end is one answer.",
+  "best": "There is only one path. We change it on the way down, and repair it on the way back.",
+  "cost": "Each new thing makes the work twice as large. So it only works for small lists."
+ },
+ "life": [
+  [
+   "A maze",
+   "You take one way. If it ends, you go back to the last crossing and take another one. You never forget a way, and you never go the same way twice."
+  ],
+  [
+   "Clothes in front of a mirror",
+   "Hat on, look. Hat off, look. Before you try the next thing, you take off what you don’t want."
+  ],
+  [
+   "Pizza toppings",
+   "Cheese, yes or no? Mushrooms, yes or no? Olives, yes or no? Three questions make 8 different pizzas."
+  ],
+  [
+   "A chess player",
+   "\"If I go there, then ... no, that is bad.\" The player takes the move back in their head and thinks about another one."
+  ]
+ ],
+ "pattern": {
+  "title": "Try, go back, try something else",
+  "picture": "You walk through a maze with a ball of wool. At each crossing, you choose a way and unroll the wool. If you come to an end, you write down what you found. Then you roll the wool up to the last crossing and take the other way. Your wool always shows only one way: the one from the start to you. That is why you don’t need a map of the whole maze.",
+  "text": [
+   "**Backtracking** means: try a choice, look where it leads, then undo it and try the next one. In this way you see every possibility exactly once.",
+   "For a list, the simplest question is: **take this item, or leave it?** With 3 items, there are 2 × 2 × 2 = 8 results.",
+   "Draw it as a **tree**. At the top, nothing is decided. At each level, one item is decided: to the left \"take\", to the right \"leave\". Each leaf at the bottom is one result.",
+   "The function walks through this tree in depth. It has a list called **path** with all that is taken right now.",
+   "**The most important step is the undo.** If you add an item before the call, you must remove it after the call. When the function comes back, the path must look exactly as before.",
+   "And if you save a result, save a **copy**. The path itself will change again."
+  ],
+  "rows": [
+   [
+    "tree",
+    "start A nothing AB A B nothing"
+   ]
+  ],
+  "why": [
+   "**Why do we find all results?** Each result is a list of answers: yes or no for each item. At each crossing, we try both. So no list of answers can be missing.",
+   "**Why is none found twice?** Two different ways through the tree have at least one different answer. So they give different results, if all items are different."
+  ],
+  "words": [
+   [
+    "Backtracking",
+    "To try something, undo it, and try something else."
+   ],
+   [
+    "Path",
+    "All choices from the start to this point."
+   ],
+   [
+    "Undo",
+    "To bring the path back to how it was before the call."
+   ],
+   [
+    "Subset",
+    "Some of the items, also none or all. The order doesn’t matter."
+   ],
+   [
+    "Leaf",
+    "An end of the tree, where all questions are answered."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Return **all** ...\"",
+    "You must see all possibilities, so walk through the tree."
+   ],
+   [
+    "The list is **very short**, about 20 items or fewer",
+    "2²⁰ is about a million. That is a hint for this pattern."
+   ],
+   [
+    "\"Choose some of them, so that ...\"",
+    "For each item: take it or leave it."
+   ],
+   [
+    "\"All **subsets**, groups or selections\"",
+    "Exactly this lesson."
+   ]
+  ],
+  "other": [
+   [
+    "Only **how many** or the **best** one, and the list is long",
+    "**Dynamic programming** remembers results."
+   ],
+   [
+    "The items must stand **side by side**",
+    "**Sliding window** or prefix sums. There are only about n² parts."
+   ],
+   [
+    "The **order** counts too",
+    "Backtracking as well, but with permutations."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Return all groups of people from a team of 10 who are together 200 years old.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "\"All groups\" and only 10 people. Take each person or leave them."
+   },
+   {
+    "ask": "How many ways are there to pay 1,000 cents with 5 kinds of coins?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "Only the number is asked, and it can be huge. Dynamic programming counts without listing."
+   },
+   {
+    "ask": "Return all possible pizzas with 6 toppings.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "For each topping: yes or no. That makes 64 pizzas."
+   }
+  ]
+ },
+ "story": {
+  "title": "What could be in the bag?",
+  "text": [
+   "You have three things: an apple (A), a book (B) and a camera (C). **Return all possibilities of what you can put into your bag.** An empty bag is allowed too.",
+   "We use these things for the next pages."
+  ],
+  "rows": [
+   [
+    "items",
+    "A B C"
+   ],
+   [
+    "the answer",
+    "nothing A B C AB AC BC ABC"
+   ]
+  ],
+  "hand": [
+   "With A: then B yes or no, and C yes or no. That makes ABC, AB, AC and A.",
+   "Without A: again B yes or no, and C yes or no. That makes BC, B, C and nothing.",
+   "Together there are 8 possibilities: 2 × 2 × 2."
+  ]
+ },
+ "tries": [
+  {
+   "title": "One loop for each thing",
+   "text": [
+    "For each thing, write one loop with yes and no. The loops stand inside of each other."
+   ],
+   "code": "for takeA in [yes, no]\n    for takeB in [yes, no]\n        for takeC in [yes, no]\n            add this choice to answer",
+   "after": [
+    "**For three things, it is correct**, and you see the idea well.",
+    "**But for four things, you need a fourth loop**, and for 15 things 15 loops. You don’t know the number before.",
+    "**What do we need?** Something that makes as many loops as there are things. That is recursion: each call is one loop."
+   ],
+   "cost": [
+    "O(n × 2ⁿ)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "Double the list with each thing",
+   "text": [
+    "Begin with the empty bag. For each new thing, copy all bags that you have, and put the thing into the copies."
+   ],
+   "code": "all = [ [] ]\nfor each x in items\n    new = []\n    for each bag in all\n        add bag + [x] to new\n    add everything of new to all\nreturn all",
+   "after": [
+    "**It works for each number of things.** With A: nothing, A. With B: nothing, A, B, AB. And so on.",
+    "**But it keeps all bags in the memory**, also if you only want to look at each one or find the best.",
+    "**And it can’t stop early.** If a bag is too heavy already, it is still copied again and again. With a tree, you can cut off such a branch."
+   ],
+   "cost": [
+    "O(n × 2ⁿ)",
+    "O(n × 2ⁿ)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n × 2ⁿ)",
+  "O(n)"
+ ],
+ "idea": [
+  [
+   "How many questions must I answer for one bag?",
+   "One for each thing: take it or leave it?"
+  ],
+  [
+   "How do I write a loop for each thing, if I don’t know how many there are?",
+   "With a function that handles thing i, and then calls itself for thing i + 1."
+  ],
+  [
+   "How does a call know what is taken already?",
+   "All calls share one path."
+  ],
+  [
+   "What must happen before I try the other answer?",
+   "The path must be as before. So I take the thing out again."
+  ]
+ ],
+ "code": "function subsets(items)\n    answer = []\n    path = []\n    choose(0)\n    return answer\n\nfunction choose(i)\n    if i == length(items)\n        add a copy of path to answer\n        return\n    add items[i] to path          // take it\n    choose(i + 1)\n    remove the last item of path  // undo\n    choose(i + 1)                 // leave it",
+ "run": [
+  {
+   "lines": [
+    2,
+    3,
+    4
+   ],
+   "say": "There are three things, and for each of them one question: take it or leave it? The path is empty at the start.",
+   "rows": [
+    [
+     "items",
+     "*A^take_or_leave B C"
+    ],
+    [
+     "path",
+     "_"
+    ],
+    [
+     "answer",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    11,
+    12
+   ],
+   "say": "Question 1: do we take A? First we try yes. A goes into the path.",
+   "rows": [
+    [
+     "items",
+     "*A^take B C"
+    ],
+    [
+     "path",
+     "A"
+    ],
+    [
+     "answer",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    11,
+    12
+   ],
+   "say": "Question 2: do we take B? First we try yes. B goes into the path.",
+   "rows": [
+    [
+     "items",
+     "~A^take *B^take C"
+    ],
+    [
+     "path",
+     "A B"
+    ],
+    [
+     "answer",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We try yes for C. All three questions are answered, so this choice is ready: A and B and C. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^take ~B^take ~C^take"
+    ],
+    [
+     "path",
+     "A B C"
+    ],
+    [
+     "answer",
+     "ABC"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We go back, take C out of the path again, and try no for C. All three questions are answered, so this choice is ready: A and B. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^take ~B^take ~C^leave"
+    ],
+    [
+     "path",
+     "A B"
+    ],
+    [
+     "answer",
+     "ABC AB"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We go back, take B out of the path again, and try no for B. We try yes for C. All three questions are answered, so this choice is ready: A and C. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^take ~B^leave ~C^take"
+    ],
+    [
+     "path",
+     "A C"
+    ],
+    [
+     "answer",
+     "ABC AB AC"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We go back, take C out of the path again, and try no for C. All three questions are answered, so this choice is ready: A. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^take ~B^leave ~C^leave"
+    ],
+    [
+     "path",
+     "A"
+    ],
+    [
+     "answer",
+     "ABC AB AC A"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    11,
+    12
+   ],
+   "say": "We go back, take A out of the path again, and try no for A. Question 2: do we take B? First we try yes. B goes into the path.",
+   "rows": [
+    [
+     "items",
+     "~A^leave *B^take C"
+    ],
+    [
+     "path",
+     "B"
+    ],
+    [
+     "answer",
+     "ABC AB AC A"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We try yes for C. All three questions are answered, so this choice is ready: B and C. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^leave ~B^take ~C^take"
+    ],
+    [
+     "path",
+     "B C"
+    ],
+    [
+     "answer",
+     "ABC AB AC A BC"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We go back, take C out of the path again, and try no for C. All three questions are answered, so this choice is ready: B. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^leave ~B^take ~C^leave"
+    ],
+    [
+     "path",
+     "B"
+    ],
+    [
+     "answer",
+     "ABC AB AC A BC B"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We go back, take B out of the path again, and try no for B. We try yes for C. All three questions are answered, so this choice is ready: C. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^leave ~B^leave ~C^take"
+    ],
+    [
+     "path",
+     "C"
+    ],
+    [
+     "answer",
+     "ABC AB AC A BC B C"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "say": "We go back, take C out of the path again, and try no for C. All three questions are answered, so this choice is ready: nothing at all. We save a copy of it.",
+   "rows": [
+    [
+     "items",
+     "~A^leave ~B^leave ~C^leave"
+    ],
+    [
+     "path",
+     "_"
+    ],
+    [
+     "answer",
+     "ABC AB AC A BC B C nothing"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if i == length(items)",
+   "All things are decided. This is a leaf of the tree."
+  ],
+  [
+   "add a copy of path to answer",
+   "A copy! There is only one path, and it changes all the time. Without a copy, all results are empty at the end."
+  ],
+  [
+   "add items[i] to path          // take it",
+   "The first answer: yes."
+  ],
+  [
+   "remove the last item of path  // undo",
+   "The path is as it was before the first call. This line belongs to the \"add\" line, like closing a door."
+  ],
+  [
+   "choose(i + 1)                 // leave it",
+   "The second answer: no. Nothing was added, so nothing must be removed."
+  ]
+ ],
+ "time": [
+  "**Count the leaves.** With n things there are 2 × 2 × ... × 2 = **2ⁿ** results. We save a copy of each, and it has up to n items. So the time is **O(n × 2ⁿ)**.",
+  "**It can’t be faster**, if you must return all: writing down the results costs this much.",
+  "**In numbers:** 10 things make 1,024 results. 20 make about a million. 30 make a billion, and that is too many. So a list with at most 20 items is a hint for this pattern."
+ ],
+ "space": [
+  "The path has at most n items, and at most n calls are open at the same time: **O(n)**.",
+  "The answer itself has 2ⁿ results. It is asked for, so we name it separately."
+ ],
+ "say": "For each element I have two choices, include it or skip it, so there are 2 to the n subsets. I use recursion with one shared path. I add the element, recurse, remove it, and recurse again without it. At the end I save a copy of the path. O(n times 2 to the n) time, and O(n) space besides the output.",
+ "tips": [
+  [
+   "Draw the tree first",
+   "Three items are enough. Write on each crossing what the question is. The code is then only a walk through your drawing."
+  ],
+  [
+   "Answer three questions",
+   "What is one choice? When is a result ready? What must I undo?"
+  ],
+  [
+   "Write \"add\" and \"remove\" as a pair",
+   "Write both lines first, and then the call between them. So you never forget the undo."
+  ],
+  [
+   "Cut branches early",
+   "If the sum is too large already, don’t go deeper. This saves whole parts of the tree."
+  ],
+  [
+   "Equal items? Sort first",
+   "Then equal ones stand side by side, and you can skip them. \"One more trick\" shows how."
+  ]
+ ],
+ "skeleton": {
+  "code": "function choose(i)\n    if this branch can never be right\n        return                    // cut it off\n    if all questions are answered\n        save a copy of path\n        return\n\n    add item i to path\n    choose(i + 1)\n    remove it again\n\n    choose(i + 1)",
+  "change": [
+   [
+    "Only a certain sum",
+    "Give the sum that is missing to the next call. Stop if it is below 0."
+   ],
+   [
+    "Only the best result",
+    "Don’t save all. Remember the best one, and compare at the leaves."
+   ],
+   [
+    "Only the number of results",
+    "Return 1 at a good leaf, and add up both calls."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Saving the path and not a copy",
+   "All 8 results are the same list. At the end it is empty, so you get 8 empty bags.",
+   "Save a copy."
+  ],
+  [
+   "Forgetting the undo",
+   "After ABC, you want to try \"without C\", but C is still in the path. You get ABC again.",
+   "Remove what you have added, directly after the call."
+  ],
+  [
+   "No return at the leaf",
+   "The function goes on with items[3], and there is no such item. The program stops with an error.",
+   "Return after saving."
+  ],
+  [
+   "Equal items without care",
+   "For 1, 2, 2 you get the result \"1, 2\" two times.",
+   "Sort, and skip an item that is equal to the one before at the same level."
+  ]
+ ],
+ "more": {
+  "title": "What if some items are equal?",
+  "text": [
+   "The list is 1, 2, 2. **Return all different selections.** With \"take or leave\", you would get \"1 and 2\" two times: once with the first 2, and once with the second one.",
+   "Here is another way through the tree. Each path is already a result. Then a loop asks: which number comes next? It only looks at places further to the right. And if the same number was already tried at this point, skip it. For this, equal numbers must stand side by side, so sort first."
+  ],
+  "code": "sort list\nfunction build(first)\n    add a copy of path to answer\n    for i from first to length(list) - 1\n        if i > first and list[i] == list[i - 1]\n            continue             // the same number again\n        add list[i] to path\n        build(i + 1)\n        remove the last item of path",
+  "run": [
+   {
+    "lines": [
+     3
+    ],
+    "say": "We begin with an empty path. Each path is an answer, so we save the empty one. From here, we may add numbers from place 0 on.",
+    "rows": [
+     [
+      "list",
+      "1^0 2^1 2^2"
+     ],
+     [
+      "path",
+      "_"
+     ],
+     [
+      "answer",
+      "nothing"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3
+    ],
+    "say": "We take the 1 from place 0. Each path is an answer, so we save 1. From here, we may add numbers from place 1 on.",
+    "rows": [
+     [
+      "list",
+      "*1^0 2^1 2^2"
+     ],
+     [
+      "path",
+      "1"
+     ],
+     [
+      "answer",
+      "nothing 1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3
+    ],
+    "say": "We take the 2 from place 1. Each path is an answer, so we save 1 and 2. From here, we may add numbers from place 2 on.",
+    "rows": [
+     [
+      "list",
+      "1^0 *2^1 2^2"
+     ],
+     [
+      "path",
+      "1 2"
+     ],
+     [
+      "answer",
+      "nothing 1 1+2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3
+    ],
+    "say": "We take the 2 from place 2. Each path is an answer, so we save 1 and 2 and 2. There are no more numbers behind it, so we go back.",
+    "rows": [
+     [
+      "list",
+      "1^0 2^1 *2^2"
+     ],
+     [
+      "path",
+      "1 2 2"
+     ],
+     [
+      "answer",
+      "nothing 1 1+2 1+2+2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6
+    ],
+    "say": "Now it is the turn of the 2 at place 2. But at this point we have already tried a 2. The same number again would give the same answers. So we skip it.",
+    "rows": [
+     [
+      "list",
+      "1^0 2^1 *2^2"
+     ],
+     [
+      "path",
+      "1"
+     ],
+     [
+      "answer",
+      "nothing 1 1+2 1+2+2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3
+    ],
+    "say": "We take the 2 from place 1. Each path is an answer, so we save 2. From here, we may add numbers from place 2 on.",
+    "rows": [
+     [
+      "list",
+      "1^0 *2^1 2^2"
+     ],
+     [
+      "path",
+      "2"
+     ],
+     [
+      "answer",
+      "nothing 1 1+2 1+2+2 2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3
+    ],
+    "say": "We take the 2 from place 2. Each path is an answer, so we save 2 and 2. There are no more numbers behind it, so we go back.",
+    "rows": [
+     [
+      "list",
+      "1^0 2^1 *2^2"
+     ],
+     [
+      "path",
+      "2 2"
+     ],
+     [
+      "answer",
+      "nothing 1 1+2 1+2+2 2 2+2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6
+    ],
+    "say": "Now it is the turn of the 2 at place 2. But at this point we have already tried a 2. The same number again would give the same answers. So we skip it.",
+    "rows": [
+     [
+      "list",
+      "1^0 2^1 *2^2"
+     ],
+     [
+      "path",
+      "_"
+     ],
+     [
+      "answer",
+      "nothing 1 1+2 1+2+2 2 2+2"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Look at the check \"i > first\". The second 2 is allowed directly after the first 2, and this gives 2 and 2. It is only not allowed instead of the first one. Time O(n × 2ⁿ) in the worst case, memory O(n) besides the answer."
+  ]
+ },
+ "practice": [
+  [
+   "Subsets",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "What is the question for each number?",
+    "Add the number, call the function, remove the number, and call it again.",
+    "If all numbers are decided, save a copy of the path."
+   ]
+  ],
+  [
+   "Subsets II",
+   "This is the question from \"One more trick\".",
+   [
+    "Why do you get some results two times? Look at two equal numbers.",
+    "Sort the list, so that equal numbers stand side by side.",
+    "In the loop, skip a number that is equal to the one before, but only if it is not the first one of this loop."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "How many selections are there for 5 different things?",
+   "options": [
+    "32",
+    "10",
+    "25"
+   ],
+   "why": "Two possibilities for each thing: 2 × 2 × 2 × 2 × 2 = 32."
+  },
+  {
+   "ask": "What must happen directly after the first call comes back?",
+   "options": [
+    "Remove the item that was added",
+    "Save the path",
+    "Empty the whole path"
+   ],
+   "why": "The path must look as it did before the call."
+  },
+  {
+   "ask": "All your results are empty lists. What is the most probable reason?",
+   "options": [
+    "You saved the path and not a copy",
+    "You forgot to sort",
+    "The list was too short"
+   ],
+   "why": "All results are the same list, and at the end this list is empty."
+  },
+  {
+   "ask": "The list has up to 100,000 items. Can you use this pattern?",
+   "options": [
+    "No, there are far too many possibilities",
+    "Yes, always",
+    "Yes, if you sort first"
+   ],
+   "why": "Even 40 items already make about a thousand billion selections."
+  }
+ ]
+}

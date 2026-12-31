@@ -1,0 +1,750 @@
+{
+ "growth": [
+  "exp",
+  "n2",
+  "n"
+ ],
+ "brief": {
+  "one": "Write a tree as a text: node, left side, right side, with a sign for each empty place. Then read it back in the same order.",
+  "steps": [
+   "Write the node, then its left side, then its right side.",
+   "Write a # for each empty place, so that the shape is not lost.",
+   "Read in exactly the same order, with one shared position."
+  ]
+ },
+ "short": {
+  "pattern": "A list of values is not enough. You must also save the shape of the tree.",
+  "best": "With a # for each empty place, the text tells you by itself where a side ends.",
+  "cost": "Each node and each # is written once and read once."
+ },
+ "life": [
+  [
+   "Moving a cupboard",
+   "You take it apart, bring all parts to the new flat, and build it again. This works only if you wrote down the order of the parts."
+  ],
+  [
+   "Saving a game",
+   "The game writes everything into one long file. When you come back, it reads the file from the start, and the world is the same again."
+  ],
+  [
+   "Reading a cooking recipe aloud",
+   "You read it line by line on the phone. The other person writes in the same order. If one of you jumps, everything is wrong."
+  ],
+  [
+   "A table of contents",
+   "Chapter, its sections, and then the next chapter. From this one list, you know the whole structure of a book."
+  ]
+ ],
+ "pattern": {
+  "title": "Take it apart, and build it again",
+  "picture": "You want to send a cupboard by post. So you take it apart, and you put the parts into the box in a fixed order: first the frame, then all parts of the left side, and then all parts of the right side. If there is no shelf at a place, you put a card \"empty\" into the box. The other person takes out the parts in the same order and builds the same cupboard.",
+  "text": [
+   "A tree lives in the memory of the computer, with arrows from node to node. A file or a message is only one long line. To save or send a tree, you must turn it into a line, and later back again.",
+   "Turning it into a line is called **serialize**. Building it again is called **deserialize**.",
+   "**Which order?** \"Node, left side, right side\" is good, because the root comes first. When you read, you always need the node before its children. This order is called **preorder**.",
+   "**Why is the list of values not enough?** Look at the values 5 and 2. Is the 2 on the left or on the right? You can’t know. So we write a **#** for each empty place.",
+   "Now reading is easy: read one word. If it is a #, this place is empty. If not, make a node, read its left side, and then its right side."
+  ],
+  "rows": [
+   [
+    "tree",
+    "5 2 7 . 4 6"
+   ],
+   [
+    "text",
+    "5 2 # 4 # # 7 6 # # #"
+   ]
+  ],
+  "why": [
+   "**How does the reader know where the left side ends?** It doesn’t have to know. The call for the left side reads word by word, until all its empty places are filled. When it comes back, the next word is exactly the first one of the right side.",
+   "This works only if **all calls share the same position** in the text."
+  ],
+  "words": [
+   [
+    "Serialize",
+    "To turn a structure into a text or a line of data."
+   ],
+   [
+    "Deserialize",
+    "To build the structure again from this text."
+   ],
+   [
+    "Preorder",
+    "Node, left side, right side."
+   ],
+   [
+    "Inorder",
+    "Left side, node, right side."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"**Save** a tree and **load** it again\"",
+    "Preorder with a sign for empty places."
+   ],
+   [
+    "\"**Build** a tree from two lists\"",
+    "One list gives the root, and the other one tells what is on its left."
+   ],
+   [
+    "\"Is this text a correct tree?\"",
+    "Read it with the same function, and look if all words are used."
+   ],
+   [
+    "\"Read something with **brackets** inside brackets\"",
+    "One shared position, and a function that calls itself."
+   ]
+  ],
+  "other": [
+   [
+    "You need only one number from the tree",
+    "Don’t save it. Ask both sides with **DFS**."
+   ],
+   [
+    "The tree must be shown row by row",
+    "Use a **queue**."
+   ],
+   [
+    "The structure can have circles",
+    "It is a graph. You need a **map** from each old point to its copy."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Send a tree over the internet, and build it again on the other side.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Turn it into one line, with signs for the empty places, and read it back."
+   },
+   {
+    "ask": "You know the preorder and the inorder of a tree with different values. Build the tree.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The first one gives the roots, and the second one the sides."
+   },
+   {
+    "ask": "Return the largest value of a tree.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "Nothing is built or saved here. A simple walk is enough."
+   }
+  ]
+ },
+ "story": {
+  "title": "Save a tree and load it again",
+  "text": [
+   "Write two functions. **The first one turns a tree into a text. The second one builds the same tree from this text.** You may choose the form of the text.",
+   "We use this tree for the next pages."
+  ],
+  "rows": [
+   [
+    "tree",
+    "5 2 7 . 4 6"
+   ],
+   [
+    "a good text",
+    "5 2 # 4 # # 7 6 # # #"
+   ]
+  ],
+  "hand": [
+   "Write the root: 5.",
+   "Now its left side: 2. On the left of the 2 there is nothing: #. On its right is the 4, with two empty places: 4 # #.",
+   "Now the right side of the 5: 7. On its left is the 6, with two empty places: 6 # #.",
+   "On the right of the 7 there is nothing: #. Done."
+  ]
+ },
+ "tries": [
+  {
+   "title": "A place for every possible node",
+   "text": [
+    "Number the places of the tree: the root has the number 0, and the children of place i have the numbers 2i + 1 and 2i + 2. Make an array with all places, and write a # where there is no node."
+   ],
+   "code": "out = an array with \"#\" for all possible places\nfunction write(node, i)\n    if node is none\n        return\n    out[i] = node.val\n    write(node.left, 2 * i + 1)\n    write(node.right, 2 * i + 2)",
+   "after": [
+    "**It is correct**, and for a full tree it is perfect. Heaps are really stored like this.",
+    "**But look at a thin tree.** A chain with only right children and 30 nodes needs more than a billion places. Nearly all of them are empty.",
+    "**What is the waste?** We also save places below an empty place."
+   ],
+   "cost": [
+    "O(2^h)",
+    "O(2^h)"
+   ]
+  },
+  {
+   "title": "Write down the way to each node",
+   "text": [
+    "Save each node together with its way from the root. L means left, and R means right. The 4 is \"LR 4\". To build the tree, follow the way of each node and put it there."
+   ],
+   "code": "for each node, the root first\n    add (way from the root, node.val) to out\n\nfor each (way, val) in out\n    follow the way from the root\n    put a new node with val there",
+   "after": [
+    "**This works for thin trees too.** We save only real nodes.",
+    "**But in a long chain, the ways are long:** 1 letter, 2 letters, 3 letters, and so on. Together that is O(n²).",
+    "**What is the waste?** Two neighbours have nearly the same way. If we write them directly after each other, we don’t need to write the way at all."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n²)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(n)"
+ ],
+ "idea": [
+  [
+   "In which order do I need the nodes when I build?",
+   "The parent first. Without it, I can’t hang the child anywhere. So node, left, right."
+  ],
+  [
+   "I read 5 and then 2. Where does the 2 go?",
+   "Without more information, I can’t know. If the left side were empty, there must be a sign for it."
+  ],
+  [
+   "So I write a # for each empty place. How many are these?",
+   "Always one more than the nodes. That is cheap."
+  ],
+  [
+   "And how do I find the start of the right side?",
+   "I read the left side completely. The next word is then the start of the right side."
+  ],
+  [
+   "Who remembers the position?",
+   "One shared variable. If each call had its own one, the right side would start at the wrong word."
+  ]
+ ],
+ "code": "function write(node, out)\n    if node is none\n        add \"#\" to out\n        return\n    add node.val to out\n    write(node.left, out)\n    write(node.right, out)\n\nfunction read(words)\n    word = words[pos]       // pos is shared by all calls\n    pos = pos + 1\n    if word == \"#\"\n        return none\n    node = new TreeNode(word)\n    node.left = read(words)\n    node.right = read(words)\n    return node",
+ "run": [
+  {
+   "lines": [
+    3,
+    5,
+    6,
+    7
+   ],
+   "say": "First we write the tree: the node, then its left side, then its right side. For each empty place we write a #. This is the whole text.",
+   "rows": [
+    [
+     "tree",
+     "5 2 7 . 4 6"
+    ],
+    [
+     "text",
+     "5 2 # 4 # # 7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "say": "Read 5. It is the root. Next we read its left side.",
+   "rows": [
+    [
+     "tree",
+     "*5 . . . . ."
+    ],
+    [
+     "text",
+     "*5 2 # 4 # # 7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "say": "Read 2. It is the left side of 5. Next we read its left side.",
+   "rows": [
+    [
+     "tree",
+     "5 *2 . . . ."
+    ],
+    [
+     "text",
+     "~5 *2 # 4 # # 7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "say": "Read a #. So the left side of 2 is empty.",
+   "rows": [
+    [
+     "tree",
+     "5 2 . . . ."
+    ],
+    [
+     "text",
+     "~5 ~2 *# 4 # # 7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "say": "Read 4. It is the right side of 2. Next we read its left side.",
+   "rows": [
+    [
+     "tree",
+     "5 2 . . *4 ."
+    ],
+    [
+     "text",
+     "~5 ~2 ~# *4 # # 7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "say": "Read a #. So the left side of 4 is empty.",
+   "rows": [
+    [
+     "tree",
+     "5 2 . . 4 ."
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 *# # 7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "say": "Read a #. So the right side of 4 is empty.",
+   "rows": [
+    [
+     "tree",
+     "5 2 . . 4 ."
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 ~# *# 7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "say": "Read 7. It is the right side of 5. Next we read its left side.",
+   "rows": [
+    [
+     "tree",
+     "5 2 *7 . 4 ."
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 ~# ~# *7 6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    14,
+    15
+   ],
+   "say": "Read 6. It is the left side of 7. Next we read its left side.",
+   "rows": [
+    [
+     "tree",
+     "5 2 7 . 4 *6"
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 ~# ~# ~7 *6 # # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "say": "Read a #. So the left side of 6 is empty.",
+   "rows": [
+    [
+     "tree",
+     "5 2 7 . 4 6"
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 ~# ~# ~7 ~6 *# # #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "say": "Read a #. So the right side of 6 is empty.",
+   "rows": [
+    [
+     "tree",
+     "5 2 7 . 4 6"
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 ~# ~# ~7 ~6 ~# *# #"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "say": "Read a #. So the right side of 7 is empty.",
+   "rows": [
+    [
+     "tree",
+     "5 2 7 . 4 6"
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 ~# ~# ~7 ~6 ~# ~# *#"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    17
+   ],
+   "say": "All words are read, and the tree is the same as before.",
+   "rows": [
+    [
+     "tree",
+     "5 2 7 . 4 6"
+    ],
+    [
+     "text",
+     "~5 ~2 ~# ~4 ~# ~# ~7 ~6 ~# ~# ~#"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "add \"#\" to out",
+   "The sign for an empty place. Without it, the shape is lost."
+  ],
+  [
+   "add node.val to out",
+   "The node comes before its two sides. Reading needs the same order."
+  ],
+  [
+   "pos = pos + 1",
+   "Each word is used exactly once. This position is shared by all calls."
+  ],
+  [
+   "node.left = read(words)",
+   "This call reads as many words as it needs. We don’t know how many, and that is fine."
+  ],
+  [
+   "node.right = read(words)",
+   "It begins where the left side has stopped."
+  ]
+ ],
+ "time": [
+  "**Writing:** each node gives one word, and each empty place gives one #. A tree with n nodes has n + 1 empty places. So there are 2n + 1 words. Here: 5 nodes, 6 signs, 11 words. That is **O(n)**.",
+  "**Reading:** each word is read once: **O(n)**.",
+  "**One warning:** in many languages, \"text = text + word\" copies the whole text each time. That makes O(n²). Collect the words in a list, and join them at the end."
+ ],
+ "space": [
+  "The text has 2n + 1 words: **O(n)**. The calls that wait need O(h).",
+  "Put a sign between the words, such as a space or a comma. If not, you can’t see if \"12\" is one node or two."
+ ],
+ "say": "I serialize in preorder and write a marker for every missing child. That makes the shape explicit, so one traversal is enough. To deserialize I read the tokens in the same order with one shared index: a marker returns null, otherwise I create the node and read its left and right subtree. Both are O(n).",
+ "tips": [
+  [
+   "Write and read must look like twins",
+   "Write the two functions side by side. Each \"add\" in the first one has a \"read\" in the second one."
+  ],
+  [
+   "Share the position",
+   "Use a variable outside of the function, or an object. A normal number that you give to the calls is copied, and the change is lost."
+  ],
+  [
+   "Ask what you know for sure",
+   "Preorder: the first one is the root. Inorder: everything before the root is on the left."
+  ],
+  [
+   "Use a map for positions",
+   "If you search the root in inorder each time, it is O(n²). With a map it is O(n)."
+  ],
+  [
+   "Test the empty tree, one node and a chain",
+   "The empty tree is only one #. A chain shows if both sides are correct."
+  ]
+ ],
+ "skeleton": {
+  "code": "pos = 0\n\nfunction build()\n    look at the next item\n    if it says \"empty\"\n        pos = pos + 1\n        return none\n    make a node, and move pos on\n    node.left = build()\n    node.right = build()\n    return node",
+  "change": [
+   [
+    "Preorder and inorder",
+    "Instead of \"empty\" signs, a range from lo to hi tells when to stop."
+   ],
+   [
+    "A search tree",
+    "You need no signs. The borders from above tell you where a value belongs."
+   ],
+   [
+    "Text with brackets",
+    "A closing bracket says that this part is finished."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Leaving out the empty places",
+   "A tree with 5 and 2 on the left gives \"5 2\". A tree with 5 and 2 on the right also gives \"5 2\". You can’t build both from the same text.",
+   "Write a # for each empty place."
+  ],
+  [
+   "Giving each call its own position",
+   "The left side reads five words, but the 5 doesn’t know this. For its right side, it reads the 2 again.",
+   "Use one shared position."
+  ],
+  [
+   "Forgetting the sign between the words",
+   "The nodes 1 and 2 become \"12\", and you read one node with the value 12.",
+   "Put a space or a comma between them. And remember negative numbers."
+  ],
+  [
+   "Reading the right side first",
+   "You write node, left, right, but you read node, right, left. The result is a mirror picture.",
+   "The same order in both functions."
+  ]
+ ],
+ "more": {
+  "title": "Build a tree from two lists",
+  "text": [
+   "You get the same tree in two orders: **preorder** (node, left, right) and **inorder** (left, node, right). All values are different. **Build the tree.**",
+   "The next value in preorder is always the next root. And inorder tells you what is on its left and on its right. So both lists together show the shape, and we need no # at all."
+  ],
+  "code": "place = {}              // value to its position in inorder\nfor i from 0 to length(inorder) - 1\n    place[inorder[i]] = i\n\nfunction build(lo, hi)\n    if lo > hi\n        return none\n    node = new TreeNode(preorder[pos])\n    pos = pos + 1\n    mid = place[node.val]\n    node.left = build(lo, mid - 1)\n    node.right = build(mid + 1, hi)\n    return node",
+  "run": [
+   {
+    "lines": [
+     8,
+     10,
+     11,
+     12
+    ],
+    "say": "The next value in preorder is 5. So it is the root of this part. In inorder, 2 and 4 stand on its left, and 6 and 7 on its right.",
+    "rows": [
+     [
+      "tree",
+      "*5 . . . . ."
+     ],
+     [
+      "preorder",
+      "*5 2 4 7 6"
+     ],
+     [
+      "inorder",
+      "2 4 *5 6 7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     10,
+     11,
+     12
+    ],
+    "say": "The next value in preorder is 2. So it is the root of this part. In inorder, nothing stands on its left, and 4 on its right.",
+    "rows": [
+     [
+      "tree",
+      "5 *2 . . . ."
+     ],
+     [
+      "preorder",
+      "~5 *2 4 7 6"
+     ],
+     [
+      "inorder",
+      "*2 4 ~5 ~6 ~7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     10,
+     11,
+     12
+    ],
+    "say": "The next value in preorder is 4. So it is the root of this part. In inorder, nothing stands on its left, and nothing on its right. It is a leaf.",
+    "rows": [
+     [
+      "tree",
+      "5 2 . . *4 ."
+     ],
+     [
+      "preorder",
+      "~5 ~2 *4 7 6"
+     ],
+     [
+      "inorder",
+      "~2 *4 ~5 ~6 ~7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     10,
+     11,
+     12
+    ],
+    "say": "The next value in preorder is 7. So it is the root of this part. In inorder, 6 stands on its left, and nothing on its right.",
+    "rows": [
+     [
+      "tree",
+      "5 2 *7 . 4 ."
+     ],
+     [
+      "preorder",
+      "~5 ~2 ~4 *7 6"
+     ],
+     [
+      "inorder",
+      "~2 ~4 ~5 6 *7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8,
+     10,
+     11,
+     12
+    ],
+    "say": "The next value in preorder is 6. So it is the root of this part. In inorder, nothing stands on its left, and nothing on its right. It is a leaf.",
+    "rows": [
+     [
+      "tree",
+      "5 2 7 . 4 *6"
+     ],
+     [
+      "preorder",
+      "~5 ~2 ~4 ~7 *6"
+     ],
+     [
+      "inorder",
+      "~2 ~4 ~5 *6 ~7"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Each node is made once, and the map finds its place in O(1). So it is O(n) time and O(n) memory. Build the left side first, because its values come next in preorder."
+  ]
+ },
+ "practice": [
+  [
+   "Serialize and Deserialize Binary Tree",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "Which order lets you build the parent before its children?",
+    "How do you save the shape? Write a sign for each empty place.",
+    "Read in the same order, with one position that all calls share."
+   ]
+  ],
+  [
+   "Construct Binary Tree from Preorder and Inorder Traversal",
+   "This is the question from \"One more trick\".",
+   [
+    "Which value is the root? Look at preorder.",
+    "Find this value in inorder. What stands before it, and what stands after it?",
+    "Put all positions of inorder into a map. Build the left side first, and then the right side."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "Why do we write a # for an empty place?",
+   "options": [
+    "To save the shape of the tree",
+    "To make the text longer",
+    "To mark the end of the text"
+   ],
+   "why": "With only the values, a left child and a right child look the same."
+  },
+  {
+   "ask": "A tree has 10 nodes. How many # are in the text?",
+   "options": [
+    "11",
+    "10",
+    "20"
+   ],
+   "why": "There is always one empty place more than there are nodes."
+  },
+  {
+   "ask": "You read \"3 # 8 # #\". Which tree is it?",
+   "options": [
+    "3 with the right child 8",
+    "3 with the left child 8",
+    "3 with two children"
+   ],
+   "why": "After the 3 comes its left side, and this is a #, so it is empty. Then comes the right side: the 8, with two empty places."
+  },
+  {
+   "ask": "Preorder begins with 6. Inorder is 2 4 6 9. What is in the left side of the root?",
+   "options": [
+    "2 and 4",
+    "9",
+    "2, 4 and 9"
+   ],
+   "why": "The root is 6. In inorder, everything before it belongs to the left side."
+  }
+ ]
+}

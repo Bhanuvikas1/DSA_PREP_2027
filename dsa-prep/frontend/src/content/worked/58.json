@@ -1,0 +1,698 @@
+{
+ "growth": [
+  "n2",
+  "n2",
+  "n"
+ ],
+ "brief": {
+  "one": "Start on a field, and walk to everything that is connected with it. Mark each field, so that you never visit it twice.",
+  "steps": [
+   "Look for a field that nobody has visited.",
+   "Walk over all fields that are connected with it, and mark them.",
+   "Each new start is a new group."
+  ]
+ },
+ "short": {
+  "pattern": "A grid is a graph. Each field is a point, and its neighbours are the points next to it.",
+  "best": "The mark is the whole trick. It stops circles and double work.",
+  "cost": "Each field is handled once, and it has only four neighbours."
+ },
+ "life": [
+  [
+   "The paint bucket",
+   "In a drawing program you click on a red area, and all of it becomes blue. The colour runs until it meets a border."
+  ],
+  [
+   "Water on a floor",
+   "You pour water on a floor with small walls. It flows to each place that is connected, and stops at the walls."
+  ],
+  [
+   "Rooms of a flat",
+   "You walk through a flat and switch on the light in each room. If the light is on, you were there already."
+  ],
+  [
+   "Groups at a party",
+   "Take one person, then all who talk with them, then all who talk with those. This is one group. Then look for a person who is not in a group yet."
+  ]
+ ],
+ "pattern": {
+  "title": "Walk over everything that is connected",
+  "picture": "You fly over the sea with a plane and want to count islands. You see land and jump down with a bag of flags. You walk over the whole island and put a flag on each field. Then you fly on. If you see land with a flag, you know: this island was already counted. If you see land without a flag, it is a new one. At the end, you count how often you jumped.",
+  "text": [
+   "A **graph** has points and connections between them. A **grid** is a graph too, only nobody draws the lines: each field is a point, and it is connected with the fields up, down, left and right.",
+   "The walk always works in the same way. Keep a list of fields that you have found, but not handled yet. Take one of them, look at its neighbours, and add those that are new.",
+   "**Mark a field as soon as you find it.** Without marks, you would walk in a circle for ever.",
+   "If you take the newest one from the list, you go deep first (**DFS**, with a stack or with recursion). If you take the oldest one, you go in rings (**BFS**, with a queue). To find a whole group, both are fine.",
+   "To **count groups**, go through all fields. Each time you find land without a mark, a new group begins. The walk marks all of it, so it is never counted again.",
+   "During the walk you can also collect more: the size, the longest side, or if it touches the edge."
+  ],
+  "rows": [
+   [
+    "grid",
+    "~1 ~1 . . ~2;. ~1 . . ~2;. . . L ."
+   ]
+  ],
+  "why": [
+   "**Why do we find the whole island?** If a field is connected with the start, there is a way of neighbours to it. We look at all neighbours of each field that we find. So we come along this way, step by step.",
+   "**Why is no island counted twice?** After one walk, all of its fields have a mark. A new start needs a field without a mark."
+  ],
+  "words": [
+   [
+    "Graph",
+    "Points with connections between them."
+   ],
+   [
+    "Neighbour",
+    "A point that is directly connected."
+   ],
+   [
+    "Component",
+    "A group of points that are all connected, such as one island."
+   ],
+   [
+    "DFS",
+    "Depth-first search: go on from the newest point."
+   ],
+   [
+    "BFS",
+    "Breadth-first search: go on from the oldest point, ring by ring."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Count the **islands**, regions or groups\"",
+    "One walk for each new start. Count the starts."
+   ],
+   [
+    "\"The **largest** area\"",
+    "The same walk, and count the fields."
+   ],
+   [
+    "\"Fill\", \"infect\", \"all that are **connected**\"",
+    "One walk from one start."
+   ],
+   [
+    "A grid with two kinds of fields",
+    "Think of a graph with four neighbours."
+   ]
+  ],
+  "other": [
+   [
+    "\"The **shortest** way\"",
+    "Go in rings with a queue: **BFS**."
+   ],
+   [
+    "Connections are **added** one after the other, and you ask in between",
+    "**Union-find** is faster."
+   ],
+   [
+    "\"All ways\" or \"a way with this word\"",
+    "**Backtracking**: there you must remove the marks again."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "In a picture, find how many separate black spots there are.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Each black spot is an island. Count the starts."
+   },
+   {
+    "ask": "What is the largest square of black fields in a picture?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "A square is not just \"connected\". This needs dynamic programming."
+   },
+   {
+    "ask": "You know who is friends with whom. How many groups of friends are there?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "No grid, but the same walk. The neighbours are the friends."
+   }
+  ]
+ },
+ "story": {
+  "title": "How many islands are there?",
+  "text": [
+   "On this map, L is land, and the empty fields are water. Land that touches up, down, left or right belongs to the same island. **How many islands are there?**",
+   "We use this map for the next pages. A field such as 1/4 means row 1, column 4, and we begin to count at 0."
+  ],
+  "rows": [
+   [
+    "grid",
+    "L L . . L;. L . . L;. . . L ."
+   ]
+  ],
+  "hand": [
+   "The three fields at the top left belong together.",
+   "The two fields at the top right belong together.",
+   "The field 2/3 touches 1/4 only at a corner. That doesn’t count, so it is an island of its own.",
+   "That makes 3 islands."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Numbers that spread",
+   "text": [
+    "Give each land field its own number. Then look at all neighbours again and again. If a neighbour has a smaller number, take it. Stop when nothing changes. At the end, count the different numbers."
+   ],
+   "code": "give each land field its own number\nrepeat\n    for each land field\n        for each land neighbour\n            take the smaller number of both\nuntil nothing has changed\nreturn how many different numbers are left",
+   "after": [
+    "**It is correct:** in the end, each island has one number.",
+    "**It can take very long.** On a long island like a snake, the small number sometimes moves only one field in each round.",
+    "**What is the waste?** In each round we look at the whole map, although only a few fields change."
+   ],
+   "cost": [
+    "O(fields²)",
+    "O(fields)"
+   ]
+  },
+  {
+   "title": "Walk, but with a slow memory",
+   "text": [
+    "Walk over each island, field by field. Write all visited fields into a list. Before you go to a field, look through the list to see if you were there."
+   ],
+   "code": "visited = []\nfor each land field f\n    if f is not in visited           // looks through the list\n        islands = islands + 1\n        walk over the island of f\n            add each new field to visited\nreturn islands",
+   "after": [
+    "**The idea is right**, and each field is walked over only once.",
+    "**But the question \"was I here?\" is slow.** With 90,000 fields, each question looks through up to 90,000 entries.",
+    "**What helps?** Write the mark directly on the field. Then the answer is one look."
+   ],
+   "cost": [
+    "O(fields²)",
+    "O(fields)"
+   ]
+  }
+ ],
+ "best": [
+  "O(rows × cols)",
+  "O(rows × cols)"
+ ],
+ "idea": [
+  [
+   "When do I count an island?",
+   "At its first field. All other fields of it must not count again."
+  ],
+  [
+   "How do I know that a field belongs to an island that I know?",
+   "I mark all fields of an island as soon as I find it."
+  ],
+  [
+   "How do I find all of its fields?",
+   "From each field, I go to all land neighbours without a mark."
+  ],
+  [
+   "Where do I keep the fields that I still have to look at?",
+   "On a stack. If it is empty, the island is complete."
+  ]
+ ],
+ "code": "function countIslands(grid)\n    islands = 0\n    for each field (r, c)\n        if grid[r][c] is land and not seen\n            islands = islands + 1\n            mark (r, c) as seen\n            stack = [(r, c)]\n            while stack is not empty\n                (y, x) = remove the last one of stack\n                for each neighbour of (y, x): up, down, left, right\n                    if it is inside, land and not seen\n                        mark it as seen\n                        add it to stack\n    return islands",
+ "run": [
+  {
+   "lines": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "say": "Row 0, column 0 is land, and nobody was there. So this is a new island: number 1. We mark the field and put it on the stack.",
+   "rows": [
+    [
+     "grid",
+     "*1 L . . L;. L . . L;. . . L ."
+    ],
+    [
+     "stack",
+     "0/0"
+    ],
+    [
+     "vars",
+     "islands=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    12,
+    13
+   ],
+   "say": "Take the field 0/0 from the stack, and look at its neighbours. 0/1 is new land. We mark it and put it on the stack.",
+   "rows": [
+    [
+     "grid",
+     "*1 ~1 . . L;. L . . L;. . . L ."
+    ],
+    [
+     "stack",
+     "0/1"
+    ],
+    [
+     "vars",
+     "islands=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    12,
+    13
+   ],
+   "say": "Take the field 0/1 from the stack, and look at its neighbours. 1/1 is new land. We mark it and put it on the stack.",
+   "rows": [
+    [
+     "grid",
+     "~1 *1 . . L;. ~1 . . L;. . . L ."
+    ],
+    [
+     "stack",
+     "1/1"
+    ],
+    [
+     "vars",
+     "islands=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "Take the field 1/1 from the stack, and look at its neighbours. There is no new land next to it. The stack is empty, so island 1 is complete.",
+   "rows": [
+    [
+     "grid",
+     "~1 ~1 . . L;. *1 . . L;. . . L ."
+    ],
+    [
+     "stack",
+     "_"
+    ],
+    [
+     "vars",
+     "islands=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "say": "Row 0, column 4 is land, and nobody was there. So this is a new island: number 2. We mark the field and put it on the stack.",
+   "rows": [
+    [
+     "grid",
+     "~1 ~1 . . *2;. ~1 . . L;. . . L ."
+    ],
+    [
+     "stack",
+     "0/4"
+    ],
+    [
+     "vars",
+     "islands=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    12,
+    13
+   ],
+   "say": "Take the field 0/4 from the stack, and look at its neighbours. 1/4 is new land. We mark it and put it on the stack.",
+   "rows": [
+    [
+     "grid",
+     "~1 ~1 . . *2;. ~1 . . ~2;. . . L ."
+    ],
+    [
+     "stack",
+     "1/4"
+    ],
+    [
+     "vars",
+     "islands=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "Take the field 1/4 from the stack, and look at its neighbours. There is no new land next to it. The stack is empty, so island 2 is complete.",
+   "rows": [
+    [
+     "grid",
+     "~1 ~1 . . ~2;. ~1 . . *2;. . . L ."
+    ],
+    [
+     "stack",
+     "_"
+    ],
+    [
+     "vars",
+     "islands=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "say": "Row 2, column 3 is land, and nobody was there. So this is a new island: number 3. We mark the field and put it on the stack.",
+   "rows": [
+    [
+     "grid",
+     "~1 ~1 . . ~2;. ~1 . . ~2;. . . *3 ."
+    ],
+    [
+     "stack",
+     "2/3"
+    ],
+    [
+     "vars",
+     "islands=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "Take the field 2/3 from the stack, and look at its neighbours. There is no new land next to it. The stack is empty, so island 3 is complete.",
+   "rows": [
+    [
+     "grid",
+     "~1 ~1 . . ~2;. ~1 . . ~2;. . . *3 ."
+    ],
+    [
+     "stack",
+     "_"
+    ],
+    [
+     "vars",
+     "islands=3"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if grid[r][c] is land and not seen",
+   "This is the start of a new island. All others are water, or were already found."
+  ],
+  [
+   "mark (r, c) as seen",
+   "Mark the start too, or the walk comes back to it."
+  ],
+  [
+   "if it is inside, land and not seen",
+   "First check if it is inside of the grid. If not, reading it would stop the program."
+  ],
+  [
+   "mark it as seen",
+   "Mark it now, when you put it on the stack, and not later when you take it. So it can’t be there two times."
+  ]
+ ],
+ "time": [
+  "**Each field comes on the stack at most once**, because it is marked before. For each of them, we look at 4 neighbours. That is 4 × rows × cols steps, so **O(rows × cols)**.",
+  "**Two loops and a while loop inside look like more**, but the while loop does all its work only once for each field, over the whole program.",
+  "**In numbers:** a map of 1,000 × 1,000 has a million fields. That takes about 5 million small steps."
+ ],
+ "space": [
+  "The marks and the stack need up to one entry for each field: **O(rows × cols)**.",
+  "If you are allowed to change the map, you can write water on each visited field. Then you save the marks. Ask before you do this.",
+  "With recursion, the open calls are the stack. On a large map, there can be too many of them, and the program stops."
+ ],
+ "say": "I treat the grid as a graph. I scan all cells, and when I find an unvisited land cell, I count one island and run a DFS that marks all connected land. Every cell is visited at most once and has four neighbours, so it is O(rows times columns) time and space. For very large grids I use my own stack instead of recursion.",
+ "tips": [
+  [
+   "Write the four directions as a small table",
+   "(1, 0), (-1, 0), (0, 1), (0, -1). Then one loop handles all neighbours, and you don’t write the same check four times."
+  ],
+  [
+   "Always in this order: inside, right kind, not seen",
+   "The check \"inside\" must be the first one."
+  ],
+  [
+   "Ask if corners count",
+   "If yes, there are 8 directions. Only the table changes."
+  ],
+  [
+   "What do you collect?",
+   "The number of starts, the size, the touching of the edge. The walk is always the same."
+  ],
+  [
+   "Turn the question around",
+   "\"Which water is enclosed?\" is easier as \"which water touches the edge?\" Start the walk at the edge."
+  ]
+ ],
+ "skeleton": {
+  "code": "for each field\n    if it is the right kind and not seen\n        a new group begins\n        mark it and put it on the stack\n        while the stack is not empty\n            take one\n            for each of the 4 directions\n                if inside, right kind and not seen\n                    mark it and put it on the stack",
+  "change": [
+   [
+    "The largest area",
+    "Count the fields that you take from the stack, and remember the largest number."
+   ],
+   [
+    "A list of friends and no grid",
+    "The neighbours come from a list. The rest is the same."
+   ],
+   [
+    "Only one group",
+    "Leave out the outer loop, and begin at the given field."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Marking too late",
+   "You mark a field only when you take it from the stack. Then it can be put there up to four times, and sizes are wrong.",
+   "Mark it when you add it."
+  ],
+  [
+   "Reading outside of the grid",
+   "For row 0 you look at row -1. The program stops with an error.",
+   "Check the borders first."
+  ],
+  [
+   "Forgetting that nothing changes",
+   "You fill with the same colour that is there already. Without marks, the walk never ends.",
+   "If old and new colour are equal, return at once."
+  ],
+  [
+   "Counting corners",
+   "2/3 and 1/4 touch at a corner. If you count that, you get 2 islands instead of 3.",
+   "Only up, down, left and right, if the question doesn’t say something else."
+  ]
+ ],
+ "more": {
+  "title": "The paint bucket",
+  "text": [
+   "You click on one field of a picture, and give a new colour. **All connected fields with the same old colour get the new one.**",
+   "Here is the walk with recursion. It is shorter, because the open calls do the work of the stack. The new colour is also the mark: a field with the new colour is never visited again."
+  ],
+  "code": "function fill(r, c)\n    if (r, c) is outside or image[r][c] != old\n        return\n    image[r][c] = new\n    fill(r - 1, c)\n    fill(r + 1, c)\n    fill(r, c - 1)\n    fill(r, c + 1)\n\nold = image[startRow][startCol]\nif old != new\n    fill(startRow, startCol)",
+  "run": [
+   {
+    "lines": [
+     10,
+     11,
+     12
+    ],
+    "say": "We click on the field in the middle. Its colour is 1. All fields with a 1 that are connected to it should become a 7.",
+    "rows": [
+     [
+      "grid",
+      "1 1 2;2 1 1;1 2 1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "It has the old colour, so it becomes a 7. Next to it, there are more 1s above and on the right.",
+    "rows": [
+     [
+      "grid",
+      "1 1 2;2 *7 1;1 2 1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "We go to the field above. It has the old colour, so it becomes a 7. Next to it, there is a 1 on the left.",
+    "rows": [
+     [
+      "grid",
+      "1 *7 2;2 ~7 1;1 2 1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "We go to the field on the left. It has the old colour, so it becomes a 7. It has no neighbour with a 1, so this call is finished.",
+    "rows": [
+     [
+      "grid",
+      "*7 ~7 2;2 ~7 1;1 2 1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "We go to the field on the right. It has the old colour, so it becomes a 7. Next to it, there is a 1 below.",
+    "rows": [
+     [
+      "grid",
+      "~7 ~7 2;2 ~7 *7;1 2 1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "We go to the field below. It has the old colour, so it becomes a 7. It has no neighbour with a 1, so this call is finished.",
+    "rows": [
+     [
+      "grid",
+      "~7 ~7 2;2 ~7 ~7;1 2 *7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "say": "All calls are finished. The 1 in the lower left corner keeps its colour, because it only touches a 2 above and a 2 on the right.",
+    "rows": [
+     [
+      "grid",
+      "~7 ~7 2;2 ~7 ~7;1 2 ~7"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Time O(rows × cols), and in the worst case the same memory for the open calls. The check \"old != new\" is important. Without it, the function would go around in circles for ever."
+  ]
+ },
+ "practice": [
+  [
+   "Number of Islands",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "When does a new island begin?",
+    "Mark all land that is connected with the start.",
+    "Count the starts, and not the fields."
+   ]
+  ],
+  [
+   "Max Area of Island",
+   "The same walk, but you need the size of each island.",
+   [
+    "What do you count now?",
+    "Add 1 for each field that you take from the stack.",
+    "After each island, compare its size with the largest one. If there is no land, the answer is 0."
+   ]
+  ],
+  [
+   "Flood Fill",
+   "This is the question from \"One more trick\".",
+   [
+    "Remember the old colour before you change anything.",
+    "Go to all neighbours with the old colour.",
+    "What happens if the old and the new colour are the same? Return at once."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "When do you mark a field?",
+   "options": [
+    "When you put it on the stack",
+    "When the island is complete",
+    "At the end of the program"
+   ],
+   "why": "Then it can’t be put there a second time."
+  },
+  {
+   "ask": "A grid has 1,000 fields. How often is a field put on the stack at most?",
+   "options": [
+    "Once",
+    "Four times",
+    "1,000 times"
+   ],
+   "why": "It is marked the first time. After this, it is skipped."
+  },
+  {
+   "ask": "Two land fields touch only at a corner. Do they belong to one island?",
+   "options": [
+    "No, if only up, down, left and right count",
+    "Yes, always",
+    "Only at the edge of the map"
+   ],
+   "why": "Read the question carefully. Most of the time, corners don’t count."
+  },
+  {
+   "ask": "You want the size of the largest island. What do you change?",
+   "options": [
+    "Count the fields in each walk",
+    "Sort the islands first",
+    "Remove the marks after each walk"
+   ],
+   "why": "The walk stays the same. You only collect something else."
+  }
+ ]
+}

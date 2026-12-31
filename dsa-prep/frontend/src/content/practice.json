@@ -406,5 +406,917 @@
   "difficulty": "Medium",
   "minutes": 28,
   "day": 23
+ },
+ "n1241": {
+  "title": "The Missing Lamp",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 24
+ },
+ "n1242": {
+  "title": "The Larger Half of the Cards",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 24
+ },
+ "n1243": {
+  "title": "Above the Clouds",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 24
+ },
+ "n1244": {
+  "title": "The Next Bus on the Round List",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 24
+ },
+ "n1251": {
+  "title": "Filling the Pool",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 25
+ },
+ "n1252": {
+  "title": "The Largest Letters",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 25
+ },
+ "n1253": {
+  "title": "The Smallest Battery",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 25
+ },
+ "n1254": {
+  "title": "Machines That Need a Break",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 25
+ },
+ "n1261": {
+  "title": "Teams of Similar Age",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 26
+ },
+ "n1262": {
+  "title": "What Did the Price Do?",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 26
+ },
+ "n1263": {
+  "title": "Trucks with Few Places",
+  "difficulty": "Hard",
+  "minutes": 32,
+  "day": 26
+ },
+ "n1264": {
+  "title": "Red or Blue, but Not Both",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 26
+ },
+ "n1291": {
+  "title": "One Third of the Way",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 29
+ },
+ "n1292": {
+  "title": "Minutes to the Last Stop",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 29
+ },
+ "n1293": {
+  "title": "Second Half First",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 29
+ },
+ "n1294": {
+  "title": "Lost in the Museum",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 29
+ },
+ "n1301": {
+  "title": "Nobody Smaller Behind",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 30
+ },
+ "n1302": {
+  "title": "Please Come to the Front",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 30
+ },
+ "n1303": {
+  "title": "Time for a Break",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 30
+ },
+ "n1304": {
+  "title": "Two Lanes Become One",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 30
+ },
+ "n1311": {
+  "title": "Leaving the Queue",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 31
+ },
+ "n1312": {
+  "title": "Votes That Can Change",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 31
+ },
+ "n1313": {
+  "title": "The Toy Shelf",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 31
+ },
+ "n1314": {
+  "title": "May I Stand Next to You?",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 31
+ },
+ "n1321": {
+  "title": "Down into the Valley",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 32
+ },
+ "n1322": {
+  "title": "Sorted by the Last Digit",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 32
+ },
+ "n1323": {
+  "title": "Big Drops",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 32
+ },
+ "n1324": {
+  "title": "All Possible Profits",
+  "difficulty": "Hard",
+  "minutes": 40,
+  "day": 32
+ },
+ "n1331": {
+  "title": "Equal Points, Equal Chance",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 33
+ },
+ "n1332": {
+  "title": "Taxis for Everyone",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 33
+ },
+ "n1333": {
+  "title": "Fair Judges",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 33
+ },
+ "n1334": {
+  "title": "As Few Bags as Possible",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 33
+ },
+ "n1361": {
+  "title": "The Only Child",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 36
+ },
+ "n1362": {
+  "title": "The Last Drop",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 36
+ },
+ "n1363": {
+  "title": "Stronger than the Whole Team",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 36
+ },
+ "n1364": {
+  "title": "Stop the Ants",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 36
+ },
+ "n1371": {
+  "title": "First against Last",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 37
+ },
+ "n1372": {
+  "title": "In the Middle of Each Row",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 37
+ },
+ "n1373": {
+  "title": "The Rising Rows",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 37
+ },
+ "n1374": {
+  "title": "The Strongest Pair in a Row",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 37
+ },
+ "n1381": {
+  "title": "Up Is Slow, Down Is Fast",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 38
+ },
+ "n1382": {
+  "title": "The Longest Chain of Lights",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 38
+ },
+ "n1383": {
+  "title": "As Many Boys as Girls",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 38
+ },
+ "n1384": {
+  "title": "A Trip for Pairs",
+  "difficulty": "Hard",
+  "minutes": 40,
+  "day": 38
+ },
+ "n1391": {
+  "title": "How Many Looks?",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 39
+ },
+ "n1392": {
+  "title": "The Largest Hole",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "day": 39
+ },
+ "n1393": {
+  "title": "The Next Buses",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 39
+ },
+ "n1394": {
+  "title": "Room to Change",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 39
+ },
+ "n1401": {
+  "title": "The Cup",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 40
+ },
+ "n1402": {
+  "title": "Four Kinds of Nodes",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 40
+ },
+ "n1403": {
+  "title": "Trees in Brackets",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 40
+ },
+ "n1404": {
+  "title": "Many Trees in One File",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 40
+ },
+ "n1431": {
+  "title": "What Comes Next?",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 43
+ },
+ "n1432": {
+  "title": "The Door Opens Too Early",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 43
+ },
+ "n1433": {
+  "title": "The Word Tower",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 43
+ },
+ "n1434": {
+  "title": "Exactly k Come",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 43
+ },
+ "n1441": {
+  "title": "Only the Best Photos",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 44
+ },
+ "n1442": {
+  "title": "Cut the Longest Rope",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 44
+ },
+ "n1443": {
+  "title": "One Sale Every k Days",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 44
+ },
+ "n1444": {
+  "title": "Tired Bakers",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 44
+ },
+ "n1451": {
+  "title": "The First Hole",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1452": {
+  "title": "The Eager Photographer",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1453": {
+  "title": "Many Lines, One Gate",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1454": {
+  "title": "Dripping Taps",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1461": {
+  "title": "Always Take the Middle",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 46
+ },
+ "n1462": {
+  "title": "The Strong Team and the Weak Team",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 46
+ },
+ "n1463": {
+  "title": "The Fastest Third",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 46
+ },
+ "n1464": {
+  "title": "Rent a Boat",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 46
+ },
+ "n1471": {
+  "title": "The Unpainted Boards",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 47
+ },
+ "n1472": {
+  "title": "Trips with Short Breaks",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 47
+ },
+ "n1473": {
+  "title": "Exactly One at Home",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 47
+ },
+ "n1474": {
+  "title": "Everything Moves Back",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 47
+ },
+ "n1501": {
+  "title": "Lockers That Need Cleaning",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 50
+ },
+ "n1502": {
+  "title": "Concerts with a Way Between",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 50
+ },
+ "n1503": {
+  "title": "Two Rooms, Many Talks",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 50
+ },
+ "n1504": {
+  "title": "Too Few at the Counter",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 50
+ },
+ "n1511": {
+  "title": "News on a Long Street",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 51
+ },
+ "n1512": {
+  "title": "Push the Dominoes",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 51
+ },
+ "n1513": {
+  "title": "Dry Feet",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 51
+ },
+ "n1514": {
+  "title": "The Letter for All Villages",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 51
+ },
+ "n1521": {
+  "title": "Which Shop for Which List",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 52
+ },
+ "n1522": {
+  "title": "As Little Late as Possible",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 52
+ },
+ "n1523": {
+  "title": "Milk That Turns Sour",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 52
+ },
+ "n1524": {
+  "title": "The Smudged Door List",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 52
+ },
+ "n1531": {
+  "title": "What Fits into the Budget?",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 53
+ },
+ "n1532": {
+  "title": "A Rest After Each Hill",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 53
+ },
+ "n1533": {
+  "title": "The Smallest Crew",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 53
+ },
+ "n1534": {
+  "title": "Cross Out Digits",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 53
+ },
+ "n1541": {
+  "title": "A Chair That Everybody Likes",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 54
+ },
+ "n1542": {
+  "title": "Stamps on a Small Envelope",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 54
+ },
+ "n1543": {
+  "title": "The Shortest Way to See All",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 54
+ },
+ "n1544": {
+  "title": "Numbers That Never Fall",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 54
+ },
+ "n1571": {
+  "title": "Cut the Row of Digits",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 57
+ },
+ "n1572": {
+  "title": "Colours on the Map",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 57
+ },
+ "n1573": {
+  "title": "Berries Before Dark",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 57
+ },
+ "n1574": {
+  "title": "Tents with Space",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 57
+ },
+ "n1581": {
+  "title": "Patches of Colour",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 58
+ },
+ "n1582": {
+  "title": "Lakes, Not the Sea",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 58
+ },
+ "n1583": {
+  "title": "Fill the Small Ponds",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 58
+ },
+ "n1584": {
+  "title": "The Longest Fence",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 58
+ },
+ "n1591": {
+  "title": "The Longest Way to Bread",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 59
+ },
+ "n1592": {
+  "title": "Which Post Office?",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 59
+ },
+ "n1593": {
+  "title": "A Secret That Spreads",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 59
+ },
+ "n1594": {
+  "title": "Stay Away from the Dogs",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 59
+ },
+ "n1601": {
+  "title": "The Ball in the Hole",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 60
+ },
+ "n1602": {
+  "title": "All Ways to the Hospital",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 60
+ },
+ "n1603": {
+  "title": "There and Back Again",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 60
+ },
+ "n1604": {
+  "title": "New Numbers for the Stations",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 60
+ },
+ "n1611": {
+  "title": "What Can I Do Now?",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 61
+ },
+ "n1612": {
+  "title": "Days Until the House Stands",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 61
+ },
+ "n1613": {
+  "title": "Is There Only One Order?",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 61
+ },
+ "n1614": {
+  "title": "Waiting for Ever",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 61
+ },
+ "n1641": {
+  "title": "Pass It On",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 64
+ },
+ "n1642": {
+  "title": "The Walls Come Down",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 64
+ },
+ "n1643": {
+  "title": "One Purse for All",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 64
+ },
+ "n1644": {
+  "title": "The Pipes Break",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 64
+ },
+ "n1651": {
+  "title": "One Person, Many Names",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 65
+ },
+ "n1652": {
+  "title": "Who Is Lying?",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 65
+ },
+ "n1653": {
+  "title": "Keys for Everyone",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 65
+ },
+ "n1654": {
+  "title": "Settle the Debts",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 65
+ },
+ "n1661": {
+  "title": "In Time for the Fire",
+  "difficulty": "Easy",
+  "minutes": 30,
+  "day": 66
+ },
+ "n1662": {
+  "title": "Where Shall We Meet?",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 66
+ },
+ "n1663": {
+  "title": "The Heaviest Truck",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 66
+ },
+ "n1664": {
+  "title": "Gates That Open Later",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 66
+ },
+ "n1671": {
+  "title": "One Change at Most",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 67
+ },
+ "n1672": {
+  "title": "Roads for the Snow Plough",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 67
+ },
+ "n1673": {
+  "title": "As Far as the Money Goes",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 67
+ },
+ "n1674": {
+  "title": "Exactly k Rides",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 67
+ },
+ "n1681": {
+  "title": "Two Strange Buttons",
+  "difficulty": "Easy",
+  "minutes": 30,
+  "day": 68
+ },
+ "n1682": {
+  "title": "All Lamps On",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 68
+ },
+ "n1683": {
+  "title": "Keep the Phone Alive",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 68
+ },
+ "n1684": {
+  "title": "Two Robots Change Places",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 68
+ },
+ "n1711": {
+  "title": "Walk or Jump",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 71
+ },
+ "n1712": {
+  "title": "Ice Cream in Two Towns",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 71
+ },
+ "n1713": {
+  "title": "Tulips in Small Groups",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 71
+ },
+ "n1714": {
+  "title": "Huts on the Trail",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 71
+ },
+ "n1721": {
+  "title": "Prices That Fit",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 72
+ },
+ "n1722": {
+  "title": "Eggs for the Cake",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 72
+ },
+ "n1723": {
+  "title": "The Shortest Telegram",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 72
+ },
+ "n1724": {
+  "title": "Paying with Change",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 72
+ },
+ "n1731": {
+  "title": "Most Money in the Shortest Time",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 73
+ },
+ "n1732": {
+  "title": "Red, White, Red",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 73
+ },
+ "n1733": {
+  "title": "Each One Fits into the Next",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 73
+ },
+ "n1734": {
+  "title": "Lanes for the Buses",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 73
+ },
+ "n1741": {
+  "title": "Coins between the Hedges",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 74
+ },
+ "n1742": {
+  "title": "The Robot That Hates Turning",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 74
+ },
+ "n1743": {
+  "title": "The Largest Staircase",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 74
+ },
+ "n1744": {
+  "title": "Don’t Run Empty",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 74
+ },
+ "n1751": {
+  "title": "Shared Pieces",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 75
+ },
+ "n1752": {
+  "title": "Repair the Sign",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 75
+ },
+ "n1753": {
+  "title": "Pairs for the Dance",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 75
+ },
+ "n1754": {
+  "title": "A Message with Gaps",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 75
  }
 }

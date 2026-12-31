@@ -1,0 +1,565 @@
+{
+ "growth": [
+  "n2",
+  "nk",
+  "n"
+ ],
+ "brief": {
+  "one": "Put words into a tree of letters. Words with the same beginning share the same way.",
+  "steps": [
+   "Start at the root, and follow the word letter by letter.",
+   "If a way is missing, make it.",
+   "To ask something, walk the same way. The length of the word decides, not the number of words."
+  ]
+ },
+ "short": {
+  "pattern": "One step for each letter. The same beginning is stored only once.",
+  "best": "Count the words at each place while you add them. Then each question is only a short walk.",
+  "cost": "Each letter costs one step, for adding and for asking."
+ },
+ "life": [
+  [
+   "The search on your phone",
+   "You type \"ma\", and the phone shows Maria, Max and Mama. With each letter, there are fewer names left."
+  ],
+  [
+   "An address",
+   "Country, city, street, house. All letters for one city go the same way at first. They part only at the street."
+  ],
+  [
+   "Phone numbers",
+   "+1 is North America, and +91 is India. After the first digits, the call already goes in the right direction."
+  ],
+  [
+   "Folders on a computer",
+   "photos/2026/summer and photos/2026/winter share the same way for two steps."
+  ]
+ ],
+ "pattern": {
+  "title": "Words that share a way",
+  "picture": "Imagine a forest with paths. At each fork there are signs with letters. To reach the house \"car\", you follow the c, then the a, then the r. The house \"cat\" is close to it: you walk the same way, and only at the last fork you take another path. Nobody builds two paths for the same beginning.",
+  "text": [
+   "A **trie** (say \"try\") is a tree of letters. The root is the empty beginning. Each step down adds one letter. So each place in the tree stands for a **beginning of a word**.",
+   "To add a word, follow its letters from the root. If a way exists, use it. If not, make a new place.",
+   "To ask \"is there a word that begins with ca?\", walk c and then a. If you can walk the whole way, the answer is yes.",
+   "**A place is not always a word.** After adding \"car\", the place \"ca\" exists, but nobody has added the word \"ca\". So each place needs a small mark: \"a word ends here\".",
+   "You can store more at a place: how many words come through it, or the best word below it. Then the answer is already waiting there."
+  ],
+  "rows": [
+   [
+    "graph",
+    "start *c d *ca do^word car^word cat^word dog^word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+   ]
+  ],
+  "why": [
+   "**Why is it fast?** A question with 5 letters needs 5 steps. It doesn’t matter if there are 10 words or 10 million words in the tree.",
+   "**Why is the answer right?** All words with the same beginning go through the same place, and no other word goes there. So this place knows everything about this beginning."
+  ],
+  "words": [
+   [
+    "Trie",
+    "A tree of letters. Also called a prefix tree."
+   ],
+   [
+    "Prefix",
+    "The beginning of a word. \"ca\" is a prefix of \"cat\"."
+   ],
+   [
+    "Mark",
+    "A yes or no at each place: does a word end here?"
+   ],
+   [
+    "Wildcard",
+    "A sign that stands for any letter, often a point."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"**Begins with**\", \"prefix\", \"autocomplete\"",
+    "A trie is made for this."
+   ],
+   [
+    "Many words, and many questions about their **beginnings**",
+    "Add all words once, and then walk."
+   ],
+   [
+    "\"A **point can be any letter**\"",
+    "A trie, and try all ways at the point."
+   ],
+   [
+    "\"Find **many words** in a grid of letters\"",
+    "Walk through the grid and the trie at the same time."
+   ]
+  ],
+  "other": [
+   [
+    "You only ask \"is this **whole** word in the list?\"",
+    "A **set** is shorter and just as fast."
+   ],
+   [
+    "The words are sorted, and you have few questions",
+    "**Binary search** finds the first word with this beginning."
+   ],
+   [
+    "You look for a part in the **middle** of a text",
+    "A normal trie doesn’t help. Look at **string matching**."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "For each text that a user types, show how many products begin with it.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Many questions about beginnings. One counter at each place is enough."
+   },
+   {
+    "ask": "Is a user name already taken? You get the full name.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "This is about whole words. A set is enough."
+   },
+   {
+    "ask": "Find the longest beginning that all words of a list share.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Walk down as long as there is only one way. For only one list, comparing letter by letter is fine too."
+   }
+  ]
+ },
+ "story": {
+  "title": "How many words begin like this?",
+  "text": [
+   "You get a list of words and many short texts. **For each text, how many words begin with it?**",
+   "We use these words for the next pages."
+  ],
+  "rows": [
+   [
+    "words",
+    "car cat do dog"
+   ],
+   [
+    "texts",
+    "ca do cow"
+   ],
+   [
+    "the answer",
+    "2 2 0"
+   ]
+  ],
+  "hand": [
+   "For \"ca\", look at each word: car yes, cat yes, do no, dog no. So the answer is 2.",
+   "For \"do\": do and dog. The word itself counts too. The answer is 2.",
+   "For \"cow\": no word. The answer is 0.",
+   "And for the next text, we would read all words again."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Look at all words for each text",
+   "text": [
+    "For each text, go through the whole list and check each word."
+   ],
+   "code": "for each start in starts\n    count = 0\n    for each word in words\n        if word begins with start\n            count = count + 1\n    add count to answer",
+   "after": [
+    "**It is correct**, and for one single text it is the best solution.",
+    "**It is slow for many texts.** With 100,000 words and 100,000 texts, that is 10 billion checks.",
+    "**What is the waste?** We compare the \"c\" of \"car\" again and again, for each text that begins with c."
+   ],
+   "cost": [
+    "O(n × q)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Write down all beginnings",
+   "text": [
+    "For each word, take all its beginnings: \"car\" gives c, ca and car. Count them in a map. Then each question is only one look into the map."
+   ],
+   "code": "count = {}\nfor each word in words\n    for i from 1 to length(word)\n        start = the first i letters of word\n        count[start] = count[start] + 1\n\nfor each start in starts\n    add count[start] to answer, or 0",
+   "after": [
+    "**The questions are fast now.**",
+    "**But look at the beginnings:** a word with 1,000 letters gives texts with 1, 2, 3 and up to 1,000 letters. Together that is half a million letters, for one word.",
+    "**What is the waste?** \"car\" contains \"ca\" completely. It would be enough to say: \"ca, and then one more r\"."
+   ],
+   "cost": [
+    "O(all letters × length)",
+    "O(all letters × length)"
+   ]
+  }
+ ],
+ "best": [
+  "O(all letters)",
+  "O(all letters)"
+ ],
+ "idea": [
+  [
+   "\"ca\" and \"car\" are nearly the same. How can I store \"car\" with only one letter more?",
+   "I keep an arrow from \"ca\" to \"car\", with the letter r on it."
+  ],
+  [
+   "And \"cat\"?",
+   "It gets another arrow from the same place \"ca\". So the beginning is stored only once."
+  ],
+  [
+   "How do I find a text?",
+   "I follow the arrows, one for each letter."
+  ],
+  [
+   "How do I know the number of words below?",
+   "I count while I add. Each word leaves a +1 at each place on its way."
+  ]
+ ],
+ "code": "class Place\n    next = empty map        // letter to the next place\n    count = 0               // words that come through here\n\nroot = new Place()\n\nfunction add(word)\n    place = root\n    for each letter in word\n        if letter not in place.next\n            place.next[letter] = new Place()\n        place = place.next[letter]\n        place.count = place.count + 1\n\nfunction howMany(start)\n    place = root\n    for each letter in start\n        if letter not in place.next\n            return 0\n        place = place.next[letter]\n    return place.count",
+ "run": [
+  {
+   "lines": [
+    9,
+    11,
+    12,
+    13
+   ],
+   "say": "Add \"car\". No letter of it exists yet. We make 3 new places: c, ca, car. Each place on the way counts one more word.",
+   "rows": [
+    [
+     "graph",
+     "start *c^1_word *ca^1_word *car^1_word ; start-c c-ca ca-car"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    11,
+    12,
+    13
+   ],
+   "say": "Add \"cat\". The way for \"ca\" exists already, so we use it again. We make one new place: cat. Each place on the way counts one more word.",
+   "rows": [
+    [
+     "graph",
+     "start *c^2_words *ca^2_words car^1_word *cat^1_word ; start-c c-ca ca-car ca-cat"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    11,
+    12,
+    13
+   ],
+   "say": "Add \"do\". No letter of it exists yet. We make 2 new places: d, do. Each place on the way counts one more word.",
+   "rows": [
+    [
+     "graph",
+     "start c^2_words *d^1_word ca^2_words *do^1_word car^1_word cat^1_word ; start-c start-d c-ca d-do ca-car ca-cat"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    11,
+    12,
+    13
+   ],
+   "say": "Add \"dog\". The way for \"do\" exists already, so we use it again. We make one new place: dog. Each place on the way counts one more word.",
+   "rows": [
+    [
+     "graph",
+     "start c^2_words *d^2_words ca^2_words *do^2_words car^1_word cat^1_word *dog^1_word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    17,
+    20,
+    21
+   ],
+   "say": "How many words begin with \"ca\"? We walk 2 steps: c, ca. The counter there says 2. We didn’t look at any word.",
+   "rows": [
+    [
+     "graph",
+     "start *c^2_words d^2_words *ca^2_words do^2_words car^1_word cat^1_word dog^1_word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    17,
+    20,
+    21
+   ],
+   "say": "How many words begin with \"do\"? We walk 2 steps: d, do. The counter there says 2. We didn’t look at any word.",
+   "rows": [
+    [
+     "graph",
+     "start c^2_words *d^2_words ca^2_words *do^2_words car^1_word cat^1_word dog^1_word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    18,
+    19
+   ],
+   "say": "How many words begin with \"cow\"? After \"c\" there is no way for the letter \"o\". So no word begins like this, and the answer is 0.",
+   "rows": [
+    [
+     "graph",
+     "start *c^2_words d^2_words ca^2_words do^2_words car^1_word cat^1_word dog^1_word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "next = empty map        // letter to the next place",
+   "The arrows. If there are only the letters a to z, an array with 26 places is a little faster."
+  ],
+  [
+   "place.next[letter] = new Place()",
+   "Only if the way doesn’t exist yet. This is the moment where memory is used."
+  ],
+  [
+   "place.count = place.count + 1",
+   "One more word comes through here. For the question \"is it a whole word?\", you would set a mark at the last place instead."
+  ],
+  [
+   "return 0",
+   "A letter has no way. So no word begins like this, and we can stop early."
+  ],
+  [
+   "return place.count",
+   "The answer was already there. No word is read."
+  ]
+ ],
+ "time": [
+  "**Adding:** one step for each letter. Our four words have 3 + 3 + 2 + 3 = 11 letters, so 11 steps. For all words together it is **O(all letters)**.",
+  "**Asking:** one step for each letter of the text. The number of words is not in this formula at all. This is the big advantage.",
+  "**With a point:** at a point, you must try up to 26 ways. With 3 points, that can be 26 × 26 × 26 = 17,576 ways. So a wildcard can be expensive, mostly at the beginning of the word."
+ ],
+ "space": [
+  "In the worst case, each letter makes a new place: **O(all letters)**. If many words begin alike, it is less. Here we have 7 places for 11 letters.",
+  "With an array of 26 arrows at each place, most arrows are empty. That costs up to 26 times as much memory. A map uses only what is there."
+ ],
+ "say": "I build a trie. Each node has links to its children by letter and a counter of the words that pass through it. Inserting costs one step per letter. For a prefix query I follow the letters; if a link is missing I return 0, otherwise I return the counter. The query time depends only on the length of the prefix.",
+ "tips": [
+  [
+   "First decide what each place stores",
+   "A mark, a counter, the best word, or the whole word. This decision solves half of the question."
+  ],
+  [
+   "Write one helper that walks",
+   "It follows a text and returns the last place, or none. \"Search\" and \"begins with\" differ only in the last line."
+  ],
+  [
+   "Store the whole word at its end",
+   "Then you never have to put it together from the letters. This is very useful for words in a grid."
+  ],
+  [
+   "Think about the wildcard as a small DFS",
+   "A normal letter has one way. A point has all ways."
+  ],
+  [
+   "Ask if a set is enough",
+   "If nobody asks about beginnings, don’t build a trie."
+  ]
+ ],
+ "skeleton": {
+  "code": "class Place\n    next = empty map\n    // your data: isWord, count, best word ...\n\nplace = root\nfor each letter in word\n    if letter not in place.next\n        adding: make a new place\n        asking: stop, it is not there\n    place = place.next[letter]\n// now you stand at the end of the word",
+  "change": [
+   [
+    "Is it a whole word?",
+    "Return the mark at the end."
+   ],
+   [
+    "Does a word begin like this?",
+    "It is enough that you arrived."
+   ],
+   [
+    "Digits or bits instead of letters",
+    "The same tree, with 10 or with 2 ways."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Forgetting the mark for the end of a word",
+   "You added only \"car\". Then you say that \"ca\" is a word too, because the way exists.",
+   "Set isWord at the last place, and check it."
+  ],
+  [
+   "Setting the mark at every place",
+   "Now c, ca and car are all words.",
+   "Set it only once, after the loop."
+  ],
+  [
+   "Stopping at the first point that fails",
+   "For \".o\" you try only the c. There is no o, and you say no. But \"do\" would fit.",
+   "Try all children, and say no only if all of them fail."
+  ],
+  [
+   "Continuing after a missing letter",
+   "For \"cow\" there is no way for the o. The next step then asks \"none\" for its children, and the program stops with an error.",
+   "Check first, and return at once."
+  ]
+ ],
+ "more": {
+  "title": "A point can be any letter",
+  "text": [
+   "**Is there a word that looks like \".o\"?** The point can be any letter.",
+   "For a normal letter, there is only one way. For the point, try all children, one after the other. If one of them leads to a word, the answer is yes."
+  ],
+  "code": "function find(place, word, i)\n    if i == length(word)\n        return place.isWord\n    if word[i] == '.'\n        for each child in place.next\n            if find(child, word, i + 1)\n                return true\n        return false\n    if word[i] not in place.next\n        return false\n    return find(place.next[word[i]], word, i + 1)",
+  "run": [
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "The point can be any letter. So we must try all ways from here: c and d.",
+    "rows": [
+     [
+      "graph",
+      "*start c d ca do^word car^word cat^word dog^word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+     ],
+     [
+      "we look for",
+      "*. o"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "We are at \"c\", and we need the letter \"o\". There is no such way here. So we go back and try the next one.",
+    "rows": [
+     [
+      "graph",
+      "start *c d ca do^word car^word cat^word dog^word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+     ],
+     [
+      "we look for",
+      ". *o"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     11
+    ],
+    "say": "We are at \"d\", and we need the letter \"o\". This way exists, so we go on.",
+    "rows": [
+     [
+      "graph",
+      "start c *d ca do^word car^word cat^word dog^word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+     ],
+     [
+      "we look for",
+      ". *o"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "say": "All letters are used, and we stand at \"do\". A word ends here. So the answer is yes, and we can stop.",
+    "rows": [
+     [
+      "graph",
+      "start c d ca *do^word car^word cat^word dog^word ; start-c start-d c-ca d-do ca-car ca-cat do-dog"
+     ],
+     [
+      "we look for",
+      ". o"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Without points, it is one step for each letter. With points, it can be up to 26 ways for each of them. Memory: O(length of the word) for the calls that wait."
+  ]
+ },
+ "practice": [
+  [
+   "Implement Trie (Prefix Tree)",
+   "Three functions: add a word, search a whole word, and search a beginning.",
+   [
+    "What does each place need? The ways to the next letters, and a mark.",
+    "Write one helper that follows a text and returns the last place, or none.",
+    "For a whole word, also check the mark. For a beginning, it is enough to arrive."
+   ]
+  ],
+  [
+   "Design Add and Search Words Data Structure",
+   "This is the question from \"One more trick\".",
+   [
+    "Adding is the same as always.",
+    "What do you do at a point? You don’t know the letter, so try all of them.",
+    "Write a function that calls itself with the next place and the next position."
+   ]
+  ],
+  [
+   "Word Search II",
+   "Many words must be found in a grid of letters.",
+   [
+    "Searching each word alone is too slow. What do the words share?",
+    "Put all words into a trie. Walk through the grid, and move in the trie at the same time. If there is no way in the trie, turn back at once.",
+    "Store the whole word at its end, and delete it when you have found it. So you never report it twice."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "You add \"tea\" and \"ten\". How many places are made, without the root?",
+   "options": [
+    "4",
+    "6",
+    "5"
+   ],
+   "why": "t and te are shared. Then come tea and ten. Together that is 4."
+  },
+  {
+   "ask": "A trie holds a million words. How many steps does the question \"begins with abc\" need?",
+   "options": [
+    "3",
+    "About 20",
+    "A million"
+   ],
+   "why": "One step for each letter of the text. The number of words doesn’t matter."
+  },
+  {
+   "ask": "You added only \"house\". You can walk h, o, u. Is \"hou\" a word?",
+   "options": [
+    "No, because there is no mark",
+    "Yes, because the way exists",
+    "You can’t know it"
+   ],
+   "why": "The way only says that a word begins like this. The mark says where a word ends."
+  },
+  {
+   "ask": "When is a set better than a trie?",
+   "options": [
+    "If you only ask for whole words",
+    "If you ask for beginnings",
+    "If there are many words"
+   ],
+   "why": "A set is simpler and needs less code. But it knows nothing about beginnings."
+  }
+ ]
+}

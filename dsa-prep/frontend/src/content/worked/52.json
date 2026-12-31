@@ -1,0 +1,738 @@
+{
+ "growth": [
+  "n2",
+  "n",
+  "n"
+ ],
+ "brief": {
+  "one": "A greedy solution takes the best choice now and never looks back. It is only right if you can say why this choice is never a mistake.",
+  "steps": [
+   "Find a simple rule.",
+   "Try to break it with a small example.",
+   "If you can’t, explain why each other choice is not better."
+  ]
+ },
+ "short": {
+  "pattern": "A greedy rule needs a reason. \"It looks good\" is not enough.",
+  "best": "If you fail on the way, all starts up to this point fail too. So you can skip them.",
+  "cost": "One round over the list, and one number for the tank."
+ },
+ "life": [
+  [
+   "Coins in a shop",
+   "For 65 cents you give 50, 10 and 5. The largest coin first works for euros and dollars. With coins of 1, 3 and 4, it fails for 6: you would give 4 + 1 + 1 and not 3 + 3."
+  ],
+  [
+   "Packing a suitcase",
+   "The large things first, then fill the holes with socks. It often works, but not always. A rule that often works is not a proof."
+  ],
+  [
+   "A tour by car",
+   "You run out of petrol in the fourth town. Would it help to start in the second one? No. You came to the second town with an empty tank or with more. So you would fail at the same place or earlier."
+  ],
+  [
+   "Cutting a cake with cherries",
+   "You may only cut where no cherry is hit. So you move the knife on until the cut is allowed, and then you cut at once."
+  ]
+ ],
+ "pattern": {
+  "title": "Take the best now, but know why",
+  "picture": "You stand at a crossing and take the way that looks best. A friend says: \"But what if the other way is better?\" With a greedy solution, you need an answer for this friend. A good answer sounds like this: \"Whatever plan you have, I can exchange a part of it for my choice, and it doesn’t get worse.\" If you can’t answer, the rule may be wrong.",
+  "text": [
+   "**Greedy** means: at each step, take what looks best, and never change it. Greedy solutions are short and fast. The difficult part is to know if they are right.",
+   "**First, try to break your rule.** Look for a small example with 2 or 3 items where it fails. For coins of 1, 3 and 4 and the sum 6, \"largest first\" fails. One such example is enough to throw the rule away.",
+   "**Then find the reason.** There are two kinds that help very often.",
+   "**Reason 1: exchange.** Take any perfect plan, and exchange one part of it for your choice. Show that the plan doesn’t get worse.",
+   "**Reason 2: skip.** Show that a whole group of possibilities can’t work, so you never have to look at them. The petrol question in this lesson uses this one.",
+   "If you find neither an example against it nor a reason for it, say so in the interview. Then think about **dynamic programming**. It tries all choices, but remembers the results."
+  ],
+  "rows": [
+   [
+    "coins",
+    "1 3 *4"
+   ],
+   [
+    "greedy for 6",
+    "*4 1 1"
+   ],
+   [
+    "better",
+    "3 3"
+   ]
+  ],
+  "why": [
+   "**Why can we skip stations?** We started at s and ran out of petrol at i. To each station between s and i, we came with a tank that was empty or better. If we start there, the tank is empty. So we come at most as far as before.",
+   "**Why is there always a start, if the sum is enough?** Every start that we threw away belongs to a part with a loss. If the whole round has no loss, the rest must win back all that these parts lost."
+  ],
+  "words": [
+   [
+    "Greedy",
+    "To take what looks best now, and never change it."
+   ],
+   [
+    "Example against it",
+    "A small case where the rule gives a wrong answer."
+   ],
+   [
+    "Exchange",
+    "To replace a part of a perfect plan, without making it worse."
+   ],
+   [
+    "Circle",
+    "After the last station comes the first one again."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Where can you **start**, so that the sum never falls below 0?\"",
+    "Skip all starts that fail together."
+   ],
+   [
+    "\"**Cut** into as many parts as possible\"",
+    "Cut as soon as it is allowed."
+   ],
+   [
+    "\"Is it possible?\" with some choices that are **open**",
+    "Remember the smallest and the largest possible value."
+   ],
+   [
+    "\"In which **order** should you do it?\"",
+    "Compare two neighbours: when is it better to change them?"
+   ]
+  ],
+  "other": [
+   [
+    "You found an example where the rule fails",
+    "**Dynamic programming**."
+   ],
+   [
+    "\"Return **all** solutions\"",
+    "**Backtracking**. Greedy finds only one."
+   ],
+   [
+    "The best choice changes all the time, because new items come",
+    "A **heap** together with greedy."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Coins of 1, 5 and 12. Pay 15 with as few coins as possible. Is \"largest first\" right?",
+    "options": [
+     "No, it fails here",
+     "Yes, always"
+    ],
+    "why": "12 + 1 + 1 + 1 are 4 coins, but 5 + 5 + 5 are only 3."
+   },
+   {
+    "ask": "Children want at least a certain size of cookie. Make as many children happy as possible.",
+    "options": [
+     "Greedy works",
+     "Greedy fails"
+    ],
+    "why": "Give the child with the smallest wish the smallest cookie that is enough. If a plan does something else, you can exchange the cookies."
+   },
+   {
+    "ask": "Things have a weight and a value. The bag holds 10 kilos. Take the most value. Is \"best value per kilo first\" right?",
+    "options": [
+     "No, it can fail",
+     "Yes, always"
+    ],
+    "why": "A 6-kilo thing with value 13 looks best, but two 5-kilo things with value 10 each are better: 20."
+   }
+  ]
+ },
+ "story": {
+  "title": "Where should the tour begin?",
+  "text": [
+   "Six petrol stations lie on a round road. At station i you get gas[i] litres, and the way to the next station needs cost[i] litres. The tank is empty at the start. **At which station must you start, so that you come once around?** If there is no such station, return -1.",
+   "We use this road for the next pages."
+  ],
+  "rows": [
+   [
+    "stations",
+    "0 1 2 3 4 5"
+   ],
+   [
+    "petrol",
+    "4 1 3 1 5 2"
+   ],
+   [
+    "way",
+    "2 4 2 3 1 3"
+   ],
+   [
+    "win or loss",
+    "2 -3 1 -2 4 -1"
+   ]
+  ],
+  "hand": [
+   "Start at 0: the tank is 2, and after station 1 it would be -1. That fails.",
+   "Start at 1: you lose 3 at once. That fails.",
+   "Start at 2: the tank is 1, then -1. That fails. Starting at 3 fails too.",
+   "Start at 4: the tank is 4, then 3, then 5, 2, 3 and 1. It works."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try each start",
+   "text": [
+    "Start at each station, and drive around. If the tank falls below 0, this start is wrong."
+   ],
+   "code": "for start from 0 to n - 1\n    tank = 0\n    ok = true\n    for step from 0 to n - 1\n        i = (start + step) mod n\n        tank = tank + gas[i] - cost[i]\n        if tank < 0\n            ok = false\n            break\n    if ok\n        return start\nreturn -1",
+   "after": [
+    "**It is correct.** \"mod n\" makes the circle: after the last station comes station 0.",
+    "**It is slow.** With 100,000 stations, it can take billions of steps.",
+    "**What is the waste?** We fail at station 1 and begin again one station later. But we learned something from this failure, and we don’t use it."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Find the deepest point",
+   "text": [
+    "Start at station 0, and allow the tank to be negative. Write down the tank after each station. The best start is directly after the deepest point: from there, it only goes better than there."
+   ],
+   "code": "tank = 0\nfor i from 0 to n - 1\n    tank = tank + gas[i] - cost[i]\n    level[i] = tank\nif tank < 0\n    return -1\nlow = position of the smallest value in level\nreturn (low + 1) mod n",
+   "after": [
+    "**It is fast**, and it is a nice idea. For our road, the levels are 2, -1, 0, -2, 2, 1. The deepest point is after station 3. So we start at 4.",
+    "**Can it be simpler?** We store a list with n numbers, but we only need its smallest one. The next page needs no list, and its reason also helps with other questions."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "When is there no solution at all?",
+   "If all petrol together is less than all ways together."
+  ],
+  [
+   "I start at 0 and fail at station 3. What about starting at 1?",
+   "I came to station 1 with 0 or more in the tank. If I start there, I have exactly 0. So it can only be worse."
+  ],
+  [
+   "So which start comes next?",
+   "The first one after the place where I failed. I can skip all others."
+  ],
+  [
+   "Must I check the last part around the circle?",
+   "No. If the sum is enough, the start that is left must work."
+  ]
+ ],
+ "code": "function startStation(gas, cost)\n    if sum(gas) < sum(cost)\n        return -1               // not enough for the whole round\n    start = 0\n    tank = 0\n    for i from 0 to length(gas) - 1\n        tank = tank + gas[i] - cost[i]\n        if tank < 0\n            start = i + 1       // no station up to i works\n            tank = 0\n    return start",
+ "run": [
+  {
+   "lines": [
+    2,
+    4,
+    5
+   ],
+   "say": "All stations together have 16 litres, and the whole round needs 15. That is enough, so there must be a good start. We begin with station 0.",
+   "rows": [
+    [
+     "stations",
+     "0^start 1 2 3 4 5"
+    ],
+    [
+     "petrol",
+     "4 1 3 1 5 2"
+    ],
+    [
+     "way",
+     "2 4 2 3 1 3"
+    ],
+    [
+     "vars",
+     "tank=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "say": "Station 0: we have 0, get 4, and need 2 for the way. That makes 2. So we can go on.",
+   "rows": [
+    [
+     "stations",
+     "*0^start 1 2 3 4 5"
+    ],
+    [
+     "petrol",
+     "*4 1 3 1 5 2"
+    ],
+    [
+     "way",
+     "*2 4 2 3 1 3"
+    ],
+    [
+     "vars",
+     "tank=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "say": "Station 1: we have 2, get 1, and need 4 for the way. That makes -1. Not enough! So no start from 0 to 1 works. The next possible start is 2, with an empty tank.",
+   "rows": [
+    [
+     "stations",
+     "~0 *1 2^start 3 4 5"
+    ],
+    [
+     "petrol",
+     "4 *1 3 1 5 2"
+    ],
+    [
+     "way",
+     "2 *4 2 3 1 3"
+    ],
+    [
+     "vars",
+     "tank=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "say": "Station 2: we have 0, get 3, and need 2 for the way. That makes 1. So we can go on.",
+   "rows": [
+    [
+     "stations",
+     "~0 ~1 *2^start 3 4 5"
+    ],
+    [
+     "petrol",
+     "4 1 *3 1 5 2"
+    ],
+    [
+     "way",
+     "2 4 *2 3 1 3"
+    ],
+    [
+     "vars",
+     "tank=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "say": "Station 3: we have 1, get 1, and need 3 for the way. That makes -1. Not enough! So no start from 2 to 3 works. The next possible start is 4, with an empty tank.",
+   "rows": [
+    [
+     "stations",
+     "~0 ~1 ~2 *3 4^start 5"
+    ],
+    [
+     "petrol",
+     "4 1 3 *1 5 2"
+    ],
+    [
+     "way",
+     "2 4 2 *3 1 3"
+    ],
+    [
+     "vars",
+     "tank=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "say": "Station 4: we have 0, get 5, and need 1 for the way. That makes 4. So we can go on.",
+   "rows": [
+    [
+     "stations",
+     "~0 ~1 ~2 ~3 *4^start 5"
+    ],
+    [
+     "petrol",
+     "4 1 3 1 *5 2"
+    ],
+    [
+     "way",
+     "2 4 2 3 *1 3"
+    ],
+    [
+     "vars",
+     "tank=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    11
+   ],
+   "say": "Station 5: we have 4, get 2, and need 3 for the way. That makes 3. We came to the end of the list. The start is station 4.",
+   "rows": [
+    [
+     "stations",
+     "~0 ~1 ~2 ~3 4^start *5"
+    ],
+    [
+     "petrol",
+     "4 1 3 1 5 *2"
+    ],
+    [
+     "way",
+     "2 4 2 3 1 *3"
+    ],
+    [
+     "vars",
+     "tank=3"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if sum(gas) < sum(cost)",
+   "Without this check, you would return a start, although no start works."
+  ],
+  [
+   "tank = tank + gas[i] - cost[i]",
+   "First you fill up, and then you drive."
+  ],
+  [
+   "start = i + 1       // no station up to i works",
+   "The jump over many stations at once. This is the greedy step."
+  ],
+  [
+   "tank = 0",
+   "At the new start, the tank is empty. Don’t carry the loss with you."
+  ]
+ ],
+ "time": [
+  "**One round over the stations.** We never go back, because we skip all starts that failed: **O(n)**.",
+  "**The two sums** at the beginning are O(n) too. You can also compute them in the same loop.",
+  "**Compare:** 100,000 stations need about 300,000 steps. Trying each start can need 5 billion."
+ ],
+ "space": [
+  "We remember the start and the tank: **O(1)**.",
+  "Greedy solutions often need little memory. They never go back, so they don’t have to store what was before."
+ ],
+ "say": "If the total gas is less than the total cost, there is no solution. Otherwise I go through the stations with a running tank. When it becomes negative at i, no station between the start and i can work either, because I reached each of them with a non-negative tank. So the next candidate is i plus one. O(n) time, O(1) space.",
+ "tips": [
+  [
+   "Look for an example against your rule first",
+   "Give yourself two minutes. Use small numbers and only three items. Most wrong rules fail there."
+  ],
+  [
+   "Say the reason aloud",
+   "\"Any other choice can be exchanged for mine.\" or \"All these starts fail too.\" In an interview, this sentence is worth more than the code."
+  ],
+  [
+   "For an order, compare two neighbours",
+   "Write down the result for A before B, and for B before A. The comparison gives you the rule for the sorting."
+  ],
+  [
+   "For open choices, remember a range",
+   "If a sign can mean several things, keep the smallest and the largest possible value, and not one guess."
+  ],
+  [
+   "If no reason comes, change the way",
+   "Say it openly, and take dynamic programming. A slower right answer is better than a fast wrong one."
+  ]
+ ],
+ "skeleton": {
+  "code": "// skip starts that fail together\nstart = 0\nvalue = 0\nfor each i\n    value = value + change[i]\n    if value is not allowed\n        start = i + 1\n        value = 0\n\n// cut as early as possible\nend = max(end, how far item i needs)\nif i == end\n    cut here",
+  "change": [
+   [
+    "Brackets with a star",
+    "Keep low and high: how many brackets can be open at least and at most?"
+   ],
+   [
+    "The best sum of neighbours",
+    "If the sum before is negative, begin again. It is the same thought."
+   ],
+   [
+    "The best order",
+    "Sort with the rule that you found from two neighbours."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Trusting a rule because it works for the examples",
+   "\"The largest coin first\" works for 65 cents. For 1, 3, 4 and the sum 6, it gives 3 coins instead of 2.",
+   "Look for an example against it, or for a reason."
+  ],
+  [
+   "Going only one station further after a failure",
+   "The result is right, but the time is O(n²) again.",
+   "Jump behind the station where you failed."
+  ],
+  [
+   "Forgetting to empty the tank",
+   "You start at station 2 with -1 in the tank. Then you throw away stations that work.",
+   "Set the tank to 0 at a new start."
+  ],
+  [
+   "Forgetting the check of the sums",
+   "For gas 1, 2 and cost 2, 2 you return station 1. But nobody comes around.",
+   "Compare both sums, and return -1."
+  ]
+ ],
+ "more": {
+  "title": "Cut as soon as you can",
+  "text": [
+   "**Cut the word \"abacdcee\" into as many parts as possible, so that each letter is in only one part.**",
+   "If a part has the first a, it must also have the last a. So the letters tell you how far the part must go. As soon as you come to this point, cut. Why is that right? A later cut would only make this part larger, and never give you more parts."
+  ],
+  "code": "for i from 0 to length(word) - 1\n    last[word[i]] = i          // the last place of each letter\nstart = 0\nend = 0\nfor i from 0 to length(word) - 1\n    end = max(end, last[word[i]])\n    if i == end\n        add end - start + 1 to answer\n        start = i + 1",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "First we write down the last place of each letter. The a is at place 2 for the last time, the b at 1, the c at 5, the d at 4 and the e at 7.",
+    "rows": [
+     [
+      "word",
+      "a^0 b^1 a^2 c^3 d^4 c^5 e^6 e^7"
+     ],
+     [
+      "last place",
+      "a^2 b^1 c^5 d^4 e^7"
+     ],
+     [
+      "parts",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "The a is at place 2 for the last time. So this part must go at least up to place 2. We are not there yet.",
+    "rows": [
+     [
+      "word",
+      "*a^0 b^1 a^2,end c^3 d^4 c^5 e^6 e^7"
+     ],
+     [
+      "parts",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "The b is at place 1 for the last time. So this part must go at least up to place 2. We are not there yet.",
+    "rows": [
+     [
+      "word",
+      "a^0 *b^1 a^2,end c^3 d^4 c^5 e^6 e^7"
+     ],
+     [
+      "parts",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "say": "The a is at place 2 for the last time. So this part must go at least up to place 2. We are at this place, so we can cut here. The part is \"aba\", with 3 letters.",
+    "rows": [
+     [
+      "word",
+      "a^0 b^1 *a^2,end c^3 d^4 c^5 e^6 e^7"
+     ],
+     [
+      "parts",
+      "aba"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "The c is at place 5 for the last time. So this part must go at least up to place 5. We are not there yet.",
+    "rows": [
+     [
+      "word",
+      "~a^0 ~b^1 ~a^2 *c^3 d^4 c^5,end e^6 e^7"
+     ],
+     [
+      "parts",
+      "aba"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "The d is at place 4 for the last time. So this part must go at least up to place 5. We are not there yet.",
+    "rows": [
+     [
+      "word",
+      "~a^0 ~b^1 ~a^2 c^3 *d^4 c^5,end e^6 e^7"
+     ],
+     [
+      "parts",
+      "aba"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "say": "The c is at place 5 for the last time. So this part must go at least up to place 5. We are at this place, so we can cut here. The part is \"cdc\", with 3 letters.",
+    "rows": [
+     [
+      "word",
+      "~a^0 ~b^1 ~a^2 c^3 d^4 *c^5,end e^6 e^7"
+     ],
+     [
+      "parts",
+      "aba cdc"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "The e is at place 7 for the last time. So this part must go at least up to place 7. We are not there yet.",
+    "rows": [
+     [
+      "word",
+      "~a^0 ~b^1 ~a^2 ~c^3 ~d^4 ~c^5 *e^6 e^7,end"
+     ],
+     [
+      "parts",
+      "aba cdc"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "say": "The e is at place 7 for the last time. So this part must go at least up to place 7. We are at this place, so we can cut here. The part is \"ee\", with 2 letters.",
+    "rows": [
+     [
+      "word",
+      "~a^0 ~b^1 ~a^2 ~c^3 ~d^4 ~c^5 e^6 *e^7,end"
+     ],
+     [
+      "parts",
+      "aba cdc ee"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "We go over the word two times: O(n). There are at most 26 different letters, so the memory is O(1)."
+  ]
+ },
+ "practice": [
+  [
+   "Gas Station",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "When can you say at once that there is no solution?",
+    "You start at s and fail at i. Can a station between them be a good start?",
+    "Set the start to i + 1 and the tank to 0. One round is enough."
+   ]
+  ],
+  [
+   "Partition Labels",
+   "This is the question from \"One more trick\".",
+   [
+    "How far must the first part go? It must contain all of its letters completely.",
+    "Write down the last place of each letter first.",
+    "Move the end of the part while you read. If you stand on the end, cut."
+   ]
+  ],
+  [
+   "Valid Parenthesis String",
+   "A star can be an opening bracket, a closing bracket or nothing.",
+   [
+    "Don’t decide what a star is. How many brackets can be open at this point?",
+    "Remember the smallest and the largest possible number. A star makes the smallest one smaller, and the largest one larger.",
+    "If the largest one is below 0, it is wrong. The smallest one is never below 0. At the end, the smallest one must be 0."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "You start at station 3 and fail at station 7. Which start do you try next?",
+   "options": [
+    "Station 8",
+    "Station 4",
+    "Station 0"
+   ],
+   "why": "All stations from 3 to 7 fail too. So the next one is 8."
+  },
+  {
+   "ask": "The stations have 10 litres together, and the round needs 11. What is the answer?",
+   "options": [
+    "-1",
+    "The station with the most petrol",
+    "Station 0"
+   ],
+   "why": "One litre is missing, no matter where you start."
+  },
+  {
+   "ask": "How do you show that a greedy rule is wrong?",
+   "options": [
+    "With one small example where it fails",
+    "With many examples where it works",
+    "With a faster computer"
+   ],
+   "why": "One example against it is enough. A thousand examples for it prove nothing."
+  },
+  {
+   "ask": "You cut \"abab\" and then \"cc\" from \"ababcc\". Why not after the first \"ab\"?",
+   "options": [
+    "The a comes again later",
+    "The part would be too long",
+    "There must be three parts"
+   ],
+   "why": "The last a is at place 2. So the part must go at least up to there, and because of the b up to place 3."
+  }
+ ]
+}

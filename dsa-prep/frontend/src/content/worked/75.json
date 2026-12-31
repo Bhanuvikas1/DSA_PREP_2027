@@ -1,0 +1,569 @@
+{
+ "growth": [
+  "exp",
+  "n2",
+  "n2"
+ ],
+ "brief": {
+  "one": "To compare two texts, make a table. Each field answers the question for a beginning of the first text and a beginning of the second one.",
+  "steps": [
+   "best(i, j) speaks about the first i letters of a and the first j letters of b.",
+   "Look only at the two last letters. Are they equal or not?",
+   "Take the answer from the field above, on the left, or diagonally above."
+  ]
+ },
+ "short": {
+  "pattern": "Two texts, one table. The last letters decide.",
+  "best": "Fill the table row by row, with an extra row and column for the empty text.",
+  "cost": "Length of the first text times length of the second one."
+ },
+ "life": [
+  [
+   "The red line under a word",
+   "You type \"recieve\", and your phone suggests \"receive\". It looks for words that need only a few changes."
+  ],
+  [
+   "Two versions of a document",
+   "A program shows which lines are new and which ones were removed. For this, it looks for the longest common part."
+  ],
+  [
+   "Family trees of animals",
+   "Researchers compare long rows of letters from two animals. The more they have in common, the closer the animals are."
+  ],
+  [
+   "Two shopping lists",
+   "You and your friend walk through the same shop in the same direction. Which things are on both lists, in the same order?"
+  ]
+ ],
+ "pattern": {
+  "title": "Look only at the last letters",
+  "picture": "Think of two trains of letters that stand side by side. You don’t look at the whole trains. You look only at the last wagon of each one. Do both show the same letter? Then connect them, and take both away. Are they different? Then at least one of them has no partner. You don’t know which one, so you try both. Each time, the trains get shorter, until one of them is empty.",
+  "text": [
+   "With two texts, one number is not enough to describe a small question. You need **two: how much of a, and how much of b?** So the answers stand in a **table**.",
+   "**best(i, j)** is the answer for the first i letters of a and the first j letters of b.",
+   "Then look at the **last letters** of these two parts:",
+   "**Equal?** Use both. Look at the field **diagonally above**, where both letters are missing.",
+   "**Different?** One of them is not used. Look at the field **above** (without the last letter of a) and at the field on the **left** (without the last letter of b).",
+   "The table has **one more row and column** for the empty text. This gives you a safe start, and you need no special cases."
+  ],
+  "rows": [
+   [
+    "grid",
+    "- - p a l e;- ~0 ~0 ~0 ~0 ~0;p ~0 ~1 ~1 ~1 ~1;l ~0 ~1 ~1 ~2 ~2;a ~0 ~1 ~2 ~2 ~2;n ~0 ~1 ~2 ~2 ~2;e ~0 ~1 ~2 ~2 *3"
+   ]
+  ],
+  "why": [
+   "**Why may we connect equal last letters at once?** If the best solution doesn’t use this pair, we can change it: connect the two last letters, and at most one other pair must go. So nothing gets worse.",
+   "**Why is this so much faster?** A word with 20 letters has over a million ways to cross out letters. But for two words with 20 letters, there are only 20 × 20 = 400 fields."
+  ],
+  "words": [
+   [
+    "Prefix",
+    "The beginning of a text: its first i letters."
+   ],
+   [
+    "Common subsequence",
+    "Letters that both texts have in the same order. Gaps are allowed."
+   ],
+   [
+    "Edit distance",
+    "The fewest changes to turn one text into the other."
+   ],
+   [
+    "LCS",
+    "Longest common subsequence."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "**Two texts** or two lists are compared, and the order stays the same",
+    "A table with best(i, j)."
+   ],
+   [
+    "\"The longest **common** part, with gaps\"",
+    "Diagonal + 1, or the larger one of above and left."
+   ],
+   [
+    "\"The fewest **changes**: add, remove, replace\"",
+    "1 + the smallest of three neighbours."
+   ],
+   [
+    "Both lengths are at most some thousands",
+    "A table with some million fields is fine."
+   ]
+  ],
+  "other": [
+   [
+    "\"Do both words have the same letters?\" The order doesn’t matter",
+    "**Count** the letters in a hash map."
+   ],
+   [
+    "\"Is a hidden in b?\" with only yes or no",
+    "**Two pointers** in one walk."
+   ],
+   [
+    "\"Where does this exact word stand in the text?\"",
+    "**String search**, such as KMP."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "With how few key presses can you correct \"hause\" to \"house\"?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "These are the fewest changes between two words."
+   },
+   {
+    "ask": "Can you build the word \"listen\" from the letters of \"silent\"?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "The order doesn’t matter here. So counting is enough."
+   },
+   {
+    "ask": "Two friends made a list of films in the order in which they saw them. What is the longest common order?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Same order, gaps allowed, two lists."
+   }
+  ]
+ },
+ "story": {
+  "title": "What do two words have in common?",
+  "text": [
+   "Here are two words: \"plane\" and \"pale\". You may cross out letters in both, but you can’t change their order. **How long is the longest word that you can get from both?**",
+   "We use these words for the next pages."
+  ],
+  "rows": [
+   [
+    "a",
+    "p l a n e"
+   ],
+   [
+    "b",
+    "p a l e"
+   ]
+  ],
+  "hand": [
+   "Both begin with \"p\".",
+   "\"p\", \"a\", \"e\" stand in both words in this order.",
+   "\"p\", \"l\", \"e\" do too.",
+   "\"pale\" itself doesn’t work: in \"plane\", the \"l\" comes before the \"a\". So the answer is 3."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try both ways with recursion",
+   "text": [
+    "Look at the last letters. If they are equal, count 1 and take both away. If not, take away one of them, and try both possibilities."
+   ],
+   "code": "function best(i, j)\n    if i == 0 or j == 0\n        return 0\n    if letter i of a == letter j of b\n        return best(i - 1, j - 1) + 1\n    return max(best(i - 1, j), best(i, j - 1))",
+   "after": [
+    "**It is correct**, and it is short.",
+    "**It is terribly slow.** If all letters are different, each call makes two new ones. Two words with 20 letters need billions of calls.",
+    "**What is the waste?** First without a letter of a and then without a letter of b, or the other way round: both lead to the same pair (i - 1, j - 1)."
+   ],
+   "cost": [
+    "O(2^(m + n))",
+    "O(m + n)"
+   ]
+  },
+  {
+   "title": "The same, with a notebook",
+   "text": [
+    "The notebook is a table: one row for each i, one column for each j. Each pair is solved only once."
+   ],
+   "code": "function best(i, j)\n    if i == 0 or j == 0\n        return 0\n    if note[i][j] is empty\n        if letter i of a == letter j of b\n            note[i][j] = best(i - 1, j - 1) + 1\n        else\n            note[i][j] = max(best(i - 1, j), best(i, j - 1))\n    return note[i][j]",
+   "after": [
+    "**It is correct and fast.** There are only m × n pairs.",
+    "**The recursion can get deep:** up to m + n open calls. For long texts, this can be a problem.",
+    "**In which order can a loop go?** Each field needs above, left, and diagonally above. So row by row, from left to right."
+   ],
+   "cost": [
+    "O(m × n)",
+    "O(m × n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(m × n)",
+  "O(m × n), or O(n) with two rows"
+ ],
+ "idea": [
+  [
+   "What describes one small question?",
+   "Two numbers: how many letters of a, and how many letters of b."
+  ],
+  [
+   "What do I look at?",
+   "Only at the last letter of both parts."
+  ],
+  [
+   "What if they are equal?",
+   "I use both. The rest is the field diagonally above."
+  ],
+  [
+   "What if they are different?",
+   "One of them is useless. I don’t know which one, so I take the better one of above and left."
+  ]
+ ],
+ "code": "function longestCommon(a, b)\n    fill row 0 and column 0 of best with 0\n    for i from 1 to length of a\n        for j from 1 to length of b\n            if letter i of a == letter j of b\n                best[i][j] = best[i - 1][j - 1] + 1\n            else\n                best[i][j] = max(best[i - 1][j], best[i][j - 1])\n    return best[length of a][length of b]",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "\"plane\" stands on the left, and \"pale\" stands at the top. The first row and the first column are for the empty word. An empty word has nothing in common with another one, so there is a 0 everywhere.",
+   "rows": [
+    [
+     "grid",
+     "- - p a l e;- *0 *0 *0 *0 *0;p *0 . . . .;l *0 . . . .;a *0 . . . .;n *0 . . . .;e *0 . . . ."
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    8
+   ],
+   "say": "The row for \"p\". The letter \"p\" is also in \"pale\". There we take the number diagonally above and add 1: 0 + 1 = 1. All other fields take the larger one of above and left.",
+   "rows": [
+    [
+     "grid",
+     "- - p a l e;- 0 ~0 ~0 ~0 ~0;p ~0 *1 *1 *1 *1;l ~0 . . . .;a ~0 . . . .;n ~0 . . . .;e ~0 . . . ."
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    8
+   ],
+   "say": "The row for \"pl\". The letter \"l\" is also in \"pale\". There we take the number diagonally above and add 1: 1 + 1 = 2. All other fields take the larger one of above and left.",
+   "rows": [
+    [
+     "grid",
+     "- - p a l e;- ~0 ~0 ~0 ~0 ~0;p ~0 ~1 1 ~1 ~1;l ~0 *1 *1 *2 *2;a ~0 . . . .;n ~0 . . . .;e ~0 . . . ."
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    8
+   ],
+   "say": "The row for \"pla\". The letter \"a\" is also in \"pale\". There we take the number diagonally above and add 1: 1 + 1 = 2. All other fields take the larger one of above and left.",
+   "rows": [
+    [
+     "grid",
+     "- - p a l e;- ~0 ~0 ~0 ~0 ~0;p ~0 ~1 ~1 ~1 ~1;l ~0 1 ~1 ~2 ~2;a ~0 *1 *2 *2 *2;n ~0 . . . .;e ~0 . . . ."
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "The row for \"plan\". The letter \"n\" is not in \"pale\". So each field takes the larger one of above and left. Nothing gets better.",
+   "rows": [
+    [
+     "grid",
+     "- - p a l e;- ~0 ~0 ~0 ~0 ~0;p ~0 ~1 ~1 ~1 ~1;l ~0 ~1 ~1 ~2 ~2;a ~0 ~1 ~2 ~2 ~2;n ~0 *1 *2 *2 *2;e ~0 . . . ."
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    8
+   ],
+   "say": "The row for \"plane\". The letter \"e\" is also in \"pale\". There we take the number diagonally above and add 1: 2 + 1 = 3. All other fields take the larger one of above and left.",
+   "rows": [
+    [
+     "grid",
+     "- - p a l e;- ~0 ~0 ~0 ~0 ~0;p ~0 ~1 ~1 ~1 ~1;l ~0 ~1 ~1 ~2 ~2;a ~0 ~1 ~2 ~2 ~2;n ~0 ~1 ~2 2 ~2;e ~0 *1 *2 *2 *3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "The last field speaks about both whole words. The answer is 3: \"pae\" or \"ple\".",
+   "rows": [
+    [
+     "grid",
+     "- - p a l e;- ~0 ~0 ~0 ~0 ~0;p ~0 ~1 ~1 ~1 ~1;l ~0 ~1 ~1 ~2 ~2;a ~0 ~1 ~2 ~2 ~2;n ~0 ~1 ~2 ~2 ~2;e ~0 ~1 ~2 ~2 *3"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "fill row 0 and column 0 of best with 0",
+   "The empty word. The table is one larger than each word."
+  ],
+  [
+   "if letter i of a == letter j of b",
+   "In most languages, the first letter has the number 0. So letter i is a[i - 1]."
+  ],
+  [
+   "best[i][j] = best[i - 1][j - 1] + 1",
+   "Diagonally above, both letters are missing. This pair adds 1."
+  ],
+  [
+   "best[i][j] = max(best[i - 1][j], best[i][j - 1])",
+   "Leave out the last letter of a (above) or of b (left)."
+  ],
+  [
+   "return best[length of a][length of b]",
+   "The last field speaks about both whole words."
+  ]
+ ],
+ "time": [
+  "**General rule: number of questions × work for one question.**",
+  "**Here:** a has m letters, and b has n letters. That makes m × n fields, and each one looks at three neighbours at most. So it is **O(m × n)**.",
+  "**In numbers:** two texts with 1,000 letters make 1 million steps. That is very fast."
+ ],
+ "space": [
+  "The whole table: **O(m × n)**.",
+  "Each row needs only the row above it. So two rows are enough: **O(n)**. Put the shorter word at the top.",
+  "If you also want to know **which** letters are common, keep the whole table and walk back from the last field."
+ ],
+ "say": "Let dp of i, j be the answer for the first i characters of a and the first j characters of b. If the last characters are equal, I take the diagonal plus one. If not, I drop one of them and take the maximum of above and left. The empty prefix is row zero and column zero. That is O(m times n) time and space, and two rows are enough if I only need the length.",
+ "tips": [
+  [
+   "Draw the table",
+   "Write one word on the left and one at the top. In an interview, this helps you and the person who listens."
+  ],
+  [
+   "Say what each direction means",
+   "Above: without the last letter of a. Left: without the last letter of b. Diagonal: without both."
+  ],
+  [
+   "Fill the edge first",
+   "Ask: what is the answer if one word is empty? For common letters it is 0, and for changes it is the length of the other word."
+  ],
+  [
+   "Be careful with the numbers",
+   "Row i belongs to letter i - 1 in your code. This is the most common mistake."
+  ],
+  [
+   "Many questions are this one",
+   "\"The fewest letters to delete so that both are equal\" is m + n - 2 × common letters."
+  ]
+ ],
+ "skeleton": {
+  "code": "fill row 0 and column 0        // one word is empty\nfor i from 1 to m\n    for j from 1 to n\n        if letter i of a == letter j of b\n            best[i][j] = from the diagonal\n        else\n            best[i][j] = from above, left, or both\nreturn best[m][n]",
+  "change": [
+   [
+    "The fewest changes",
+    "Equal: the diagonal for free. Different: 1 + the smallest of three."
+   ],
+   [
+    "Count the ways to find b in a",
+    "Equal: diagonal + above. Different: only above. Column 0 is 1."
+   ],
+   [
+    "A common part without gaps",
+    "Equal: diagonal + 1. Different: 0. The answer is the largest field."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "A table that is too small",
+   "With m × n fields, there is no place for the empty word. You read outside of the table, and the program stops.",
+   "Make it (m + 1) × (n + 1)."
+  ],
+  [
+   "Comparing the wrong letters",
+   "You compare a[i] with b[j] in the loops from 1. The first letters are never compared.",
+   "Compare a[i - 1] with b[j - 1]."
+  ],
+  [
+   "A wrong edge",
+   "For the fewest changes, you leave the edge at 0. Then \"abc\" and the empty word need 0 changes.",
+   "Row 0 holds 0, 1, 2, 3 and so on, and so does column 0."
+  ],
+  [
+   "Taking the first equal letter that you see",
+   "You go through both words and connect at once. For \"plane\" and \"lape\", you connect the \"p\" first and lose \"l\" and \"a\".",
+   "Fill the table. It compares all possibilities."
+  ]
+ ],
+ "more": {
+  "title": "The fewest changes",
+  "text": [
+   "You may add a letter, remove a letter, or change a letter into another one. **How many of these steps do you need at least to turn \"boat\" into \"bet\"?**",
+   "It is the same table. Above means: remove the last letter of the first word. Left means: add a letter. Diagonal means: change the last letter."
+  ],
+  "code": "function fewestChanges(a, b)\n    best[i][0] = i for each i\n    best[0][j] = j for each j\n    for i from 1 to length of a\n        for j from 1 to length of b\n            if letter i of a == letter j of b\n                best[i][j] = best[i - 1][j - 1]\n            else\n                remove = best[i - 1][j]\n                add = best[i][j - 1]\n                change = best[i - 1][j - 1]\n                best[i][j] = 1 + min(remove, add, change)\n    return best[length of a][length of b]",
+  "run": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "say": "\"boat\" stands on the left, and \"bet\" at the top. To turn a word into the empty word, remove all its letters. To make a word from the empty word, add all its letters. So the edge counts 0, 1, 2, 3 and so on.",
+    "rows": [
+     [
+      "grid",
+      "- - b e t;- *0 *1 *2 *3;b *1 . . .;o *2 . . .;a *3 . . .;t *4 . . ."
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "The row for \"b\". The letter \"b\" is equal, so it costs nothing. We take the number diagonally above: 0. The other fields need a change.",
+    "rows": [
+     [
+      "grid",
+      "- - b e t;- 0 ~1 ~2 ~3;b ~1 *0 *1 *2;o ~2 . . .;a ~3 . . .;t ~4 . . ."
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "say": "The row for \"bo\". The letter \"o\" is not in \"bet\". Look at the field for \"be\": above is 1, left is 1, and diagonally above is 0. The smallest is 0, plus 1 makes 1.",
+    "rows": [
+     [
+      "grid",
+      "- - b e t;- ~0 ~1 ~2 ~3;b ~1 0 1 ~2;o ~2 *1 *1 *2;a ~3 . . .;t ~4 . . ."
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "say": "The row for \"boa\". The letter \"a\" is not in \"bet\". Look at the field for \"be\": above is 1, left is 2, and diagonally above is 1. The smallest is 1, plus 1 makes 2.",
+    "rows": [
+     [
+      "grid",
+      "- - b e t;- ~0 ~1 ~2 ~3;b ~1 ~0 ~1 ~2;o ~2 1 1 ~2;a ~3 *2 *2 *2;t ~4 . . ."
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "The row for \"boat\". The letter \"t\" is equal, so it costs nothing. We take the number diagonally above: 2. The other fields need a change.",
+    "rows": [
+     [
+      "grid",
+      "- - b e t;- ~0 ~1 ~2 ~3;b ~1 ~0 ~1 ~2;o ~2 ~1 ~1 ~2;a ~3 ~2 2 ~2;t ~4 *3 *3 *2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13
+    ],
+    "say": "The answer is 2: change the \"o\" into an \"e\", and remove the \"a\".",
+    "rows": [
+     [
+      "grid",
+      "- - b e t;- ~0 ~1 ~2 ~3;b ~1 ~0 ~1 ~2;o ~2 ~1 ~1 ~2;a ~3 ~2 ~2 ~2;t ~4 ~3 ~3 *2"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "The time is the same: **O(m × n)**.",
+   "Your phone does this with each word that you type wrong, and suggests the words with the fewest changes."
+  ]
+ },
+ "practice": [
+  [
+   "Longest Common Subsequence",
+   "This is the question of this lesson.",
+   [
+    "What is the answer if one text is empty?",
+    "Equal last letters: diagonal + 1.",
+    "Different: the larger one of above and left. Think about i - 1 when you read a letter."
+   ]
+  ],
+  [
+   "Edit Distance",
+   "This is the question from \"One more trick\".",
+   [
+    "How many steps does it take to turn a word into the empty word?",
+    "Equal last letters cost nothing: take the diagonal.",
+    "Different: 1 + the smallest of above, left and diagonal."
+   ]
+  ],
+  [
+   "Distinct Subsequences",
+   "Here you count in how many ways the second text can be found in the first one.",
+   [
+    "In how many ways can you find the empty text? In exactly 1 way.",
+    "You can always leave out the last letter of the long text: that is the field above.",
+    "If the last letters are equal, you can also use it. Then add the field diagonally above."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "How long is the longest common subsequence of \"stone\" and \"sone\"?",
+   "options": [
+    "4",
+    "3",
+    "5"
+   ],
+   "why": "Cross out the t, and both are \"sone\"."
+  },
+  {
+   "ask": "The two last letters are equal. Which field do you read for the common letters?",
+   "options": [
+    "Diagonally above",
+    "Above",
+    "On the left"
+   ],
+   "why": "Both letters are used, so both are taken away."
+  },
+  {
+   "ask": "How many changes does it take to turn \"abc\" into the empty word?",
+   "options": [
+    "3",
+    "0",
+    "1"
+   ],
+   "why": "Remove each letter. That is why the edge counts 0, 1, 2, 3."
+  },
+  {
+   "ask": "Two texts have 2,000 and 500 letters. How many fields does the table have, about?",
+   "options": [
+    "1 million",
+    "2,500",
+    "4 million"
+   ],
+   "why": "2,000 × 500."
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import Icon from './Icon.jsx';
 
 const MANY = 6; // more pages than this stand in a list beside the text
@@ -14,16 +14,19 @@ function List({ pages, at, label, isMany }) {
       )}
       <div>
         {pages.map((p, i) => (
-          <a key={p.href} href={p.href} title={p.title} aria-current={i === at ? 'step' : undefined} className={p.done ? 'done' : undefined}>
-            <i>{p.done ? <Icon name="check" /> : i + 1}</i><span>{p.title}</span>
-          </a>
+          <Fragment key={p.href}>
+            {p.group && p.group !== pages[i - 1]?.group && <h4>{p.group}</h4>}
+            <a href={p.href} title={p.title} aria-current={i === at ? 'step' : undefined} className={p.done ? 'done' : undefined}>
+              <i>{p.done ? <Icon name="check" /> : i + 1}</i><span>{p.title}</span>
+            </a>
+          </Fragment>
         ))}
       </div>
     </nav>
   );
 }
 
-/** One long page cut into short ones, with links beside or above, and below. `pages` are { href, title, done }. */
+/** One long page cut into short ones, with links beside or above, and below. `pages` are { href, title, done, group }, and each new group gets a heading. */
 export default function Steps({ pages, at, label, children, after }) {
   const before = pages[at - 1], next = pages[at + 1];
   return (

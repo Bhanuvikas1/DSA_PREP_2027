@@ -10,7 +10,7 @@ import Visual from './Visual.jsx';
 import Words from './Words.jsx';
 import { workedPages } from './WorkedPages.jsx';
 
-const CHECK = 8; // the page with the question, after which the reader can go to the problems
+const CHECK = 'Check yourself'; // after this page, the reader can go to the problems
 
 /** The last page of every lesson. */
 const interviewPage = (d, x) => ['For the interview', (
@@ -36,7 +36,7 @@ const interviewPage = (d, x) => ['For the interview', (
 function pagesOf(day) {
   const d = DAYS[day], x = lessons[day], b = basics[day];
   const interview = interviewPage(d, x);
-  if (worked[day]) return [...workedPages(worked[day], b.growth), interview];
+  if (worked[day]) return [...workedPages(worked[day]), [...interview, 'Step 3: Use it yourself']];
   return [
     ['The idea', (
       <>
@@ -110,7 +110,7 @@ function pagesOf(day) {
   ];
 }
 
-/** A concept in ten short pages, from an everyday picture to interview level. */
+/** A concept in short pages, from an everyday picture to interview level. */
 export default function Concept({ day, page }) {
   const progress = useProgress();
   const [size, setSize] = useLook('size');
@@ -126,7 +126,7 @@ export default function Concept({ day, page }) {
     <div className="concept" data-tour="concept">
       <Steps
         label="Pages of this concept" at={at} after={finishAs('btn go')}
-        pages={pages.map(([title], i) => ({ title, href: dayLink(progress, day, `concept/${i + 1}`), done: isRead }))}
+        pages={pages.map(([title, , group], i) => ({ title, group, href: dayLink(progress, day, `concept/${i + 1}`), done: isRead }))}
       >
         <article className="card reading" key={at}>{pages[at][1]}</article>
       </Steps>
@@ -136,7 +136,7 @@ export default function Concept({ day, page }) {
             <button key={name} aria-pressed={size === name} onClick={() => setSize(name)}>{text}</button>
           ))}
         </div>
-        {at === CHECK && finishAs('btn')}
+        {pages[at][0] === CHECK && finishAs('btn')}
         {isRead && <button className="link" onClick={() => tickTask(day, 'concept', false)}>Mark as not read</button>}
       </div>
       <ReportMistake key={`${day}/${at}`} target={`concept/${day}/${at + 1}`} />

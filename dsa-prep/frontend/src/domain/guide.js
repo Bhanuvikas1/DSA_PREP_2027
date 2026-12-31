@@ -66,14 +66,14 @@ export function chaptersOf(progress) {
         },
         {
           id: 'concept', title: 'Concepts', alt: 'The first page of a lesson, with an everyday example',
-          text: 'Every topic is a lesson of ten short pages. It starts with an example from everyday life. Then come the steps, the code, the time and memory it needs, and common mistakes.',
+          text: 'Every topic is a lesson of short pages. It starts with an example from everyday life. Then come the clues in a question, one example from a slow to a fast answer, the time and memory it needs, tips, and mistakes.',
           steps: ['Open a day and click Concept.', 'Read page by page. The last page, For the interview, can wait.', 'Then press I understand it, go to the problems.'],
           tip: 'The code is written in plain steps, so it fits every programming language. You can also make the text larger below the lesson.', href: lesson('concept/1'), link: 'Open a lesson',
         },
         {
-          id: 'visual', title: 'Examples that move', alt: 'An example with five numbers, at step 3 of 5',
-          text: 'Page 4 of each lesson shows the idea at work, one step at a time.',
-          steps: ['Press Next step and watch what changes.', 'Or press Play to let it run.'], href: lesson('concept/4'), link: 'Try one',
+          id: 'visual', title: 'Examples that move', alt: 'The code of a lesson with two marked lines, and an example with five numbers below it',
+          text: 'Each lesson has a page that shows the idea at work, one step at a time.',
+          steps: ['Press Next step and watch what changes.', 'Or press Play to let it run.'], href: lesson('concept/7'), link: 'Try one',
         },
         {
           id: 'design', title: 'System design', alt: 'A session with videos and an article',

@@ -1,10 +1,2951 @@
 {
+ "1": {
+  "growth": [
+   "n2",
+   "nlog",
+   "n"
+  ],
+  "pattern": {
+   "title": "Remember what you have seen",
+   "picture": "You stand at the door of a party. A person comes, and you want to know: \"Was this person here before?\" Without a list, you must ask every guest inside. With a good list, you look once and you know it.",
+   "text": [
+    "Many questions are really the same small question, asked again and again: **\"Have I seen this before?\"** The pattern is to write down what you have seen, so that you never have to search for it.",
+    "The tool for this is a **hash set**. You can do two things with it: put something in, and ask if something is in it. Both take about one step, even if the set holds a million things.",
+    "**How can it be so fast?** Think of a wall with lockers. A set doesn’t put a number into just any locker. It calculates the locker from the number itself. In the picture below there are 5 lockers, and the rule is: divide by 5 and take what is left over. 12 goes to locker 2, because 12 = 2 × 5 + 2.",
+    "Is 12 in the set? Calculate again, and you get locker 2. Open only that locker. You never look into the others. That is the whole secret."
+   ],
+   "rows": [
+    [
+     "5 lockers, with 12, 20 and 33 inside",
+     "20^locker_0 _^locker_1 *12^locker_2 33^locker_3 _^locker_4"
+    ]
+   ],
+   "why": [
+    "You walk through the list from left to right. At each number, the set holds everything that came before it. So if the number has a twin on its left, the set knows it. If the twin is on the right, you will find the pair when you arrive there. No pair can hide from you.",
+    "You pay with **memory** and you get back **time**. You will make this trade in very many problems."
+   ],
+   "words": [
+    [
+     "Hash set",
+     "A collection that tells you in about one step if something is in it."
+    ],
+    [
+     "Hash code",
+     "The number that the set calculates to find the right locker."
+    ],
+    [
+     "Duplicate",
+     "A value that appears more than once."
+    ]
+   ]
+  },
+  "spot": {
+   "signals": [
+    [
+     "\"appears twice\", \"duplicate\", \"all different\"",
+     "You must know if a value came before."
+    ],
+    [
+     "\"is it in the list?\", asked many times",
+     "One search is fine. A thousand searches need a set."
+    ],
+    [
+     "Your slow answer has a loop that only searches for one value",
+     "A set can replace that inner loop."
+    ],
+    [
+     "The order of the items doesn’t matter",
+     "A set doesn’t remember the order. If you don’t need it, you lose nothing."
+    ]
+   ],
+   "other": [
+    [
+     "\"How many times does it appear?\"",
+     "A set only says yes or no. Use a **map** with a counter. You see one later in this lesson."
+    ],
+    [
+     "\"Find the closest value\"",
+     "A set only finds exactly the same value. Use sorting or binary search."
+    ],
+    [
+     "\"The list is sorted, and you may not use extra memory\"",
+     "Equal values stand side by side. Just compare neighbours."
+    ]
+   ],
+   "game": [
+    {
+     "ask": "You get a list of email addresses. Does any address appear twice?",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "\"Appears twice\" means \"have I seen it before?\". Put each address into a set."
+    },
+    {
+     "ask": "You get a list of prices. Which price is the closest to 50?",
+     "options": [
+      "No, another one",
+      "Yes, this pattern"
+     ],
+     "why": "You need the closest one, not exactly the same one. One walk through the list that keeps the best price is enough."
+    },
+    {
+     "ask": "A robot walks on a map. Does it ever come back to a place where it was before?",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "Put each place into a set. If the next place is already in it, the robot came back."
+    }
+   ]
+  },
+  "story": {
+   "title": "Is there a number that appears twice?",
+   "text": [
+    "You get a list of numbers. Answer **true** if any number appears at least twice. Answer **false** if all numbers are different.",
+    "We use this one question for the next pages. First by hand, then slowly, then a bit faster, and then in the best way."
+   ],
+   "rows": [
+    [
+     "numbers",
+     "4 7 1 9 7"
+    ],
+    [
+     "the answer",
+     "true"
+    ]
+   ],
+   "hand": [
+    "Look at 4. It is new. Remember it.",
+    "Look at 7. It is new. Remember it.",
+    "Look at 1 and then at 9. Both are new. Remember them.",
+    "Look at 7. You remember a 7! So the answer is true."
+   ]
+  },
+  "tries": [
+   {
+    "title": "Compare everything with everything",
+    "text": [
+     "The first idea is simple. Take the first number and compare it with all the others. Then take the second one, and so on."
+    ],
+    "code": "for i from 0 to length(a) - 1\n    for k from i + 1 to length(a) - 1\n        if a[i] == a[k]\n            return true\nreturn false",
+    "after": [
+     "**It is correct.** Always say this answer first in an interview. It shows that you understand the question.",
+     "**It is slow.** With 5 numbers there are 10 pairs. With 100,000 numbers there are about 5 billion pairs.",
+     "**What is the waste?** For each number, we search the list again. We forget everything that we saw before."
+    ],
+    "cost": [
+     "O(n²)",
+     "O(1)"
+    ]
+   },
+   {
+    "title": "Sort first, then compare neighbours",
+    "text": [
+     "Let’s improve it. What if equal numbers stood side by side? Then each number only has to look at its neighbour. Sorting does exactly that: 4 7 1 9 7 becomes 1 4 **7 7** 9."
+    ],
+    "code": "sort a\nfor i from 1 to length(a) - 1\n    if a[i] == a[i - 1]\n        return true\nreturn false",
+    "after": [
+     "**It is much better.** The loop is now one short walk. For 100,000 numbers, the sorting takes less than 2 million steps, not billions.",
+     "**What is still not perfect?** Sorting puts all numbers in order, from small to large. We never asked for the order. We only wanted to know if two are equal. So we still do work that nobody needs."
+    ],
+    "cost": [
+     "O(n log n)",
+     "O(1) to O(n), for the sorting"
+    ]
+   }
+  ],
+  "best": [
+   "O(n)",
+   "O(n)"
+  ],
+  "idea": [
+   [
+    "What do we really need to know at each number?",
+    "Only one thing: did this number come before? We don’t need the order, and we don’t need to know where it was."
+   ],
+   [
+    "How did you do it by hand?",
+    "You **remembered** the numbers. You didn’t go back to the start each time. The computer needs a memory too."
+   ],
+   [
+    "What must this memory be able to do?",
+    "Two things, and both fast: \"put this in\" and \"is this in it?\". A normal list is slow for the second one, because you must read all of it."
+   ],
+   [
+    "Which tool can do both?",
+    "A **hash set**. Now one walk through the list is enough. At each number we ask first, and then we put it in."
+   ]
+  ],
+  "code": "function hasDuplicate(a)\n    seen = new set\n    for each x in a\n        if x is in seen\n            return true\n        seen.add(x)\n    return false",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "We start with an empty set. We have not seen any number yet.",
+    "rows": [
+     [
+      "numbers",
+      "4 7 1 9 7"
+     ],
+     [
+      "seen",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "say": "The next number is 4. Is 4 in the set? No.",
+    "rows": [
+     [
+      "numbers",
+      "*4 7 1 9 7"
+     ],
+     [
+      "seen",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "So we put 4 into the set. Now we will remember it.",
+    "rows": [
+     [
+      "numbers",
+      "*4 7 1 9 7"
+     ],
+     [
+      "seen",
+      "*4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "say": "The next number is 7. Is 7 in the set? No.",
+    "rows": [
+     [
+      "numbers",
+      "4 *7 1 9 7"
+     ],
+     [
+      "seen",
+      "4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "So we put 7 into the set. Now we will remember it.",
+    "rows": [
+     [
+      "numbers",
+      "4 *7 1 9 7"
+     ],
+     [
+      "seen",
+      "4 *7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "say": "The next number is 1. Is 1 in the set? No.",
+    "rows": [
+     [
+      "numbers",
+      "4 7 *1 9 7"
+     ],
+     [
+      "seen",
+      "4 7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "So we put 1 into the set. Now we will remember it.",
+    "rows": [
+     [
+      "numbers",
+      "4 7 *1 9 7"
+     ],
+     [
+      "seen",
+      "4 7 *1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "say": "The next number is 9. Is 9 in the set? No.",
+    "rows": [
+     [
+      "numbers",
+      "4 7 1 *9 7"
+     ],
+     [
+      "seen",
+      "4 7 1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "So we put 9 into the set. Now we will remember it.",
+    "rows": [
+     [
+      "numbers",
+      "4 7 1 *9 7"
+     ],
+     [
+      "seen",
+      "4 7 1 *9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "The next number is 7. Is 7 in the set? Yes! We met it before. The answer is true, and we stop.",
+    "rows": [
+     [
+      "numbers",
+      "4 7 1 9 *7"
+     ],
+     [
+      "seen",
+      "4 *7 1 9"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   [
+    "seen = new set",
+    "Our memory. It holds all the numbers that we have passed."
+   ],
+   [
+    "for each x in a",
+    "Walk through the list once. x is the number we look at now."
+   ],
+   [
+    "if x is in seen",
+    "Ask the memory. This takes about one step, however many numbers are in it."
+   ],
+   [
+    "return true",
+    "We found a twin. We can stop, because one twin is enough."
+   ],
+   [
+    "seen.add(x)",
+    "Remember x for the numbers that come later. This must come after the question. If not, x would find itself."
+   ],
+   [
+    "return false",
+    "This line stands outside the loop. Only when we have looked at all numbers do we know that there is no twin."
+   ]
+  ],
+  "time": [
+   "**Count what happens to one number.** We ask one question about it, and we put it in once. That is 2 steps. For n numbers it is 2 × n steps.",
+   "In Big-O we drop the 2, because we only want to know how the work **grows**. Twice as many numbers mean twice as much work. That is O(n).",
+   "**Best case:** the first two numbers are equal, and we stop at once. **Worst case:** all numbers are different, and we look at every one. When people say O(n), they mean the worst case."
+  ],
+  "space": [
+   "In the worst case all n numbers go into the set. So the memory is O(n). The slow way needed no extra memory. This is the trade: **we use memory to save time**."
+  ],
+  "say": "I walk through the list once. Each lookup in the set takes O(1) on average, so the time is O(n). The set can hold all n numbers, so the space is O(n).",
+  "tips": [
+   [
+    "Say the slow answer first",
+    "Two loops, compare all pairs, O(n²). Now you have something that works, and you can improve it."
+   ],
+   [
+    "Look at the inner loop and ask: \"What is it searching for?\"",
+    "If it only searches for one exact value, a set can answer that in one step."
+   ],
+   [
+    "Decide what to put into the set",
+    "Often it is the number itself. It can also be a position, a word, or a pair such as \"row 2, column 5\"."
+   ],
+   [
+    "Decide the order: ask first, or put in first?",
+    "Almost always ask first. If not, the item finds itself."
+   ],
+   [
+    "Test the small cases",
+    "An empty list, a list with one number, and a list where all numbers are equal."
+   ]
+  ],
+  "skeleton": {
+   "code": "seen = new set\nfor each item in list\n    key = what I want to recognise again\n    if key is in seen\n        // I met it before: answer, or count it\n    seen.add(key)",
+   "change": [
+    [
+     "The key",
+     "The number itself, a sorted word, or a position. It must be the same for things that you call \"equal\"."
+    ],
+    [
+     "What you do when you find it",
+     "Return true, return the item, or count it."
+    ],
+    [
+     "When you remove a key",
+     "Only if old items don’t count any more, for example \"twice within the last 5 days\"."
+    ]
+   ]
+  },
+  "mistakes": [
+   [
+    "Putting the number in before asking",
+    "The number finds itself. The answer is true for every list, even for 1 2 3.",
+    "Ask first, then put it in."
+   ],
+   [
+    "Writing `return false` inside the loop",
+    "The program stops after the first number, and says false for 4 7 1 9 7.",
+    "Write it after the loop. You only know \"no twin\" at the very end."
+   ],
+   [
+    "Using a normal list as the memory",
+    "The answer is right, but \"is x in the list?\" reads the whole list. It is O(n²) again, and you may not notice.",
+    "Use a set, not a list."
+   ]
+  ],
+  "more": {
+   "title": "Counting: remember how many",
+   "text": [
+    "A set can only say yes or no. Sometimes you need to know **how many**. Then use a **map**: it keeps a number for each thing, like a box with labels.",
+    "Example: do \"tea\" and \"eat\" use exactly the same letters? Put the letters of the first word into a box. Then take out the letters of the second word. If a letter is missing, the answer is false."
+   ],
+   "code": "function sameLetters(s, t)\n    if length(s) != length(t)\n        return false\n    count = new map\n    for each c in s\n        count[c] = (count[c] or 0) + 1\n    for each c in t\n        if (count[c] or 0) == 0\n            return false\n        count[c] = count[c] - 1\n    return true",
+   "run": [
+    {
+     "lines": [
+      4
+     ],
+     "say": "Both words have three letters, so we go on. The box is empty.",
+     "rows": [
+      [
+       "first word",
+       "t e a"
+      ],
+      [
+       "second word",
+       "e a t"
+      ],
+      [
+       "letters in the box",
+       "_"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      6
+     ],
+     "say": "Put the letter t into the box.",
+     "rows": [
+      [
+       "first word",
+       "*t e a"
+      ],
+      [
+       "second word",
+       "e a t"
+      ],
+      [
+       "letters in the box",
+       "t:1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      6
+     ],
+     "say": "Put the letter e into the box.",
+     "rows": [
+      [
+       "first word",
+       "t *e a"
+      ],
+      [
+       "second word",
+       "e a t"
+      ],
+      [
+       "letters in the box",
+       "t:1 e:1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      6
+     ],
+     "say": "Put the letter a into the box.",
+     "rows": [
+      [
+       "first word",
+       "t e *a"
+      ],
+      [
+       "second word",
+       "e a t"
+      ],
+      [
+       "letters in the box",
+       "t:1 e:1 a:1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      8,
+      10
+     ],
+     "say": "The second word needs e. There is one in the box, so we take it out.",
+     "rows": [
+      [
+       "first word",
+       "t e a"
+      ],
+      [
+       "second word",
+       "*e a t"
+      ],
+      [
+       "letters in the box",
+       "t:1 e:0 a:1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      8,
+      10
+     ],
+     "say": "The second word needs a. There is one in the box, so we take it out.",
+     "rows": [
+      [
+       "first word",
+       "t e a"
+      ],
+      [
+       "second word",
+       "e *a t"
+      ],
+      [
+       "letters in the box",
+       "t:1 e:0 a:0"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      8,
+      10
+     ],
+     "say": "The second word needs t. There is one in the box, so we take it out.",
+     "rows": [
+      [
+       "first word",
+       "t e a"
+      ],
+      [
+       "second word",
+       "e a *t"
+      ],
+      [
+       "letters in the box",
+       "t:0 e:0 a:0"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      11
+     ],
+     "say": "Every letter was there. Both words use the same letters, so the answer is true.",
+     "rows": [
+      [
+       "first word",
+       "t e a"
+      ],
+      [
+       "second word",
+       "e a t"
+      ],
+      [
+       "letters in the box",
+       "t:0 e:0 a:0"
+      ]
+     ]
+    }
+   ],
+   "after": [
+    "We touch each letter once, so the time is O(n). There are only 26 letters, so the box never has more than 26 labels. This is O(1) memory."
+   ]
+  },
+  "practice": [
+   [
+    "Contains Duplicate",
+    "This is the question of this lesson. Close the page and write it from memory.",
+    [
+     "Which question do you ask at each number?",
+     "Which tool answers it in one step?",
+     "Ask first, then put the number in. After the loop, return false."
+    ]
+   ],
+   [
+    "Valid Anagram",
+    "Now it is not enough to know if a letter is there. You need to know how many there are.",
+    [
+     "Can the words match if one is longer than the other?",
+     "Count the letters of the first word in a map.",
+     "Take the letters of the second word out again. If a counter would go below 0, return false."
+    ]
+   ],
+   [
+    "Concatenation of Array",
+    "A warm-up without a set. You only practise positions.",
+    [
+     "How long is the new array?",
+     "Each number goes to two places. What are their positions?",
+     "Number i goes to position i and to position i + n."
+    ]
+   ]
+  ],
+  "quiz": [
+   {
+    "ask": "Why do we use a set and not a normal list for \"seen\"?",
+    "options": [
+     "A list must be read from the start each time",
+     "A list can’t hold so many numbers",
+     "A set keeps the numbers sorted"
+    ],
+    "why": "Searching a list takes up to n steps. A set calculates where to look, so it takes about one step."
+   },
+   {
+    "ask": "The list is 3, 5, 8, 5, 3. At which number does the program stop?",
+    "options": [
+     "At the second 5",
+     "At the second 3",
+     "At the end of the list"
+    ],
+    "why": "When we reach the second 5, the set holds 3, 5 and 8. The 5 is in it, so we return true."
+   },
+   {
+    "ask": "All 1,000 numbers are different. How many are in the set at the end?",
+    "options": [
+     "1,000",
+     "1",
+     "About 10"
+    ],
+    "why": "No number has a twin, so each one goes in. This is the worst case for time and for memory."
+   },
+   {
+    "ask": "You need to know how often each word appears. What do you use?",
+    "options": [
+     "A map with a counter for each word",
+     "A set of words",
+     "Two loops"
+    ],
+    "why": "A set forgets how many times it saw something. A map can keep a number for each word."
+   }
+  ]
+ },
+ "2": {
+  "growth": [
+   "n2",
+   "nlog",
+   "n"
+  ],
+  "pattern": {
+   "title": "Don’t search for the partner. Look it up.",
+   "picture": "You have a voucher for 9 euros and want to spend all of it on two things. You take something for 2 euros. Do you now walk through the whole shop and try everything? No. You already know what you need: something for exactly 7 euros. You only ask: \"Do you have a thing for 7, and where is it?\"",
+   "text": [
+    "Many problems ask you to find **two things that fit together**. The slow way tries every pair. The pattern turns this around: when you hold one thing, you **calculate** what its partner must look like. Then you look it up.",
+    "Yesterday you used a set. It can say \"yes, 7 is here\". Today you also want to know **where** it is. For that you use a **hash map**. It stores pairs: a **key** and a **value**. The key is what you look for. The value is what you want to know about it.",
+    "A phone book is a map. The key is the name, and the value is the phone number. You look up a name in about one step, but you can’t look up a number that easily. So **choosing the right key is the most important decision**."
+   ],
+   "rows": [
+    [
+     "a map: number → position",
+     "3→0 8→1 2→2"
+    ]
+   ],
+   "why": [
+    "Every pair has a first and a second number. When you arrive at the second one, the first one is already in the map. So you find each pair at the moment when its second number comes.",
+    "That is why one walk is enough, and why you only ever look **back**. You never have to look ahead."
+   ],
+   "words": [
+    [
+     "Hash map",
+     "Like a set, but each entry also has a value."
+    ],
+    [
+     "Key",
+     "What you look for."
+    ],
+    [
+     "Value",
+     "What you get back."
+    ],
+    [
+     "Target",
+     "The sum that you want to reach."
+    ]
+   ]
+  },
+  "spot": {
+   "signals": [
+    [
+     "\"two numbers that add up to\", \"a pair with\"",
+     "If you know one, you can calculate the other."
+    ],
+    [
+     "\"return the positions\"",
+     "You need more than yes or no. The map keeps the position."
+    ],
+    [
+     "\"group the words that\", \"belong together\"",
+     "Give each group one key. All members of the group must get the same key."
+    ],
+    [
+     "\"how many of each\", \"enough letters\"",
+     "A map can count."
+    ]
+   ],
+   "other": [
+    [
+     "\"The list is sorted, find a pair with sum X\"",
+     "Use **two pointers** from both ends. It needs no extra memory. You learn it in week 2."
+    ],
+    [
+     "\"Find three numbers that add up to\"",
+     "Sort, fix one number, and use two pointers for the other two."
+    ],
+    [
+     "\"A range of neighbours with sum X\"",
+     "It is not about two numbers. Use prefix sums, on day 4."
+    ]
+   ],
+   "game": [
+    {
+     "ask": "Two films together should last exactly 200 minutes. Which two films do you choose?",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "If you hold a film of 90 minutes, its partner must have 110. Look up 110 in a map."
+    },
+    {
+     "ask": "The list is sorted, and you may not use extra memory. Find two numbers with sum 50.",
+     "options": [
+      "No, another one",
+      "Yes, this pattern"
+     ],
+     "why": "A map would work, but it needs memory. In a sorted list, two pointers from both ends do it without."
+    },
+    {
+     "ask": "Put all products of the same brand together.",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "The brand is the key. The value is the list of its products."
+    }
+   ]
+  },
+  "story": {
+   "title": "Which two numbers add up to 9?",
+   "text": [
+    "You get a list of numbers and a target. Exactly two of the numbers add up to the target. **Return their positions.** You may not use the same item twice.",
+    "We use this one question for the next pages."
+   ],
+   "rows": [
+    [
+     "numbers",
+     "3^0 8^1 ~2^2 11^3 ~7^4"
+    ],
+    [
+     "the answer",
+     "2 4"
+    ]
+   ],
+   "hand": [
+    "Look at 3. It needs 6. You haven’t seen a 6. Remember: 3 is at position 0.",
+    "Look at 8. It needs 1. Not seen. Remember 8.",
+    "Look at 2. It needs 7. Not seen yet. Remember: 2 is at position 2.",
+    "Look at 11. It needs -2. Not seen. Remember 11.",
+    "Look at 7. It needs 2. You remember that one, at position 2! The answer is 2 and 4."
+   ]
+  },
+  "tries": [
+   {
+    "title": "Try every pair",
+    "text": [
+     "Take the first number and add each of the others to it. Is the sum 9? If not, take the second number, and so on."
+    ],
+    "code": "for i from 0 to length(a) - 1\n    for k from i + 1 to length(a) - 1\n        if a[i] + a[k] == target\n            return [i, k]",
+    "after": [
+     "**It is correct**, and it needs no extra memory.",
+     "**It is slow.** 100,000 numbers have about 5 billion pairs.",
+     "**What is the waste?** While we hold a 2, we ask every number: \"Are you a 7? Are you a 7?\" We know what we want, but we search for it in the slowest way."
+    ],
+    "cost": [
+     "O(n²)",
+     "O(1)"
+    ]
+   },
+   {
+    "title": "Sort, and walk from both ends",
+    "text": [
+     "Sorting helps us here too. The sorted list is 2 3 7 8 11. Put one finger on the smallest number and one on the largest.",
+     "Is the sum too large? Move the right finger to a smaller number. Is it too small? Move the left finger to a larger one. 2 + 11 = 13 is too large. 2 + 8 = 10 is too large. 2 + 7 = 9 is right."
+    ],
+    "code": "pairs = new list of [number, position]\nsort pairs by number\nleft = 0\nright = length(a) - 1\nwhile left < right\n    sum = pairs[left].number + pairs[right].number\n    if sum == target\n        return [pairs[left].position, pairs[right].position]\n    if sum < target\n        left = left + 1\n    else\n        right = right - 1",
+    "after": [
+     "**It is much faster.** After sorting, one walk is enough.",
+     "**What is still not perfect?** Sorting mixes up the positions. We must carry each old position with its number. And sorting itself takes O(n log n).",
+     "Keep this idea in mind. When a list is **already sorted**, it is the best way."
+    ],
+    "cost": [
+     "O(n log n)",
+     "O(n)"
+    ]
+   }
+  ],
+  "best": [
+   "O(n)",
+   "O(n)"
+  ],
+  "idea": [
+   [
+    "I hold the number 2. What do I know about its partner?",
+    "Everything! It must be 9 - 2 = 7. There is only one possible partner. We call it **need**."
+   ],
+   [
+    "So what is the real question?",
+    "Not \"which pair is right?\", but \"**have I seen 7, and where?**\" That is yesterday’s question, plus a position."
+   ],
+   [
+    "Which tool remembers a number and its position?",
+    "A **map**. The number is the key, because we look for the number. The position is the value, because we want to get it back."
+   ],
+   [
+    "Must I fill the map before I start?",
+    "No. Fill it while you walk. The first number of the pair will be in the map when the second one comes."
+   ]
+  ],
+  "code": "function twoSum(a, target)\n    at = new map\n    for i from 0 to length(a) - 1\n        need = target - a[i]\n        if need is in at\n            return [at[need], i]\n        at[a[i]] = i\n    return []",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "We look for two numbers that add up to 9. The map is empty.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 8^1 2^2 11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "_"
+     ],
+     [
+      "vars",
+      "target=9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "The number is 3. It needs 9 - 3 = 6. The map doesn’t have 6.",
+    "rows": [
+     [
+      "numbers",
+      "*3^0 8^1 2^2 11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "_"
+     ],
+     [
+      "vars",
+      "target=9 need=6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "So we write down: 3 is at position 0. A later number may need it.",
+    "rows": [
+     [
+      "numbers",
+      "*3^0 8^1 2^2 11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0"
+     ],
+     [
+      "vars",
+      "target=9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "The number is 8. It needs 9 - 8 = 1. The map doesn’t have 1.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 *8^1 2^2 11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0"
+     ],
+     [
+      "vars",
+      "target=9 need=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "So we write down: 8 is at position 1. A later number may need it.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 *8^1 2^2 11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0 8→1"
+     ],
+     [
+      "vars",
+      "target=9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "The number is 2. It needs 9 - 2 = 7. The map doesn’t have 7.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 8^1 *2^2 11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0 8→1"
+     ],
+     [
+      "vars",
+      "target=9 need=7"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "So we write down: 2 is at position 2. A later number may need it.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 8^1 *2^2 11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0 8→1 2→2"
+     ],
+     [
+      "vars",
+      "target=9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5
+    ],
+    "say": "The number is 11. It needs 9 - 11 = -2. The map doesn’t have -2.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 8^1 2^2 *11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0 8→1 2→2"
+     ],
+     [
+      "vars",
+      "target=9 need=-2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "So we write down: 11 is at position 3. A later number may need it.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 8^1 2^2 *11^3 7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0 8→1 2→2 11→3"
+     ],
+     [
+      "vars",
+      "target=9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "The number is 7. It needs 9 - 7 = 2. The map says: 2 is at position 2. We are done. The answer is 2 and 4.",
+    "rows": [
+     [
+      "numbers",
+      "3^0 8^1 ~2^2 11^3 *7^4"
+     ],
+     [
+      "map: number → position",
+      "3→0 8→1 *2→2 11→3"
+     ],
+     [
+      "vars",
+      "target=9 need=2"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   [
+    "at = new map",
+    "The notes: which number did we see, and at which position?"
+   ],
+   [
+    "for i from 0 to length(a) - 1",
+    "We need the position, so we count with i."
+   ],
+   [
+    "need = target - a[i]",
+    "The only number that fits to the current one."
+   ],
+   [
+    "if need is in at",
+    "Did we pass it already? The map answers in about one step."
+   ],
+   [
+    "return [at[need], i]",
+    "The partner’s position comes from the map. The current position is i."
+   ],
+   [
+    "at[a[i]] = i",
+    "Not found, so write down the current number for later ones. This comes after the question, so that a number never finds itself."
+   ],
+   [
+    "return []",
+    "We only get here if no pair exists."
+   ]
+  ],
+  "time": [
+   "**Count what happens to one number:** one subtraction, one lookup, one note. That is 3 steps. For n numbers it is 3 × n, and that is O(n).",
+   "In the slow way, one number has to meet all the others. That is up to n steps for each number, so n × n. **The map replaced n steps with 1 step.** That is where all the speed comes from.",
+   "**Is a lookup always one step?** On average, yes. If very many keys land in the same locker, it gets slower. This is rare, and in an interview you say \"O(1) on average\"."
+  ],
+  "space": [
+   "In the worst case the pair stands at the very end, or there is no pair. Then almost all n numbers are in the map. So the memory is O(n)."
+  ],
+  "say": "For each number I calculate the partner it needs and look it up in a map. That is one pass with O(1) lookups on average, so O(n) time. The map holds up to n numbers, so O(n) space.",
+  "tips": [
+   [
+    "Write the relation as a small formula",
+    "a + b = target means b = target - a. Now you know what to look up. If the difference is 5, look up a - 5 and a + 5."
+   ],
+   [
+    "Finish this sentence: \"I look for ..., and I want to know ...\"",
+    "The first part is the key. The second part is the value. For Two Sum: I look for a number, and I want to know its position."
+   ],
+   [
+    "For grouping, ask: \"What is the same in all members of a group?\"",
+    "That is your key. For words with the same letters, it is the sorted letters."
+   ],
+   [
+    "Ask first, then store",
+    "The map should only hold what came before."
+   ],
+   [
+    "Test equal numbers",
+    "Try 3 and 3 with target 6. Try a single 3 with target 6, too. It must not find itself."
+   ]
+  ],
+  "skeleton": {
+   "code": "notes = new map\nfor i from 0 to length(a) - 1\n    need = what fits to a[i]\n    if need is in notes\n        // use notes[need]\n    notes[a[i]] = what I want to know later",
+   "change": [
+    [
+     "need",
+     "target - a[i] for a sum. a[i] - k for a difference."
+    ],
+    [
+     "The value in the map",
+     "The position, a counter, or a list of all members of a group."
+    ],
+    [
+     "What you do when you find it",
+     "Return it. Or, to count all pairs, add the counter to your result and go on."
+    ]
+   ]
+  },
+  "mistakes": [
+   [
+    "Storing the number before looking for its partner",
+    "With target 6, a single 3 finds itself. You return the same position twice.",
+    "First look, then store."
+   ],
+   [
+    "Making the position the key",
+    "Now you can ask \"what is at position 2?\", but not \"where is 7?\". You must read the whole map.",
+    "The key is what you look for: the number."
+   ],
+   [
+    "Reading a key that isn’t there",
+    "Some languages give you \"nothing\", some give you 0, and some stop with an error.",
+    "Check first if the key is in the map."
+   ]
+  ],
+  "more": {
+   "title": "Grouping: one key for each group",
+   "text": [
+    "A map can also sort things into groups. The question: put all words together that use the same letters, such as \"tea\" and \"eat\".",
+    "We need a key that is **the same for all members of a group, and different for all others**. Sort the letters of the word: \"tea\" and \"eat\" both become \"aet\"."
+   ],
+   "code": "function groupAnagrams(words)\n    groups = new map\n    for each w in words\n        key = letters of w\n        sort key\n        if key is not in groups\n            groups[key] = new list\n        groups[key].add(w)\n    return values of groups",
+   "run": [
+    {
+     "lines": [
+      5,
+      7,
+      8
+     ],
+     "say": "\"tea\" with sorted letters is \"aet\". This key is new, so we start a new group.",
+     "rows": [
+      [
+       "words",
+       "*tea tan eat nat bat"
+      ],
+      [
+       "groups",
+       "*tea^aet"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      5,
+      7,
+      8
+     ],
+     "say": "\"tan\" with sorted letters is \"ant\". This key is new, so we start a new group.",
+     "rows": [
+      [
+       "words",
+       "tea *tan eat nat bat"
+      ],
+      [
+       "groups",
+       "tea^aet *tan^ant"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      5,
+      8
+     ],
+     "say": "\"eat\" with sorted letters is \"aet\". This key is already there, so the word joins that group.",
+     "rows": [
+      [
+       "words",
+       "tea tan *eat nat bat"
+      ],
+      [
+       "groups",
+       "*tea,eat^aet tan^ant"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      5,
+      8
+     ],
+     "say": "\"nat\" with sorted letters is \"ant\". This key is already there, so the word joins that group.",
+     "rows": [
+      [
+       "words",
+       "tea tan eat *nat bat"
+      ],
+      [
+       "groups",
+       "tea,eat^aet *tan,nat^ant"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      5,
+      7,
+      8
+     ],
+     "say": "\"bat\" with sorted letters is \"abt\". This key is new, so we start a new group.",
+     "rows": [
+      [
+       "words",
+       "tea tan eat nat *bat"
+      ],
+      [
+       "groups",
+       "tea,eat^aet tan,nat^ant *bat^abt"
+      ]
+     ]
+    }
+   ],
+   "after": [
+    "With n words of length k, we sort each word once. That takes O(n × k log k) time. All words are stored in the groups, so the memory is O(n × k)."
+   ]
+  },
+  "practice": [
+   [
+    "Two Sum",
+    "This is the question of this lesson. Close the page and write it from memory.",
+    [
+     "You hold a[i]. What must the other number be?",
+     "What is the key, and what is the value?",
+     "First look up target - a[i], then store a[i] with its position."
+    ]
+   ],
+   [
+    "Ransom Note",
+    "You don’t look for a partner. You check if there are enough letters.",
+    [
+     "Think of the magazine as a box of letters.",
+     "Count the letters of the magazine in a map.",
+     "Take out each letter of the note. If a letter is missing, return false."
+    ]
+   ],
+   [
+    "Group Anagrams",
+    "This is the grouping from the page \"One more trick\".",
+    [
+     "What is the same in \"tea\" and \"eat\"?",
+     "Sort the letters of the word, and use them as the key.",
+     "The value is a list. Start an empty list when the key is new."
+    ]
+   ]
+  ],
+  "quiz": [
+   {
+    "ask": "The target is 15 and the current number is 6. What do you look up?",
+    "options": [
+     "9",
+     "15",
+     "21"
+    ],
+    "why": "15 - 6 = 9. Only a 9 fits to the 6."
+   },
+   {
+    "ask": "You want to know the position of a number quickly. What is the key of the map?",
+    "options": [
+     "The number",
+     "The position",
+     "The target"
+    ],
+    "why": "The key is always what you look for. You look for the number, and you get back its position."
+   },
+   {
+    "ask": "The list is 5, 1, 4 and the target is 10. What does the right program return?",
+    "options": [
+     "Nothing, because no pair fits",
+     "Position 0 twice",
+     "Positions 0 and 2"
+    ],
+    "why": "The 5 would need another 5. We look before we store, so it doesn’t find itself."
+   },
+   {
+    "ask": "Which key puts \"listen\" and \"silent\" into the same group?",
+    "options": [
+     "The sorted letters",
+     "The first letter",
+     "The word itself"
+    ],
+    "why": "Both words become \"eilnst\". The first letters are different, and so are the words."
+   }
+  ]
+ },
+ "3": {
+  "growth": [
+   "n2",
+   "nlog",
+   "n"
+  ],
+  "pattern": {
+   "title": "Count first, then use the count as an address",
+   "picture": "After an election, you want to know the two winners. First you count the votes. Then you put each name on a shelf with its number of votes: shelf 1, shelf 2, shelf 3. To find the winners, you look at the highest shelf that has a name on it. You never compared two names with each other.",
+   "text": [
+    "This pattern has two parts. **Part 1: count.** Walk through the list once, and keep a counter for each value in a map. Very many problems start this way.",
+    "**Part 2: use the count as an address.** Normally you sort to find the largest things. But sorting compares things with each other, and that takes time. A count is a small whole number. So you can use it directly as the number of a shelf. This is called **bucket sort**. A bucket is just a shelf.",
+    "**Why do we know that there are enough shelves?** In a list of 7 numbers, nothing can appear more than 7 times. So the shelves 1 to 7 are always enough."
+   ],
+   "rows": [
+    [
+     "shelves: the number of votes",
+     "1,8^shelf_1 3^shelf_2 *5^shelf_3 _^shelf_4"
+    ]
+   ],
+   "why": [
+    "Everything on a high shelf appears more often than everything on a lower shelf. So when you read the shelves from top to bottom, the values come in the right order all by themselves.",
+    "You didn’t sort. You only **put each thing in its place**, and that takes one step for each thing."
+   ],
+   "words": [
+    [
+     "Frequency",
+     "How many times something appears."
+    ],
+    [
+     "Bucket",
+     "A shelf that holds all things with the same count."
+    ],
+    [
+     "Top k",
+     "The k largest or most frequent things. k is a number that you get."
+    ]
+   ]
+  },
+  "spot": {
+   "signals": [
+    [
+     "\"most frequent\", \"most common\", \"top k\"",
+     "You need the counts first. Then you need the highest ones."
+    ],
+    [
+     "\"sort by how often\"",
+     "The counts are never larger than n, so they work as shelf numbers."
+    ],
+    [
+     "\"in O(n)\", and sorting looks necessary",
+     "The question tells you: there is a way without sorting. Think of shelves or of a set."
+    ],
+    [
+     "The values are small whole numbers, such as ages or grades",
+     "They can be used as an address directly."
+    ]
+   ],
+   "other": [
+    [
+     "\"The k largest numbers\", and the numbers can be huge",
+     "A number like 900 million can’t be a shelf. Use a **heap**, in week 7."
+    ],
+    [
+     "\"New numbers come all the time\"",
+     "You would have to build the shelves again and again. A heap is better."
+    ],
+    [
+     "\"The most frequent in each window\"",
+     "Use a sliding window with a map of counters."
+    ]
+   ],
+   "game": [
+    {
+     "ask": "Which 3 words appear most often in a book?",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "Count each word, put the words on shelves by their count, and read from the top."
+    },
+    {
+     "ask": "Find the 3 tallest buildings in a list with heights in millimetres.",
+     "options": [
+      "No, another one",
+      "Yes, this pattern"
+     ],
+     "why": "Nothing is counted here, and the heights are huge numbers. Sorting or a heap fits better."
+    },
+    {
+     "ask": "Sort one million people by their age in years.",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "An age is a small whole number. About 120 shelves are enough for everybody."
+    }
+   ]
+  },
+  "story": {
+   "title": "Which 2 numbers appear most often?",
+   "text": [
+    "You get a list of numbers and a number k. **Return the k numbers that appear most often.** The order of the answer doesn’t matter.",
+    "We use k = 2 and this one list for the next pages."
+   ],
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "the answer",
+     "5 3"
+    ]
+   ],
+   "hand": [
+    "Make a list of votes. 5 appears three times. 3 appears two times. 8 and 1 appear once.",
+    "Who has the most votes? The 5, with three.",
+    "Who is next? The 3, with two.",
+    "That makes two numbers, so you stop. The answer is 5 and 3."
+   ]
+  },
+  "tries": [
+   {
+    "title": "Count each number by walking through the list",
+    "text": [
+     "Take a number, and walk through the whole list to count it. Do this for every number. At the end, sort by the count and take the first k."
+    ],
+    "code": "pairs = new list\nfor each different x in a\n    c = 0\n    for each y in a\n        if y == x\n            c = c + 1\n    pairs.add([x, c])\nsort pairs by c, largest first\nreturn the first k numbers",
+    "after": [
+     "**It is correct.**",
+     "**It is slow.** If all numbers are different, we walk through the whole list n times.",
+     "**What is the waste?** While we count the 5s, we also see each 3 and each 8. But we ignore them, and come back for them later."
+    ],
+    "cost": [
+     "O(n²)",
+     "O(n)"
+    ]
+   },
+   {
+    "title": "Count all numbers in one walk, then sort",
+    "text": [
+     "Let’s fix the waste. Keep a counter for **every** number at the same time, in a map. Then one walk is enough to count everything."
+    ],
+    "code": "count = new map\nfor each x in a\n    count[x] = (count[x] or 0) + 1\nsort the keys of count by count[x], largest first\nreturn the first k keys",
+    "after": [
+     "**It is much better.** In an interview, this is already a good answer.",
+     "**What is still not perfect?** The counting is O(n), but the sorting is O(n log n). So now the sorting is the slow part. Do we really have to sort?"
+    ],
+    "cost": [
+     "O(n log n)",
+     "O(n)"
+    ]
+   }
+  ],
+  "best": [
+   "O(n)",
+   "O(n)"
+  ],
+  "idea": [
+   [
+    "Which part is slow now?",
+    "The sorting. So don’t look at the counting any more. **Always improve the slowest part.**"
+   ],
+   [
+    "What is special about the things that we sort?",
+    "We sort counts. A count is a whole number, and it is never larger than n. In our list it is between 1 and 7."
+   ],
+   [
+    "Can a small whole number do more than be compared?",
+    "Yes. It can be a **position**. A list has positions 1, 2, 3 and so on. So a number with count 3 can go directly to position 3."
+   ],
+   [
+    "What if two numbers have the same count?",
+    "Then they share a shelf. So each shelf must be a small list, not only one place."
+   ],
+   [
+    "How do I get the winners?",
+    "Read the shelves from the highest to the lowest. Stop as soon as you have k numbers."
+   ]
+  ],
+  "code": "function topK(a, k)\n    count = new map\n    for each x in a\n        count[x] = (count[x] or 0) + 1\n    shelf = new list\n    repeat length(a) + 1 times\n        shelf.add(new list)\n    for each key x in count\n        shelf[count[x]].add(x)\n    result = new list\n    for c from length(a) down to 1\n        for each x in shelf[c]\n            result.add(x)\n            if size(result) == k\n                return result\n    return result",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "We want the 2 numbers that appear most often. Nothing is counted yet.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "_"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Count the number 5. We have seen it once now.",
+    "rows": [
+     [
+      "numbers",
+      "*5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "*1×^number_5"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Count the number 3. We have seen it once now.",
+    "rows": [
+     [
+      "numbers",
+      "5 *3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "1×^number_5 *1×^number_3"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Count the number 5. We have seen it 2 times now.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 *5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "*2×^number_5 1×^number_3"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Count the number 8. We have seen it once now.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 *8 3 5 1"
+     ],
+     [
+      "how often",
+      "2×^number_5 1×^number_3 *1×^number_8"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Count the number 3. We have seen it 2 times now.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 *3 5 1"
+     ],
+     [
+      "how often",
+      "2×^number_5 *2×^number_3 1×^number_8"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Count the number 5. We have seen it 3 times now.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 *5 1"
+     ],
+     [
+      "how often",
+      "*3×^number_5 2×^number_3 1×^number_8"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Count the number 1. We have seen it once now.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 *1"
+     ],
+     [
+      "how often",
+      "3×^number_5 2×^number_3 1×^number_8 *1×^number_1"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "The number 5 appears 3 times. So it goes on shelf 3.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "*3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 _^shelf_2 *5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "The number 3 appears 2 times. So it goes on shelf 2.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "3×^number_5 *2×^number_3 1×^number_8 1×^number_1"
+     ],
+     [
+      "shelves",
+      "_^shelf_1 *3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "The number 8 appears once. So it goes on shelf 1.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "3×^number_5 2×^number_3 *1×^number_8 1×^number_1"
+     ],
+     [
+      "shelves",
+      "*8^shelf_1 3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "The number 1 appears once. So it goes on shelf 1.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "3×^number_5 2×^number_3 1×^number_8 *1×^number_1"
+     ],
+     [
+      "shelves",
+      "*8,1^shelf_1 3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     11
+    ],
+    "say": "Now we read the shelves from the highest to the lowest. Shelves 7, 6, 5 and 4 are empty, so we walk past them.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+     ],
+     [
+      "shelves",
+      "8,1^shelf_1 3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 *_^shelf_7"
+     ],
+     [
+      "result",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13,
+     14
+    ],
+    "say": "On shelf 3 we find 5. Take it. We need one more.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+     ],
+     [
+      "shelves",
+      "8,1^shelf_1 3^shelf_2 *5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     13,
+     14,
+     15
+    ],
+    "say": "On shelf 2 we find 3. Take it. Now we have 2 numbers, and we are done.",
+    "rows": [
+     [
+      "numbers",
+      "5 3 5 8 3 5 1"
+     ],
+     [
+      "how often",
+      "3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+     ],
+     [
+      "shelves",
+      "8,1^shelf_1 *3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+     ],
+     [
+      "result",
+      "5 3"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   [
+    "count[x] = (count[x] or 0) + 1",
+    "Add 1 to the counter of x. \"or 0\" means: if there is no counter yet, start with 0."
+   ],
+   [
+    "repeat length(a) + 1 times",
+    "We need the shelves 0 to n, and that makes n + 1 shelves. Shelf 0 stays empty, but it makes the numbers easy."
+   ],
+   [
+    "shelf.add(new list)",
+    "Each shelf is an empty list, because several numbers can share it."
+   ],
+   [
+    "shelf[count[x]].add(x)",
+    "Read it from the inside: count[x] is how often x appears. That is the shelf. Put x on it."
+   ],
+   [
+    "for c from length(a) down to 1",
+    "Start at the top, because we want the highest counts first."
+   ],
+   [
+    "if size(result) == k",
+    "We have enough. Stop at once."
+   ]
+  ],
+  "time": [
+   "**Look at each part alone, and then add them up.** Counting: one step for each of the n numbers. Making the shelves: n + 1 steps. Putting numbers on shelves: at most n steps. Reading the shelves: n shelves and at most n numbers.",
+   "That is about 5 × n steps together, so O(n). The parts come **one after the other**, so we add them. We only multiply when one loop runs **inside** the other and starts again each time.",
+   "**But there is a loop inside a loop at the end!** Yes, but the inner loop only visits the numbers on that shelf. Each number is on exactly one shelf. So all inner loops together visit each number once at most."
+  ],
+  "space": [
+   "The map has at most n counters. The shelves are n + 1 lists, and together they hold at most n numbers. So the memory is O(n)."
+  ],
+  "say": "I count with a map in O(n). A count is never larger than n, so I use it as a bucket index instead of sorting. Reading the buckets from the top is O(n) too. So it is O(n) time and O(n) space.",
+  "tips": [
+   [
+    "Count first, and think later",
+    "If you read \"how often\" or \"most\", write the counting loop at once. It is almost always right."
+   ],
+   [
+    "Ask: \"How large can the thing I sort by get?\"",
+    "If it is at most n, shelves work. If it can be a billion, they don’t."
+   ],
+   [
+    "Say the sorting answer first",
+    "Count and sort is O(n log n). Then say: \"The sorting is the slow part. I can replace it.\""
+   ],
+   [
+    "Find out which part is the slowest",
+    "Write the cost next to each part. Only the largest one counts, so improve that one."
+   ],
+   [
+    "Test the edges",
+    "All numbers equal: the highest shelf n must exist. All numbers different: all of them are on shelf 1."
+   ]
+  ],
+  "skeleton": {
+   "code": "count = new map\nfor each x in list\n    count[x] = (count[x] or 0) + 1\nshelf = list of n + 1 empty lists\nfor each key x in count\n    shelf[count[x]].add(x)\nfor c from n down to 1\n    for each x in shelf[c]\n        // use x: it appears c times",
+   "change": [
+    [
+     "What you count",
+     "Numbers, letters or words."
+    ],
+    [
+     "The direction",
+     "From the top for \"most frequent\". From the bottom for \"least frequent\"."
+    ],
+    [
+     "What you do with x",
+     "Collect it, or write it c times, or stop after k of them."
+    ]
+   ]
+  },
+  "mistakes": [
+   [
+    "Making n shelves instead of n + 1",
+    "For the list 4 4 4, the count is 3. But the shelves are only 0, 1 and 2. The program stops with an error.",
+    "Make n + 1 shelves."
+   ],
+   [
+    "Putting only one number on each shelf",
+    "8 and 1 both appear once. The second one deletes the first one.",
+    "Each shelf is a list."
+   ],
+   [
+    "Not stopping at k",
+    "You return 5 3 8 1, although only 2 numbers were wanted.",
+    "Check the size after each number that you add."
+   ]
+  ],
+  "more": {
+   "title": "Start only at the beginning",
+   "text": [
+    "The second idea of today answers another question that seems to need sorting: **how long is the longest run of numbers that follow each other?** In 100, 4, 200, 1, 3, 2 it is 1, 2, 3, 4. So the answer is 4.",
+    "Put all numbers into a set. From a number x, count up: is x + 1 there? Is x + 2 there? The trick is to do this **only where a run begins**. And x is a beginning only if x - 1 is missing."
+   ],
+   "code": "function longestRun(a)\n    numbers = new set\n    for each x in a\n        numbers.add(x)\n    best = 0\n    for each x in numbers\n        if x - 1 is in numbers\n            continue\n        y = x\n        while y + 1 is in numbers\n            y = y + 1\n        best = max(best, y - x + 1)\n    return best",
+   "run": [
+    {
+     "lines": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "say": "The number is 100. We don’t have 99, so a run starts here. We don’t have 101 either, so its length is 1.",
+     "rows": [
+      [
+       "numbers",
+       "*100 4 200 1 3 2"
+      ],
+      [
+       "vars",
+       "best=1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      7,
+      8
+     ],
+     "say": "The number is 4. We have 3 too, so 4 is not the start of a run. Skip it.",
+     "rows": [
+      [
+       "numbers",
+       "100 *4 200 1 3 2"
+      ],
+      [
+       "vars",
+       "best=1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "say": "The number is 200. We don’t have 199, so a run starts here. We don’t have 201 either, so its length is 1.",
+     "rows": [
+      [
+       "numbers",
+       "100 4 *200 1 3 2"
+      ],
+      [
+       "vars",
+       "best=1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      9,
+      10,
+      11,
+      12
+     ],
+     "say": "The number is 1. We don’t have 0, so a run starts here. Count up: 1, 2, 3, 4. The length is 4.",
+     "rows": [
+      [
+       "numbers",
+       "100 ~4 200 *1 ~3 ~2"
+      ],
+      [
+       "vars",
+       "best=4"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      7,
+      8
+     ],
+     "say": "The number is 3. We have 2 too, so 3 is not the start of a run. Skip it.",
+     "rows": [
+      [
+       "numbers",
+       "100 4 200 1 *3 2"
+      ],
+      [
+       "vars",
+       "best=4"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      7,
+      8
+     ],
+     "say": "The number is 2. We have 1 too, so 2 is not the start of a run. Skip it.",
+     "rows": [
+      [
+       "numbers",
+       "100 4 200 1 3 *2"
+      ],
+      [
+       "vars",
+       "best=4"
+      ]
+     ]
+    }
+   ],
+   "after": [
+    "There is a loop inside a loop, but it is still O(n). The inner loop only starts at a beginning, so each number is counted in one run only. Without the check for x - 1, a list such as 1 to 100,000 would take billions of steps."
+   ]
+  },
+  "practice": [
+   [
+    "Top K Frequent Elements",
+    "This is the question of this lesson. Close the page and write it from memory.",
+    [
+     "What do you need to know about each number first?",
+     "How large can a count get? Can you use it as a position?",
+     "Make n + 1 shelves, fill them by count, and read from the top until you have k."
+    ]
+   ],
+   [
+    "Longest Consecutive Sequence",
+    "This is the idea from the page \"One more trick\".",
+    [
+     "Which tool tells you quickly if x + 1 exists?",
+     "How do you know that a run starts at x?",
+     "Only count up if x - 1 is missing."
+    ]
+   ],
+   [
+    "Sort Characters by Frequency",
+    "The same shelves, but now with letters. You need all of them, not only k.",
+    [
+     "Count each letter.",
+     "Put the letters on shelves by their count.",
+     "Read from the top, and write each letter as many times as its count."
+    ]
+   ]
+  ],
+  "quiz": [
+   {
+    "ask": "A list has 10 numbers. How many shelves do we make, with shelf 0?",
+    "options": [
+     "11",
+     "10",
+     "9"
+    ],
+    "why": "A number can appear up to 10 times. So we need shelf 10, and the shelves 0 to 10 are 11 shelves."
+   },
+   {
+    "ask": "Why are the shelves faster than sorting?",
+    "options": [
+     "We never compare two numbers with each other",
+     "We use less memory",
+     "The list gets shorter"
+    ],
+    "why": "Each number goes directly to its place, in one step. Sorting has to compare again and again."
+   },
+   {
+    "ask": "Loop A runs n times. After it, loop B runs n times. What is the total?",
+    "options": [
+     "O(n)",
+     "O(n²)",
+     "O(n log n)"
+    ],
+    "why": "They run one after the other, so we add: n + n = 2 × n. That is O(n)."
+   },
+   {
+    "ask": "The numbers are 7, 8, 9, 20. Where does a run start?",
+    "options": [
+     "At 7 and at 20",
+     "Only at 7",
+     "At every number"
+    ],
+    "why": "6 is missing, so 7 is a start. 19 is missing, so 20 is a start. 8 and 9 have a left neighbour."
+   }
+  ]
+ },
+ "4": {
+  "growth": [
+   "n2",
+   "n2",
+   "n"
+  ],
+  "pattern": {
+   "title": "Keep a running total, then subtract",
+   "picture": "A car shows how many kilometres it has driven in its whole life. You drive from town A to town B. At A it shows 1,200, and at B it shows 1,350. How far was it? You don’t add up every street. You subtract: 1,350 - 1,200 = 150.",
+   "text": [
+    "A **prefix sum** is the kilometre counter of a list. For each place, it tells you the sum of everything **before** that place. \"Prefix\" only means \"the beginning part\".",
+    "With this counter you can get the sum of **any range** with one subtraction. Take the total at the end of the range. Take away the total before its start. What is left is the range.",
+    "In the picture below, the sales are 3 1 4 1 5. How much is it from day 2 to day 4? The total at the end is 14. Before day 2 it was 4. So the range has 14 - 4 = 10. Check it: 4 + 1 + 5 = 10."
+   ],
+   "rows": [
+    [
+     "sales",
+     "3^day_0 1^day_1 *4^day_2 *1^day_3 *5^day_4"
+    ],
+    [
+     "total before each day, and at the end",
+     "0 3 *4 8 9 *14"
+    ]
+   ],
+   "why": [
+    "The total at the end holds two parts: everything before the range, and the range itself. If you take away the first part, only the range is left. Nothing is guessed, so it is always right. It also works with negative numbers.",
+    "You do the adding **once**, at the start. After that, each question is almost free. This is the big idea: **prepare once, answer many times**."
+   ],
+   "words": [
+    [
+     "Prefix",
+     "The beginning part of a list, from the first item up to some place."
+    ],
+    [
+     "Prefix sum",
+     "The sum of a prefix. Another name is running total."
+    ],
+    [
+     "Range or subarray",
+     "Neighbours in a list, without a gap."
+    ]
+   ]
+  },
+  "spot": {
+   "signals": [
+    [
+     "\"the sum from position l to position r\", asked many times",
+     "Prepare the totals once, and subtract for each question."
+    ],
+    [
+     "\"how many subarrays have the sum k\"",
+     "A range is the difference of two totals. So look for two totals with difference k."
+    ],
+    [
+     "\"subarray\" and \"sum\", and there are negative numbers",
+     "A sliding window fails with negative numbers. Prefix sums don’t."
+    ],
+    [
+     "\"everything except this item\"",
+     "Combine what is before the item with what is after it."
+    ]
+   ],
+   "other": [
+    [
+     "\"The longest subarray with sum at most k\", and all numbers are positive",
+     "Use a **sliding window**. It needs no extra memory."
+    ],
+    [
+     "\"The numbers change between the questions\"",
+     "One change would destroy many totals. Use a **Fenwick tree**, near the end of the plan."
+    ],
+    [
+     "\"The largest number in a range\"",
+     "You can’t subtract a maximum. Totals only work for things that you can take away again."
+    ]
+   ],
+   "game": [
+    {
+     "ask": "You have the rain of each day of a year. 10,000 times you are asked for the rain between two dates.",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "Many questions about sums of ranges. Prepare the totals once, and subtract."
+    },
+    {
+     "ask": "You are asked for the hottest day between two dates, many times.",
+     "options": [
+      "No, another one",
+      "Yes, this pattern"
+     ],
+     "why": "This is a maximum, not a sum. You can’t get it by subtracting two totals."
+    },
+    {
+     "ask": "How many groups of neighbouring numbers add up to 0? The numbers can be negative.",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "A range has the sum 0 when the total before it and the total after it are equal. Count equal totals in a map."
+    }
+   ]
+  },
+  "story": {
+   "title": "How much did we sell between two days?",
+   "text": [
+    "A shop has a list with the sales of each day. The boss asks many questions, such as: **\"How much did we sell from day 2 to day 4?\"** Both days count.",
+    "We use this one question for the next pages. Think of thousands of such questions, not only one."
+   ],
+   "rows": [
+    [
+     "sales",
+     "3^day_0 1^day_1 ~4^day_2 ~1^day_3 ~5^day_4 9^day_5"
+    ],
+    [
+     "the answer for day 2 to day 4",
+     "10"
+    ]
+   ],
+   "hand": [
+    "Find day 2, day 3 and day 4 in the list. The sales are 4, 1 and 5.",
+    "Add them: 4 + 1 + 5 = 10.",
+    "Now the boss asks for day 1 to day 4. You add again: 1 + 4 + 1 + 5 = 11.",
+    "Look: you just added 4 + 1 + 5 for the second time. Remember this."
+   ]
+  },
+  "tries": [
+   {
+    "title": "Add the numbers for each question",
+    "text": [
+     "For each question, start at the first day and add until the last day."
+    ],
+    "code": "function rangeSum(a, l, r)\n    sum = 0\n    for i from l to r\n        sum = sum + a[i]\n    return sum",
+    "after": [
+     "**It is correct.** For one single question, it is even the best way.",
+     "**It is slow for many questions.** A question about a long range takes n steps. With n questions, that is n × n steps.",
+     "**What is the waste?** The same days are added again and again, for each new question."
+    ],
+    "cost": [
+     "O(n) for each question",
+     "O(1)"
+    ]
+   },
+   {
+    "title": "Write down every answer before",
+    "text": [
+     "If the same work is done again and again, let’s do it before and keep the results. We make a big table with the answer for each start and each end."
+    ],
+    "code": "for l from 0 to length(a) - 1\n    sum = 0\n    for r from l to length(a) - 1\n        sum = sum + a[r]\n        answer[l][r] = sum",
+    "after": [
+     "**Now each question takes one step.** You just read the table.",
+     "**But the table is huge.** For 100,000 days it has about 5 billion answers. This doesn’t fit into the memory of a normal computer, and filling it takes a long time too.",
+     "**So the direction is right**: prepare before, and answer quickly. We only have to prepare less."
+    ],
+    "cost": [
+     "O(n²) to prepare, O(1) for each question",
+     "O(n²)"
+    ]
+   }
+  ],
+  "best": [
+   "O(n) to prepare, O(1) for each question",
+   "O(n)"
+  ],
+  "idea": [
+   [
+    "The table has too many answers. Which ones do we really need?",
+    "Look at only the first row: the sums that start at day 0. That is just n numbers: 3, 4, 8, 9, 14, 23."
+   ],
+   [
+    "Can I get the other answers from this row?",
+    "I want day 2 to day 4. The sum from day 0 to day 4 is 14. It has too much in it: day 0 and day 1. Their sum is 4, and it is **also in the first row**. So 14 - 4 = 10."
+   ],
+   [
+    "Does this work for every range?",
+    "Yes. Every range is \"from the start to the end of the range\" minus \"from the start to just before the range\"."
+   ],
+   [
+    "What if the range begins at day 0?",
+    "Then there is nothing to take away. To avoid a special case, we put a 0 in front of the totals. That is why the list p has one place more."
+   ]
+  ],
+  "code": "function totals(a)\n    p = new array of length(a) + 1 times 0\n    for i from 0 to length(a) - 1\n        p[i + 1] = p[i] + a[i]\n    return p\n\nfunction rangeSum(p, l, r)\n    return p[r + 1] - p[l]",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "We make a list of totals. It has one place more than the sales. p[0] = 0 means: before the first day, we sold nothing.",
+    "rows": [
+     [
+      "sales",
+      "3^day_0 1^day_1 4^day_2 1^day_3 5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "*0^0 0^1 0^2 0^3 0^4 0^5 0^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Day 0: we sold 3. The total before was 0, so the new total is 0 + 3 = 3.",
+    "rows": [
+     [
+      "sales",
+      "*3^day_0 1^day_1 4^day_2 1^day_3 5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "~0^0 *3^1 0^2 0^3 0^4 0^5 0^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Day 1: we sold 1. The total before was 3, so the new total is 3 + 1 = 4.",
+    "rows": [
+     [
+      "sales",
+      "3^day_0 *1^day_1 4^day_2 1^day_3 5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "0^0 ~3^1 *4^2 0^3 0^4 0^5 0^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Day 2: we sold 4. The total before was 4, so the new total is 4 + 4 = 8.",
+    "rows": [
+     [
+      "sales",
+      "3^day_0 1^day_1 *4^day_2 1^day_3 5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "0^0 3^1 ~4^2 *8^3 0^4 0^5 0^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Day 3: we sold 1. The total before was 8, so the new total is 8 + 1 = 9.",
+    "rows": [
+     [
+      "sales",
+      "3^day_0 1^day_1 4^day_2 *1^day_3 5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "0^0 3^1 4^2 ~8^3 *9^4 0^5 0^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Day 4: we sold 5. The total before was 9, so the new total is 9 + 5 = 14.",
+    "rows": [
+     [
+      "sales",
+      "3^day_0 1^day_1 4^day_2 1^day_3 *5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "0^0 3^1 4^2 8^3 ~9^4 *14^5 0^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "Day 5: we sold 9. The total before was 14, so the new total is 14 + 9 = 23.",
+    "rows": [
+     [
+      "sales",
+      "3^day_0 1^day_1 4^day_2 1^day_3 5^day_4 *9^day_5"
+     ],
+     [
+      "running totals p",
+      "0^0 3^1 4^2 8^3 9^4 ~14^5 *23^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8
+    ],
+    "say": "Question: how much did we sell from day 2 to day 4? The total after day 4 is p[5] = 14. The total before day 2 is p[2] = 4. The answer is 14 - 4 = 10.",
+    "rows": [
+     [
+      "sales",
+      "3^day_0 1^day_1 *4^day_2 *1^day_3 *5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "0^0 3^1 ~4^2 8^3 9^4 *14^5 23^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     8
+    ],
+    "say": "Question: how much did we sell from day 0 to day 1? The total after day 1 is p[2] = 4. The total before day 0 is p[0] = 0. The answer is 4 - 0 = 4.",
+    "rows": [
+     [
+      "sales",
+      "*3^day_0 *1^day_1 4^day_2 1^day_3 5^day_4 9^day_5"
+     ],
+     [
+      "running totals p",
+      "~0^0 3^1 *4^2 8^3 9^4 14^5 23^6"
+     ]
+    ]
+   }
+  ],
+  "lines": [
+   [
+    "p = new array of length(a) + 1 times 0",
+    "p[i] is the sum of the first i numbers. We need p[0] up to p[n], and that makes n + 1 places."
+   ],
+   [
+    "p[i + 1] = p[i] + a[i]",
+    "The new total is the old total plus today. We never add from the start again."
+   ],
+   [
+    "return p[r + 1] - p[l]",
+    "p[r + 1] holds everything up to day r, with day r. p[l] holds everything before day l, without day l. The difference is exactly the range."
+   ]
+  ],
+  "time": [
+   "**Split the work into two parts.** Preparing: one addition for each number, so n steps. Answering: one subtraction for each question, so 1 step, and it doesn’t matter how long the range is.",
+   "With n numbers and q questions, that is n + q steps. We write O(n + q). The first way needs up to n × q steps. For 100,000 numbers and 100,000 questions, that is 200,000 steps instead of 10 billion.",
+   "**When is it not worth it?** If there is only one question, you must read the numbers once anyway. Then preparing doesn’t save anything.",
+   "The table below shows the total work for n numbers and n questions."
+  ],
+  "space": [
+   "The list of totals has n + 1 places, so the memory is O(n). The big table needed O(n²). This is the reason why we don’t store all answers, but only the ones from which we can **calculate** all the others."
+  ],
+  "say": "I build the prefix sums once in O(n). Then each range sum is one subtraction, so O(1) for each query. The extra space is O(n).",
+  "tips": [
+   [
+    "See each range as the difference of two totals",
+    "Write it down: range = total at the end - total before the start. Most problems of this kind start with this line."
+   ],
+   [
+    "Say in one sentence what p[i] means",
+    "\"p[i] is the sum of the first i numbers, without a[i].\" With this sentence, you never have to guess where the + 1 goes."
+   ],
+   [
+    "\"How many ranges have the sum k?\" Then add a map",
+    "Look for an earlier total of \"total - k\". This is Two Sum again, but with totals."
+   ],
+   [
+    "Check if you can undo the operation",
+    "You can take away a sum. You can’t take away a maximum. If you can’t undo it, this pattern doesn’t fit."
+   ],
+   [
+    "Test the edges",
+    "A range that starts at 0, a range with one item, and the whole list."
+   ]
+  ],
+  "skeleton": {
+   "code": "total = 0\nseen = new map\nseen[0] = what I store for the empty beginning\nfor i from 0 to length(a) - 1\n    total = total + a[i]\n    // look up an earlier total that fits\n    // store the current total",
+   "change": [
+    [
+     "What you add",
+     "The number itself. Or 1 and -1, if you want equally many of two kinds."
+    ],
+    [
+     "What you look up",
+     "total - k for \"sum is k\". The same total for \"sum is 0\"."
+    ],
+    [
+     "What you store",
+     "A counter for \"how many ranges\". The first position for \"the longest range\"."
+    ]
+   ]
+  },
+  "mistakes": [
+   [
+    "Forgetting the 0 at the beginning",
+    "All ranges that start at the first item are missing, or you need extra rules for them.",
+    "Make p one place longer, with p[0] = 0. With a map, start with seen[0] = 1."
+   ],
+   [
+    "Calculating p[r] - p[l]",
+    "For day 2 to day 4 you get 9 - 4 = 5. The last day is missing.",
+    "Use p[r + 1] - p[l]. The total after day r stands at r + 1."
+   ],
+   [
+    "Storing the total before looking it up, when k is 0",
+    "The current total finds itself. You count a range with no items in it.",
+    "First look up, then store."
+   ]
+  ],
+  "more": {
+   "title": "Count the ranges with a given sum",
+   "text": [
+    "Now a harder question: **how many ranges have the sum 2?** The list is 1, 2, -1, 1. You don’t know where the ranges start or end.",
+    "You know the total now. A range that ends here has the sum 2 if the total before it was exactly \"total now - 2\". So the question becomes: **how many times have I seen that total?** A map can answer this. It is the partner idea from day 2."
+   ],
+   "code": "function countWithSum(a, k)\n    seen = new map\n    seen[0] = 1\n    total = 0\n    found = 0\n    for each x in a\n        total = total + x\n        found = found + (seen[total - k] or 0)\n        seen[total] = (seen[total] or 0) + 1\n    return found",
+   "run": [
+    {
+     "lines": [
+      3
+     ],
+     "say": "We want to count the ranges with sum 2. Before we start, the total is 0. So we have seen the total 0 once.",
+     "rows": [
+      [
+       "numbers",
+       "1 2 -1 1"
+      ],
+      [
+       "totals seen so far",
+       "0^1×"
+      ],
+      [
+       "vars",
+       "total=0 found=0"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      7,
+      8
+     ],
+     "say": "Add 1. The total is 1. We need an earlier total of 1 - 2 = -1. We have not seen it.",
+     "rows": [
+      [
+       "numbers",
+       "*1 2 -1 1"
+      ],
+      [
+       "totals seen so far",
+       "0^1×"
+      ],
+      [
+       "vars",
+       "total=1 found=0"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      9
+     ],
+     "say": "Write down that we have seen the total 1.",
+     "rows": [
+      [
+       "numbers",
+       "*1 2 -1 1"
+      ],
+      [
+       "totals seen so far",
+       "0^1× *1^1×"
+      ],
+      [
+       "vars",
+       "total=1 found=0"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      7,
+      8
+     ],
+     "say": "Add 2. The total is 3. We need an earlier total of 3 - 2 = 1. We have seen it once, so we found one more range.",
+     "rows": [
+      [
+       "numbers",
+       "1 *2 -1 1"
+      ],
+      [
+       "totals seen so far",
+       "0^1× *1^1×"
+      ],
+      [
+       "vars",
+       "total=3 found=1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      9
+     ],
+     "say": "Write down that we have seen the total 3.",
+     "rows": [
+      [
+       "numbers",
+       "1 *2 -1 1"
+      ],
+      [
+       "totals seen so far",
+       "0^1× 1^1× *3^1×"
+      ],
+      [
+       "vars",
+       "total=3 found=1"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      7,
+      8
+     ],
+     "say": "Add -1. The total is 2. We need an earlier total of 2 - 2 = 0. We have seen it once, so we found one more range.",
+     "rows": [
+      [
+       "numbers",
+       "1 2 *-1 1"
+      ],
+      [
+       "totals seen so far",
+       "*0^1× 1^1× 3^1×"
+      ],
+      [
+       "vars",
+       "total=2 found=2"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      9
+     ],
+     "say": "Write down that we have seen the total 2.",
+     "rows": [
+      [
+       "numbers",
+       "1 2 *-1 1"
+      ],
+      [
+       "totals seen so far",
+       "0^1× 1^1× 3^1× *2^1×"
+      ],
+      [
+       "vars",
+       "total=2 found=2"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      7,
+      8
+     ],
+     "say": "Add 1. The total is 3. We need an earlier total of 3 - 2 = 1. We have seen it once, so we found one more range.",
+     "rows": [
+      [
+       "numbers",
+       "1 2 -1 *1"
+      ],
+      [
+       "totals seen so far",
+       "0^1× *1^1× 3^1× 2^1×"
+      ],
+      [
+       "vars",
+       "total=3 found=3"
+      ]
+     ]
+    },
+    {
+     "lines": [
+      9
+     ],
+     "say": "Write down that we have seen the total 3.",
+     "rows": [
+      [
+       "numbers",
+       "1 2 -1 *1"
+      ],
+      [
+       "totals seen so far",
+       "0^1× 1^1× *3^2× 2^1×"
+      ],
+      [
+       "vars",
+       "total=3 found=3"
+      ]
+     ]
+    }
+   ],
+   "after": [
+    "We walk once, with one lookup for each number. So the time is O(n), and the map needs O(n) memory. The slow way tries every start and every end, and that is O(n²)."
+   ]
+  },
+  "practice": [
+   [
+    "Range Sum Query - Immutable",
+    "This is the question of this lesson. Close the page and write it from memory.",
+    [
+     "What can you prepare once, before the questions come?",
+     "What does p[i] mean? Say it in one sentence.",
+     "Prepare p with n + 1 places. Each answer is p[r + 1] - p[l]."
+    ]
+   ],
+   [
+    "Subarray Sum Equals K",
+    "This is the counting from the page \"One more trick\".",
+    [
+     "A range is the difference of two totals. Which earlier total do you need?",
+     "You don’t need to know where it was. You need to know how often it came.",
+     "Look up total - k in a map, add its counter, then store the current total. Start with seen[0] = 1."
+    ]
+   ],
+   [
+    "Product of Array Except Self",
+    "Now you multiply, and you may not divide. So you can’t take something away again.",
+    [
+     "The answer for a place has two parts: everything on its left, and everything on its right.",
+     "Walk from the left, and store the product of everything before each place.",
+     "Then walk from the right with a running product, and multiply it into each place."
+    ]
+   ]
+  ],
+  "quiz": [
+   {
+    "ask": "The totals are 0, 2, 7, 8, 14. What is the sum of the items at positions 1 to 2?",
+    "options": [
+     "6",
+     "7",
+     "8"
+    ],
+    "why": "p[3] - p[1] = 8 - 2 = 6. The list is 2, 5, 1, 6, and 5 + 1 = 6."
+   },
+   {
+    "ask": "Why does the list of totals start with 0?",
+    "options": [
+     "So that ranges from the first item work without a special case",
+     "Because lists always start with 0",
+     "To save memory"
+    ],
+    "why": "For a range that starts at 0, we take away p[0] = 0. That means we take away nothing."
+   },
+   {
+    "ask": "The total now is 12, and you look for ranges with sum 5. Which earlier total do you look up?",
+    "options": [
+     "7",
+     "5",
+     "17"
+    ],
+    "why": "12 - 7 = 5. Each earlier total of 7 is the start of one range with sum 5."
+   },
+   {
+    "ask": "You are asked for the largest number in many ranges. Do totals help?",
+    "options": [
+     "No, because you can’t subtract a maximum",
+     "Yes, in the same way",
+     "Only for sorted lists"
+    ],
+    "why": "If you know the maximum of a long part, you can’t remove the beginning from it. It works only for things that you can take away."
+   }
+  ]
+ },
  "18": {
+  "growth": [
+   "n2",
+   "nk",
+   "n"
+  ],
+  "pattern": {
+   "title": "Let the items wait until their answer comes",
+   "picture": "People stand in a queue, and each one asks: \"Who is the first taller person behind me?\" A very tall person joins the queue. Now everybody shorter who was still waiting has an answer, and stops asking. Only the people who are at least as tall go on waiting.",
+   "text": [
+    "Many questions ask, for **every** item in a list: \"Which is the next one that is larger than me?\" The slow way sends each item out to search. The pattern does the opposite: **each item waits, and the answer comes to it**.",
+    "The waiting items stand in a **stack**. A stack is like a pile of plates: you put a plate on top, and you take a plate from the top. The one who came last is the first one to leave.",
+    "**Now the important part.** When a new item comes, it first sends away all smaller items from the top, because it is their answer. Then it joins the pile itself. So a larger item never lies on top of a smaller one. The pile always goes down, from large to small. Such a pile is called a **monotonic stack**. Monotonic only means \"always in one direction\"."
+   ],
+   "rows": [
+    [
+     "still waiting, the last one is on top",
+     "80^bottom 75 71^top"
+    ],
+    [
+     "new item",
+     "*77"
+    ]
+   ],
+   "why": [
+    "In the picture, 77 comes. It looks at the top: 71 is smaller, so 71 gets its answer and leaves. Then 75 leaves too. Then it meets 80, and stops. **Everyone below 80 is at least as large as 80**, so 77 can’t be their answer either. We don’t even have to look at them.",
+    "And nobody gets a wrong answer. If there were a larger item between 71 and 77, it would have sent 71 away before. So the first larger one always gets there first."
+   ],
+   "words": [
+    [
+     "Stack",
+     "A pile. You only add at the top and remove from the top."
+    ],
+    [
+     "Push and pop",
+     "Put something on the top, and take it away from the top."
+    ],
+    [
+     "Monotonic",
+     "Always in one direction, here from large to small."
+    ]
+   ]
+  },
+  "spot": {
+   "signals": [
+    [
+     "\"the next larger\", \"the next smaller\"",
+     "Each item waits for the first one that fits."
+    ],
+    [
+     "\"how many days until\", \"how long until\"",
+     "It is the same question. The answer is a distance."
+    ],
+    [
+     "\"how far can you see\", \"blocked by a taller one\"",
+     "The first taller one on the left or on the right stops your view."
+    ],
+    [
+     "Your slow answer walks from each item until it finds a larger or smaller one",
+     "Many items make the same walk. The stack does it only once."
+    ]
+   ],
+   "other": [
+    [
+     "\"The largest number in the whole list\"",
+     "One walk that keeps the best number is enough."
+    ],
+    [
+     "\"The largest number in each window of size k\"",
+     "Old items must leave at the other end too. Use a **deque**, on day 22."
+    ],
+    [
+     "\"Are the brackets closed in the right order?\"",
+     "This needs a normal stack, as on day 17. Nothing is larger or smaller here."
+    ]
+   ],
+   "game": [
+    {
+     "ask": "For every house in a street, find the first house on its right that is higher.",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "\"The first one that is higher\", for every house. That is exactly this pattern."
+    },
+    {
+     "ask": "Find the two highest houses in the street.",
+     "options": [
+      "No, another one",
+      "Yes, this pattern"
+     ],
+     "why": "You need one answer for the whole street, not one for each house. One simple walk is enough."
+    },
+    {
+     "ask": "For every share price, find out for how many days in a row before today the price was not higher.",
+     "options": [
+      "Yes, this pattern",
+      "No, another one"
+     ],
+     "why": "You look for the last higher price on the left. It is the same pattern, in the other direction. You will solve it tomorrow."
+    }
+   ]
+  },
   "story": {
    "title": "When will it be warmer?",
    "text": [
     "You have a list with the temperature of each day. For every day, you want to know one thing: **how many days do I have to wait until it is warmer than today?** If it never gets warmer, the answer is 0.",
-    "We use this one question for the whole lesson. First we solve it by hand, then in a slow way, and then in a fast way."
+    "We use this one question for the next pages. First by hand, then slowly, then a bit faster, and then in the best way."
    ],
    "rows": [
     [
@@ -24,16 +2965,43 @@
     "Day 4 has 75 degrees, and no later day is warmer. The answer is 0. Day 5 is the last day, so its answer is 0 too."
    ]
   },
-  "slow": {
-   "text": [
-    "Do what you just did by hand: stand on a day, and look at the days after it, one by one, until you find a warmer one. Then do the same for the next day."
-   ],
-   "code": "for i from 0 to length(t) - 1\n    for k from i + 1 to length(t) - 1\n        if t[k] > t[i]\n            wait[i] = k - i\n            break",
-   "after": [
-    "This gives the right answer. **Always start here in an interview**, because a slow answer that works is better than no answer.",
-    "But imagine that every day is colder than the day before. Then each day looks at all the days after it and finds nothing. With 100,000 days, the computer needs billions of looks, and that takes a minute or more."
-   ]
-  },
+  "tries": [
+   {
+    "title": "Walk from each day to the right",
+    "text": [
+     "Do what you just did by hand: stand on a day, and look at the days after it, one by one, until you find a warmer one. Then do the same for the next day."
+    ],
+    "code": "for i from 0 to length(t) - 1\n    for k from i + 1 to length(t) - 1\n        if t[k] > t[i]\n            wait[i] = k - i\n            break",
+    "after": [
+     "**It is correct.** Always start here in an interview, because a slow answer that works is better than no answer.",
+     "**It is slow.** Imagine that every day is colder than the day before. Then each day looks at all the days after it and finds nothing. With 100,000 days that is about 5 billion looks.",
+     "**What is the waste?** Days 1, 2 and 3 all walk to day 4, one after the other. They look at the same days again and again."
+    ],
+    "cost": [
+     "O(n²)",
+     "O(1)"
+    ]
+   },
+   {
+    "title": "Remember the closest day for each temperature",
+    "text": [
+     "Let’s use a memory. We walk from the last day to the first, and write down for each temperature the closest day that has it. Then a day with 70 degrees only asks for 71, 72, 73 and so on, up to 100."
+    ],
+    "code": "closest = new array of 101 times none\nfor i from length(t) - 1 down to 0\n    best = none\n    for x from t[i] + 1 to 100\n        if closest[x] is not none and (best is none or closest[x] < best)\n            best = closest[x]\n    if best is not none\n        wait[i] = best - i\n    closest[t[i]] = i",
+    "after": [
+     "**It is much better.** Each day asks at most 100 times, and not 100,000 times.",
+     "**What is still not perfect?** It only works because temperatures are small whole numbers. With prices up to a billion, the inner loop would be endless. We want a way that works for **all** numbers."
+    ],
+    "cost": [
+     "O(n × k), for k different temperatures",
+     "O(k)"
+    ]
+   }
+  ],
+  "best": [
+   "O(n)",
+   "O(n)"
+  ],
   "idea": [
    [
     "What work do we do again and again?",
@@ -427,6 +3395,50 @@
   "space": [
    "The stack needs memory. If it gets colder every day, nobody leaves, and all n days are in the stack at the end. So the memory is O(n) in the worst case."
   ],
+  "say": "There is a loop inside a loop, but each item is pushed once and popped at most once. So there are at most 2n stack operations, and the time is O(n). The stack can hold all n items, so the space is O(n).",
+  "tips": [
+   [
+    "Say who waits, and for what",
+    "\"Each day waits for the first warmer day.\" If you can say such a sentence, the pattern fits."
+   ],
+   [
+    "Decide who has to leave",
+    "The new item sends away everyone whose answer it is. This gives you the condition of the while loop. Waiting for a larger one: pop while the top is smaller. Waiting for a smaller one: pop while the top is larger."
+   ],
+   [
+    "Store positions, not values",
+    "From the position you can get the value and the distance. From the value you can’t get the position."
+   ],
+   [
+    "Think about those who are left at the end",
+    "They never got an answer. Which result does the question want for them: 0, -1, or the end of the list?"
+   ],
+   [
+    "Test three small lists",
+    "One that only goes up, one that only goes down, and one with equal numbers."
+   ]
+  ],
+  "skeleton": {
+   "code": "st = new stack\nfor i from 0 to length(a) - 1\n    while st is not empty and a[i] is the answer for a[st.top()]\n        j = st.pop()\n        // write down the answer for j\n    st.push(i)",
+   "change": [
+    [
+     "\"The next larger\"",
+     "Pop while a[st.top()] < a[i]."
+    ],
+    [
+     "\"The next smaller\"",
+     "Pop while a[st.top()] > a[i]."
+    ],
+    [
+     "\"The last larger one on the left\"",
+     "Pop everything that is not larger. Then the top is the answer for i itself. Write it down before you push i."
+    ],
+    [
+     "The answer",
+     "The distance i - j, the value a[i], or the position i."
+    ]
+   ]
+  },
   "mistakes": [
    [
     "Writing if instead of while",
@@ -449,22 +3461,33 @@
     "Read the question again. \"Warmer\" means <. \"At least as warm\" means <=."
    ]
   ],
-  "clue": [
-   "Look for these words: **the next larger**, **the next smaller**, **how long until**, or **the first one on the left or right that is higher**.",
-   "Then ask yourself: \"Can I let the items wait, until the right one comes?\" If yes, use this kind of stack."
-  ],
-  "family": [
+  "practice": [
    [
     "Daily Temperatures",
-    "This is the question of this lesson. Close the page, and write it from memory."
+    "This is the question of this lesson. Close the page and write it from memory.",
+    [
+     "Who is waiting, and for what?",
+     "What do you store in the stack: the temperature or the day?",
+     "While the day on top is colder than today, take it off and write down the distance. Then push today."
+    ]
    ],
    [
     "Next Greater Element I",
-    "You need the larger value itself, not the number of days. Think about how to look up an answer later."
+    "You need the larger value itself, not the distance. And the questions come from a second, smaller list.",
+    [
+     "Forget the small list first. Find the next larger number for every number of the large list.",
+     "Where can you store the answers, so that you can look them up by the number?",
+     "Use the stack on the large list, write each answer into a map, and look up the small list in it."
+    ]
    ],
    [
     "Next Greater Element II",
-    "The list is a circle: after the last item comes the first one again. Think about how to walk past the end."
+    "The list is a circle. After the last item comes the first one again.",
+    [
+     "The answer for the last item can stand at the beginning. How often must you walk through the list?",
+     "Walk through it twice. Position i in the second round is i % n.",
+     "Push only in the first round. The second round only gives answers to those who still wait."
+    ]
    ]
   ],
   "quiz": [

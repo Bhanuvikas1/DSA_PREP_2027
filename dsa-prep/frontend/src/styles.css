@@ -230,6 +230,8 @@ select, .banner input, .filters input, .mistake input { min-height: 42px; paddin
 .steps.many.open > div { display: grid; }
 .steps.many a { padding: 8px 12px; font-weight: 500; }
 .steps.many a span { max-width: none; }
+.steps.many h4 { margin: 12px 0 4px; padding-left: 12px; font-size: 13px; color: var(--soft); }
+.steps.many h4:first-child { margin-top: 0; }
 @container (min-width: 1000px) {
   .concept:has(> .many) { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 40px; max-width: none; }
   .concept:has(> .many) > * { grid-column: 2; max-width: 820px; }
@@ -504,7 +506,11 @@ td:first-child { white-space: nowrap; }
 .whys.plain li::before { grid-row: auto; align-self: start; }
 .whys.plain p { color: inherit; }
 .cost { display: inline-block; margin-right: .3em; padding: 0 .6em; border-radius: 8px; background: var(--tint); color: var(--main); }
+.costs { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.practice + .practice { margin-top: 1.8em; padding-top: 1.6em; border-top: 1px solid var(--line); }
+.practice .folds { margin-top: .8em; }
 .growth :is(th, td):not(:first-child) { white-space: normal; }
+.growth.ways :is(th, td) { white-space: normal; }
 .growth small { display: block; font-weight: 400; }
 .growth .slow { color: var(--red); font-weight: 600; }
 .reading .mistakes { list-style: none; max-width: none; padding: 0; gap: 1em; }

@@ -1,6 +1,7 @@
 // Study groups: standings, messages and shared problems. No React in here.
 import { communityEntries } from './community.js';
 import { PROBLEMS } from './plan.js';
+import { PRACTICE } from './practice.js';
 import { resultsOf } from './profile.js';
 
 /** As many messages as the server sends at once. */
@@ -42,7 +43,7 @@ export function partsOf(text) {
 export function findProblems(search, most = 6) {
   const words = search.trim().toLowerCase();
   if (!words) return [];
-  return [...Object.entries(PROBLEMS), ...communityEntries()]
+  return [...Object.entries(PROBLEMS), ...Object.entries(PRACTICE), ...communityEntries()]
     .filter(([, p]) => p.title.toLowerCase().includes(words))
     .sort(([a, p], [b, q]) => (b === words) - (a === words) || p.title.length - q.title.length)
     .slice(0, most).map(([id, p]) => ({ id, title: p.title, difficulty: p.difficulty }));

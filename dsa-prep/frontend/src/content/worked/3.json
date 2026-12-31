@@ -1,0 +1,860 @@
+{
+ "growth": [
+  "n2",
+  "nlog",
+  "n"
+ ],
+ "brief": {
+  "one": "Count everything first. Then put each thing on the shelf with its count, and read the shelves from the top.",
+  "steps": [
+   "Count how often each number appears.",
+   "Put each number on the shelf that has its count.",
+   "Read from the highest shelf down, until you have enough."
+  ]
+ },
+ "short": {
+  "pattern": "Count first. A small count can be an address.",
+  "best": "Count, put on shelves, read from the top.",
+  "cost": "No sorting, so the work only grows as fast as the list."
+ },
+ "life": [
+  [
+   "Counting votes",
+   "In class, 30 pupils vote for a trip. You make a line for each vote: zoo 12, lake 11, museum 7. Now you see the winner. You never compared two single votes."
+  ],
+  [
+   "Your favourite songs of the year",
+   "A music app counts how often you played each song. Songs with 200 plays stand together, and songs with 199 plays stand together. It starts at the top, and shows you the first five."
+  ],
+  [
+   "Shoes in a shop",
+   "The shoes are on shelves by size. A new pair of size 42 goes straight to shelf 42. Nobody compares it with other shoes."
+  ],
+  [
+   "Which snack is empty first?",
+   "A machine counts what people buy. Water 80, chips 35, nuts 4. The person who fills it brings a lot of water, because it is at the top."
+  ]
+ ],
+ "pattern": {
+  "title": "Count first, then use the count as an address",
+  "picture": "After an election, you want to know the two winners. First you count the votes. Then you put each name on a shelf with its number of votes: shelf 1, shelf 2, shelf 3. To find the winners, you look at the highest shelf that has a name on it. You never compared two names with each other.",
+  "text": [
+   "This pattern has two parts.",
+   "**Part 1: count.** Go through the list once. For each value, keep a counter in a map. \"I saw a 5. That makes three 5s now.\"",
+   "**Part 2: use the count as an address.** A value that appears 3 times goes on shelf 3. A value that appears once goes on shelf 1. You don’t compare anything. You just put it there.",
+   "Then you read the shelves from the top. The first things that you find are the most frequent ones.",
+   "**How many shelves do we need?** In a list of 7 numbers, nothing can appear more than 7 times. So 7 shelves are always enough. Programmers call this **bucket sort**. A bucket is just a shelf."
+  ],
+  "rows": [
+   [
+    "shelves: the number of votes",
+    "1,8^shelf_1 3^shelf_2 *5^shelf_3 _^shelf_4"
+   ]
+  ],
+  "why": [
+   "Everything on a high shelf appears more often than everything on a lower shelf. So when you read the shelves from top to bottom, the values come in the right order all by themselves.",
+   "You didn’t sort. You only **put each thing in its place**, and that takes one step for each thing."
+  ],
+  "words": [
+   [
+    "Frequency",
+    "How many times something appears."
+   ],
+   [
+    "Bucket",
+    "A shelf that holds all things with the same count."
+   ],
+   [
+    "Top k",
+    "The k largest or most frequent things. k is a number that you get."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"most frequent\", \"most common\", \"top k\"",
+    "You need the counts first. Then you need the highest ones."
+   ],
+   [
+    "\"sort by how often\"",
+    "The counts are never larger than n, so they work as shelf numbers."
+   ],
+   [
+    "\"in O(n)\", and sorting looks necessary",
+    "The question tells you: there is a way without sorting. Think of shelves or of a set."
+   ],
+   [
+    "The values are small whole numbers, such as ages or grades",
+    "They can be used as an address directly."
+   ]
+  ],
+  "other": [
+   [
+    "\"The k largest numbers\", and the numbers can be huge",
+    "A number like 900 million can’t be a shelf. Use a **heap**, in week 7."
+   ],
+   [
+    "\"New numbers come all the time\"",
+    "You would have to build the shelves again and again. A heap is better."
+   ],
+   [
+    "\"The most frequent in each window\"",
+    "Use a sliding window with a map of counters."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Which 3 words appear most often in a book?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Count each word, put the words on shelves by their count, and read from the top."
+   },
+   {
+    "ask": "Find the 3 tallest buildings in a list with heights in millimetres.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "Nothing is counted here, and the heights are huge numbers. Sorting or a heap fits better."
+   },
+   {
+    "ask": "Sort one million people by their age in years.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "An age is a small whole number. About 120 shelves are enough for everybody."
+   }
+  ]
+ },
+ "story": {
+  "title": "Which 2 numbers appear most often?",
+  "text": [
+   "You get a list of numbers and a number k. **Return the k numbers that appear most often.** The order of the answer doesn’t matter.",
+   "We use k = 2 and this one list for the next pages."
+  ],
+  "rows": [
+   [
+    "numbers",
+    "5 3 5 8 3 5 1"
+   ],
+   [
+    "the answer",
+    "5 3"
+   ]
+  ],
+  "hand": [
+   "Make a list of votes. 5 appears three times. 3 appears two times. 8 and 1 appear once.",
+   "Who has the most votes? The 5, with three.",
+   "Who is next? The 3, with two.",
+   "That makes two numbers, so you stop. The answer is 5 and 3."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Count each number by walking through the list",
+   "text": [
+    "Take a number, and walk through the whole list to count it. Do this for every number. At the end, sort by the count and take the first k."
+   ],
+   "code": "pairs = new list\nfor each different x in a\n    c = 0\n    for each y in a\n        if y == x\n            c = c + 1\n    pairs.add([x, c])\nsort pairs by c, largest first\nreturn the first k numbers",
+   "after": [
+    "**It is correct.**",
+    "**It is slow.** If all numbers are different, we walk through the whole list n times.",
+    "**What is the waste?** While we count the 5s, we also see each 3 and each 8. But we ignore them, and come back for them later."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "Count all numbers in one walk, then sort",
+   "text": [
+    "Let’s fix the waste. Keep a counter for **every** number at the same time, in a map. Then one walk is enough to count everything."
+   ],
+   "code": "count = new map\nfor each x in a\n    count[x] = (count[x] or 0) + 1\nsort the keys of count by count[x], largest first\nreturn the first k keys",
+   "after": [
+    "**It is much better.** In an interview, this is already a good answer.",
+    "**What is still not perfect?** The counting is O(n), but the sorting is O(n log n). So now the sorting is the slow part. Do we really have to sort?"
+   ],
+   "cost": [
+    "O(n log n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(n)"
+ ],
+ "idea": [
+  [
+   "Which part is slow now?",
+   "The sorting. So don’t look at the counting any more. **Always improve the slowest part.**"
+  ],
+  [
+   "What is special about the things that we sort?",
+   "We sort counts. A count is a whole number, and it is never larger than n. In our list it is between 1 and 7."
+  ],
+  [
+   "Can a small whole number do more than be compared?",
+   "Yes. It can be a **position**. A list has positions 1, 2, 3 and so on. So a number with count 3 can go directly to position 3."
+  ],
+  [
+   "What if two numbers have the same count?",
+   "Then they share a shelf. So each shelf must be a small list, not only one place."
+  ],
+  [
+   "How do I get the winners?",
+   "Read the shelves from the highest to the lowest. Stop as soon as you have k numbers."
+  ]
+ ],
+ "code": "function topK(a, k)\n    count = new map\n    for each x in a\n        count[x] = (count[x] or 0) + 1\n    shelf = new list\n    repeat length(a) + 1 times\n        shelf.add(new list)\n    for each key x in count\n        shelf[count[x]].add(x)\n    result = new list\n    for c from length(a) down to 1\n        for each x in shelf[c]\n            result.add(x)\n            if size(result) == k\n                return result\n    return result",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "We want the 2 numbers that appear most often. Nothing is counted yet.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "_"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Count the number 5. We have seen it once now.",
+   "rows": [
+    [
+     "numbers",
+     "*5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "*1×^number_5"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Count the number 3. We have seen it once now.",
+   "rows": [
+    [
+     "numbers",
+     "5 *3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "1×^number_5 *1×^number_3"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Count the number 5. We have seen it 2 times now.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 *5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "*2×^number_5 1×^number_3"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Count the number 8. We have seen it once now.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 *8 3 5 1"
+    ],
+    [
+     "how often",
+     "2×^number_5 1×^number_3 *1×^number_8"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Count the number 3. We have seen it 2 times now.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 *3 5 1"
+    ],
+    [
+     "how often",
+     "2×^number_5 *2×^number_3 1×^number_8"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Count the number 5. We have seen it 3 times now.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 *5 1"
+    ],
+    [
+     "how often",
+     "*3×^number_5 2×^number_3 1×^number_8"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "say": "Count the number 1. We have seen it once now.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 *1"
+    ],
+    [
+     "how often",
+     "3×^number_5 2×^number_3 1×^number_8 *1×^number_1"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 _^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "The number 5 appears 3 times. So it goes on shelf 3.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "*3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 _^shelf_2 *5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "The number 3 appears 2 times. So it goes on shelf 2.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "3×^number_5 *2×^number_3 1×^number_8 1×^number_1"
+    ],
+    [
+     "shelves",
+     "_^shelf_1 *3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "The number 8 appears once. So it goes on shelf 1.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "3×^number_5 2×^number_3 *1×^number_8 1×^number_1"
+    ],
+    [
+     "shelves",
+     "*8^shelf_1 3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "The number 1 appears once. So it goes on shelf 1.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "3×^number_5 2×^number_3 1×^number_8 *1×^number_1"
+    ],
+    [
+     "shelves",
+     "*8,1^shelf_1 3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    11
+   ],
+   "say": "Now we read the shelves from the highest to the lowest. Shelves 7, 6, 5 and 4 are empty, so we walk past them.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+    ],
+    [
+     "shelves",
+     "8,1^shelf_1 3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 *_^shelf_7"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14
+   ],
+   "say": "On shelf 3 we find 5. Take it. We need one more.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+    ],
+    [
+     "shelves",
+     "8,1^shelf_1 3^shelf_2 *5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "5"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14,
+    15
+   ],
+   "say": "On shelf 2 we find 3. Take it. Now we have 2 numbers, and we are done.",
+   "rows": [
+    [
+     "numbers",
+     "5 3 5 8 3 5 1"
+    ],
+    [
+     "how often",
+     "3×^number_5 2×^number_3 1×^number_8 1×^number_1"
+    ],
+    [
+     "shelves",
+     "8,1^shelf_1 *3^shelf_2 5^shelf_3 _^shelf_4 _^shelf_5 _^shelf_6 _^shelf_7"
+    ],
+    [
+     "result",
+     "5 3"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "count[x] = (count[x] or 0) + 1",
+   "Add 1 to the counter of x. \"or 0\" means: if there is no counter yet, start with 0."
+  ],
+  [
+   "repeat length(a) + 1 times",
+   "We need the shelves 0 to n, and that makes n + 1 shelves. Shelf 0 stays empty, but it makes the numbers easy."
+  ],
+  [
+   "shelf.add(new list)",
+   "Each shelf is an empty list, because several numbers can share it."
+  ],
+  [
+   "shelf[count[x]].add(x)",
+   "Read it from the inside: count[x] is how often x appears. That is the shelf. Put x on it."
+  ],
+  [
+   "for c from length(a) down to 1",
+   "Start at the top, because we want the highest counts first."
+  ],
+  [
+   "if size(result) == k",
+   "We have enough. Stop at once."
+  ]
+ ],
+ "time": [
+  "**Look at each part alone, and then add them up.** Counting: one step for each of the n numbers. Making the shelves: n + 1 steps. Putting numbers on shelves: at most n steps. Reading the shelves: n shelves and at most n numbers.",
+  "That is about 5 × n steps together, so O(n). The parts come **one after the other**, so we add them. We only multiply when one loop runs **inside** the other and starts again each time.",
+  "**But there is a loop inside a loop at the end!** Yes, but the inner loop only visits the numbers on that shelf. Each number is on exactly one shelf. So all inner loops together visit each number once at most."
+ ],
+ "space": [
+  "The map has at most n counters. The shelves are n + 1 lists, and together they hold at most n numbers. So the memory is O(n)."
+ ],
+ "say": "I count with a map in O(n). A count is never larger than n, so I use it as a bucket index instead of sorting. Reading the buckets from the top is O(n) too. So it is O(n) time and O(n) space.",
+ "tips": [
+  [
+   "Count first, and think later",
+   "If you read \"how often\" or \"most\", write the counting loop at once. It is almost always right."
+  ],
+  [
+   "Ask: \"How large can the thing I sort by get?\"",
+   "If it is at most n, shelves work. If it can be a billion, they don’t."
+  ],
+  [
+   "Say the sorting answer first",
+   "Count and sort is O(n log n). Then say: \"The sorting is the slow part. I can replace it.\""
+  ],
+  [
+   "Find out which part is the slowest",
+   "Write the cost next to each part. Only the largest one counts, so improve that one."
+  ],
+  [
+   "Test the edges",
+   "All numbers equal: the highest shelf n must exist. All numbers different: all of them are on shelf 1."
+  ]
+ ],
+ "skeleton": {
+  "code": "count = new map\nfor each x in list\n    count[x] = (count[x] or 0) + 1\nshelf = list of n + 1 empty lists\nfor each key x in count\n    shelf[count[x]].add(x)\nfor c from n down to 1\n    for each x in shelf[c]\n        // use x: it appears c times",
+  "change": [
+   [
+    "What you count",
+    "Numbers, letters or words."
+   ],
+   [
+    "The direction",
+    "From the top for \"most frequent\". From the bottom for \"least frequent\"."
+   ],
+   [
+    "What you do with x",
+    "Collect it, or write it c times, or stop after k of them."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Making n shelves instead of n + 1",
+   "For the list 4 4 4, the count is 3. But the shelves are only 0, 1 and 2. The program stops with an error.",
+   "Make n + 1 shelves."
+  ],
+  [
+   "Putting only one number on each shelf",
+   "8 and 1 both appear once. The second one deletes the first one.",
+   "Each shelf is a list."
+  ],
+  [
+   "Not stopping at k",
+   "You return 5 3 8 1, although only 2 numbers were wanted.",
+   "Check the size after each number that you add."
+  ]
+ ],
+ "more": {
+  "title": "Start only at the beginning",
+  "text": [
+   "The second idea of today answers another question that seems to need sorting: **how long is the longest run of numbers that follow each other?** In 100, 4, 200, 1, 3, 2 it is 1, 2, 3, 4. So the answer is 4.",
+   "Put all numbers into a set. From a number x, count up: is x + 1 there? Is x + 2 there? The trick is to do this **only where a run begins**. And x is a beginning only if x - 1 is missing."
+  ],
+  "code": "function longestRun(a)\n    numbers = new set\n    for each x in a\n        numbers.add(x)\n    best = 0\n    for each x in numbers\n        if x - 1 is in numbers\n            continue\n        y = x\n        while y + 1 is in numbers\n            y = y + 1\n        best = max(best, y - x + 1)\n    return best",
+  "run": [
+   {
+    "lines": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "say": "The number is 100. We don’t have 99, so a run starts here. We don’t have 101 either, so its length is 1.",
+    "rows": [
+     [
+      "numbers",
+      "*100 4 200 1 3 2"
+     ],
+     [
+      "vars",
+      "best=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7,
+     8
+    ],
+    "say": "The number is 4. We have 3 too, so 4 is not the start of a run. Skip it.",
+    "rows": [
+     [
+      "numbers",
+      "100 *4 200 1 3 2"
+     ],
+     [
+      "vars",
+      "best=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "say": "The number is 200. We don’t have 199, so a run starts here. We don’t have 201 either, so its length is 1.",
+    "rows": [
+     [
+      "numbers",
+      "100 4 *200 1 3 2"
+     ],
+     [
+      "vars",
+      "best=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "say": "The number is 1. We don’t have 0, so a run starts here. Count up: 1, 2, 3, 4. The length is 4.",
+    "rows": [
+     [
+      "numbers",
+      "100 ~4 200 *1 ~3 ~2"
+     ],
+     [
+      "vars",
+      "best=4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7,
+     8
+    ],
+    "say": "The number is 3. We have 2 too, so 3 is not the start of a run. Skip it.",
+    "rows": [
+     [
+      "numbers",
+      "100 4 200 1 *3 2"
+     ],
+     [
+      "vars",
+      "best=4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7,
+     8
+    ],
+    "say": "The number is 2. We have 1 too, so 2 is not the start of a run. Skip it.",
+    "rows": [
+     [
+      "numbers",
+      "100 4 200 1 3 *2"
+     ],
+     [
+      "vars",
+      "best=4"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "There is a loop inside a loop, but it is still O(n). The inner loop only starts at a beginning, so each number is counted in one run only. Without the check for x - 1, a list such as 1 to 100,000 would take billions of steps."
+  ]
+ },
+ "practice": [
+  [
+   "Top K Frequent Elements",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "What do you need to know about each number first?",
+    "How large can a count get? Can you use it as a position?",
+    "Make n + 1 shelves, fill them by count, and read from the top until you have k."
+   ]
+  ],
+  [
+   "Longest Consecutive Sequence",
+   "This is the idea from the page \"One more trick\".",
+   [
+    "Which tool tells you quickly if x + 1 exists?",
+    "How do you know that a run starts at x?",
+    "Only count up if x - 1 is missing."
+   ]
+  ],
+  [
+   "Sort Characters by Frequency",
+   "The same shelves, but now with letters. You need all of them, not only k.",
+   [
+    "Count each letter.",
+    "Put the letters on shelves by their count.",
+    "Read from the top, and write each letter as many times as its count."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "A list has 10 numbers. How many shelves do we make, with shelf 0?",
+   "options": [
+    "11",
+    "10",
+    "9"
+   ],
+   "why": "A number can appear up to 10 times. So we need shelf 10, and the shelves 0 to 10 are 11 shelves."
+  },
+  {
+   "ask": "Why are the shelves faster than sorting?",
+   "options": [
+    "We never compare two numbers with each other",
+    "We use less memory",
+    "The list gets shorter"
+   ],
+   "why": "Each number goes directly to its place, in one step. Sorting has to compare again and again."
+  },
+  {
+   "ask": "Loop A runs n times. After it, loop B runs n times. What is the total?",
+   "options": [
+    "O(n)",
+    "O(n²)",
+    "O(n log n)"
+   ],
+   "why": "They run one after the other, so we add: n + n = 2 × n. That is O(n)."
+  },
+  {
+   "ask": "The numbers are 7, 8, 9, 20. Where does a run start?",
+   "options": [
+    "At 7 and at 20",
+    "Only at 7",
+    "At every number"
+   ],
+   "why": "6 is missing, so 7 is a start. 19 is missing, so 20 is a start. 8 and 9 have a left neighbour."
+  }
+ ]
+}

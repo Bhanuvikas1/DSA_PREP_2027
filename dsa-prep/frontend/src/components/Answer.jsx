@@ -10,20 +10,10 @@ const NOTES = {
 };
 
 /** Our answer to a coding question, in the language of the editor or in another one. */
-export default function Answer({ id }) {
+export function Answers({ answers }) {
   const [preferred] = useLanguage();
   const [chosen, choose] = useState(null);
-  const [answers, setAnswers] = useState(null);
-  const [failed, setFailed] = useState(false);
-  const load = () => {
-    setFailed(false);
-    import('../content/answers.json').then((file) => setAnswers(file.default[id]), () => setFailed(true));
-  };
-  useEffect(load, [id]);
-
   const language = chosen ?? preferred;
-  if (failed) return <p className="warn">The answer could not be loaded. <button className="link" onClick={load}>Try again</button></p>;
-  if (!answers) return <p className="sm">Loading the answer…</p>;
   const [sign, note] = NOTES[language] ?? [];
   return (
     <div className="answer">
@@ -36,4 +26,19 @@ export default function Answer({ id }) {
       <Code code={answers[language]} language={language} />
     </div>
   );
+}
+
+/** The same for a question of the plan. Its answers load when they are opened. */
+export default function Answer({ id }) {
+  const [answers, setAnswers] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const load = () => {
+    setFailed(false);
+    import('../content/answers.json').then((file) => setAnswers(file.default[id]), () => setFailed(true));
+  };
+  useEffect(load, [id]);
+
+  if (failed) return <p className="warn">The answer could not be loaded. <button className="link" onClick={load}>Try again</button></p>;
+  if (!answers) return <p className="sm">Loading the answer…</p>;
+  return <Answers answers={answers} />;
 }

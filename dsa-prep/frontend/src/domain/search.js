@@ -2,6 +2,7 @@
 import design from '../content/design.json';
 import { CONTESTS, contestLink } from './contests.js';
 import { DAYS, PATTERNS, PROBLEMS, dayLink, dayOfProblem, dayOfSession, nameOfDay } from './plan.js';
+import { PRACTICE, practiceLink } from './practice.js';
 import { orderOf } from './schedule.js';
 import { SCIENTISTS, scientistLink } from './scientists.js';
 
@@ -24,6 +25,7 @@ export const entriesOf = (progress, sections) => [
   )),
   ...design.sessions.map((s, i) => ({ title: s.title ?? s.topic, kind: 'System design', about: s.title ? s.topic : '', href: dayLink(progress, dayOfSession(i + 1), 'session') })),
   ...Object.keys(PROBLEMS).map((id) => problemEntry(progress, id)).filter(Boolean),
+  ...Object.values(PRACTICE).map((p) => ({ title: p.title, kind: 'Problem', about: `${p.difficulty}, ${PATTERNS[p.pattern].toLowerCase()}`, href: practiceLink(p.id) })),
   ...CONTESTS.map((c) => ({ title: c.name, kind: 'Contest', about: '', href: contestLink(c) })),
   ...SCIENTISTS.map((s) => ({ title: s.name, kind: 'Scientist', about: s.month, href: scientistLink(s) })),
 ];

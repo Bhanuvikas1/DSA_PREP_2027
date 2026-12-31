@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { fetchSubmissions } from '../api/progress.js';
-import Answer from '../components/Answer.jsx';
+import Answer, { Answers } from '../components/Answer.jsx';
 import Banner from '../components/Banner.jsx';
 import Confidence from '../components/Confidence.jsx';
 import Explain, { Locked } from '../components/Explain.jsx';
 import Icon from '../components/Icon.jsx';
+import Loading from '../components/Loading.jsx';
 import { Paged } from '../components/Pager.jsx';
 import { Code, Prose } from '../components/Text.jsx';
 import { PATTERNS, PROBLEMS, dayMonth, isExplained, lessons } from '../domain/plan.js';
+import { PRACTICE } from '../domain/practice.js';
 import { aboutProblem, isKnownProblem } from '../domain/problems.js';
 import { draftsOf, solvedLink, solvedProblems } from '../domain/solved.js';
 import { LANGUAGES } from '../judge/languages.js';
+import { PRACTICE_TEXTS, useText } from '../state/lessons.js';
 import { itemOf, useProgress } from '../state/progress.js';
 
 const dateAndTime = (ms) => `${dayMonth(new Date(ms))}, ${new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
@@ -52,7 +55,14 @@ function MyCode({ id }) {
   );
 }
 
+function PracticeSolution({ id }) {
+  const { text, ...loading } = useText(PRACTICE_TEXTS, PRACTICE[id].day);
+  if (!text) return <Loading {...loading} />;
+  return <Locked id={id} title="Our solution"><Prose text={text[id].solution} /><Answers answers={text[id].answers} /></Locked>;
+}
+
 function OurSolution({ id }) {
+  if (PRACTICE[id]) return <PracticeSolution id={id} />;
   const { approach, topic } = PROBLEMS[id] ?? {};
   if (approach) return <Locked id={id} title="Our approach"><p>{approach}</p></Locked>;
   if (topic) return <Locked id={id} title="Our solution"><Prose text={lessons[topic].sol} /><Answer id={id} /></Locked>;

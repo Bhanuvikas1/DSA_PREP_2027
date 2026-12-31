@@ -25,7 +25,7 @@ export const stopsOf = (progress, hasGroups = true) => {
     { href: dayLink(progress, todayOf(progress)), target: 'todo', title: 'Your day', text: 'Today opens the lesson of the day with its tasks. Work from top to bottom, and mark the day as done at the end.' },
     { href: '#/start', target: 'banner', title: 'New to all of this?', text: 'Ten short pages explain the basics from zero, such as lists, loops and Big-O. Read them before day 1.' },
     { href: '#/days', target: 'banner', title: `All ${lessonsIn(progress)} ${unitOf(progress)}s`, text: 'This is the whole plan. Open any part of it, or search for a topic or a problem.' },
-    { href: concept, target: 'concept', title: 'First, learn the idea', text: 'Every topic is explained in ten short pages, in simple words. You see an everyday example, the steps, the code, and the mistakes people make.' },
+    { href: concept, target: 'concept', title: 'First, learn the idea', text: 'Every topic is explained in short pages, in simple words. You see an everyday example, the steps, the code, and the mistakes people make.' },
     { href: problem, target: 'solve', title: 'Then solve problems', text: 'First explain your idea in your own words. Then write the code and test it here, in Java, Python, C#, C or C++. Our approach opens after your explanation.' },
     { href: problem, target: 'rate', title: 'Say how it went', text: 'Choose your result and how confident you feel, from 1 to 5. Be honest, because this decides when the problem comes back.' },
     { href: '#/drill', target: 'banner', title: 'Play a short game', text: `Read ${CARDS_A_DAY} short problems a day and guess the idea behind each. It takes five minutes, and you write no code.` },

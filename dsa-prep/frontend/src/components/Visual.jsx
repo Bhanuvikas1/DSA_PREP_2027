@@ -68,7 +68,8 @@ function Tree({ body }) {
 
 /** Points and lines, "A B ; A-B:4 B>C". The first point is on the left, and its neighbours follow in columns. */
 function Graph({ body }) {
-  const [points, lines] = body.split(';').map(words);
+  // The third part is optional: the points of each column, such as `A,B C D`.
+  const [points, lines, fixed] = body.split(';').map(words);
   const cells = points.map(cellOf);
   const names = cells.map((c) => c.value);
   const edges = lines.map((line) => {
@@ -82,7 +83,7 @@ function Graph({ body }) {
       if (to === name && name in column) column[from] ??= column[name] + 1;
     }
   }
-  const columns = [...new Set(names.map((n) => column[n] ?? 0))].sort((a, b) => a - b).map((c) => names.filter((n) => (column[n] ?? 0) === c));
+  const columns = fixed ? fixed.map((c) => c.split(',')) : [...new Set(names.map((n) => column[n] ?? 0))].sort((a, b) => a - b).map((c) => names.filter((n) => (column[n] ?? 0) === c));
   const tallest = Math.max(...columns.map((c) => c.length));
   const width = columns.length * 120, height = Math.max(110, tallest * 100);
   const at = Object.fromEntries(columns.flatMap((c, x) => c.map((name, y) => [name, [60 + x * 120, ((y + 0.5) / c.length) * height]])));

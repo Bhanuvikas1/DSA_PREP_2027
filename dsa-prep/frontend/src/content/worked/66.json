@@ -1,0 +1,627 @@
+{
+ "growth": [
+  "exp",
+  "n2",
+  "nlog"
+ ],
+ "brief": {
+  "one": "Always go on from the place that is the nearest one of all open places. Its distance is final.",
+  "steps": [
+   "A heap gives you the nearest open place.",
+   "Look at its roads: is the way over this place shorter?",
+   "If yes, write down the new distance and put it into the heap."
+  ]
+ },
+ "short": {
+  "pattern": "It is like a search in rounds, but the roads have different lengths.",
+  "best": "The heap finds the nearest place fast. Old entries are skipped.",
+  "cost": "Each road puts at most one entry for each direction into the heap."
+ },
+ "life": [
+  [
+   "The navigation in your car",
+   "It looks for the fastest way, and not for the one with the fewest roads. Three short roads can be faster than one long road."
+  ],
+  [
+   "Water in a pipe system",
+   "You open the tap at one place. The water runs through all pipes at the same speed. It comes first to the places that are near, and the first water at each place came on the shortest way."
+  ],
+  [
+   "A fire that runs along strings",
+   "Tie knots with strings of different lengths, and set fire to the first knot. The time when a knot begins to burn is its distance."
+  ],
+  [
+   "Cheap flights",
+   "From here to Tokyo, a flight with a stop can be cheaper than the direct one. The price takes the place of the length."
+  ]
+ ],
+ "pattern": {
+  "title": "The nearest one is final",
+  "picture": "You pour water at place A. It runs through all pipes at the same time, one metre in each second. You stand there with a watch and write down when each place gets wet. First comes the nearest one. From there, the water runs on. A place that is wet stays wet, and no later water can change its time. This is exactly what the computer does, only it doesn’t wait: it jumps from one event to the next.",
+  "text": [
+   "If each step costs the same, a search in rounds (BFS) finds the shortest way. But if roads have **different lengths**, the way with more roads can be the shorter one.",
+   "**Dijkstra** (say \"dike-stra\") keeps the best known distance for each place. At the start, it is 0 for the start and infinity for all others.",
+   "Then again and again: take the open place with the **smallest** distance. This distance is **final**. Look at all of its roads. If the way over this place is shorter than the best known one, write down the new distance.",
+   "A **heap** gives you the smallest one quickly. Put pairs into it: distance and place.",
+   "If a place gets a better distance, just add a **new pair**. The old one stays in the heap. When it comes out later, you see that it is too large, and skip it.",
+   "**This works only if no road has a negative length.** If a road could give minutes back, a far place could make a near one better later.",
+   "The \"length\" doesn’t have to be a sum. It can also be the **largest step** on the way, as long as it never gets smaller when you go on."
+  ],
+  "rows": [
+   [
+    "graph",
+    "A^0 B^3 C^1 D^8 E^11 ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+   ]
+  ],
+  "why": [
+   "**Why is the smallest one final?** Take the open place with the smallest distance. Each other way to it would have to go over another open place. But that one is at least as far away already, and the rest of the way only makes it longer.",
+   "**Why may we skip old entries?** A new entry was made only because it is smaller. So it comes out of the heap first. When the old one comes, the work is done already."
+  ],
+  "words": [
+   [
+    "Weight",
+    "The length, price or time of a connection."
+   ],
+   [
+    "Final (settled)",
+    "The distance can’t get better any more."
+   ],
+   [
+    "Relax",
+    "To check if the way over this place is shorter, and to write it down."
+   ],
+   [
+    "Heap",
+    "It always gives you the smallest item first."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "Roads with **different** times, lengths or prices",
+    "Dijkstra."
+   ],
+   [
+    "\"When has the **last** one got the message?\"",
+    "Dijkstra to all places, and then the largest distance."
+   ],
+   [
+    "\"Make the **largest step** on the way as small as possible\"",
+    "Dijkstra with max and not with plus."
+   ],
+   [
+    "\"The most reliable way\"",
+    "Dijkstra with \"times\", and take the largest first."
+   ]
+  ],
+  "other": [
+   [
+    "Each step costs **the same**",
+    "**BFS** is simpler and faster."
+   ],
+   [
+    "Some weights are **negative**",
+    "**Bellman-Ford**, which goes over all roads several times."
+   ],
+   [
+    "\"At most **k** steps\"",
+    "Go in rounds, one for each step. The cheapest way may be too long."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Roads take between 5 and 60 minutes. How long is the fastest way to the airport?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Different weights, and none is negative."
+   },
+   {
+    "ask": "In a maze, each step takes one second. How long is the fastest way out?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "All steps cost the same. BFS is enough."
+   },
+   {
+    "ask": "You hike over hills. Find a way on which the steepest step is as small as possible.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The value of a way is its largest step. It never gets smaller on the way."
+   }
+  ]
+ },
+ "story": {
+  "title": "How far is each place from A?",
+  "text": [
+   "There are five places. The numbers on the roads are minutes, and you can use each road in both directions. **How many minutes does it take from A to each place?**",
+   "We use this map for the next pages."
+  ],
+  "rows": [
+   [
+    "graph",
+    "A B C D E ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+   ]
+  ],
+  "hand": [
+   "C is the nearest: 1 minute.",
+   "B takes 4 on the direct road, but only 1 + 2 = 3 over C.",
+   "D takes 3 + 5 = 8 over B. Directly from C it would be 1 + 8 = 9.",
+   "E takes 8 + 3 = 11."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try all ways",
+   "text": [
+    "From A, walk along each possible way without visiting a place twice. For each place, remember the shortest time."
+   ],
+   "code": "function walk(place, time)\n    best[place] = min(best[place], time)\n    mark place\n    for each road from place to other\n        if other has no mark\n            walk(other, time + minutes)\n    remove the mark of place",
+   "after": [
+    "**It is correct.**",
+    "**The number of ways explodes.** With 20 places that are all connected, there are more ways than you can ever try.",
+    "**What is the waste?** We walk on from a place, even if we came to it on a bad way."
+   ],
+   "cost": [
+    "exponential",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "Go over all roads, again and again",
+   "text": [
+    "Write 0 for A and infinity for the others. Look at each road: is it shorter to use it? If yes, write down the better number. Repeat this until nothing changes."
+   ],
+   "code": "dist = infinity for all, 0 for A\nrepeat\n    for each road (a, b, minutes)\n        dist[b] = min(dist[b], dist[a] + minutes)\n        dist[a] = min(dist[a], dist[b] + minutes)\nuntil nothing has changed",
+   "after": [
+    "**It is correct**, and it even works with negative roads that go in one direction. It is called Bellman-Ford.",
+    "**It can take up to n rounds**, and each one goes over all m roads.",
+    "**What is the waste?** We use distances that are not final yet, and must correct them later. If we use them in the right order, once is enough."
+   ],
+   "cost": [
+    "O(n × m)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O((n + m) log m)",
+  "O(n + m)"
+ ],
+ "idea": [
+  [
+   "Which distance can I be sure of at the start?",
+   "The one of the nearest place, C. Every other way begins with a longer road."
+  ],
+  [
+   "Which one is sure after this?",
+   "Again the smallest one of all open places."
+  ],
+  [
+   "How do I find the smallest one fast?",
+   "With a heap."
+  ],
+  [
+   "A place gets a better distance, but the old one is in the heap. What now?",
+   "I add the new one. The old one comes out later, and I skip it."
+  ]
+ ],
+ "code": "function shortest(start)\n    dist[p] = infinity for each place p\n    dist[start] = 0\n    heap = [(0, start)]\n    while heap is not empty\n        (d, place) = remove the smallest of heap\n        if d > dist[place]\n            continue                     // an old entry\n        for each road from place to other\n            if d + minutes < dist[other]\n                dist[other] = d + minutes\n                add (dist[other], other) to heap\n    return dist",
+ "run": [
+  {
+   "lines": [
+    2,
+    3,
+    4
+   ],
+   "say": "We start at A, so A has the distance 0. All others are unknown. The heap holds pairs of distance and place.",
+   "rows": [
+    [
+     "graph",
+     "*A^0 B^? C^? D^? E^? ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "0/A"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "say": "The smallest is 0/A. So 0 is final for A. We look at its roads. B: 0 + 4 = 4. C: 0 + 1 = 1.",
+   "rows": [
+    [
+     "graph",
+     "*A^0 B^4 C^1 D^? E^? ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "1/C 4/B"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "say": "The smallest is 1/C. So 1 is final for C. We look at its roads. B: 1 + 2 = 3, and that is better than 4. D: 1 + 8 = 9.",
+   "rows": [
+    [
+     "graph",
+     "~A^0 B^3 *C^1 D^9 E^? ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "3/B 4/B 9/D"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "say": "The smallest is 3/B. So 3 is final for B. We look at its roads. D: 3 + 5 = 8, and that is better than 9.",
+   "rows": [
+    [
+     "graph",
+     "~A^0 *B^3 ~C^1 D^8 E^? ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "4/B 8/D 9/D"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "The heap gives us 4/B. But B has the distance 3 already. This is an old entry, so we skip it.",
+   "rows": [
+    [
+     "graph",
+     "~A^0 ~B^3 ~C^1 D^8 E^? ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "8/D 9/D"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "say": "The smallest is 8/D. So 8 is final for D. We look at its roads. E: 8 + 3 = 11.",
+   "rows": [
+    [
+     "graph",
+     "~A^0 ~B^3 ~C^1 *D^8 E^11 ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "9/D 11/E"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "say": "The heap gives us 9/D. But D has the distance 8 already. This is an old entry, so we skip it.",
+   "rows": [
+    [
+     "graph",
+     "~A^0 ~B^3 ~C^1 ~D^8 E^11 ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "11/E"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    9
+   ],
+   "say": "The smallest is 11/E. So 11 is final for E. All of its neighbours are finished. The heap is empty, and we are done.",
+   "rows": [
+    [
+     "graph",
+     "~A^0 ~B^3 ~C^1 ~D^8 *E^11 ; A-B:4 A-C:1 C-B:2 B-D:5 C-D:8 D-E:3"
+    ],
+    [
+     "heap",
+     "_"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "(d, place) = remove the smallest of heap",
+   "The nearest open place. If the entry is not old, d is final."
+  ],
+  [
+   "if d > dist[place]",
+   "We have found a shorter way in the meantime. This entry is out of date."
+  ],
+  [
+   "if d + minutes < dist[other]",
+   "Only if the way over this place is really better."
+  ],
+  [
+   "add (dist[other], other) to heap",
+   "The distance comes first in the pair, because the heap sorts by it."
+  ]
+ ],
+ "time": [
+  "**Each road can put an entry into the heap**, one for each direction. So there are at most 2m entries. To add or remove one takes about log m steps. Together: **O((n + m) log m)**.",
+  "**In interviews**, people write O(E log V). E are the roads, and V are the places. log m and log n are almost the same.",
+  "**In numbers:** 100,000 roads make at most 200,000 entries with about 18 steps each. That is a few million, and it takes less than a second."
+ ],
+ "space": [
+  "The lists of roads need O(n + m), the distances O(n), and the heap can hold O(m) entries: **O(n + m)**."
+ ],
+ "say": "The edges have non-negative weights, so I use Dijkstra with a min-heap of distance and node. When I pop a node, its distance is final, unless the entry is stale, which I skip. For every edge I relax the neighbour and push the new distance. The time is O(E log V), and the space is O(V plus E).",
+ "tips": [
+  [
+   "First look at the weights",
+   "All the same: BFS. Different, but not negative: Dijkstra. Negative: Bellman-Ford."
+  ],
+  [
+   "The distance comes first in the pair",
+   "The heap compares the first number. If you put the place there, the order is wrong."
+  ],
+  [
+   "Stop early",
+   "If you need only one goal, return when it comes out of the heap, and not when you put it in."
+  ],
+  [
+   "Ask what \"length\" means here",
+   "Sum, largest step, or probability. Only the line that makes the new value changes."
+  ],
+  [
+   "Check places that can’t be reached",
+   "They keep infinity. Many questions want -1 then."
+  ]
+ ],
+ "skeleton": {
+  "code": "dist = infinity for all, 0 for the start\nheap = [(0, start)]\nwhile heap is not empty\n    (d, p) = smallest of heap\n    if d > dist[p]\n        continue\n    for each road (p, q, w)\n        new = d + w              // or max(d, w)\n        if new < dist[q]\n            dist[q] = new\n            add (new, q) to heap",
+  "change": [
+   [
+    "When has everybody got it?",
+    "Take the largest distance at the end. If one is infinity, return -1."
+   ],
+   [
+    "The largest step counts",
+    "new = max(d, w)."
+   ],
+   [
+    "A grid",
+    "The place is a field, and there are up to four roads."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Using BFS",
+   "BFS says that B is one road away, so 4 minutes. But over C it is only 3.",
+   "With different lengths, use a heap."
+  ],
+  [
+   "Making a distance final too early",
+   "You mark B as finished when you put it in with 4. The better way with 3 is lost.",
+   "It is final only when it comes out of the heap."
+  ],
+  [
+   "Not skipping old entries",
+   "The result is still right, but you do the same work many times.",
+   "Compare d with dist[place]."
+  ],
+  [
+   "Using it with negative roads",
+   "Take A to B for 2, A to C for 3 and C to B for -2. B comes out first with 2, but the way over C costs only 1.",
+   "Then use Bellman-Ford."
+  ]
+ ],
+ "more": {
+  "title": "The way with the smallest step",
+  "text": [
+   "Each number is the height of a field. You want to go from the upper left to the lower right corner. **The effort of a way is its highest step, up or down. What is the smallest effort?**",
+   "It is the same method. Only the \"length\" of a way is now its largest step, so we write max and not plus. A field such as 2/1 means row 2, column 1."
+  ],
+  "code": "effort[r][c] = infinity for each field\neffort[0][0] = 0\nheap = [(0, first field)]\nwhile heap is not empty\n    (e, field) = remove the smallest of heap\n    if field is the last one\n        return e\n    if e > effort[field]\n        continue\n    for each neighbour next\n        step = difference of both heights\n        new = max(e, step)\n        if new < effort[next]\n            effort[next] = new\n            add (new, next) to heap",
+  "run": [
+   {
+    "lines": [
+     5,
+     10,
+     12,
+     15
+    ],
+    "say": "Take the field 0/0 with the effort 0. To 1/0 (height 2) the step is 1, so the effort is 1. To 0/1 (height 4) the step is 3, so the effort is 3.",
+    "rows": [
+     [
+      "grid",
+      "*1 4 5;2 9 6;3 5 6"
+     ],
+     [
+      "heap",
+      "1→1/0 3→0/1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     10,
+     12,
+     15
+    ],
+    "say": "Take the field 1/0 with the effort 1. To 2/0 (height 3) the step is 1, so the effort is 1. To 1/1 (height 9) the step is 7, so the effort is 7.",
+    "rows": [
+     [
+      "grid",
+      "~1 4 5;*2 9 6;3 5 6"
+     ],
+     [
+      "heap",
+      "1→2/0 3→0/1 7→1/1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     10,
+     12,
+     15
+    ],
+    "say": "Take the field 2/0 with the effort 1. To 2/1 (height 5) the step is 2, so the effort is 2.",
+    "rows": [
+     [
+      "grid",
+      "~1 4 5;~2 9 6;*3 5 6"
+     ],
+     [
+      "heap",
+      "2→2/1 3→0/1 7→1/1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     10,
+     12,
+     15
+    ],
+    "say": "Take the field 2/1 with the effort 2. To 1/1 (height 9) the step is 4, so the effort is 4. To 2/2 (height 6) the step is 1, so the effort is 2.",
+    "rows": [
+     [
+      "grid",
+      "~1 4 5;~2 9 6;~3 *5 6"
+     ],
+     [
+      "heap",
+      "2→2/2 3→0/1 4→1/1 7→1/1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "The heap gives us the last field with the effort 2. That is the answer: there is a way on which no step is higher than 2.",
+    "rows": [
+     [
+      "grid",
+      "~1 4 5;~2 9 6;~3 ~5 *6"
+     ],
+     [
+      "heap",
+      "3→0/1 4→1/1 7→1/1"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "The effort of a way never gets smaller when you go on. That is why Dijkstra still works. For a grid with F fields, the time is O(F log F), and the memory is O(F)."
+  ]
+ },
+ "practice": [
+  [
+   "Network Delay Time",
+   "Find the shortest time to all, and then the largest one of them.",
+   [
+    "When has the last one got the signal?",
+    "Run Dijkstra from the start. The roads go only in one direction.",
+    "Return the largest distance, or -1 if somebody was never reached. The places begin with 1."
+   ]
+  ],
+  [
+   "Path With Minimum Effort",
+   "This is the question from \"One more trick\".",
+   [
+    "What is the value of a way here? Its largest step.",
+    "The new value is the larger one of the old value and this step.",
+    "Return the value when the last field comes out of the heap."
+   ]
+  ],
+  [
+   "Swim in Rising Water",
+   "You can enter a field only when the water is as high as the field.",
+   [
+    "On a way, which field makes you wait the longest? The highest one.",
+    "So look for the way on which the highest field is as low as possible.",
+    "It is the same as the smallest effort. Only the start value is the height of the first field."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "When is the distance of a place final?",
+   "options": [
+    "When it comes out of the heap for the first time",
+    "When it goes into the heap",
+    "Only at the end of the program"
+   ],
+   "why": "It is the smallest open one, so no other way can be shorter."
+  },
+  {
+   "ask": "All roads have the same length. What is the simplest method?",
+   "options": [
+    "BFS",
+    "Dijkstra",
+    "Trying all ways"
+   ],
+   "why": "A queue is enough. You don’t need a heap."
+  },
+  {
+   "ask": "The heap gives you 4/B, but dist[B] is 3. What do you do?",
+   "options": [
+    "Skip it",
+    "Set dist[B] to 4",
+    "Put it back"
+   ],
+   "why": "It is an old entry. The better one was already handled."
+  },
+  {
+   "ask": "Why does Dijkstra not work with negative roads?",
+   "options": [
+    "A later way could still make a final distance smaller",
+    "The heap can’t hold negative numbers",
+    "There would be too many roads"
+   ],
+   "why": "Then \"the smallest one is final\" is not true any more."
+  }
+ ]
+}

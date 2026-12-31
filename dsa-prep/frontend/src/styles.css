@@ -557,6 +557,8 @@ td:first-child { white-space: nowrap; }
 .drawn text { text-anchor: middle; font-size: 16px; font-weight: 600; fill: var(--ink); }
 .drawn .note, .drawn .cost { font-size: 13px; fill: var(--main); }
 .drawn .cost { font-size: 15px; font-weight: 600; }
+/* A line may pass below a number, so the number gets a border in the colour of the background. */
+.drawn .note, .drawn .cost { paint-order: stroke; stroke: var(--pane); stroke-width: 6px; stroke-linejoin: round; }
 .node circle { fill: var(--card); stroke: var(--soft); stroke-width: 2; }
 .node.now circle { fill: var(--main); stroke: var(--main); }
 .node.now text:not(.note) { fill: var(--onmain); }

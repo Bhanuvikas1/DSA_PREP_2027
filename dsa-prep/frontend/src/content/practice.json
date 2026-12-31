@@ -1078,5 +1078,125 @@
   "difficulty": "Medium",
   "minutes": 25,
   "day": 61
+ },
+ "n1641": {
+  "title": "Pass It On",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 64
+ },
+ "n1642": {
+  "title": "The Walls Come Down",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 64
+ },
+ "n1643": {
+  "title": "One Purse for All",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 64
+ },
+ "n1644": {
+  "title": "The Pipes Break",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 64
+ },
+ "n1651": {
+  "title": "One Person, Many Names",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 65
+ },
+ "n1652": {
+  "title": "Who Is Lying?",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 65
+ },
+ "n1653": {
+  "title": "Keys for Everyone",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 65
+ },
+ "n1654": {
+  "title": "Settle the Debts",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 65
+ },
+ "n1661": {
+  "title": "In Time for the Fire",
+  "difficulty": "Easy",
+  "minutes": 30,
+  "day": 66
+ },
+ "n1662": {
+  "title": "Where Shall We Meet?",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 66
+ },
+ "n1663": {
+  "title": "The Heaviest Truck",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 66
+ },
+ "n1664": {
+  "title": "Gates That Open Later",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 66
+ },
+ "n1671": {
+  "title": "One Change at Most",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 67
+ },
+ "n1672": {
+  "title": "Roads for the Snow Plough",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 67
+ },
+ "n1673": {
+  "title": "As Far as the Money Goes",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 67
+ },
+ "n1674": {
+  "title": "Exactly k Rides",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 67
+ },
+ "n1681": {
+  "title": "Two Strange Buttons",
+  "difficulty": "Easy",
+  "minutes": 30,
+  "day": 68
+ },
+ "n1682": {
+  "title": "All Lamps On",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 68
+ },
+ "n1683": {
+  "title": "Keep the Phone Alive",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 68
+ },
+ "n1684": {
+  "title": "Two Robots Change Places",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 68
  }
 }

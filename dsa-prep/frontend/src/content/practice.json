@@ -1,0 +1,122 @@
+{
+ "n1011": {
+  "title": "The Forgetful Parrot",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "day": 1
+ },
+ "n1012": {
+  "title": "Two Sticker Albums",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 1
+ },
+ "n1013": {
+  "title": "Radio Full of Surprises",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "day": 1
+ },
+ "n1014": {
+  "title": "Tickets There and Back",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 1
+ },
+ "n1021": {
+  "title": "A Short Walk in the Shop",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 2
+ },
+ "n1022": {
+  "title": "Ticket Families",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 2
+ },
+ "n1023": {
+  "title": "The Half-Price Twin",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 2
+ },
+ "n1024": {
+  "title": "The Dance Hall",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 2
+ },
+ "n1031": {
+  "title": "The Busiest Shelf",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 3
+ },
+ "n1032": {
+  "title": "A Winner Without a Tie",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 3
+ },
+ "n1033": {
+  "title": "Fair Prizes",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 3
+ },
+ "n1034": {
+  "title": "A Frog With One Jump",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 3
+ },
+ "n1041": {
+  "title": "Dry Holidays",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 4
+ },
+ "n1042": {
+  "title": "The Night Guard",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 4
+ },
+ "n1043": {
+  "title": "Taking Turns",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 4
+ },
+ "n1044": {
+  "title": "Level After the Whistle",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 4
+ },
+ "n1181": {
+  "title": "The Patient Buyers",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 18
+ },
+ "n1182": {
+  "title": "Loud Enough",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 18
+ },
+ "n1183": {
+  "title": "A Stamp from Every Boss",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 18
+ },
+ "n1184": {
+  "title": "Hungry Snowballs",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 18
+ }
+}

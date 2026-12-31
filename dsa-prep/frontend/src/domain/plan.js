@@ -4,12 +4,11 @@
 import basics from '../content/basics.json';
 import plan from '../content/plan.json';
 import lessons from '../content/lessons.json';
-import worked from '../content/worked.json'; // lessons in three steps: pattern, cost, practice, by day
 import tips from '../content/tips.json';
 import { DAYS } from './content.js';
 import { extrasOf, firstDayOf, lastDayOf, lessonsIn, lessonsOf, lessonsOn, orderOf, paceOf, slotsOf } from './schedule.js';
 
-export { DAYS, basics, lessons, worked };
+export { DAYS, basics, lessons };
 export const QUESTIONS = plan.questions; // by the id of the topic day
 export const LAST_DAY = 100;
 const DAY_NUMBERS = Array.from({ length: LAST_DAY }, (_, i) => i + 1);

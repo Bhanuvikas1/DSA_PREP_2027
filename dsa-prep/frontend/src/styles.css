@@ -508,6 +508,13 @@ td:first-child { white-space: nowrap; }
 .cost { display: inline-block; margin-right: .3em; padding: 0 .6em; border-radius: 8px; background: var(--tint); color: var(--main); }
 .costs { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .practice + .practice { margin-top: 1.8em; padding-top: 1.6em; border-top: 1px solid var(--line); }
+.brief { margin: 1em 0 1.6em; padding: 1em 1.3em; border: 1px solid var(--line); border-left: 4px solid var(--main); border-radius: 10px; }
+.brief ol { margin: .7em 0 0; padding-left: 1.3em; }
+.inshort { margin-top: 1.6em; padding: .8em 1.2em; border-radius: 10px; background: var(--tint); }
+.newones { display: grid; gap: .8em; margin: 1.2em 0; padding: 0; list-style: none; }
+.newones li { padding: 1em 1.2em; border: 1px solid var(--line); border-radius: 10px; }
+.newones li > a { font-weight: 600; }
+.newones li > p { margin: .3em 0 0; }
 .practice .folds { margin-top: .8em; }
 .growth :is(th, td):not(:first-child) { white-space: normal; }
 .growth.ways :is(th, td) { white-space: normal; }

@@ -1,7 +1,9 @@
-import { DAYS, basics, dayLink, lessons, worked } from '../domain/plan.js';
+import { DAYS, basics, dayLink, lessons } from '../domain/plan.js';
 import { itemOf, tickTask, useProgress } from '../state/progress.js';
+import { WORKED, useText } from '../state/lessons.js';
 import { useLook } from '../state/theme.js';
 import Growth from './Growth.jsx';
+import Loading from './Loading.jsx';
 import Quiz from './Quiz.jsx';
 import ReportMistake from './ReportMistake.jsx';
 import Steps from './Steps.jsx';
@@ -33,10 +35,14 @@ const interviewPage = (d, x) => ['For the interview', (
   </>
 )];
 
-function pagesOf(day) {
+/** `worked` is the text of a lesson in the newer, deeper form. */
+function pagesOf(day, worked) {
   const d = DAYS[day], x = lessons[day], b = basics[day];
   const interview = interviewPage(d, x);
-  if (worked[day]) return [...workedPages(worked[day]), [...interview, 'Step 3: Use it yourself']];
+  if (worked) {
+    const pages = workedPages(worked, day);
+    return [...pages, [...interview, pages.at(-1)[2]]];
+  }
   return [
     ['The idea', (
       <>
@@ -114,7 +120,9 @@ function pagesOf(day) {
 export default function Concept({ day, page }) {
   const progress = useProgress();
   const [size, setSize] = useLook('size');
-  const pages = pagesOf(day);
+  const { text, ...loading } = useText(WORKED, day);
+  if (WORKED[day] && !text) return <Loading {...loading} />;
+  const pages = pagesOf(day, text);
   const at = Math.min(pages.length, Math.max(1, page || 1)) - 1;
   const isRead = itemOf(progress, 'tasks', day).done.includes('concept');
   const problems = dayLink(progress, day, 'problems');

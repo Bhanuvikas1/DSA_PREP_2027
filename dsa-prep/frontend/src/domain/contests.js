@@ -1,5 +1,6 @@
 // The rules for contests and points. No React in here.
 import { DAYS, PATTERNS, PROBLEMS, QUESTIONS, dayOfProblem, isExtra, slotOf } from './plan.js';
+import { PRACTICE } from './practice.js';
 import { itemOf } from '../state/progress.js';
 
 export const CONTEST_MINUTES = 70;
@@ -103,6 +104,6 @@ export const withPoints = (points, index, now) => points.map((p, i) => (i === in
 
 export function pointsOf(progress) {
   const contests = sum(Object.values(progress.contests).map((c) => sum(c.points)));
-  const solved = Object.entries(progress.problems).filter(([id, r]) => PROBLEMS[id] && ['solved', 'hint'].includes(r.status)).length;
+  const solved = Object.entries(progress.problems).filter(([id, r]) => (PROBLEMS[id] || PRACTICE[id]) && ['solved', 'hint'].includes(r.status)).length;
   return { total: contests + solved * POINTS_PER_PROBLEM, contests, problems: solved * POINTS_PER_PROBLEM };
 }

@@ -21,6 +21,7 @@ import Tour from './components/Tour.jsx';
 import WelcomePage from './pages/WelcomePage.jsx';
 import { CONTESTS } from './domain/contests.js';
 import { LAST_DAY, idAt, slotOf, todayOf } from './domain/plan.js';
+import { PRACTICE } from './domain/practice.js';
 import { watchCommunity } from './state/community.js';
 import { keepInvitation, takeInvitation, watchGroups } from './state/groups.js';
 import { load, useProgress } from './state/progress.js';
@@ -34,6 +35,7 @@ const DrillPage = lazy(() => import('./pages/DrillPage.jsx'));
 const GroupsPage = lazy(() => import('./pages/GroupsPage.jsx'));
 const JoinPage = lazy(() => import('./pages/GroupsPage.jsx').then((page) => ({ default: page.JoinPage })));
 const GuidePage = lazy(() => import('./pages/GuidePage.jsx'));
+const PracticePage = lazy(() => import('./pages/PracticePage.jsx'));
 const ScientistsPage = lazy(() => import('./pages/ScientistsPage.jsx'));
 const StatisticsPage = lazy(() => import('./pages/StatisticsPage.jsx'));
 const SolvedPage = lazy(() => import('./pages/SolvedPage.jsx'));
@@ -81,8 +83,9 @@ function Site({ path }) {
   const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, community, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, patterns: <PatternsPage />, plan: <SettingsPage opensOrder={second === 'order'} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, scientists: <ScientistsPage key={second} id={second} />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage />, groups: <GroupsPage id={second} tab={third} />, join: <JoinPage key={second} code={second ?? ''} /> }) };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
-      : pages[first] ?? <HomePage />;
-  const menuPage = contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first;
+      : first === 'new' && PRACTICE[`n${second}`] ? <PracticePage key={second} problem={PRACTICE[`n${second}`]} />
+        : pages[first] ?? <HomePage />;
+  const menuPage = contest ? 'contests' : first === 'new' ? 'days' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first;
   return (
     <div className="app">
       <TopBar page={menuPage} path={path} />

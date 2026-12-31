@@ -4,7 +4,10 @@ import remarkGfm from 'remark-gfm';
 
 // Shows 10^5 and 2^n as real powers. A spaced a ^ b is the XOR sign of many languages and stays as written.
 const powers = (text) => text.split(/(?<=[\w)])\^(\d+|[a-z]\b)/g).map((part, i) => (i % 2 ? <sup key={i}>{part}</sup> : part));
-export const Inline = ({ text }) => text.split(/`([^`]+)`/g).map((part, i) => (i % 2 ? <code key={i}>{part}</code> : <Fragment key={i}>{powers(part)}</Fragment>));
+// `code` and **important words**.
+export const Inline = ({ text }) => text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g).map((part, i) => (
+  i % 2 === 0 ? <Fragment key={i}>{powers(part)}</Fragment> : part[0] === '`' ? <code key={i}>{part.slice(1, -1)}</code> : <strong key={i}>{part.slice(2, -2)}</strong>
+));
 
 /** Lesson text: paragraphs, "- " lists, ``` blocks and `code`. Everything else is shown as written. */
 export function Prose({ text }) {
@@ -53,6 +56,15 @@ const TOKENS = {
 };
 const kindOf = (token) => (/^(\/\/|#)/.test(token) ? 'comment' : /^["']/.test(token) ? 'text' : 'keyword');
 
+const coloured = (code, language) => code.split(TOKENS[language]).map((t, i) => (i % 2 ? <span key={i} className={kindOf(t)}>{t}</span> : t));
+
+/** Pseudocode in which the lines that run now are marked. `now` holds their numbers, from 1. */
+export const RunningCode = ({ code, now }) => (
+  <pre className="running" tabIndex={0}>
+    {code.split('\n').map((line, i) => <span key={i} className={now.includes(i + 1) ? 'line now' : 'line'}>{coloured(line, 'pseudo')}{'\n'}</span>)}
+  </pre>
+);
+
 /** Code with colours and a copy button. Without a language, it is the pseudocode of the lessons. */
 export function Code({ code, language = 'pseudo' }) {
   const [label, setLabel] = useState('Copy');
@@ -62,7 +74,7 @@ export function Code({ code, language = 'pseudo' }) {
     <div className="code">
       <button className="link" onClick={copy}>{label}</button>
       <pre tabIndex={0}>
-        {code.trimEnd().split(TOKENS[language]).map((t, i) => (i % 2 ? <span key={i} className={kindOf(t)}>{t}</span> : t))}
+        {coloured(code.trimEnd(), language)}
       </pre>
     </div>
   );

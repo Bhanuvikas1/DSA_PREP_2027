@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from './Icon.jsx';
+import { RunningCode } from './Text.jsx';
 
 // A picture is a list of rows such as ['numbers', '*4^left 7 ~2']. A star marks the item we look at,
 // a ~ an item that is finished, and ^ adds a small label. Rows named tree, grid, graph and vars have their own shape.
@@ -110,8 +111,13 @@ const Vars = ({ body }) => (
 
 const SHAPES = { tree: Tree, grid: Grid, graph: Graph, vars: Vars };
 
-/** An example that the reader clicks through, one picture at a time. */
-export default function Visual({ frames }) {
+export const Rows = ({ rows }) => rows.map(([name, body]) => {
+  const Shape = SHAPES[name] ?? Cells;
+  return <div className="vrow" key={name}>{!SHAPES[name] && <p>{name}</p>}<Shape body={body} /></div>;
+});
+
+/** An example that the reader clicks through, one picture at a time. With `code`, it also marks the `lines` of each frame. */
+export default function Visual({ frames, code }) {
   const [at, setAt] = useState(0);
   const [playing, setPlaying] = useState(false);
   const last = frames.length - 1;
@@ -122,15 +128,11 @@ export default function Visual({ frames }) {
     return () => clearTimeout(timer);
   }, [playing, at, last]);
   const go = (to) => { setPlaying(false); setAt(to); };
-  const { say, rows } = frames[at];
+  const { say, rows, lines } = frames[at];
   return (
     <div className="visual">
-      <div className="stage">
-        {rows.map(([name, body]) => {
-          const Shape = SHAPES[name] ?? Cells;
-          return <div className="vrow" key={name}>{!SHAPES[name] && <p>{name}</p>}<Shape body={body} /></div>;
-        })}
-      </div>
+      {code && <RunningCode code={code} now={lines} />}
+      <div className="stage"><Rows rows={rows} /></div>
       <p className="say" aria-live="polite"><b>{at + 1}/{frames.length}</b>{say}</p>
       <div className="nav">
         <button className="btn" disabled={at === 0} onClick={() => go(at - 1)}><Icon name="back" />Back</button>

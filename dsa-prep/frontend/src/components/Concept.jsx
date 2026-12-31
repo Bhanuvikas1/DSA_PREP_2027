@@ -1,4 +1,4 @@
-import { DAYS, basics, dayLink, lessons } from '../domain/plan.js';
+import { DAYS, basics, dayLink, lessons, worked } from '../domain/plan.js';
 import { itemOf, tickTask, useProgress } from '../state/progress.js';
 import { useLook } from '../state/theme.js';
 import Growth from './Growth.jsx';
@@ -8,11 +8,35 @@ import Steps from './Steps.jsx';
 import { Code, Fold, Inline, Prose } from './Text.jsx';
 import Visual from './Visual.jsx';
 import Words from './Words.jsx';
+import { workedPages } from './WorkedPages.jsx';
 
 const CHECK = 8; // the page with the question, after which the reader can go to the problems
 
+/** The last page of every lesson. */
+const interviewPage = (d, x) => ['For the interview', (
+  <>
+    <h3>Go deeper, when you are ready</h3>
+    <p>You don&apos;t need this to solve today&apos;s problems. Open these parts when the idea feels easy, or before an interview.</p>
+    <div className="folds">
+      <Fold title="How to say it in an interview"><Prose text={x.say} /></Fold>
+      <Fold title="More mistakes, in short"><Prose text={x.bugs} /></Fold>
+      <Fold title="Time and memory, for each problem"><Prose text={x.cost} /></Fold>
+      <Fold title="The full proof that it is correct"><Prose text={x.why} /></Fold>
+      <Fold title="From the slow way to this idea, on today's problems"><Prose text={x.steps} /></Fold>
+      <Fold title="The idea in more detail"><Prose text={x.idea} /></Fold>
+      <Fold title="Another worked example"><Prose text={x.walk} /></Fold>
+      <Fold title="Variations you may meet"><Prose text={x.vary} /></Fold>
+      <Fold title="When to use something else"><Prose text={x.when} /></Fold>
+      <Fold title="Tips for writing the code"><Prose text={d.tip} /></Fold>
+      <Fold title="A question an interviewer may ask"><Prose text={d.check} /><Fold title="Show the answer"><Prose text={x.ans} /></Fold></Fold>
+    </div>
+  </>
+)];
+
 function pagesOf(day) {
   const d = DAYS[day], x = lessons[day], b = basics[day];
+  const interview = interviewPage(d, x);
+  if (worked[day]) return [...workedPages(worked[day], b.growth), interview];
   return [
     ['The idea', (
       <>
@@ -82,25 +106,7 @@ function pagesOf(day) {
       </>
     )],
     ['Check yourself', <><h3>One question</h3><Quiz quiz={b.quiz} turn={Number(day)} /></>],
-    ['For the interview', (
-      <>
-        <h3>Go deeper, when you are ready</h3>
-        <p>You don&apos;t need this to solve today&apos;s problems. Open these parts when the idea feels easy, or before an interview.</p>
-        <div className="folds">
-          <Fold title="How to say it in an interview"><Prose text={x.say} /></Fold>
-          <Fold title="More mistakes, in short"><Prose text={x.bugs} /></Fold>
-          <Fold title="Time and memory, for each problem"><Prose text={x.cost} /></Fold>
-          <Fold title="The full proof that it is correct"><Prose text={x.why} /></Fold>
-          <Fold title="From the slow way to this idea, on today's problems"><Prose text={x.steps} /></Fold>
-          <Fold title="The idea in more detail"><Prose text={x.idea} /></Fold>
-          <Fold title="Another worked example"><Prose text={x.walk} /></Fold>
-          <Fold title="Variations you may meet"><Prose text={x.vary} /></Fold>
-          <Fold title="When to use something else"><Prose text={x.when} /></Fold>
-          <Fold title="Tips for writing the code"><Prose text={d.tip} /></Fold>
-          <Fold title="A question an interviewer may ask"><Prose text={d.check} /><Fold title="Show the answer"><Prose text={x.ans} /></Fold></Fold>
-        </div>
-      </>
-    )],
+    interview,
   ];
 }
 

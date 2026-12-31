@@ -484,6 +484,7 @@ td:first-child { white-space: nowrap; }
 .whys li { counter-increment: why; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 14px; }
 .whys li::before { content: counter(why); grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tint); color: var(--main); font-weight: 600; font-size: 16px; }
 .whys p { margin: 0; color: var(--soft); }
+.ideas p { color: inherit; }
 .lines { display: grid; gap: .9em; }
 .lines dt { overflow-x: auto; }
 .signs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.1em 1.6em; margin: 1.2em 0; }
@@ -520,6 +521,10 @@ td:first-child { white-space: nowrap; }
 .stage { display: grid; gap: 16px; align-content: center; min-height: 230px; padding: 24px clamp(12px, 3vw, 28px); border-radius: 10px; background: var(--pane); line-height: 1.3; }
 .vrow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; justify-items: center; }
 .vrow > p { margin: 0; font-size: 14px; color: var(--soft); }
+.running { padding-inline: 0; }
+.running .line { display: block; padding-inline: 16px; border-left: 3px solid transparent; }
+.running .now { border-color: var(--main); background: var(--tint); }
+.quiz + .quiz { margin-top: 1.8em; padding-top: 1.6em; border-top: 1px solid var(--line); }
 .cells { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: start; }
 .cell { display: grid; justify-items: center; gap: 4px; }
 .cell b { display: grid; place-items: center; min-width: 46px; height: 46px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }

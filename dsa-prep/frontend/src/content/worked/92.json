@@ -1,0 +1,676 @@
+{
+ "growth": [
+  "n",
+  "n",
+  "log"
+ ],
+ "brief": {
+  "one": "If a list changes all the time, and you need sums from it, keep the sums of small and large blocks.",
+  "steps": [
+   "Each place i keeps the sum of a block that ends at i. The last 1 in the bits of i says how long it is.",
+   "For a sum: jump down, and take away the last 1 each time.",
+   "For a change: jump up, and add the last 1 each time."
+  ]
+ },
+ "short": {
+  "pattern": "Changes and sums are mixed.",
+  "best": "Blocks of 1, 2, 4, 8 items: a sum needs only a few of them.",
+  "cost": "For a million items, about 20 steps for each sum and each change."
+ },
+ "life": [
+  [
+   "A company with teams",
+   "Each team leader knows the sales of the team. The boss adds a few teams, and does not ask each seller."
+  ],
+  [
+   "Money in your purse",
+   "To pay 13, you take a 10, a 2 and a 1, and not 13 single coins."
+  ],
+  [
+   "A step counter",
+   "It shows your steps for this week, although new steps come all the time."
+  ],
+  [
+   "A table in sport",
+   "After each result, everybody wants to know: on which place am I now?"
+  ]
+ ],
+ "pattern": {
+  "title": "Sums of blocks, large and small",
+  "picture": "A shop writes down its sales every day. The boss often asks: \"How much did we sell from day 1 until day 13?\" And sometimes a number was wrong and must be changed. So the shop keeps some extra sums: for some days, the last 2 days, for others the last 4 or the last 8. For day 13, the boss adds only three numbers: the block for the days 1 to 8, the block for the days 9 to 12, and day 13 alone. If one day changes, only a few of the blocks must be changed too.",
+  "text": [
+   "You know two simple ways. A **list**: a change is fast, but a sum is slow. **Prefix sums**: a sum is fast, but after a change, all sums behind it are wrong.",
+   "A **Fenwick tree** is in the middle: both take about log₂ n steps.",
+   "Place i of the tree holds the sum of a block that **ends at i**. How long is it? Write i in bits, and look at the **last 1**. 6 is 110, and the last 1 is worth 2. So the block has 2 items: 5 and 6. And 8 is 1000, so its block has 8 items.",
+   "**For a sum up to i:** take the block at i, and jump to the place just before it. This means: take the last 1 away. 7 = 111, then 6 = 110, then 4 = 100, then 0.",
+   "**For a change at i:** all blocks that contain i must change. You find the next one if you add the last 1 to i. 3, then 4, then 8.",
+   "In code, the last 1 is **i & -i**. The places begin with **1**, not with 0."
+  ],
+  "rows": [
+   [
+    "place",
+    "1 2 3 4 5 6 7 8"
+   ],
+   [
+    "last 1 = length of the block",
+    "1 2 1 4 1 2 1 8"
+   ],
+   [
+    "list",
+    "3 1 4 1 5 9 2 6"
+   ],
+   [
+    "sums of the blocks",
+    "3 4 4 9 5 14 2 31"
+   ]
+  ],
+  "why": [
+   "**Why do the blocks fit together without gaps?** Look at the sum up to 7. The block at 7 holds only item 7. The block at 6 holds 5 and 6. The block at 4 holds 1 to 4. Each block begins just behind the end of the next one, so each item is there exactly once.",
+   "**Why so few steps?** A number up to a million has at most 20 bits. Each step takes one 1 away."
+  ],
+  "words": [
+   [
+    "Fenwick tree",
+    "Named after Peter Fenwick. It is also called a binary indexed tree."
+   ],
+   [
+    "Last 1",
+    "The value of the last 1 in the bits: for 12 = 1100, it is 4."
+   ],
+   [
+    "Prefix",
+    "The items from the beginning up to a place."
+   ],
+   [
+    "Segment tree",
+    "A bigger relative. It can also answer \"the largest in a part\"."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The values **change**\", and \"sum from a to b\", many times and mixed",
+    "A Fenwick tree."
+   ],
+   [
+    "\"How many **smaller** numbers stand behind (or before) each one?\"",
+    "Counters for the values in a Fenwick tree."
+   ],
+   [
+    "\"Count the pairs that stand in the wrong order\"",
+    "The same with counters, or merge sort."
+   ],
+   [
+    "\"What is my place now?\" after every new result",
+    "Counters again."
+   ]
+  ],
+  "other": [
+   [
+    "The list never changes",
+    "**Prefix sums**. They are simpler and faster."
+   ],
+   [
+    "All changes come first, and then one question",
+    "A **difference list**, and one walk."
+   ],
+   [
+    "\"The **largest** number from a to b\", and the list changes",
+    "A **segment tree**."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "A game has 100,000 players. Points change all the time, and you often ask: how many players have less than 500 points?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "One counter for each number of points. The counters change, and you ask for a sum from the beginning."
+   },
+   {
+    "ask": "You have the temperatures of last year, and get many questions about the sum from day a to day b.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "Last year does not change any more. Prefix sums are enough."
+   },
+   {
+    "ask": "Books come into a row one after the other. After each one: how many books before it are thicker?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Count the thicknesses that you have seen. Changes and sums are mixed."
+   }
+  ]
+ },
+ "story": {
+  "title": "Sales that change",
+  "text": [
+   "A shop has the sales of 8 days: 3, 1, 4, 1, 5, 9, 2, 6. **Two things happen again and again: somebody asks for the sum from day 1 to day i, or the number of one day changes. Both must be fast.**",
+   "We ask for the sum up to day 7. Then day 3 gets 2 more. Then we ask again."
+  ],
+  "rows": [
+   [
+    "day 1 to 8",
+    "3^1 1^2 4^3 1^4 5^5 9^6 2^7 6^8"
+   ]
+  ],
+  "hand": [
+   "The sum up to day 7 is 3 + 1 + 4 + 1 + 5 + 9 + 2 = 25.",
+   "Day 3 changes from 4 to 6.",
+   "Now the sum up to day 7 is 27.",
+   "For 8 days, this is easy. But think of a million days, and a million questions."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Only the list",
+   "text": [
+    "Keep the list as it is. For a change, change one number. For a sum, add all numbers from the beginning."
+   ],
+   "code": "add(i, extra)\n    list[i] = list[i] + extra\nsum(i)\n    total = 0\n    for each place k from 1 to i\n        total = total + list[k]\n    return total",
+   "after": [
+    "**A change is perfect:** one step.",
+    "**A sum is slow.** With 100,000 days and 100,000 questions, that is up to 10 billion steps.",
+    "**What is the waste?** We add the same numbers again and again."
+   ],
+   "cost": [
+    "O(n)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Prefix sums",
+   "text": [
+    "Prepare all sums from the beginning. Then a question is only one look. But after a change on day 3, all sums from day 3 on are wrong."
+   ],
+   "code": "add(i, extra)\n    for each place k from i to n\n        prefix[k] = prefix[k] + extra\nsum(i)\n    return prefix[i]",
+   "after": [
+    "**A sum is perfect:** one step.",
+    "**Now a change is slow:** up to n steps.",
+    "**What do we see?** One way has only blocks of length 1, and the other one only blocks from the very beginning. We want blocks in between."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(log n)",
+  "O(n)"
+ ],
+ "idea": [
+  [
+   "What would be a good middle way?",
+   "Blocks of 1, 2, 4, 8 and so on. Every length can be put together from a few of them."
+  ],
+  [
+   "How long is the block that ends at i?",
+   "As long as the last 1 in the bits of i is worth."
+  ],
+  [
+   "How do we get a sum?",
+   "Take the block at i, then go to i minus its length, until we are at 0."
+  ],
+  [
+   "How do we make a change?",
+   "Go to i plus its length, again and again. These are exactly the blocks that contain i."
+  ]
+ ],
+ "code": "function sum(i)\n    total = 0\n    while i > 0\n        total = total + tree[i]\n        i = i - lastOne(i)\n    return total\nfunction add(i, extra)\n    while i <= n\n        tree[i] = tree[i] + extra\n        i = i + lastOne(i)",
+ "run": [
+  {
+   "lines": [
+    1
+   ],
+   "say": "Each place of the tree holds the sum of a small block that ends there. For example, place 4 holds 3 + 1 + 4 + 1 = 9, and place 7 holds only the 2.",
+   "rows": [
+    [
+     "list, with its places",
+     "*3^1 *1^2 *4^3 *1^4 5^5 9^6 2^7 6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 4^3 *9^4 5^5 14^6 2^7 31^8"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "sum(7): begin at place 7. Tree 7 holds 2, the sum of only place 7. The total is 2. 7 in bits is 111. Without its last 1, that is 110 = 6.",
+   "rows": [
+    [
+     "list, with its places",
+     "3^1 1^2 4^3 1^4 5^5 9^6 *2^7 6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 4^3 9^4 5^5 14^6 *2^7 31^8"
+    ],
+    [
+     "vars",
+     "i=7 total=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "Tree 6 holds 14, the sum of the places 5 to 6. The total is 16. 6 in bits is 110. Without its last 1, that is 100 = 4.",
+   "rows": [
+    [
+     "list, with its places",
+     "3^1 1^2 4^3 1^4 *5^5 *9^6 2^7 6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 4^3 9^4 5^5 *14^6 2^7 31^8"
+    ],
+    [
+     "vars",
+     "i=6 total=16"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "Tree 4 holds 9, the sum of the places 1 to 4. The total is 25. 4 in bits is 100. Without its last 1, that is 0, so we are done.",
+   "rows": [
+    [
+     "list, with its places",
+     "*3^1 *1^2 *4^3 *1^4 5^5 9^6 2^7 6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 4^3 *9^4 5^5 14^6 2^7 31^8"
+    ],
+    [
+     "vars",
+     "i=4 total=25"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "add(3, 2): place 3 grows from 4 to 6. All blocks with place 3 must grow too. Tree 3 becomes 6. The last 1 of 11 is worth 1. So the next one is 3 + 1 = 4.",
+   "rows": [
+    [
+     "list, with its places",
+     "3^1 1^2 *6^3 1^4 5^5 9^6 2^7 6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 *6^3 9^4 5^5 14^6 2^7 31^8"
+    ],
+    [
+     "vars",
+     "i=3 extra=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "Tree 4 becomes 11. The last 1 of 100 is worth 4. So the next one is 4 + 4 = 8.",
+   "rows": [
+    [
+     "list, with its places",
+     "*3^1 *1^2 *6^3 *1^4 5^5 9^6 2^7 6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 6^3 *11^4 5^5 14^6 2^7 31^8"
+    ],
+    [
+     "vars",
+     "i=4 extra=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "Tree 8 becomes 33. The last 1 of 1000 is worth 8. So the next one is 8 + 8 = 16, and that is outside. Done.",
+   "rows": [
+    [
+     "list, with its places",
+     "*3^1 *1^2 *6^3 *1^4 *5^5 *9^6 *2^7 *6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 6^3 11^4 5^5 14^6 2^7 *33^8"
+    ],
+    [
+     "vars",
+     "i=8 extra=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Only three places of the tree changed: 3, 4 and 8. If we ask for sum(7) again, we get 2 + 14 + 11 = 27, and this is right.",
+   "rows": [
+    [
+     "list, with its places",
+     "*3^1 *1^2 *6^3 *1^4 *5^5 *9^6 *2^7 6^8"
+    ],
+    [
+     "sums of the blocks",
+     "3^1 4^2 6^3 11^4 5^5 14^6 2^7 33^8"
+    ],
+    [
+     "vars",
+     "total=27"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "while i > 0",
+   "Place 0 is not used. When we are there, everything is added."
+  ],
+  [
+   "i = i - lastOne(i)",
+   "Jump over the whole block. In real code: i -= i & -i."
+  ],
+  [
+   "while i <= n",
+   "Now we go up, to larger and larger blocks."
+  ],
+  [
+   "i = i + lastOne(i)",
+   "The next larger block that also contains our place. In real code: i += i & -i."
+  ]
+ ],
+ "time": [
+  "**A sum:** each step takes one 1 away from the bits of i. So there are at most log₂ n + 1 steps: **O(log n)**.",
+  "**A change:** each step at least doubles the last 1. So this is also **O(log n)**.",
+  "**In numbers:** with n = 100,000 and 100,000 operations, that is less than 2 million steps, and not 10 billion.",
+  "**Make the tree:** n times add, so O(n log n)."
+ ],
+ "space": [
+  "The tree has one number for each place: **O(n)**.",
+  "If the places are values up to a billion, sort the values first, and use their numbers 1, 2, 3 and so on. Then n places are enough."
+ ],
+ "say": "The updates and the sum queries are mixed, so prefix sums would need O(n) for each update. I use a Fenwick tree. Each index stores the sum of a block whose length is its lowest set bit. A query removes the lowest set bit at each step, and an update adds it. So both take O(log n), with O(n) space.",
+ "tips": [
+  [
+   "First ask: does anything change?",
+   "If not, use prefix sums. Don’t use a big tool for a small job."
+  ],
+  [
+   "Begin with place 1",
+   "If your places begin with 0, add 1 at both functions. From 0, the way up would never move."
+  ],
+  [
+   "Learn only two lines",
+   "Down for a sum: i -= i & -i. Up for a change: i += i & -i. The rest is a simple loop."
+  ],
+  [
+   "A part from a to b",
+   "It is sum(b) - sum(a - 1), just as with prefix sums."
+  ],
+  [
+   "Think in counters",
+   "If you ask \"how many are smaller?\", let each place be a value, and store how often you saw it."
+  ]
+ ],
+ "skeleton": {
+  "code": "add(i, extra)\n    while i <= n\n        tree[i] += extra\n        i += i & -i\nsum(i)\n    total = 0\n    while i > 0\n        total += tree[i]\n        i -= i & -i\n    return total",
+  "change": [
+   [
+    "Set a place to a value",
+    "Use add with the difference: new value minus old value."
+   ],
+   [
+    "Count smaller ones",
+    "sum(value - 1), and then add(value, 1)."
+   ],
+   [
+    "Change a whole part, ask for one place",
+    "add(a, extra) and add(b + 1, -extra). The value at i is then sum(i)."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Using place 0",
+   "add(0, ...) never ends: the last 1 of 0 is 0, so i stays 0 for ever.",
+   "Move all places by 1."
+  ],
+  [
+   "add gets the new value",
+   "Day 3 was 4 and becomes 6. If you call add(3, 6), the day counts as 10.",
+   "Call add with the difference: 6 - 4 = 2."
+  ],
+  [
+   "Only the tree changes, but not the list",
+   "With the next change of the same day, you compute the difference with an old value.",
+   "Keep the list too, and change both."
+  ],
+  [
+   "The values are too large for places",
+   "With a value of a billion, the tree would need a billion places.",
+   "Sort the different values, and use their numbers in this order."
+  ]
+ ],
+ "more": {
+  "title": "How many smaller numbers stand behind?",
+  "text": [
+   "The list is 3, 1, 4, 2. **For each number: how many smaller numbers stand behind it?**",
+   "Go from right to left. Then everything that we have seen stands behind the current number. Use one counter for each value. The question is: what is the sum of all counters below my value? And then my own counter changes. Sums and changes are mixed, so we need a Fenwick tree."
+  ],
+  "code": "function smallerBehind(list)\n    counters = Fenwick tree with zeros\n    for each place i from right to left\n        answer[i] = sum(list[i] - 1) of the counters\n        add(list[i], 1) to the counters\n    return answer",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "There is one counter for each possible value. It says how often we have seen this value. We draw the counters themselves. In the code, they are inside a Fenwick tree.",
+    "rows": [
+     [
+      "list",
+      "3 1 4 2"
+     ],
+     [
+      "counters for 1 to 4",
+      "0^1 0^2 0^3 0^4"
+     ],
+     [
+      "answer",
+      ". . . ."
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4,
+     5
+    ],
+    "say": "The number is 2. Add the counters below 2: that makes 0. So 0 smaller numbers stand behind it. Then the counter of 2 becomes 1.",
+    "rows": [
+     [
+      "list",
+      "3 1 4 *2"
+     ],
+     [
+      "counters for 1 to 4",
+      "0^1 *1^2 0^3 0^4"
+     ],
+     [
+      "answer",
+      ". . . 0"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4,
+     5
+    ],
+    "say": "The number is 4. Add the counters below 4: that makes 1. So 1 smaller number stands behind it. Then the counter of 4 becomes 1.",
+    "rows": [
+     [
+      "list",
+      "3 1 *4 ~2"
+     ],
+     [
+      "counters for 1 to 4",
+      "0^1 1^2 0^3 *1^4"
+     ],
+     [
+      "answer",
+      ". . 1 0"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4,
+     5
+    ],
+    "say": "The number is 1. Nothing is smaller than 1. So 0 smaller numbers stand behind it. Then the counter of 1 becomes 1.",
+    "rows": [
+     [
+      "list",
+      "3 *1 ~4 ~2"
+     ],
+     [
+      "counters for 1 to 4",
+      "*1^1 1^2 0^3 1^4"
+     ],
+     [
+      "answer",
+      ". 0 1 0"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4,
+     5
+    ],
+    "say": "The number is 3. Add the counters below 3: that makes 2. So 2 smaller numbers stand behind it. Then the counter of 3 becomes 1.",
+    "rows": [
+     [
+      "list",
+      "*3 ~1 ~4 ~2"
+     ],
+     [
+      "counters for 1 to 4",
+      "1^1 1^2 *1^3 1^4"
+     ],
+     [
+      "answer",
+      "2 0 1 0"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "The answer is 2, 0, 1, 0. Behind the 3 stand two smaller numbers, 1 and 2. Behind the 4 stands only the 2.",
+    "rows": [
+     [
+      "list",
+      "3 1 4 2"
+     ],
+     [
+      "answer",
+      "2 0 1 0"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Each number needs one sum and one change: **O(n log n)** time, and O(n) memory if you number the values.",
+   "Comparing all pairs would be O(n²)."
+  ]
+ },
+ "practice": [
+  [
+   "Count of Smaller Numbers After Self",
+   "This is the question from \"One more trick\".",
+   [
+    "Go from right to left, and count the values that you have seen.",
+    "The answer for x is the sum of all counters below x.",
+    "There are negative values too. Move them all up, or number the sorted values."
+   ]
+  ],
+  [
+   "Reverse Pairs",
+   "Count the pairs in which the first number is more than two times the second one.",
+   [
+    "Go from left to right. For the current number x, which numbers before it are larger than 2 × x?",
+    "Keep counters of the values that you have seen. The answer is \"all so far\" minus \"those up to 2 × x\".",
+    "Number the sorted values, and find the place of 2 × x with binary search. Use 64-bit numbers for 2 × x. Merge sort is another good way."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "How many items are in the block at place 12? In bits, 12 is 1100.",
+   "options": [
+    "4",
+    "12",
+    "1"
+   ],
+   "why": "The last 1 is worth 4. So the block holds the items 9 to 12."
+  },
+  {
+   "ask": "Which places does sum(6) read?",
+   "options": [
+    "6 and 4",
+    "6, 5, 4, 3, 2 and 1",
+    "Only 6"
+   ],
+   "why": "6 = 110. Without the last 1, it is 100 = 4. Then 0."
+  },
+  {
+   "ask": "Place 5 changes, and n is 8. Which places of the tree change?",
+   "options": [
+    "5, 6 and 8",
+    "Only 5",
+    "5, 6, 7 and 8"
+   ],
+   "why": "5 + 1 = 6, and 6 + 2 = 8. The block at 7 holds only item 7."
+  },
+  {
+   "ask": "The list never changes, and there are many questions about sums. What do you use?",
+   "options": [
+    "Prefix sums",
+    "A Fenwick tree",
+    "A new loop for each question"
+   ],
+   "why": "Prefix sums answer in one step, and they are simpler."
+  }
+ ]
+}

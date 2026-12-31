@@ -1,0 +1,642 @@
+{
+ "growth": [
+  "n2",
+  "n",
+  "n"
+ ],
+ "brief": {
+  "one": "If a list with n places holds the numbers 1 to n, each number has its own place. So the list can keep notes about itself.",
+  "steps": [
+   "Check: are all values between 1 and n?",
+   "Value v belongs to place v - 1. That is its home.",
+   "Leave a mark at the home, or bring the value home."
+  ]
+ },
+ "short": {
+  "pattern": "The value tells you a place in the same list.",
+  "best": "A minus sign at place v - 1 means: v was seen.",
+  "cost": "One step for each value, and no extra memory."
+ },
+ "life": [
+  [
+   "Hooks with names",
+   "In a kindergarten, each child has a hook with a name. One look at the hooks tells you who is missing."
+  ],
+  [
+   "A key board",
+   "Key 7 hangs on hook 7. An empty hook shows which key is gone, without any list."
+  ],
+  [
+   "An advent calendar",
+   "Door 12 is open, so day 12 is done. The calendar itself is the note."
+  ],
+  [
+   "Numbered lockers",
+   "You find your locker by its number. Nobody has to search from the first one."
+  ]
+ ],
+ "pattern": {
+  "title": "The list is its own notebook",
+  "picture": "A hotel has the rooms 1 to 6. The guests have cards with numbers from 1 to 6. When a guest with card 4 comes, you put a sticker on the door of room 4. If there is a sticker already, somebody with card 4 was here before. At the end, the doors without a sticker show which numbers never came. You didn’t need a notebook: the doors were your notebook.",
+  "text": [
+   "Normally, you remember with a **set** what you have seen. That needs extra memory.",
+   "But if the values go from **1 to n**, and the list has **n places**, there is a place for each value: value v belongs to place v - 1. We call it the **home** of v.",
+   "There are two ways to use this:",
+   "**1. Leave a mark.** Make the value at the home negative. The number is still there: you only have to read it without its sign.",
+   "**2. Bring everybody home.** Swap each value to its home. Then look at who is at the wrong place.",
+   "Both ways change the list. **Ask first if this is allowed.**"
+  ],
+  "rows": [
+   [
+    "place",
+    "1 2 3 *4 5 6"
+   ],
+   [
+    "list, after somebody with 4 came",
+    "5 2 4 *-2 1 4"
+   ]
+  ],
+  "why": [
+   "**Why does the minus not destroy anything?** All values are positive at the beginning. So the sign was free. |-4| is still 4.",
+   "**Why is swapping home fast?** There is a loop inside a loop, but each swap brings one value home for ever. So there are at most n swaps in all."
+  ],
+  "words": [
+   [
+    "Home",
+    "Place v - 1 for the value v."
+   ],
+   [
+    "Mark",
+    "A small change that says \"seen\", and that you can undo."
+   ],
+   [
+    "Absolute value",
+    "The number without its sign: |-4| = 4."
+   ],
+   [
+    "In place",
+    "Without a second list."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The numbers are from **1 to n**\", and the list has n places",
+    "Each value has a home."
+   ],
+   [
+    "\"Use only **constant extra memory**\"",
+    "The list itself must keep the notes."
+   ],
+   [
+    "\"Which number is **missing**, and which comes twice?\"",
+    "Marks show both."
+   ],
+   [
+    "\"The smallest positive number that is missing\"",
+    "Only 1 to n are interesting. Bring them home."
+   ]
+  ],
+  "other": [
+   [
+    "The values can be a billion, and the list is short",
+    "There are no homes. Use a **hash set**."
+   ],
+   [
+    "Each number comes two times, only one comes once",
+    "**XOR** of all numbers."
+   ],
+   [
+    "The list must not be changed, and one number comes again",
+    "**Slow and fast** finger, as with a circle in a linked list."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "A class has 30 children with the numbers 1 to 30. You have 30 forms with a number on each. Which children gave no form?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The values are 1 to 30, and there are 30 places. So each value has a home."
+   },
+   {
+    "ask": "Which word comes twice in a text?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "Words are no places. Use a hash set."
+   },
+   {
+    "ask": "Which value from 1 to n comes twice, if you may change the list?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Leave a mark at the home of each value. The second visit finds the mark."
+   }
+  ]
+ },
+ "story": {
+  "title": "Which numbers come twice?",
+  "text": [
+   "A list has 6 places: 5, 2, 4, 2, 1, 4. All values are from 1 to 6. Each value comes once or twice, or not at all. **Find all values that come twice. Use no extra memory for notes. You may change the list.**",
+   "We use this list for the next pages."
+  ],
+  "rows": [
+   [
+    "place",
+    "1 2 3 4 5 6"
+   ],
+   [
+    "list",
+    "5 2 4 2 1 4"
+   ]
+  ],
+  "hand": [
+   "The 5 comes only once.",
+   "The 2 comes again at the fourth place.",
+   "The 4 comes again at the end.",
+   "So the answer is 2 and 4."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Search again for each value",
+   "text": [
+    "For each value, look at all places before it. If the same value is there, it comes twice."
+   ],
+   "code": "twice = empty list\nfor each place i\n    for each place j before i\n        if list[j] == list[i]\n            add list[i] to twice\nreturn twice",
+   "after": [
+    "**It is correct**, and it needs no notes.",
+    "**It is slow.** For 100,000 values, there are about 5 billion comparisons.",
+    "**What is the waste?** We forget what we have seen."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Remember with a set",
+   "text": [
+    "Keep a set with all values that we have seen. If a value is in the set already, it comes twice."
+   ],
+   "code": "seen = empty set\ntwice = empty list\nfor each value v in list\n    if v is in seen\n        add v to twice\n    else\n        add v to seen\nreturn twice",
+   "after": [
+    "**It is correct and fast.** In real work, this is often the best answer.",
+    "**It needs memory** for up to n values.",
+    "**What did we not use?** All values are from 1 to n, and the list has exactly n places. So we have a free note for each value."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "What does the set tell us?",
+   "For each value only yes or no: was it seen?"
+  ],
+  [
+   "How many such notes do we need?",
+   "One for each number from 1 to n. And the list has n places."
+  ],
+  [
+   "Where can we hide a yes or no in a number?",
+   "In its sign. All values are positive, so the sign is free."
+  ],
+  [
+   "What must we not forget?",
+   "To read each value without its sign."
+  ]
+ ],
+ "code": "function seenTwice(list)\n    twice = empty list\n    for each value v in list, without its sign\n        home = v - 1\n        if list[home] is negative\n            add v to twice\n        else\n            make list[home] negative\n    return twice",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "The small numbers below are the names of the places: 1 to 6. Each value has its own place, its home.",
+   "rows": [
+    [
+     "list",
+     "5^1 2^2 4^3 2^4 1^5 4^6"
+    ],
+    [
+     "twice",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    8
+   ],
+   "say": "Value 1 is 5. Its home is place 5. There is no minus yet, so we put one there: 5 was seen.",
+   "rows": [
+    [
+     "list",
+     "5^1 2^2 4^3 2^4 *-1^5 4^6"
+    ],
+    [
+     "twice",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    8
+   ],
+   "say": "Value 2 is 2. Its home is place 2. There is no minus yet, so we put one there: 2 was seen.",
+   "rows": [
+    [
+     "list",
+     "~5^1 *-2^2 4^3 2^4 -1^5 4^6"
+    ],
+    [
+     "twice",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    8
+   ],
+   "say": "Value 3 is 4. Its home is place 4. There is no minus yet, so we put one there: 4 was seen.",
+   "rows": [
+    [
+     "list",
+     "~5^1 ~-2^2 4^3 *-2^4 -1^5 4^6"
+    ],
+    [
+     "twice",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    5,
+    6
+   ],
+   "say": "Value 4 is -2, so without the sign it is 2. Its home is place 2. There is a minus already, so 2 was here before. It comes twice.",
+   "rows": [
+    [
+     "list",
+     "~5^1 *-2^2 ~4^3 -2^4 -1^5 4^6"
+    ],
+    [
+     "twice",
+     "2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    8
+   ],
+   "say": "Value 5 is -1, so without the sign it is 1. Its home is place 1. There is no minus yet, so we put one there: 1 was seen.",
+   "rows": [
+    [
+     "list",
+     "*-5^1 ~-2^2 ~4^3 ~-2^4 -1^5 4^6"
+    ],
+    [
+     "twice",
+     "2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    5,
+    6
+   ],
+   "say": "Value 6 is 4. Its home is place 4. There is a minus already, so 4 was here before. It comes twice.",
+   "rows": [
+    [
+     "list",
+     "~-5^1 ~-2^2 ~4^3 *-2^4 ~-1^5 4^6"
+    ],
+    [
+     "twice",
+     "2 4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "The values 2 and 4 come twice. And look: places 3 and 6 have no minus. So 3 and 6 are missing in the list.",
+   "rows": [
+    [
+     "list",
+     "-5^1 -2^2 *4^3 -2^4 -1^5 *4^6"
+    ],
+    [
+     "twice",
+     "2 4"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "for each value v in list, without its sign",
+   "Somebody may have put a mark here already. The mark is for another value."
+  ],
+  [
+   "home = v - 1",
+   "Value 1 belongs to place 0 in the code, value 2 to place 1, and so on."
+  ],
+  [
+   "if list[home] is negative",
+   "The mark is there. So v was seen before."
+  ],
+  [
+   "make list[home] negative",
+   "Now everybody can see that v was here. The number itself is not lost."
+  ]
+ ],
+ "time": [
+  "**Here:** one step for each value, and each step only looks at two places: **O(n)**.",
+  "**Bringing values home:** a loop inside a loop, but still O(n). Each swap brings one value home, and it never leaves again. So there are at most n swaps.",
+  "**In numbers:** 100,000 values need 100,000 steps, and not 5 billion."
+ ],
+ "space": [
+  "Only a few variables: **O(1)**. The result does not count.",
+  "The price: the list is changed. If necessary, you can remove all minus signs at the end."
+ ],
+ "say": "The values are between 1 and n, so each value maps to an index. I use the sign of the number at that index as a visited flag. If it is already negative, the value is a duplicate. That is O(n) time and O(1) extra space. It changes the input, so I would ask if that is fine.",
+ "tips": [
+  [
+   "Check the range first",
+   "Read the limits. \"1 to n\" together with \"n places\" is the sign for this pattern."
+  ],
+  [
+   "Ask: may I change the list?",
+   "If not, a set is the honest answer. Or use the slow and the fast finger, if exactly one number comes again."
+  ],
+  [
+   "Choose between mark and swap",
+   "If there are negative numbers or zeros, marks with a minus don’t work. Then bring the values home."
+  ],
+  [
+   "Write a helper for the home",
+   "home(v) = v - 1. Then the \"minus 1\" stands only at one place."
+  ],
+  [
+   "Need a counter and not only yes or no?",
+   "Add n + 1 for each visit. The counter is the value divided by n + 1, and the old value is the rest."
+  ]
+ ],
+ "skeleton": {
+  "code": "for each value v (without its mark)\n    look at the place home(v)\n    if there is a mark: v was seen before\n    else: put the mark there\nlook for places with or without a mark",
+  "change": [
+   [
+    "Missing numbers",
+    "After the marks, take all places without a mark."
+   ],
+   [
+    "There are values without a home",
+    "Bring the others home by swaps, and leave these where they are."
+   ],
+   [
+    "The list must not change",
+    "Read the list as arrows: from i to list[i]. The number that comes twice is the entrance of a circle."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Using a marked value as a place",
+   "The value is -4, and place -5 does not exist. The program stops with an error.",
+   "Always read the value without its sign."
+  ],
+  [
+   "Making a negative value negative again",
+   "Minus and minus is plus: the mark is gone. After three visits, everything is wrong.",
+   "Only set the mark if it is not there yet."
+  ],
+  [
+   "Swapping without asking for equal values",
+   "At place 1 is a 3, and at place 3 is a 3 too. The program swaps them for ever.",
+   "Stop if the home has the right value already."
+  ],
+  [
+   "Changing list[i] too early in a swap",
+   "You write list[i] first, and then use list[i] to find the home. Now it is another place.",
+   "Save the home in a variable before the swap."
+  ]
+ ],
+ "more": {
+  "title": "The smallest missing number",
+  "text": [
+   "The list is 3, 5, -2, 1, 2, 9. **Which is the smallest number from 1 on that is not in the list?**",
+   "Here are negative and large numbers too, so marks with a minus don’t work. But with 6 places, the answer can only be 1 to 7. So all other values are not interesting. We bring the values 1 to 6 home."
+  ],
+  "code": "function firstMissing(list)\n    for each place i\n        while list[i] is from 1 to n, and not at home, and its home has another value\n            swap list[i] with the value at its home\n    for each place i\n        if list[i] is not i + 1\n            return i + 1\n    return n + 1",
+  "run": [
+   {
+    "lines": [
+     1
+    ],
+    "say": "There are 6 places. We want 1 on place 1, 2 on place 2, and so on. The values -2 and 9 have no home here.",
+    "rows": [
+     [
+      "list",
+      "~3^1 ~5^2 ~-2^3 ~1^4 ~2^5 ~9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "say": "At place 1 is 3. Its home is place 3. Swap: now 3 is at home, and -2 comes to place 1.",
+    "rows": [
+     [
+      "list",
+      "*-2^1 ~5^2 *3^3 ~1^4 ~2^5 ~9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     2
+    ],
+    "say": "The value -2 has no home here. Leave it, and go on.",
+    "rows": [
+     [
+      "list",
+      "*-2^1 ~5^2 3^3 ~1^4 ~2^5 ~9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "say": "At place 2 is 5. Its home is place 5. Swap: now 5 is at home, and 2 comes to place 2.",
+    "rows": [
+     [
+      "list",
+      "~-2^1 *2^2 3^3 ~1^4 *5^5 ~9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     2
+    ],
+    "say": "Place 2 has its own value now. Go on.",
+    "rows": [
+     [
+      "list",
+      "~-2^1 *2^2 3^3 ~1^4 5^5 ~9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     4
+    ],
+    "say": "At place 4 is 1. Its home is place 1. Swap: now 1 is at home, and -2 comes to place 4.",
+    "rows": [
+     [
+      "list",
+      "*1^1 2^2 3^3 *-2^4 5^5 ~9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     2
+    ],
+    "say": "The value -2 has no home here. Leave it, and go on.",
+    "rows": [
+     [
+      "list",
+      "1^1 2^2 3^3 *-2^4 5^5 ~9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     2
+    ],
+    "say": "The value 9 has no home here. Leave it, and go on.",
+    "rows": [
+     [
+      "list",
+      "1^1 2^2 3^3 ~-2^4 5^5 *9^6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7
+    ],
+    "say": "Now look from the left: 1, 2 and 3 are at home. But at place 4 is no 4. So 4 is the smallest missing number.",
+    "rows": [
+     [
+      "list",
+      "1^1 2^2 3^3 *-2^4 5^5 ~9^6"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Each swap brings one value home for ever: **O(n)** time, and **O(1)** memory.",
+   "If all places are right, the numbers 1 to n are there, and the answer is n + 1."
+  ]
+ },
+ "practice": [
+  [
+   "Find All Duplicates in an Array",
+   "This is the question of this lesson.",
+   [
+    "The values are 1 to n. Which place belongs to the value v?",
+    "Make the value at this place negative.",
+    "If it is negative already, v comes the second time."
+   ]
+  ],
+  [
+   "Find the Duplicate Number",
+   "One number comes again, perhaps several times. You must not change the list.",
+   [
+    "No marks and no swaps are allowed. Read the list as arrows: from place i to place list[i].",
+    "Two places have the same value, so two arrows lead to the same place. The way goes into a circle.",
+    "Use a slow and a fast finger until they meet. Then start one of them at the beginning again, and take single steps."
+   ]
+  ],
+  [
+   "First Missing Positive",
+   "This is the question from \"One more trick\".",
+   [
+    "With n numbers, the answer is between 1 and n + 1.",
+    "Bring each value from 1 to n to its home by swaps.",
+    "Then find the first place with a wrong value."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "A list has 8 places and values from 1 to 8. Where is the home of the value 3, if the first place is 0?",
+   "options": [
+    "Place 2",
+    "Place 3",
+    "Place 4"
+   ],
+   "why": "Value v belongs to place v - 1."
+  },
+  {
+   "ask": "You read the value -6. What does the minus say?",
+   "options": [
+    "The value that belongs to this place was seen",
+    "The 6 comes twice",
+    "The value is broken"
+   ],
+   "why": "The mark is about the place, and not about the number 6 that stands there."
+  },
+  {
+   "ask": "All marks are set. Place 5 (the first place is 1) has a positive value. What do you know?",
+   "options": [
+    "5 is missing in the list",
+    "5 comes twice",
+    "Nothing"
+   ],
+   "why": "Nobody came to mark the home of 5."
+  },
+  {
+   "ask": "Why is bringing home by swaps O(n), although there is a loop inside a loop?",
+   "options": [
+    "Each swap brings one value home for ever",
+    "The inner loop never runs",
+    "The list is sorted"
+   ],
+   "why": "There are only n homes, so at most n swaps in all."
+  }
+ ]
+}

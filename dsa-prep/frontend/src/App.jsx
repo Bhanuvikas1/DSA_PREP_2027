@@ -14,7 +14,7 @@ import ProfilePage from './pages/ProfilePage.jsx';
 import PublicProfilePage from './pages/PublicProfilePage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import RevisionPage from './pages/RevisionPage.jsx';
-import TopBar from './components/TopBar.jsx';
+import TopBar, { Sidebar } from './components/TopBar.jsx';
 import StartPage from './pages/StartPage.jsx';
 import Tour from './components/Tour.jsx';
 import WelcomePage from './pages/WelcomePage.jsx';
@@ -81,9 +81,11 @@ function Site({ path }) {
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
+  const menuPage = contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first;
   return (
     <div className="app">
-      <TopBar page={contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first} path={path} />
+      <TopBar page={menuPage} path={path} />
+      <Sidebar page={menuPage} />
       <div className="page"><Suspense fallback={<main className="band"><p className="in">Loading…</p></main>}>{page}</Suspense></div>
       <Tour path={path} />
     </div>

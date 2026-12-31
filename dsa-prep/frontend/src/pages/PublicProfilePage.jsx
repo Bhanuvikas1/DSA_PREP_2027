@@ -2,18 +2,18 @@ import { useEffect, useState } from 'react';
 import { fetchPublicProfile } from '../api/profile.js';
 import Banner from '../components/Banner.jsx';
 import Icon from '../components/Icon.jsx';
-import SolvedRing from '../components/SolvedRing.jsx';
+import SolvedWheel from '../components/SolvedWheel.jsx';
 import { LAST_DAY, unitOf } from '../domain/plan.js';
 import { leetcodeLink, resultsOf } from '../domain/profile.js';
 import { useAccount } from '../state/account.js';
 
 function Numbers({ results, unit }) {
-  const { levels, points, daysDone, studyDays, longestStreak } = results;
+  const { allPatterns, levels, points, daysDone, studyDays, longestStreak } = results;
   return (
     <section className="numbers trio" aria-label="Results">
       <div className="card">
         <h3>Problems solved</h3>
-        <SolvedRing levels={levels} />
+        <SolvedWheel patterns={allPatterns} levels={levels} />
       </div>
       <div className="card">
         <h2><b>{points}</b> points</h2>

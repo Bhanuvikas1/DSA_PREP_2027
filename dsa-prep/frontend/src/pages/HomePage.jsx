@@ -12,7 +12,7 @@ import PlanGrid from '../components/PlanGrid.jsx';
 import PlanSettings from '../components/PlanSettings.jsx';
 import Icon from '../components/Icon.jsx';
 import { Paged } from '../components/Pager.jsx';
-import SolvedRing from '../components/SolvedRing.jsx';
+import SolvedWheel from '../components/SolvedWheel.jsx';
 import ScientistCard from '../components/ScientistCard.jsx';
 import { scientistOf } from '../domain/scientists.js';
 
@@ -49,7 +49,7 @@ function Numbers() {
   return (
     <section className="card numbers" data-tour="numbers" aria-label="Your progress">
       <h3>Problems solved</h3>
-      <SolvedRing levels={byDifficulty(progress)} isReady={progress.ready} />
+      <SolvedWheel patterns={byPattern(progress)} levels={byDifficulty(progress)} isReady={progress.ready} />
       <dl>
         <div><dt>Points</dt><dd>{show(points.total)}</dd><dd>{show(points.problems)} from problems, {show(points.contests)} from <a href="#/contests">contests</a></dd></div>
         <div><dt>{unitOf(progress) === 'day' ? 'Days' : 'Lessons'} done</dt><dd>{show(daysDone)}</dd><dd>of {studyDays}, with {show(explained)} {explained === 1 ? 'problem' : 'problems'} explained</dd></div>

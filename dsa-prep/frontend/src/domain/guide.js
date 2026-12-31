@@ -163,9 +163,9 @@ export function chaptersOf(progress) {
           steps: ['Start when you have a quiet hour. The clock can\u2019t be stopped.', 'Submit as often as you like. Your best try counts.', 'The solutions open at the end.'], href: '#/contests', link: 'Choose a contest',
         },
         {
-          id: 'points', title: 'Points and progress', alt: 'A ring with the solved problems, and boxes for easy, medium and hard',
+          id: 'points', title: 'Points and progress', alt: 'A wheel with one slice for each pattern, and bars for easy, medium and hard',
           text: `Each problem of the plan that you solve gives ${POINTS_PER_PROBLEM} points. A contest gives up to ${MAX_POINTS.reduce((a, b) => a + b)}: ${MAX_POINTS.join(', ')} for its three problems.`,
-          steps: ['See your points and your progress on Home.', 'Point at a part of the ring, or tap it, to see how many easy, medium or hard problems you have solved.'], tip: 'You also get some points for a contest problem when only a part of the tests pass.', href: '#/', link: 'See your points',
+          steps: ['See your points and your progress on Home.', 'Each slice of the wheel is a pattern, and it fills up while you solve its problems. Point at a slice, or tap it, to see its easy, medium and hard problems.'], tip: 'You also get some points for a contest problem when only a part of the tests pass.', href: '#/', link: 'See your points',
         },
       ],
     },

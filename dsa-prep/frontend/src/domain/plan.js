@@ -212,18 +212,21 @@ export function totals(progress) {
 /** The tip for a day, as { title, text }. */
 export const tipOf = (day) => tips[day - 1];
 
+/** How many of these problems are solved at each difficulty, as { name, total, solved }. */
+const levelsOf = (progress, ids) => Object.values(DIFFICULTY).map(([name]) => {
+  const own = ids.filter((id) => PROBLEMS[id].difficulty === name);
+  return { name, total: own.length, solved: own.filter((id) => isSolved(progress, id)).length };
+});
+
 /** Problems solved in each pattern, in the order the plan teaches them. */
 export const byPattern = (progress) => Object.entries(PATTERNS).map(([key, name]) => {
   const ids = problemsIn(progress).filter((id) => PROBLEMS[id].pattern === key);
   const day = orderOf(progress).find((d) => DAYS[d].kind === 'study' && DAYS[d].pattern === key);
-  return { key, name, day, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
+  return { key, name, day, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length, levels: levelsOf(progress, ids) };
 }).filter((p) => p.total).sort((a, b) => slotOf(progress, a.day) - slotOf(progress, b.day));
 
 /** Problems solved at each difficulty. */
-export const byDifficulty = (progress) => Object.values(DIFFICULTY).map(([name]) => {
-  const ids = problemsIn(progress).filter((id) => PROBLEMS[id].difficulty === name);
-  return { name, total: ids.length, solved: ids.filter((id) => isSolved(progress, id)).length };
-});
+export const byDifficulty = (progress) => levelsOf(progress, problemsIn(progress));
 
 /** Lessons done in a row. Rest days are skipped, and today cannot break the current streak until it is over. */
 export function streak(progress) {

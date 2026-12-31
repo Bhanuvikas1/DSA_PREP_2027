@@ -191,6 +191,102 @@
   "minutes": 25,
   "day": 10
  },
+ "n1111": {
+  "title": "The Quietest Nap",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 11
+ },
+ "n1112": {
+  "title": "Tasting Tour",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 11
+ },
+ "n1113": {
+  "title": "The Colourful Shop Window",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 11
+ },
+ "n1114": {
+  "title": "Swap at the Bus Stop",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 11
+ },
+ "n1121": {
+  "title": "The Patient Hiker",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 12
+ },
+ "n1122": {
+  "title": "One Popular Breed",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 12
+ },
+ "n1123": {
+  "title": "The Borrowed Umbrella",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 12
+ },
+ "n1124": {
+  "title": "Friends in the Lift",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 12
+ },
+ "n1151": {
+  "title": "A Full Basket Fast",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 15
+ },
+ "n1152": {
+  "title": "All Four Seasons",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 15
+ },
+ "n1153": {
+  "title": "The Short Playlist",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 15
+ },
+ "n1154": {
+  "title": "The Thief and the Cameras",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 15
+ },
+ "n1161": {
+  "title": "Cheap Bus Rides",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 16
+ },
+ "n1162": {
+  "title": "Exactly k Red Cars",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 16
+ },
+ "n1163": {
+  "title": "Loud Stretches",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 16
+ },
+ "n1164": {
+  "title": "Two Kinds, Both Needed",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 16
+ },
  "n1181": {
   "title": "The Patient Buyers",
   "difficulty": "Easy",

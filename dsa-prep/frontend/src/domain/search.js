@@ -25,7 +25,7 @@ export const entriesOf = (progress, sections) => [
   )),
   ...design.sessions.map((s, i) => ({ title: s.title ?? s.topic, kind: 'System design', about: s.title ? s.topic : '', href: dayLink(progress, dayOfSession(i + 1), 'session') })),
   ...Object.keys(PROBLEMS).map((id) => problemEntry(progress, id)).filter(Boolean),
-  ...Object.values(PRACTICE).map((p) => ({ title: p.title, kind: 'Problem', about: `${p.difficulty}, ${PATTERNS[p.pattern].toLowerCase()}`, href: practiceLink(p.id) })),
+  ...Object.values(PRACTICE).map((p) => ({ title: p.title, kind: 'Problem', about: `${p.difficulty}, ${p.isInterview ? 'interview practice' : PATTERNS[p.topics[0]].toLowerCase()}`, href: practiceLink(p.id) })),
   ...CONTESTS.map((c) => ({ title: c.name, kind: 'Contest', about: '', href: contestLink(c) })),
   ...SCIENTISTS.map((s) => ({ title: s.name, kind: 'Scientist', about: s.month, href: scientistLink(s) })),
 ];

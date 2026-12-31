@@ -1,0 +1,395 @@
+{
+ "n2001": {
+  "title": "The Eleventh Coffee",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "hash"
+  ],
+  "file": 100
+ },
+ "n2002": {
+  "title": "The Mood of the Week",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "prefix",
+   "hash"
+  ],
+  "file": 100
+ },
+ "n2003": {
+  "title": "One Photo, Many Teams",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "window",
+   "hash"
+  ],
+  "file": 100
+ },
+ "n2004": {
+  "title": "Houses in the Evening Shade",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "topics": [
+   "prefix",
+   "greedy"
+  ],
+  "file": 100
+ },
+ "n2005": {
+  "title": "Paint before the Festival",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "bsearch"
+  ],
+  "file": 100
+ },
+ "n2006": {
+  "title": "The Taxi Driver Who Loves Tips",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "heap",
+   "sort"
+  ],
+  "file": 100
+ },
+ "n2007": {
+  "title": "Loud Night, Quiet Night",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "dp1",
+   "bsearch",
+   "sort"
+  ],
+  "file": 100
+ },
+ "n2008": {
+  "title": "The Frog and the Hedges",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "graph",
+   "matrix"
+  ],
+  "file": 100
+ },
+ "n2009": {
+  "title": "Kings of Their Branch",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "tree"
+  ],
+  "file": 100
+ },
+ "n2010": {
+  "title": "The Sea Is Rising",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "uf",
+   "sort",
+   "matrix"
+  ],
+  "file": 100
+ },
+ "n2011": {
+  "title": "Echo in the Mountains",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "topics": [
+   "string"
+  ],
+  "file": 101
+ },
+ "n2012": {
+  "title": "Pairs under One Umbrella",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "topics": [
+   "sort",
+   "greedy"
+  ],
+  "file": 101
+ },
+ "n2013": {
+  "title": "Fold the Paper Chain",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "list",
+   "twoptr"
+  ],
+  "file": 101
+ },
+ "n2014": {
+  "title": "Guests Who Don’t Talk to Each Other",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "dp2",
+   "bits",
+   "backtrack"
+  ],
+  "file": 101
+ },
+ "n2015": {
+  "title": "A Blanket without Ants",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "prefix",
+   "matrix"
+  ],
+  "file": 101
+ },
+ "n2016": {
+  "title": "Never Leave a Guard Alone",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "interval",
+   "sort"
+  ],
+  "file": 101
+ },
+ "n2017": {
+  "title": "Two Stories, One Film",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "dp2"
+  ],
+  "file": 101
+ },
+ "n2018": {
+  "title": "A Staircase for Grandma",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "greedy",
+   "prefix"
+  ],
+  "file": 101
+ },
+ "n2019": {
+  "title": "Sleep on the Way",
+  "difficulty": "Hard",
+  "minutes": 50,
+  "topics": [
+   "path",
+   "heap",
+   "graph"
+  ],
+  "file": 101
+ },
+ "n2020": {
+  "title": "The Volume Knob",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "design",
+   "stack"
+  ],
+  "file": 101
+ },
+ "n2021": {
+  "title": "Shoes after the Party",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "hash"
+  ],
+  "file": 102
+ },
+ "n2022": {
+  "title": "Change from Train to Bus",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "twoptr",
+   "greedy"
+  ],
+  "file": 102
+ },
+ "n2023": {
+  "title": "A Very Long Message",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "stack",
+   "string"
+  ],
+  "file": 102
+ },
+ "n2024": {
+  "title": "Three Phones, Then a Coffee",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "heap"
+  ],
+  "file": 102
+ },
+ "n2025": {
+  "title": "Stairs with Wet Paint",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "dp1"
+  ],
+  "file": 102
+ },
+ "n2026": {
+  "title": "One Ticket, Many Buses",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "path",
+   "heap",
+   "greedy"
+  ],
+  "file": 102
+ },
+ "n2027": {
+  "title": "One Free Evening for All",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "interval",
+   "sort"
+  ],
+  "file": 102
+ },
+ "n2028": {
+  "title": "Teams with a Clear Star",
+  "difficulty": "Hard",
+  "minutes": 50,
+  "topics": [
+   "stack",
+   "bsearch"
+  ],
+  "file": 102
+ },
+ "n2029": {
+  "title": "Share the Tree Fairly",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "tree"
+  ],
+  "file": 102
+ },
+ "n2030": {
+  "title": "Buildings with the Same Light",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "topics": [
+   "bits",
+   "hash"
+  ],
+  "file": 102
+ },
+ "n2031": {
+  "title": "The Clock That Runs Too Fast",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "math"
+  ],
+  "file": 103
+ },
+ "n2032": {
+  "title": "The Biggest Group of Rhymes",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "topics": [
+   "string",
+   "hash"
+  ],
+  "file": 103
+ },
+ "n2033": {
+  "title": "Twins in Two Cities",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "trie",
+   "string"
+  ],
+  "file": 103
+ },
+ "n2034": {
+  "title": "A Pause in the Playlist",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "topics": [
+   "list"
+  ],
+  "file": 103
+ },
+ "n2035": {
+  "title": "Dogs That Must Not See Each Other",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "backtrack",
+   "matrix"
+  ],
+  "file": 103
+ },
+ "n2036": {
+  "title": "One Field with the Eyes Closed",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "dp2",
+   "matrix"
+  ],
+  "file": 103
+ },
+ "n2037": {
+  "title": "No Club Gets Too Big",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "uf"
+  ],
+  "file": 103
+ },
+ "n2038": {
+  "title": "One Lantern Is a Gift",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "dp1",
+   "window"
+  ],
+  "file": 103
+ },
+ "n2039": {
+  "title": "Tours with the Old Castle",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "window",
+   "hash"
+  ],
+  "file": 103
+ },
+ "n2040": {
+  "title": "The Best Slanted Street",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "matrix",
+   "dp1"
+  ],
+  "file": 103
+ }
+}

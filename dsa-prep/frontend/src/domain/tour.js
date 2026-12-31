@@ -38,6 +38,7 @@ export const stopsOf = (progress, hasGroups = true) => {
       href: '#/contests', target: 'banner', title: 'Test yourself in a contest',
       text: `Every topic has a contest with three new problems and ${CONTEST_MINUTES} minutes. It opens when ${OPEN_AT}% of the topic is done, and you can take it only once.`,
     },
+    { href: '#/interview', target: 'banner', title: 'The last step before an interview', text: 'Here you find mixed questions from all topics. Press Random question, find the pattern yourself, and solve it. This page opens when you have finished your topics.' },
     { href: '#/design', target: 'banner', title: 'Learn system design too', text: 'Once a week you learn how large systems are built. Each session has a simple explanation, videos and articles.' },
     ...(hasGroups ? [{ href: '#/groups', target: 'banner', title: 'Study with friends', text: 'Create a group and send your friends the link. You see how far everyone is, and you can chat and share problems.' }] : []),
     { href: '#/community', target: 'banner', title: 'Problems from other learners', text: 'Solve questions that other users wrote, or add your own. The owner of the site checks each one before it appears.' },

@@ -898,3 +898,16 @@ sup { font-size: .72em; line-height: 0; }
 .testcase legend { padding: 0 6px; font-weight: 600; }
 .testcase .link { justify-self: start; }
 @container (min-width: 700px) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pair > .link { grid-column: 1 / -1; } }
+
+/* Interview practice */
+.tag { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 10px; border: 1px solid var(--line); border-radius: 5px; font-size: 13px; color: var(--soft); }
+.filters .check { display: flex; gap: 8px; align-items: center; min-height: 42px; font-size: 14px; }
+.filters .check input { flex: none; min-height: 0; margin: 0; padding: 0; }
+.solvedrow .tags { grid-column: 1 / -1; }
+.topiclock h2 { display: flex; gap: 10px; align-items: center; }
+.topiclock h2 .icon { flex: none; }
+.topiclock .meter { max-width: 420px; margin: 14px 0 22px; }
+.topicsleft { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 28px; margin: 8px 0 0; padding: 0; list-style: none; }
+.topicsleft li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.topicsleft span { color: var(--soft); font-variant-numeric: tabular-nums; }
+@media (min-width: 760px) { .solvedrow.question { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); } }

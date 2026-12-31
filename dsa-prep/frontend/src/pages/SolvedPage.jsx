@@ -13,7 +13,7 @@ import { PRACTICE } from '../domain/practice.js';
 import { aboutProblem, isKnownProblem } from '../domain/problems.js';
 import { draftsOf, solvedLink, solvedProblems } from '../domain/solved.js';
 import { LANGUAGES } from '../judge/languages.js';
-import { PRACTICE_TEXTS, useText } from '../state/lessons.js';
+import { textsFor, useText } from '../state/lessons.js';
 import { itemOf, useProgress } from '../state/progress.js';
 
 const dateAndTime = (ms) => `${dayMonth(new Date(ms))}, ${new Date(ms).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
@@ -56,7 +56,7 @@ function MyCode({ id }) {
 }
 
 function PracticeSolution({ id }) {
-  const { text, ...loading } = useText(PRACTICE_TEXTS, PRACTICE[id].day);
+  const { text, ...loading } = useText(textsFor(PRACTICE[id]), PRACTICE[id].file);
   if (!text) return <Loading {...loading} />;
   return <Locked id={id} title="Our solution"><Prose text={text[id].solution} /><Answers answers={text[id].answers} /></Locked>;
 }

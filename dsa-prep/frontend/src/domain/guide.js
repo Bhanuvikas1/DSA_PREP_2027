@@ -162,6 +162,12 @@ export function chaptersOf(progress) {
           steps: ['Start when you have a quiet hour. The clock can\u2019t be stopped.', 'Submit as often as you like. Your best try counts.', 'The solutions open at the end.'], href: '#/contests', link: 'Choose a contest',
         },
         {
+          id: 'interview', title: 'Interview practice', alt: 'A list of mixed questions with their levels, and the button for a random question',
+          text: `Mixed questions from all topics, for the time before an interview. Nobody tells you the pattern, as in a real interview. The page opens when ${OPEN_AT}% of every topic is done.`,
+          steps: ['Press Random question. You get one that you have not solved yet.', 'Find the pattern yourself, explain your idea, and write the code.', 'Are you stuck? Open a hint, or open Which patterns.'],
+          tip: 'The patterns are hidden in the list, because they give away the idea. Tick Show patterns to see them.', href: '#/interview', link: 'Open interview practice',
+        },
+        {
           id: 'points', title: 'Points and progress', alt: 'A wheel with one slice for each pattern, and bars for easy, medium and hard',
           text: `Each problem of the plan that you solve gives ${POINTS_PER_PROBLEM} points. A contest gives up to ${MAX_POINTS.reduce((a, b) => a + b)}: ${MAX_POINTS.join(', ')} for its three problems.`,
           steps: ['See your points and your progress on Home.', 'Each slice of the wheel is a pattern, and it fills up while you solve its problems. Point at a slice, or tap it, to see its easy, medium and hard problems.'], tip: 'You also get some points for a contest problem when only a part of the tests pass.', href: '#/', link: 'See your points',

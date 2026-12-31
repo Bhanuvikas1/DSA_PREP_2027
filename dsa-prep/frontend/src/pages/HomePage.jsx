@@ -1,18 +1,17 @@
 import { useState } from 'react';
 import {
-  DAYS, byDifficulty, byPattern, dateOf, dayLink, daysSinceStart, endOf, finishedLessons, hasEnded, lessonsToday, longDate,
+  DAYS, byDifficulty, byPattern, dateOf, dayLink, daysSinceStart, endOf, finishedLessons, lessonsToday,
   missedDays, nameOfDay, nextFreeDate, rawToday, shortDate, slotOf, streak, tipOf, todayOf, todoOf, totals, unitOf, weekOf,
 } from '../domain/plan.js';
 import { pointsOf } from '../domain/contests.js';
 import { savePlan, useProgress } from '../state/progress.js';
-import { continueWith, lessonsIn } from '../domain/schedule.js';
-import Banner from '../components/Banner.jsx';
+import { continueWith } from '../domain/schedule.js';
 import Options from '../components/Options.jsx';
 import PlanGrid from '../components/PlanGrid.jsx';
 import PlanSettings from '../components/PlanSettings.jsx';
-import Icon from '../components/Icon.jsx';
 import { Paged } from '../components/Pager.jsx';
 import SolvedWheel from '../components/SolvedWheel.jsx';
+import Welcome from '../components/Welcome.jsx';
 import ScientistCard from '../components/ScientistCard.jsx';
 import { scientistOf } from '../domain/scientists.js';
 
@@ -143,23 +142,6 @@ function Patterns() {
   );
 }
 
-/** The big button at the top: what to do now. */
-function Now({ day }) {
-  const progress = useProgress();
-  const left = todoOf(progress, day).filter((item) => !item.done);
-  const name = nameOfDay(progress, day).toLowerCase();
-  if (progress.days[day]?.done || !left.length || daysSinceStart(progress) < 0 || hasEnded(progress)) return <a className="btn" href={dayLink(progress, day)}>Open {name}</a>;
-  const isStarted = left.length < todoOf(progress, day).length;
-  return <a className="btn go" href={dayLink(progress, day, left[0].tab)}>{isStarted ? 'Continue' : 'Start'} {name}<Icon name="next" /></a>;
-}
-
-function whereYouAre(progress, day) {
-  const since = daysSinceStart(progress);
-  if (since < 0) return `It starts ${since === -1 ? 'tomorrow' : `in ${-since} days`} and ends on ${longDate(endOf(progress))}.`;
-  if (hasEnded(progress)) return `It ended on ${longDate(endOf(progress))}. Choose new dates below to go on.`;
-  return `You are at ${nameOfDay(progress, day).toLowerCase()} of ${lessonsIn(progress)}. You finish on ${longDate(endOf(progress))}.`;
-}
-
 /** The plan of the user: its settings, how far they are, and everything they can do. */
 export default function HomePage({ opensOrder }) {
   const progress = useProgress();
@@ -167,9 +149,7 @@ export default function HomePage({ opensOrder }) {
   const isNew = progress.ready && daysSinceStart(progress) <= 0 && !totals(progress).daysDone && !totals(progress).solved;
   return (
     <>
-      <Banner title={isNew ? 'Set up your plan' : 'Your plan'} side={<Now day={day} />}>
-        <p>{isNew && 'Choose your dates and your time below. You can change them whenever you like. '}{whereYouAre(progress, day)}{isNew && <> New to DSA? <a href="#/start">Start with the basics</a>.</>}</p>
-      </Banner>
+      <Welcome isNew={isNew} />
       <main className="band home">
         <div className="in">
           <CatchUp />

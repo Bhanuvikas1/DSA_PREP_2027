@@ -91,7 +91,7 @@ export default function PlanSettings({ opensOrder }) {
   };
   return (
     <section className="card settings" data-tour="plan">
-      <h2>Your settings</h2>
+      <h2>Your plan</h2>
       <div className="planpage">
         <div>
           <Row title={isRunning ? 'Continue on' : 'Start date'} about={isRunning ? 'Choose a later date to take a break' : 'Today or any later day'}>

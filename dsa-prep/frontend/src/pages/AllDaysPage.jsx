@@ -5,6 +5,7 @@ import {
 import { extrasOf, lessonsIn, orderOf } from '../domain/schedule.js';
 import { useProgress } from '../state/progress.js';
 import Banner from '../components/Banner.jsx';
+import PlanGrid from '../components/PlanGrid.jsx';
 import { Paged } from '../components/Pager.jsx';
 
 const WEEKS = 4; // on one page
@@ -89,12 +90,12 @@ export default function AllDaysPage() {
   const words = query.trim().toLowerCase();
   return (
     <>
-      <Banner title={`All ${lessonsIn(progress)} ${unitOf(progress)}s`} side={<a className="btn" href="#/">Change the plan</a>}><p>Your whole plan. Open any part of it.</p></Banner>
+      <Banner title={`All ${lessonsIn(progress)} ${unitOf(progress)}s`} side={<a className="btn" href="#/plan">Change the plan</a>}><p>Your whole plan. Open any part of it.</p></Banner>
       <main className="band"><div className="in">
         <div className="filters">
           <input type="search" placeholder="Search a topic or problem, such as graph or 560" aria-label="Search a topic or problem" autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
-        {words ? <Results words={words} /> : <><Calendar /><Extras /></>}
+        {words ? <Results words={words} /> : <><section className="card"><PlanGrid /></section><Calendar /><Extras /></>}
       </div></main>
     </>
   );

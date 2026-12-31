@@ -1,15 +1,12 @@
-import { useState } from 'react';
 import {
   DAYS, byDifficulty, byPattern, dateOf, dayLink, daysSinceStart, endOf, finishedLessons, lessonsToday,
-  missedDays, nameOfDay, nextFreeDate, rawToday, shortDate, slotOf, streak, tipOf, todayOf, todoOf, totals, unitOf, weekOf,
+  missedDays, nameOfDay, nextFreeDate, rawToday, shortDate, slotOf, streak, tipOf, todayOf, totals, unitOf, weekOf,
 } from '../domain/plan.js';
 import { pointsOf } from '../domain/contests.js';
 import { savePlan, useProgress } from '../state/progress.js';
 import { continueWith } from '../domain/schedule.js';
-import Options from '../components/Options.jsx';
-import PlanGrid from '../components/PlanGrid.jsx';
-import PlanSettings from '../components/PlanSettings.jsx';
-import { Paged } from '../components/Pager.jsx';
+import PageButtons from '../components/PageButtons.jsx';
+import RecentlySolved from '../components/RecentlySolved.jsx';
 import SolvedWheel from '../components/SolvedWheel.jsx';
 import Welcome from '../components/Welcome.jsx';
 import ScientistCard from '../components/ScientistCard.jsx';
@@ -17,42 +14,16 @@ import { scientistOf } from '../domain/scientists.js';
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-/** The lessons of today, in short. The lesson itself is on its own page. */
-function Today() {
-  const progress = useProgress();
-  return (
-    <section className="card todaycard" data-tour="today">
-      <h3>Today</h3>
-      <ul>
-        {lessonsToday(progress).map((id) => {
-          const items = todoOf(progress, id);
-          const done = items.filter((item) => item.done).length;
-          return (
-            <li key={id}>
-              <small>{nameOfDay(progress, id)}, {shortDate(dateOf(progress, id))}</small>
-              <a href={dayLink(progress, id)}>{DAYS[id].title}</a>
-              <small>{progress.days[id]?.done ? 'Done. Well done.' : items.length ? `${done} of ${items.length} tasks done` : 'Rest days do not break your streak.'}</small>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
 function Numbers() {
   const progress = useProgress();
-  const { explained, daysDone, studyDays } = totals(progress);
+  const { daysDone, studyDays } = totals(progress);
   const points = pointsOf(progress);
   const show = (n) => (progress.ready ? n : '–');
   return (
     <section className="card numbers" data-tour="numbers" aria-label="Your progress">
       <h3>Problems solved</h3>
       <SolvedWheel patterns={byPattern(progress)} levels={byDifficulty(progress)} isReady={progress.ready} />
-      <dl>
-        <div><dt>Points</dt><dd>{show(points.total)}</dd><dd>{show(points.problems)} from problems, {show(points.contests)} from <a href="#/contests">contests</a></dd></div>
-        <div><dt>{unitOf(progress) === 'day' ? 'Days' : 'Lessons'} done</dt><dd>{show(daysDone)}</dd><dd>of {studyDays}, with {show(explained)} {explained === 1 ? 'problem' : 'problems'} explained</dd></div>
-      </dl>
+      <p className="soft"><b>{show(points.total)}</b> points and <b>{show(daysDone)}</b> of {studyDays} {unitOf(progress)}s done</p>
     </section>
   );
 }
@@ -104,12 +75,6 @@ function Streak({ day }) {
 /** The plan with every finished day first, so that the first unfinished one falls on today or, if today is done, on tomorrow. */
 const movedToToday = (progress) => continueWith(progress, nextFreeDate(progress), finishedLessons(progress));
 
-/** A part of Home that starts closed on a phone, so that the page stays short there. */
-function Part({ title, children, ...rest }) {
-  const [startsOpen] = useState(() => window.matchMedia('(min-width: 760px)').matches);
-  return <details className="card part" open={startsOpen} {...rest}><summary><h2>{title}</h2></summary>{children}</details>;
-}
-
 function CatchUp() {
   const progress = useProgress();
   const missed = missedDays(progress);
@@ -125,49 +90,23 @@ function CatchUp() {
   );
 }
 
-function Patterns() {
-  const progress = useProgress();
-  return (
-    <Part title="Your patterns">
-      <p className="soft">Problems solved in each pattern, in the order you will learn them.</p>
-      <Paged items={byPattern(progress)} size={12} label="Patterns">{(shown) => <div className="cards">
-        {shown.map((p) => (
-          <a key={p.key} href={dayLink(progress, p.day)} className="pattern">
-            <b>{p.name}</b><span>{p.solved} / {p.total}</span>
-            <span className="meter"><i style={{ width: `${(p.solved / p.total) * 100}%` }} /></span>
-          </a>
-        ))}
-      </div>}</Paged>
-    </Part>
-  );
-}
-
-/** The plan of the user: its settings, how far they are, and everything they can do. */
-export default function HomePage({ opensOrder }) {
+/** Where the user stands, and a button for everything else. It should fit on about one screen, so new parts get their own page. */
+export default function HomePage() {
   const progress = useProgress();
   const day = todayOf(progress);
   const isNew = progress.ready && daysSinceStart(progress) <= 0 && !totals(progress).daysDone && !totals(progress).solved;
-  const settings = <PlanSettings key={opensOrder ? 'order' : 'plan'} opensOrder={opensOrder} />;
-  const results = (
-    <section>
-      <h2>How far you are</h2>
-      <div className="trio">
-        <Numbers />
-        <Today />
-        <Streak day={day} />
-      </div>
-    </section>
-  );
   return (
     <>
       <Welcome isNew={isNew} />
       <main className="band home">
         <div className="in">
           <CatchUp />
-          {isNew ? <>{settings}{results}</> : <>{results}{settings}</>}
-          <Options />
-          <Part title="Every day of your plan"><PlanGrid /></Part>
-          <Patterns />
+          <div className="trio">
+            <Numbers />
+            <Streak day={day} />
+            <RecentlySolved />
+          </div>
+          <PageButtons />
           <div className="extra">
             <Tip day={day} />
             <ScientistCard scientist={scientistOf()} />

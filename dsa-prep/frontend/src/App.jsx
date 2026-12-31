@@ -9,10 +9,12 @@ import DesignPage from './pages/DesignPage.jsx';
 import FeedbackPage from './pages/FeedbackPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import MessagesPage from './pages/MessagesPage.jsx';
+import PatternsPage from './pages/PatternsPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import PublicProfilePage from './pages/PublicProfilePage.jsx';
 import PrivacyPage from './pages/PrivacyPage.jsx';
 import RevisionPage from './pages/RevisionPage.jsx';
+import SettingsPage from './pages/SettingsPage.jsx';
 import TopBar, { Sidebar } from './components/TopBar.jsx';
 import StartPage from './pages/StartPage.jsx';
 import Tour from './components/Tour.jsx';
@@ -76,11 +78,11 @@ function Site({ path }) {
 
   const community = second === 'new' || third === 'edit' ? <ContributePage key={second} id={second === 'new' ? null : second} />
     : /^\d+$/.test(second ?? '') ? <CommunityProblemPage key={second} id={second} /> : <CommunityPage tab={second} />;
-  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, community, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, plan: <HomePage opensOrder={second === 'order'} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, scientists: <ScientistsPage key={second} id={second} />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage />, groups: <GroupsPage id={second} tab={third} />, join: <JoinPage key={second} code={second ?? ''} /> }) };
+  const pages = { revision: <RevisionPage tab={second} />, solved: <SolvedPage key={second} id={second} />, contests: <ContestsPage />, community, drill: <DrillPage />, design: <DesignPage />, days: <AllDaysPage />, patterns: <PatternsPage />, plan: <SettingsPage opensOrder={second === 'order'} />, start: <StartPage page={Number(second)} />, account: <AccountPage />, feedback: <FeedbackPage />, guide: <GuidePage path={second} feature={third} />, messages: <MessagesPage />, statistics: <StatisticsPage />, scientists: <ScientistsPage key={second} id={second} />, about: <AboutPage />, privacy: <PrivacyPage />, u: <PublicProfilePage key={second} handle={second ?? ''} />, ...(loginRequired && { profile: <ProfilePage />, groups: <GroupsPage id={second} tab={third} />, join: <JoinPage key={second} code={second ?? ''} /> }) };
   const page = day >= 1 && day <= LAST_DAY ? <DayPage day={idAt(progress, day)} tab={tab} step={Number(step)} />
     : contest ? <ContestPage key={contest.number} contest={contest} tab={problem} />
       : pages[first] ?? <HomePage />;
-  const menuPage = contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? (first === 'plan' ? '' : first);
+  const menuPage = contest ? 'contests' : dayPath && day !== slotOf(progress, todayOf(progress)) ? 'days' : dayPath ?? first;
   return (
     <div className="app">
       <TopBar page={menuPage} path={path} />

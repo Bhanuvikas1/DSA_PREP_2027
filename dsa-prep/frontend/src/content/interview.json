@@ -782,5 +782,392 @@
    "greedy"
   ],
   "file": 107
+ },
+ "n2081": {
+  "title": "The Unfair Cutlery Drawer",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "hash"
+  ],
+  "file": 108
+ },
+ "n2082": {
+  "title": "The Second Highest Bid",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "matrix"
+  ],
+  "file": 108
+ },
+ "n2083": {
+  "title": "A Mirror Word with Small Mistakes",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "twoptr",
+   "string"
+  ],
+  "file": 108
+ },
+ "n2084": {
+  "title": "Almost the Same Code",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "hash"
+  ],
+  "file": 108
+ },
+ "n2085": {
+  "title": "The Calculator That Adds First",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "stack",
+   "string"
+  ],
+  "file": 108
+ },
+ "n2086": {
+  "title": "A Little Less Each Day",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "bsearch",
+   "math"
+  ],
+  "file": 108
+ },
+ "n2087": {
+  "title": "Fire from Every Leaf",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "tree"
+  ],
+  "file": 108
+ },
+ "n2088": {
+  "title": "Leaves in the Wind",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "graph",
+   "matrix"
+  ],
+  "file": 108
+ },
+ "n2089": {
+  "title": "The Typist Who Mixes Up Letters",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "dp2",
+   "string"
+  ],
+  "file": 108
+ },
+ "n2090": {
+  "title": "The Best Days of Each Month",
+  "difficulty": "Hard",
+  "minutes": 55,
+  "topics": [
+   "heap",
+   "window"
+  ],
+  "file": 108
+ },
+ "n2091": {
+  "title": "The Line at the Bathroom",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "greedy"
+  ],
+  "file": 109
+ },
+ "n2092": {
+  "title": "Step out of the Line",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "list"
+  ],
+  "file": 109
+ },
+ "n2093": {
+  "title": "Numbers That Nobody Can Have",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "trie",
+   "math"
+  ],
+  "file": 109
+ },
+ "n2094": {
+  "title": "As Dry as Possible",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "path",
+   "heap"
+  ],
+  "file": 109
+ },
+ "n2095": {
+  "title": "One Colour for Each Club",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "uf",
+   "hash"
+  ],
+  "file": 109
+ },
+ "n2096": {
+  "title": "What All Three Like",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "dp2"
+  ],
+  "file": 109
+ },
+ "n2097": {
+  "title": "Petrol for the Whole Tour",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "greedy",
+   "sort"
+  ],
+  "file": 109
+ },
+ "n2098": {
+  "title": "The Shy Snake",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "backtrack",
+   "matrix"
+  ],
+  "file": 109
+ },
+ "n2099": {
+  "title": "Finish the Pattern",
+  "difficulty": "Hard",
+  "minutes": 40,
+  "topics": [
+   "string"
+  ],
+  "file": 109
+ },
+ "n2100": {
+  "title": "One Quarrel Is Allowed",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "topics": [
+   "tree",
+   "dp1"
+  ],
+  "file": 109
+ },
+ "n2101": {
+  "title": "Half of the Book",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "prefix"
+  ],
+  "file": 110
+ },
+ "n2102": {
+  "title": "How Many Rows Are Full?",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "topics": [
+   "tree"
+  ],
+  "file": 110
+ },
+ "n2103": {
+  "title": "Two Buses at the Same Minute",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "math"
+  ],
+  "file": 110
+ },
+ "n2104": {
+  "title": "The Best Crossing for a Shop",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "topics": [
+   "matrix",
+   "prefix"
+  ],
+  "file": 110
+ },
+ "n2105": {
+  "title": "Turn Over Some Cards",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "greedy",
+   "sort"
+  ],
+  "file": 110
+ },
+ "n2106": {
+  "title": "The Song Circle",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "design",
+   "list"
+  ],
+  "file": 110
+ },
+ "n2107": {
+  "title": "Only Whole Pairs of Socks",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "bits",
+   "prefix",
+   "hash"
+  ],
+  "file": 110
+ },
+ "n2108": {
+  "title": "The Doctor Takes the Most Urgent",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "heap",
+   "sort"
+  ],
+  "file": 110
+ },
+ "n2109": {
+  "title": "A Friend Helps with One Task",
+  "difficulty": "Hard",
+  "minutes": 45,
+  "topics": [
+   "graph",
+   "dp1"
+  ],
+  "file": 110
+ },
+ "n2110": {
+  "title": "Dice That Never Repeat",
+  "difficulty": "Hard",
+  "minutes": 40,
+  "topics": [
+   "dp2"
+  ],
+  "file": 110
+ },
+ "n2111": {
+  "title": "Carpets with a Mirror Pattern",
+  "difficulty": "Easy",
+  "minutes": 12,
+  "topics": [
+   "twoptr",
+   "matrix"
+  ],
+  "file": 111
+ },
+ "n2112": {
+  "title": "The Wrong Kind of Bracket",
+  "difficulty": "Medium",
+  "minutes": 20,
+  "topics": [
+   "stack",
+   "string"
+  ],
+  "file": 111
+ },
+ "n2113": {
+  "title": "When Is the Hedge Thick Enough?",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "topics": [
+   "bsearch"
+  ],
+  "file": 111
+ },
+ "n2114": {
+  "title": "Picnic Blankets",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "prefix",
+   "matrix"
+  ],
+  "file": 111
+ },
+ "n2115": {
+  "title": "Two Tables for Quarrelling Guests",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "graph",
+   "math"
+  ],
+  "file": 111
+ },
+ "n2116": {
+  "title": "Songs on Old CDs",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "topics": [
+   "dp1"
+  ],
+  "file": 111
+ },
+ "n2117": {
+  "title": "A Product with Many Zeros",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "topics": [
+   "window",
+   "math"
+  ],
+  "file": 111
+ },
+ "n2118": {
+  "title": "Not the Fastest Way",
+  "difficulty": "Hard",
+  "minutes": 50,
+  "topics": [
+   "path",
+   "heap"
+  ],
+  "file": 111
+ },
+ "n2119": {
+  "title": "Where Should the Bakery Open?",
+  "difficulty": "Hard",
+  "minutes": 50,
+  "topics": [
+   "tree",
+   "graph"
+  ],
+  "file": 111
+ },
+ "n2120": {
+  "title": "Overtaking Close By",
+  "difficulty": "Hard",
+  "minutes": 50,
+  "topics": [
+   "sort",
+   "window"
+  ],
+  "file": 111
  }
 }

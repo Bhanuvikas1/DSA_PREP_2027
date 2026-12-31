@@ -1,0 +1,836 @@
+{
+ "growth": [
+  "nk",
+  "nlog",
+  "nlog"
+ ],
+ "brief": {
+  "one": "If you have several sorted lists, the next smallest number is always at the front of one of them. A heap tells you which one.",
+  "steps": [
+   "Put the front of each list into a heap.",
+   "Take out the smallest one. It is next in the answer.",
+   "Put the next number of the same list into the heap."
+  ]
+ },
+ "short": {
+  "pattern": "Only the fronts can be next. All numbers behind them have to wait.",
+  "best": "The heap never holds more than one number of each list.",
+  "cost": "Each number goes into the heap once and out once."
+ },
+ "life": [
+  [
+   "Cars in one lane",
+   "Three streets become one. Only the first car of each street can drive next. Nobody jumps over the car in front."
+  ],
+  [
+   "Several calendars",
+   "You have one calendar for work, one for sport and one for the family. What comes next? Look only at the next entry of each one."
+  ],
+  [
+   "Checkouts in a supermarket",
+   "There are several queues, and in each one people wait in order. Who is ready next? It can only be somebody at the front."
+  ],
+  [
+   "Old exams on one pile",
+   "Each teacher brings a pile that is sorted by name. You make one big pile, and always compare only the top sheets."
+  ]
+ ],
+ "pattern": {
+  "title": "Only the fronts matter",
+  "picture": "Three streets lead to one bridge. In each street, the cars are sorted by their number. A police officer lets the cars go in the order of the numbers. Do they have to walk along all streets? No. They look only at the first car of each street. When a car drives away, the next one of the same street comes to the front.",
+  "text": [
+   "You have k lists, and **each of them is sorted**. You want one big sorted list.",
+   "Which number is the smallest of all? In each list, the first number is the smallest one. So the smallest of all must be **one of the fronts**. With 3 lists, there are only 3 candidates.",
+   "Take it, and the next number of this list comes to the front. Again there are 3 candidates. And so on.",
+   "With 3 lists you can compare the fronts by hand. With 1,000 lists, a **heap** does it: it holds the fronts, and the smallest one is on top.",
+   "**Don’t forget where a number comes from.** So put three things into the heap: the value, the list, and the position in the list.",
+   "This pattern is called **k-way merge**. The lists can also be hidden: the rows of a table, or sums that you compute only when you need them."
+  ],
+  "rows": [
+   [
+    "list A",
+    "*2^front 6 9"
+   ],
+   [
+    "list B",
+    "*1^front 5"
+   ],
+   [
+    "list C",
+    "*4^front 7 8"
+   ]
+  ],
+  "why": [
+   "**Why can no smaller number hide somewhere?** Behind each front, all numbers are larger or equal. And the top of the heap is the smallest of all fronts. So it is the smallest of everything that is left.",
+   "**Why is the sorting not wasted?** Each list was sorted already. We use this work, and don’t start again from zero."
+  ],
+  "words": [
+   [
+    "Merge",
+    "To make one sorted list from several sorted lists."
+   ],
+   [
+    "Front",
+    "The first number of a list that was not used yet."
+   ],
+   [
+    "k",
+    "The number of lists. n is the number of all items together."
+   ],
+   [
+    "Lazy",
+    "To compute something only when it is needed."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"You get **k sorted lists**\"",
+    "The fronts in a heap."
+   ],
+   [
+    "A table with **sorted rows**, and \"the kth smallest\"",
+    "Each row is a list."
+   ],
+   [
+    "\"The k pairs with the **smallest sums**\"",
+    "Each first number makes a hidden sorted list."
+   ],
+   [
+    "Several files that are too large for the memory",
+    "Read only the fronts. Databases work like this."
+   ]
+  ],
+  "other": [
+   [
+    "There are only **two** lists",
+    "**Two pointers** are enough."
+   ],
+   [
+    "The lists are **not sorted**",
+    "Put all together and **sort**."
+   ],
+   [
+    "You need only the kth value in a huge sorted table",
+    "**Binary search on the value** can be faster."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "500 servers write log files, each sorted by time. Make one file, sorted by time.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "500 sorted lists. Keep the first line of each file in a heap."
+   },
+   {
+    "ask": "You get one list without any order, and you want it sorted.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "There are no sorted lists that you could use. Just sort."
+   },
+   {
+    "ask": "In a table, each row goes up from left to right. Find the 20 smallest numbers.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Each row is a sorted list. Take 20 times the smallest front."
+   }
+  ]
+ },
+ "story": {
+  "title": "Three lists become one",
+  "text": [
+   "You get several sorted lists. **Make one sorted list from all of them.**",
+   "We use these three lists for the next pages."
+  ],
+  "rows": [
+   [
+    "list A",
+    "2 6 9"
+   ],
+   [
+    "list B",
+    "1 5"
+   ],
+   [
+    "list C",
+    "4 7 8"
+   ],
+   [
+    "the answer",
+    "1 2 4 5 6 7 8 9"
+   ]
+  ],
+  "hand": [
+   "The fronts are 2, 1 and 4. The smallest is the 1. Take it.",
+   "In list B, the 5 comes to the front. Now the fronts are 2, 5 and 4. Take the 2.",
+   "In list A, the 6 comes to the front. Now the fronts are 6, 5 and 4. Take the 4.",
+   "Go on like this, until all lists are empty."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Compare all fronts each time",
+   "text": [
+    "Keep one pointer for each list. For each place in the answer, look at the fronts of all lists, and take the smallest one."
+   ],
+   "code": "while there are numbers left\n    best = the list with the smallest front    // look at all k lists\n    add its front to answer\n    move the pointer of this list",
+   "after": [
+    "**It is correct**, and for 3 lists it is a good solution.",
+    "**It is slow for many lists.** With 1,000 lists and a million numbers, that is a billion comparisons.",
+    "**What is the waste?** After each step, only one front is new. But we compare all 1,000 of them again."
+   ],
+   "cost": [
+    "O(n × k)",
+    "O(k)"
+   ]
+  },
+  {
+   "title": "Throw all together and sort",
+   "text": [
+    "Put all numbers into one list, and use the ready-made sorting."
+   ],
+   "code": "all = []\nfor each list in lists\n    add all numbers of list to all\nsort all\nreturn all",
+   "after": [
+    "**Short and quite fast.** In real work, this is often good enough.",
+    "**But it forgets something important:** the lists were sorted already.",
+    "**And it must read everything first.** If you want only the 10 smallest numbers of huge files, this is much too much work."
+   ],
+   "cost": [
+    "O(n log n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n log k)",
+  "O(k)"
+ ],
+ "idea": [
+  [
+   "Which numbers can be the next one?",
+   "Only the k fronts."
+  ],
+  [
+   "After one step, how many fronts have changed?",
+   "Only one. All others are the same as before."
+  ],
+  [
+   "Which structure gives me the smallest one, when only one item changes?",
+   "A heap. Take one out, and put one in."
+  ],
+  [
+   "How do I know which list must move on?",
+   "I put the number of the list and the position into the heap, together with the value."
+  ]
+ ],
+ "code": "function merge(lists)\n    heap = empty heap, smallest value on top\n    for i from 0 to length(lists) - 1\n        if lists[i] is not empty\n            add (lists[i][0], i, 0) to heap\n    answer = []\n    while heap is not empty\n        value, i, p = remove the top of heap\n        add value to answer\n        if p + 1 < length(lists[i])\n            add (lists[i][p + 1], i, p + 1) to heap\n    return answer",
+ "run": [
+  {
+   "lines": [
+    3,
+    5
+   ],
+   "say": "We put the first number of each list into the heap: 2, 1 and 4. We also remember from which list each one comes. The smallest number of all must be one of these three.",
+   "rows": [
+    [
+     "list A",
+     "2^front 6 9"
+    ],
+    [
+     "list B",
+     "1^front 5"
+    ],
+    [
+     "list C",
+     "4^front 7 8"
+    ],
+    [
+     "heap",
+     "1^top,B 2^A 4^C"
+    ],
+    [
+     "answer",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "say": "The top is 1, from list B. It goes to the answer. The next number of list B is 5. It comes into the heap.",
+   "rows": [
+    [
+     "list A",
+     "2^front 6 9"
+    ],
+    [
+     "list B",
+     "*1 5^front"
+    ],
+    [
+     "list C",
+     "4^front 7 8"
+    ],
+    [
+     "heap",
+     "2^top,A 4^C 5^B"
+    ],
+    [
+     "answer",
+     "1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "say": "The top is 2, from list A. It goes to the answer. The next number of list A is 6. It comes into the heap.",
+   "rows": [
+    [
+     "list A",
+     "*2 6^front 9"
+    ],
+    [
+     "list B",
+     "~1 5^front"
+    ],
+    [
+     "list C",
+     "4^front 7 8"
+    ],
+    [
+     "heap",
+     "4^top,C 5^B 6^A"
+    ],
+    [
+     "answer",
+     "1 2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "say": "The top is 4, from list C. It goes to the answer. The next number of list C is 7. It comes into the heap.",
+   "rows": [
+    [
+     "list A",
+     "~2 6^front 9"
+    ],
+    [
+     "list B",
+     "~1 5^front"
+    ],
+    [
+     "list C",
+     "*4 7^front 8"
+    ],
+    [
+     "heap",
+     "5^top,B 6^A 7^C"
+    ],
+    [
+     "answer",
+     "1 2 4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": "The top is 5, from list B. It goes to the answer. List B is finished, so nothing new comes in.",
+   "rows": [
+    [
+     "list A",
+     "~2 6^front 9"
+    ],
+    [
+     "list B",
+     "~1 *5"
+    ],
+    [
+     "list C",
+     "~4 7^front 8"
+    ],
+    [
+     "heap",
+     "6^top,A 7^C"
+    ],
+    [
+     "answer",
+     "1 2 4 5"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "say": "The top is 6, from list A. It goes to the answer. The next number of list A is 9. It comes into the heap.",
+   "rows": [
+    [
+     "list A",
+     "~2 *6 9^front"
+    ],
+    [
+     "list B",
+     "~1 ~5"
+    ],
+    [
+     "list C",
+     "~4 7^front 8"
+    ],
+    [
+     "heap",
+     "7^top,C 9^A"
+    ],
+    [
+     "answer",
+     "1 2 4 5 6"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "say": "The top is 7, from list C. It goes to the answer. The next number of list C is 8. It comes into the heap.",
+   "rows": [
+    [
+     "list A",
+     "~2 ~6 9^front"
+    ],
+    [
+     "list B",
+     "~1 ~5"
+    ],
+    [
+     "list C",
+     "~4 *7 8^front"
+    ],
+    [
+     "heap",
+     "8^top,C 9^A"
+    ],
+    [
+     "answer",
+     "1 2 4 5 6 7"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": "The top is 8, from list C. It goes to the answer. List C is finished, so nothing new comes in.",
+   "rows": [
+    [
+     "list A",
+     "~2 ~6 9^front"
+    ],
+    [
+     "list B",
+     "~1 ~5"
+    ],
+    [
+     "list C",
+     "~4 ~7 *8"
+    ],
+    [
+     "heap",
+     "9^top,A"
+    ],
+    [
+     "answer",
+     "1 2 4 5 6 7 8"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8,
+    9
+   ],
+   "say": "The top is 9, from list A. It goes to the answer. List A is finished, so nothing new comes in. The heap is empty, and we are done.",
+   "rows": [
+    [
+     "list A",
+     "~2 ~6 *9"
+    ],
+    [
+     "list B",
+     "~1 ~5"
+    ],
+    [
+     "list C",
+     "~4 ~7 ~8"
+    ],
+    [
+     "heap",
+     "_"
+    ],
+    [
+     "answer",
+     "1 2 4 5 6 7 8 9"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if lists[i] is not empty",
+   "An empty list has no front. Without this check, the program stops with an error."
+  ],
+  [
+   "add (lists[i][0], i, 0) to heap",
+   "Value first, because the heap compares it. Then the list and the position, so that we find the next number later."
+  ],
+  [
+   "value, i, p = remove the top of heap",
+   "The smallest number of everything that is left."
+  ],
+  [
+   "add (lists[i][p + 1], i, p + 1) to heap",
+   "Exactly one new number, from the same list. The heap never becomes larger than k."
+  ]
+ ],
+ "time": [
+  "**Each number goes into the heap once and comes out once.** The heap has at most k items, so each of these steps costs O(log k). Together: **O(n log k)**.",
+  "**Compare with sorting:** O(n log n). With a million numbers in 8 lists, log k is 3, but log n is 20.",
+  "**If you need only the first m numbers,** it is O(k + m log k). You can stop early, and never read the rest."
+ ],
+ "space": [
+  "The heap holds one item for each list: **O(k)**. The answer itself needs O(n), but it is asked for.",
+  "So you can merge files that are much larger than your memory."
+ ],
+ "say": "The next smallest element must be at the front of one of the k lists. I keep these fronts in a min-heap, together with the list index and the position. I pop the smallest, add it to the result, and push the next element of the same list. O(n log k) time, O(k) extra space.",
+ "tips": [
+  [
+   "Look for hidden lists",
+   "The rows of a sorted table, or a[i] + b[0], a[i] + b[1], and so on. If each of them goes up, this pattern fits."
+  ],
+  [
+   "Put three things into the heap",
+   "Value, which list, which position. If you forget one, you can’t go on."
+  ],
+  [
+   "Check empty lists first",
+   "This is the most frequent error with linked lists."
+  ],
+  [
+   "Make sure that no item comes in twice",
+   "Give each item only one way into the heap: from its left neighbour in the same list."
+  ],
+  [
+   "Say that you can stop early",
+   "For \"the kth smallest\", take out only k items."
+  ]
+ ],
+ "skeleton": {
+  "code": "for each list\n    if it is not empty\n        add (its first value, list, position 0) to heap\n\nwhile heap is not empty           // or: repeat k times\n    value, list, position = remove the top\n    use value\n    if the list has a next item\n        add (next value, list, position + 1) to heap",
+  "change": [
+   [
+    "Linked lists",
+    "The node itself knows its next one. So put only (value, node) into the heap."
+   ],
+   [
+    "Kth smallest in a table",
+    "Each row is a list. Take out k times."
+   ],
+   [
+    "Smallest pair sums",
+    "Row i holds a[i] + b[0], a[i] + b[1], and so on."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Putting only the value into the heap",
+   "You take out the 1. But which list must move on? You don’t know it.",
+   "Store the list and the position too."
+  ],
+  [
+   "Adding the next number from a wrong list",
+   "After the 1 from list B, you add the 6 from list A. The 2 is still in the heap, but the 5 never comes in.",
+   "Always go on in the list of the item that you took out."
+  ],
+  [
+   "Putting everything into the heap at the start",
+   "The result is right, but the heap holds n items. This is only a slow way to sort.",
+   "Only one item for each list."
+  ],
+  [
+   "For pairs: moving in both directions",
+   "From (i, j) you add (i + 1, j) and (i, j + 1). Then the pair (1, 1) comes in two times.",
+   "Move only to the right, and start with all rows."
+  ]
+ ],
+ "more": {
+  "title": "The lists can be hidden",
+  "text": [
+   "You get two sorted lists: a = 1, 4, 6 and b = 2, 3, 8. **Find the 5 pairs, one number from each list, with the smallest sums.**",
+   "Where are the sorted lists here? Take the 1 from a. Its sums with b are 3, 4, 9. They go up. The same is true for each other number of a. So each number of a gives one sorted row, and we merge the rows. But we compute a sum only when it is needed."
+  ],
+  "code": "for i from 0 to length(a) - 1\n    add (a[i] + b[0], i, 0) to heap\n\nrepeat k times\n    sum, i, j = remove the top of heap\n    add (a[i], b[j]) to answer\n    if j + 1 < length(b)\n        add (a[i] + b[j + 1], i, j + 1) to heap",
+  "run": [
+   {
+    "lines": [
+     1,
+     2
+    ],
+    "say": "Each number of a makes one row of sums with 2, 3, 8. Each row is sorted, because b is sorted. So these are three sorted lists. We begin with the front of each row.",
+    "rows": [
+     [
+      "with 1 from a",
+      "3^front 4 9"
+     ],
+     [
+      "with 4 from a",
+      "6^front 7 12"
+     ],
+     [
+      "with 6 from a",
+      "8^front 9 14"
+     ],
+     [
+      "pairs",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "The smallest front is 3. That is the pair 1 + 2. In this row, the next sum is 4.",
+    "rows": [
+     [
+      "with 1 from a",
+      "*3 4^front 9"
+     ],
+     [
+      "with 4 from a",
+      "6^front 7 12"
+     ],
+     [
+      "with 6 from a",
+      "8^front 9 14"
+     ],
+     [
+      "pairs",
+      "1+2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "The smallest front is 4. That is the pair 1 + 3. In this row, the next sum is 9.",
+    "rows": [
+     [
+      "with 1 from a",
+      "~3 *4 9^front"
+     ],
+     [
+      "with 4 from a",
+      "6^front 7 12"
+     ],
+     [
+      "with 6 from a",
+      "8^front 9 14"
+     ],
+     [
+      "pairs",
+      "1+2 1+3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "The smallest front is 6. That is the pair 4 + 2. In this row, the next sum is 7.",
+    "rows": [
+     [
+      "with 1 from a",
+      "~3 ~4 9^front"
+     ],
+     [
+      "with 4 from a",
+      "*6 7^front 12"
+     ],
+     [
+      "with 6 from a",
+      "8^front 9 14"
+     ],
+     [
+      "pairs",
+      "1+2 1+3 4+2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "The smallest front is 7. That is the pair 4 + 3. In this row, the next sum is 12.",
+    "rows": [
+     [
+      "with 1 from a",
+      "~3 ~4 9^front"
+     ],
+     [
+      "with 4 from a",
+      "~6 *7 12^front"
+     ],
+     [
+      "with 6 from a",
+      "8^front 9 14"
+     ],
+     [
+      "pairs",
+      "1+2 1+3 4+2 4+3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "The smallest front is 8. That is the pair 6 + 2. In this row, the next sum is 9. We have 5 pairs, so we stop. The other sums were never needed.",
+    "rows": [
+     [
+      "with 1 from a",
+      "~3 ~4 9^front"
+     ],
+     [
+      "with 4 from a",
+      "~6 ~7 12^front"
+     ],
+     [
+      "with 6 from a",
+      "*8 9^front 14"
+     ],
+     [
+      "pairs",
+      "1+2 1+3 4+2 4+3 6+2"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "We computed only a few of the 9 sums. For lists with 100,000 numbers, there would be 10 billion. The time is O((n + k) log n), where n is the length of a."
+  ]
+ },
+ "practice": [
+  [
+   "Merge k Sorted Lists",
+   "This is the question of this lesson, with linked lists.",
+   [
+    "Which nodes can be the next one? Only the heads of the lists.",
+    "Put the heads into a heap, but leave out empty lists.",
+    "Take out the smallest node, hang it at the end of the answer, and put its next node into the heap."
+   ]
+  ],
+  [
+   "Find K Pairs with Smallest Sums",
+   "This is the question from \"One more trick\".",
+   [
+    "For one fixed number of the first list, the sums go up. So you have hidden sorted lists.",
+    "Start with the first sum of each row. More than k rows are never needed.",
+    "After taking out (i, j), add only (i, j + 1). So no pair comes in twice."
+   ]
+  ],
+  [
+   "Kth Smallest Element in a Sorted Matrix",
+   "Each row of the table is a sorted list.",
+   [
+    "Put the first number of each row into a heap.",
+    "Take out the smallest one k - 1 times. Each time, the next number of the same row comes in.",
+    "There is a second way: guess a value, and count how many numbers are not larger. This is binary search on the value."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "You merge 10 sorted lists with 1,000 numbers each. How many items does the heap hold at most?",
+   "options": [
+    "10",
+    "1,000",
+    "10,000"
+   ],
+   "why": "Only the front of each list is in the heap."
+  },
+  {
+   "ask": "You take out a number from list C. What comes into the heap?",
+   "options": [
+    "The next number of list C",
+    "The next number of each list",
+    "Nothing"
+   ],
+   "why": "Only the front of list C has changed."
+  },
+  {
+   "ask": "Why can the smallest number never be in the middle of a list?",
+   "options": [
+    "The numbers before it are smaller or equal",
+    "The heap would be too small",
+    "The lists have different lengths"
+   ],
+   "why": "The lists are sorted. So the first unused number of a list is its smallest one."
+  },
+  {
+   "ask": "There are only two sorted lists. What do you use?",
+   "options": [
+    "Two pointers",
+    "A heap",
+    "A trie"
+   ],
+   "why": "Comparing two fronts is one step. A heap would only make it longer."
+  }
+ ]
+}

@@ -718,5 +718,125 @@
   "difficulty": "Medium",
   "minutes": 35,
   "day": 40
+ },
+ "n1431": {
+  "title": "What Comes Next?",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 43
+ },
+ "n1432": {
+  "title": "The Door Opens Too Early",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 43
+ },
+ "n1433": {
+  "title": "The Word Tower",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 43
+ },
+ "n1434": {
+  "title": "Exactly k Come",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 43
+ },
+ "n1441": {
+  "title": "Only the Best Photos",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 44
+ },
+ "n1442": {
+  "title": "Cut the Longest Rope",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 44
+ },
+ "n1443": {
+  "title": "One Sale Every k Days",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 44
+ },
+ "n1444": {
+  "title": "Tired Bakers",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 44
+ },
+ "n1451": {
+  "title": "The First Hole",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1452": {
+  "title": "The Eager Photographer",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1453": {
+  "title": "Many Lines, One Gate",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1454": {
+  "title": "Dripping Taps",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 45
+ },
+ "n1461": {
+  "title": "Always Take the Middle",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 46
+ },
+ "n1462": {
+  "title": "The Strong Team and the Weak Team",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 46
+ },
+ "n1463": {
+  "title": "The Fastest Third",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 46
+ },
+ "n1464": {
+  "title": "Rent a Boat",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 46
+ },
+ "n1471": {
+  "title": "The Unpainted Boards",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 47
+ },
+ "n1472": {
+  "title": "Trips with Short Breaks",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 47
+ },
+ "n1473": {
+  "title": "Exactly One at Home",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 47
+ },
+ "n1474": {
+  "title": "Everything Moves Back",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 47
  }
 }

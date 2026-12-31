@@ -1318,5 +1318,125 @@
   "difficulty": "Medium",
   "minutes": 40,
   "day": 75
+ },
+ "n1781": {
+  "title": "Two Small Vans",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 78
+ },
+ "n1782": {
+  "title": "Exactly k Books",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 78
+ },
+ "n1783": {
+  "title": "A Few of Each Stamp",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 78
+ },
+ "n1784": {
+  "title": "Help for the Harvest",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 78
+ },
+ "n1791": {
+  "title": "Heater On, Heater Off",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 79
+ },
+ "n1792": {
+  "title": "The Night Guard",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 79
+ },
+ "n1793": {
+  "title": "Three Parts of a Train",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 79
+ },
+ "n1794": {
+  "title": "Phones with a Waiting Time",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 79
+ },
+ "n1801": {
+  "title": "Tens from Both Sides",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 80
+ },
+ "n1802": {
+  "title": "One Letter Wrong",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 80
+ },
+ "n1803": {
+  "title": "Glue the Planks",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 80
+ },
+ "n1804": {
+  "title": "Playing against Little Leo",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 80
+ },
+ "n1811": {
+  "title": "Lamps for the Paths",
+  "difficulty": "Easy",
+  "minutes": 30,
+  "day": 81
+ },
+ "n1812": {
+  "title": "Lunch with the Boss",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 81
+ },
+ "n1813": {
+  "title": "Errands in the Right Order",
+  "difficulty": "Medium",
+  "minutes": 45,
+  "day": 81
+ },
+ "n1814": {
+  "title": "Quiet Rooms",
+  "difficulty": "Medium",
+  "minutes": 45,
+  "day": 81
+ },
+ "n1821": {
+  "title": "The Lonely Glove",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 82
+ },
+ "n1822": {
+  "title": "One Switch Apart",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 82
+ },
+ "n1823": {
+  "title": "What All of Them Have",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 82
+ },
+ "n1824": {
+  "title": "A Shift That Can Do Everything",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 82
  }
 }

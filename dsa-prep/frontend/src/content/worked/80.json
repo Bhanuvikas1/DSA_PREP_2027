@@ -1,0 +1,709 @@
+{
+ "growth": [
+  "n3",
+  "n2",
+  "n2"
+ ],
+ "brief": {
+  "one": "For questions about a piece from l to r, build the answer from shorter pieces inside of it.",
+  "steps": [
+   "best(l, r) is the answer for the piece from l to r.",
+   "What happens at its ends? Or: what is the last step inside of it?",
+   "Solve all short pieces first, and then the longer ones."
+  ]
+ },
+ "short": {
+  "pattern": "From short pieces to long pieces.",
+  "best": "For mirrors: go outwards from each middle.",
+  "cost": "There are about n × n / 2 pieces."
+ },
+ "life": [
+  [
+   "The word \"level\"",
+   "Read it from the front and from the back: it is the same. Cover the two outer letters, and you see \"eve\". That is a mirror too."
+  ],
+  [
+   "An onion",
+   "Under each layer lies a smaller onion. To know the whole one, start at the core and add one layer after the other."
+  ],
+  [
+   "Cutting wood",
+   "A long plank must be cut at some marks. Each cut leaves two shorter planks, and each one is the same question again."
+  ],
+  [
+   "A tournament",
+   "To know who wins the final, you must know who won the left half and who won the right half."
+  ]
+ ],
+ "pattern": {
+  "title": "A piece inside of a piece",
+  "picture": "Think of Russian dolls. To check if a large doll is beautiful, you look only at its outer layer. Everything inside was checked before. It is the same with the text \"racecar\": the outer letters are r and r. What is inside is \"aceca\". If you know already that \"aceca\" is a mirror, then one comparison is enough for the whole word.",
+  "text": [
+   "In many patterns, a small question is \"the first i items\". Now it is **a piece from l to r**, somewhere in the middle. This is called **interval DP**.",
+   "The rule for mirrors (the right word is **palindrome**): a piece is a mirror if its two outer letters are equal, **and** the piece inside is a mirror.",
+   "**The order is important.** The piece inside is shorter. So solve all pieces with 1 letter first, then with 2, then with 3, and so on.",
+   "For mirrors, there is an even simpler way: **start in the middle and go outwards**. As soon as two letters are different, stop.",
+   "In other questions, something happens **inside** of the piece: a cut, a glue point, the last balloon. Then try each place for this step.",
+   "Often the **last** step is the better question, and not the first one. After the first step, the pieces still depend on each other. Before the last step, they don’t."
+  ],
+  "rows": [
+   [
+    "text",
+    "r a c *e c a r"
+   ],
+   [
+    "text",
+    "r a *c *e *c a r"
+   ],
+   [
+    "text",
+    "*r *a *c *e *c *a *r"
+   ]
+  ],
+  "why": [
+   "**Why can we stop at the first difference?** Each longer piece with the same middle has this wrong pair inside. So it can’t be a mirror.",
+   "**Why are there 2n - 1 middles?** Each of the n letters can be a middle, such as the \"v\" in \"level\". And each of the n - 1 gaps can be one, such as between the two b in \"abba\"."
+  ],
+  "words": [
+   [
+    "Palindrome",
+    "Reads the same from both sides. We also say mirror."
+   ],
+   [
+    "Interval",
+    "A piece from l to r without gaps."
+   ],
+   [
+    "Interval DP",
+    "The answer for a piece is made from shorter pieces."
+   ],
+   [
+    "Centre",
+    "The middle from which you go outwards."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"**Palindrome**\" and \"piece without gaps\"",
+    "Go outwards from each middle."
+   ],
+   [
+    "Things in a row are **joined, cut or removed**, and the neighbours change",
+    "Interval DP: which step is the last one?"
+   ],
+   [
+    "You take from the **left or the right end**",
+    "What is left is always a piece from l to r."
+   ],
+   [
+    "n is at most 300 to 500",
+    "O(n³) is allowed. That is a sign for interval DP."
+   ]
+  ],
+  "other": [
+   [
+    "\"Is the whole text a palindrome?\"",
+    "**Two pointers** from both ends."
+   ],
+   [
+    "\"Cut the text into palindromes in **all ways**\"",
+    "**Backtracking**."
+   ],
+   [
+    "\"The longest palindrome, and you may cross out letters\"",
+    "DP with two texts: the text and its mirror."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "How many pieces of a text read the same from both sides?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Go outwards from each middle, and count each step."
+   },
+   {
+    "ask": "Is \"never odd or even\" the same from both sides, without the spaces?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "One text and one question. Two pointers are enough."
+   },
+   {
+    "ask": "You join ropes that lie side by side, and each join costs something. What is the cheapest order?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Which join is the last one? Left and right of it are two shorter rows."
+   }
+  ]
+ },
+ "story": {
+  "title": "The longest mirror",
+  "text": [
+   "Here is the text \"cabbade\". A piece without gaps is a mirror if it reads the same from both sides. **What is the longest one?**",
+   "We use this text for the next pages."
+  ],
+  "rows": [
+   [
+    "text",
+    "c a b b a d e"
+   ]
+  ],
+  "hand": [
+   "Each single letter is a mirror. So the answer has at least 1 letter.",
+   "\"bb\" is a mirror with 2 letters.",
+   "\"abba\" is one with 4 letters.",
+   "\"cabbad\" is not one, because c and d are different. So \"abba\" is the longest one."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Check each piece",
+   "text": [
+    "Take each beginning and each end. Check the piece letter by letter from both sides."
+   ],
+   "code": "for each left\n    for each right from left on\n        if the piece is a mirror          // compare from both ends\n            best = the longer one of best and this piece",
+   "after": [
+    "**It is correct.**",
+    "**For 1,000 letters, it takes up to about 80 million comparisons,** and for 10,000 letters a thousand times more.",
+    "**What is the waste?** To check \"cabbad\", we also check \"abba\" inside. We have done that before."
+   ],
+   "cost": [
+    "O(n³)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "A table for all pieces",
+   "text": [
+    "Write down for each piece if it is a mirror. Go from short pieces to long ones. Then only the two outer letters must be compared."
+   ],
+   "code": "for size from 1 to n\n    for each left with right = left + size - 1\n        inside = size <= 2 or mirror[left + 1][right - 1]\n        mirror[left][right] = text[left] == text[right] and inside\n        if mirror[left][right]\n            best = piece from left to right",
+   "after": [
+    "**It is correct and much faster:** one step for each piece.",
+    "**It needs a large table.** For 10,000 letters, that is 100 million fields.",
+    "**What do we notice?** The answer for a piece needs only the one with the same middle inside. So if we follow one middle outwards, we need no table."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n²)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n²)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "When is a piece a mirror?",
+   "Its outer letters are equal, and the inside is a mirror."
+  ],
+  [
+   "Which piece do I need for that?",
+   "The one that is one letter shorter on both sides. It has the same middle."
+  ],
+  [
+   "So how do I go through the pieces?",
+   "Middle by middle, and from each one outwards."
+  ],
+  [
+   "How many middles are there?",
+   "All letters for odd lengths, and all gaps for even lengths. That makes 2n - 1."
+  ]
+ ],
+ "code": "function longestMirror(text)\n    best = empty text\n    for each middle in text\n        left, right = the places at this middle\n        while left and right are inside of text and text[left] == text[right]\n            if this piece is longer than best\n                best = piece from left to right\n            left = left - 1\n            right = right + 1\n    return best",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "We look at each possible middle. A middle can be a letter, or the gap between two letters.",
+   "rows": [
+    [
+     "text",
+     "c a b b a d e"
+    ],
+    [
+     "vars",
+     "best=empty"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    5,
+    6
+   ],
+   "say": "The middle is the first letter, \"c\". One letter alone is always a mirror. Further left there is nothing, so we stop.",
+   "rows": [
+    [
+     "text",
+     "*c a b b a d e"
+    ],
+    [
+     "vars",
+     "best=c"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "The gap between \"c\" and \"a\": the letters are different, so there is no mirror here.",
+   "rows": [
+    [
+     "text",
+     "*c *a b b a d e"
+    ],
+    [
+     "vars",
+     "best=c"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "The middle is the letter \"a\". Beside it stand \"c\" and \"b\". They are different. So it is only \"a\", and that is not longer than our best one.",
+   "rows": [
+    [
+     "text",
+     "*c *a *b b a d e"
+    ],
+    [
+     "vars",
+     "best=c"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "say": "The gap between \"a\" and \"b\", and the first letter \"b\" as a middle, give nothing longer.",
+   "rows": [
+    [
+     "text",
+     "c *a *b *b a d e"
+    ],
+    [
+     "vars",
+     "best=c"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7
+   ],
+   "say": "The gap between the two letters \"b\": both are equal. So \"bb\" is a mirror, and it is the longest one until now.",
+   "rows": [
+    [
+     "text",
+     "c a *b *b a d e"
+    ],
+    [
+     "vars",
+     "best=bb"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "say": "One step outwards on both sides: \"a\" and \"a\" are equal. So \"abba\" is a mirror too.",
+   "rows": [
+    [
+     "text",
+     "c *a *b *b *a d e"
+    ],
+    [
+     "vars",
+     "best=abba"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5
+   ],
+   "say": "One more step: \"c\" and \"d\" are different. So we stop here. No longer piece with this middle can be a mirror.",
+   "rows": [
+    [
+     "text",
+     "*c a b b a *d e"
+    ],
+    [
+     "vars",
+     "best=abba"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    3,
+    5
+   ],
+   "say": "All other middles give only single letters.",
+   "rows": [
+    [
+     "text",
+     "c a b b *a *d *e"
+    ],
+    [
+     "vars",
+     "best=abba"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10
+   ],
+   "say": "The answer is \"abba\".",
+   "rows": [
+    [
+     "text",
+     "c *a *b *b *a d e"
+    ],
+    [
+     "vars",
+     "best=abba"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "for each middle in text",
+   "Don’t forget the gaps. \"abba\" has no letter in its middle."
+  ],
+  [
+   "left, right = the places at this middle",
+   "For a letter, both are the same place. For a gap, they are the two letters beside it."
+  ],
+  [
+   "while left and right are inside of text and text[left] == text[right]",
+   "Check first that both places exist. Then compare."
+  ],
+  [
+   "best = piece from left to right",
+   "In real code, remember only the start and the length. To copy the text each time is slow."
+  ],
+  [
+   "left = left - 1",
+   "One step outwards on both sides."
+  ]
+ ],
+ "time": [
+  "**Here:** there are 2n - 1 middles. From each one, we go at most n / 2 steps outwards. That is **O(n²)**.",
+  "**In numbers:** for 1,000 letters, that is at most 500,000 comparisons. In normal texts it is much less, because we stop early.",
+  "**With a step inside** (cut, glue, last balloon): there are about n² / 2 pieces with up to n places each. That is **O(n³)**. For n = 300, it is about 4.5 million steps."
+ ],
+ "space": [
+  "Going outwards from a middle needs only a few variables: **O(1)**.",
+  "Interval DP with a step inside needs a table with all pieces: **O(n²)**."
+ ],
+ "say": "A substring is a palindrome if its outer characters match and the inside is a palindrome. I expand around every centre. There are 2n minus 1 of them, because a centre can be a character or a gap. Each expansion takes at most n steps, so it is O(n squared) time and O(1) space. For problems where something is merged or removed, I would use interval DP and think about the last step.",
+ "tips": [
+  [
+   "One helper for both cases",
+   "Write a function that goes outwards from (left, right). Call it with (i, i) and with (i, i + 1)."
+  ],
+  [
+   "After the loop, you are one step too far",
+   "When the loop ends, left and right stand on the wrong pair. The length is right - left - 1."
+  ],
+  [
+   "Let the size be the outer loop",
+   "With a table, go through the sizes 1, 2, 3 and so on. Then the inside is always ready."
+  ],
+  [
+   "Ask for the last step",
+   "If things are removed, the neighbours change all the time. But before the last step, you know exactly who stands at the sides."
+  ],
+  [
+   "Look at n",
+   "n up to 300 allows O(n³). For n up to 5,000, only O(n²) is possible."
+  ]
+ ],
+ "skeleton": {
+  "code": "for size from 1 to n\n    for each l with r = l + size - 1\n        best[l][r] = start value\n        for each place m from l to r\n            best[l][r] = better one of best[l][r] and\n                left part + right part + cost of the step at m\nreturn best[0][n - 1]",
+  "change": [
+   [
+    "Mirrors",
+    "No loop over m. Go outwards from each middle."
+   ],
+   [
+    "Take from the ends",
+    "Only two choices: take l, or take r."
+   ],
+   [
+    "Burst the balloons",
+    "m is the last balloon. The parts are l to m - 1 and m + 1 to r."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Forgetting the gaps",
+   "You find \"aba\", but never \"abba\".",
+   "Use both kinds of middles."
+  ],
+  [
+   "Reading outside of the text",
+   "You compare text[-1], and the program stops.",
+   "Check the edges first, and compare after that."
+  ],
+  [
+   "Wrong order of the loops",
+   "You go through \"left\" from small to large. Then the piece inside is not ready, because it begins one place later.",
+   "Take the size as the outer loop, or go through \"left\" from large to small."
+  ],
+  [
+   "Asking for the first balloon",
+   "After the first one is gone, the left and the right part touch each other. So they are not independent.",
+   "Ask for the last one."
+  ]
+ ],
+ "more": {
+  "title": "Balloons: ask for the last one",
+  "text": [
+   "Three balloons show the numbers 3, 1, 5. When you burst one, you get its number times the numbers of its two neighbours. Then the neighbours move together. If there is no neighbour, use 1. **How many points can you get?**",
+   "The trick: for each group, ask which balloon bursts **last**. At this moment, all others of the group are gone. So its neighbours are the two numbers directly outside of the group."
+  ],
+  "code": "function mostPoints(balloons)\n    v = 1, then balloons, then 1\n    for size from 1 to number of balloons\n        for each group of this size, from l to r\n            for last from l to r\n                points = v[l - 1] * v[last] * v[r + 1]\n                points = points + best[l][last - 1] + best[last + 1][r]\n                best[l][r] = max(best[l][r], points)\n    return best for the whole row",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "We put a 1 at both ends. They are no real balloons. They only help us to multiply at the edge.",
+    "rows": [
+     [
+      "balloons",
+      "~1 3 1 5 ~1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     6,
+     7,
+     8
+    ],
+    "say": "Only the balloon 3, with 1 and 1 beside it: 1 × 3 × 1 = 3.",
+    "rows": [
+     [
+      "balloons",
+      "1 *3 1 ~5 ~1"
+     ],
+     [
+      "vars",
+      "3=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     6,
+     7,
+     8
+    ],
+    "say": "Only the balloon 1, with 3 and 5 beside it: 3 × 1 × 5 = 15.",
+    "rows": [
+     [
+      "balloons",
+      "~1 3 *1 5 ~1"
+     ],
+     [
+      "vars",
+      "3=3 1=15"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3,
+     6,
+     7,
+     8
+    ],
+    "say": "Only the balloon 5, with 1 and 1 beside it: 1 × 5 × 1 = 5.",
+    "rows": [
+     [
+      "balloons",
+      "~1 ~3 1 *5 1"
+     ],
+     [
+      "vars",
+      "3=3 1=15 5=5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8
+    ],
+    "say": "The group 3, 1. At its sides stand 1 and 5. 3 is the last one: 1 × 3 × 5 + 15 = 30. 1 is the last one: 1 × 1 × 5 + 3 = 8. The best is 30.",
+    "rows": [
+     [
+      "balloons",
+      "1 *3 *1 5 ~1"
+     ],
+     [
+      "vars",
+      "3=3 3_1=30 1=15 5=5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8
+    ],
+    "say": "The group 1, 5. At its sides stand 3 and 1. 1 is the last one: 3 × 1 × 1 + 5 = 8. 5 is the last one: 3 × 5 × 1 + 15 = 30. The best is 30.",
+    "rows": [
+     [
+      "balloons",
+      "~1 3 *1 *5 1"
+     ],
+     [
+      "vars",
+      "3=3 3_1=30 1=15 1_5=30 5=5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8
+    ],
+    "say": "The group 3, 1, 5. At its sides stand 1 and 1. 3 is the last one: 1 × 3 × 1 + 30 = 33. 1 is the last one: 1 × 1 × 1 + 8 = 9. 5 is the last one: 1 × 5 × 1 + 30 = 35. The best is 35.",
+    "rows": [
+     [
+      "balloons",
+      "1 *3 *1 *5 1"
+     ],
+     [
+      "vars",
+      "3=3 3_1=30 3_1_5=35 1=15 1_5=30 5=5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "The answer is 35. Read backwards what was last: 5 is the last one, 3 before it, and 1 is the first one. So: 3 × 1 × 5 = 15, then 1 × 3 × 5 = 15, then 1 × 5 × 1 = 5.",
+    "rows": [
+     [
+      "balloons",
+      "~1 *3 *1 *5 ~1"
+     ],
+     [
+      "vars",
+      "points=35"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "For each piece, we try each place: **O(n³)** time, and **O(n²)** memory for the table.",
+   "With \"which one is the first?\", this would not work, because the two sides would still depend on each other."
+  ]
+ },
+ "practice": [
+  [
+   "Longest Palindromic Substring",
+   "This is the question of this lesson.",
+   [
+    "Where is the middle of a mirror? There are two kinds.",
+    "Go outwards as long as both letters are equal.",
+    "Remember the start and the length of the longest one, and cut it out at the end."
+   ]
+  ],
+  [
+   "Palindromic Substrings",
+   "Here you count all mirrors.",
+   [
+    "How many mirrors have the same middle? One for each successful step outwards.",
+    "So count 1 for each step in the loop.",
+    "For \"aaa\" the answer is 6: three single letters, two times \"aa\", and \"aaa\"."
+   ]
+  ],
+  [
+   "Burst Balloons",
+   "This is the question from \"One more trick\". It is a hard one.",
+   [
+    "Put a 1 at both ends of the list.",
+    "Which balloon of the group from l to r is the last one? Which numbers stand beside it then?",
+    "Fill the table by size. Try each place for the last one."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "How many middles does a text with 5 letters have?",
+   "options": [
+    "9",
+    "5",
+    "10"
+   ],
+   "why": "5 letters and 4 gaps."
+  },
+  {
+   "ask": "You know that \"abcba\" is a mirror. How do you check \"xabcbax\"?",
+   "options": [
+    "Compare only the two outer letters",
+    "Compare all pairs again",
+    "Turn the whole text around"
+   ],
+   "why": "The inside is known already."
+  },
+  {
+   "ask": "In which order do you fill a table for pieces?",
+   "options": [
+    "From short pieces to long ones",
+    "From long pieces to short ones",
+    "The order doesn’t matter"
+   ],
+   "why": "Long pieces need the short ones inside."
+  },
+  {
+   "ask": "n is 200, and things in a row are joined. Which time is fine?",
+   "options": [
+    "O(n³)",
+    "Only O(n)",
+    "Only O(n log n)"
+   ],
+   "why": "200³ is 8 million. That is fast."
+  }
+ ]
+}

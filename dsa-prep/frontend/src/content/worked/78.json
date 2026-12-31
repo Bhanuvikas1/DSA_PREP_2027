@@ -1,0 +1,610 @@
+{
+ "growth": [
+  "exp",
+  "nk",
+  "nk"
+ ],
+ "brief": {
+  "one": "You have some things and a limit. Each thing is taken or left. So look at one thing after the other, and remember the best result for each possible limit.",
+  "steps": [
+   "best[w] is the best result for the limit w.",
+   "For each thing: leave it, or take it and use the rest of the limit.",
+   "Go down if each thing exists once. Go up if you can use it again and again."
+  ]
+ },
+ "short": {
+  "pattern": "Take it or leave it, for each thing and for each limit.",
+  "best": "One list, and a loop from large to small.",
+  "cost": "Number of things times limit."
+ },
+ "life": [
+  [
+   "A suitcase for 20 kilos",
+   "You can’t take everything. Which things give you the most joy, without going over 20 kilos?"
+  ],
+  [
+   "Songs for a car ride",
+   "The ride takes 45 minutes. Which songs fit exactly?"
+  ],
+  [
+   "Two teams",
+   "Some children have different strengths. Can you make two teams that are equally strong?"
+  ],
+  [
+   "A voucher",
+   "You have a voucher for 50, and the shop gives no money back. Which things do you choose, so that you lose nothing?"
+  ]
+ ],
+ "pattern": {
+  "title": "Take it or leave it",
+  "picture": "You stand at the door with your things in a row, and with a bag. For each thing, you say yes or no. If you say yes, the bag has less room for all the others. Your friend holds a sheet of paper with a line for each size: \"with 5 kilos, the best was 8\". So for each new thing you ask: is it better to leave the bag as it is? Or do I put this thing in, and use the best bag for the kilos that are left?",
+  "text": [
+   "This pattern is called **knapsack**. A knapsack is a bag that you carry on your back.",
+   "There are always three parts: **things**, a **limit**, and a **goal**: the largest value, an exact sum, or the number of ways.",
+   "What must you remember? **Which things you have looked at, and how much of the limit is left.** It doesn’t matter which things are in the bag.",
+   "The rule for one thing: **best[w] = the better one of best[w] and best[w - weight] + value**.",
+   "**The direction of the loop is important.** Going **down** reads old values that don’t know the new thing. So each thing is used at most once.",
+   "Going **up** reads values that may have the new thing already. So it can be used again and again, like coins in a shop."
+  ],
+  "rows": [
+   [
+    "kilos",
+    "0 1 2 3 4 5 6 7"
+   ],
+   [
+    "best with 3 kg and 4 kg",
+    "0 0 0 5 7 7 7 *12"
+   ]
+  ],
+  "why": [
+   "**Why not simply take the most valuable thing first?** It can be so heavy that nothing else fits. Here, the thing with the value 8 leaves only 2 kilos.",
+   "**Why is one number for each limit enough?** Two bags with the same free room have the same future. So only the better one is interesting."
+  ],
+  "words": [
+   [
+    "Knapsack 0/1",
+    "Each thing is taken 0 times or 1 time."
+   ],
+   [
+    "Unbounded",
+    "You can take each thing as often as you like."
+   ],
+   [
+    "Subset sum",
+    "Can some of the numbers have exactly this sum?"
+   ],
+   [
+    "Capacity",
+    "The limit of the bag."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "Each thing is used **at most once**, and there is a limit",
+    "Knapsack, loop downwards."
+   ],
+   [
+    "\"Can you divide the numbers into **two groups with the same sum**?\"",
+    "Look for a group with half of the total."
+   ],
+   [
+    "\"In **how many ways** can you reach this sum?\"",
+    "The same list, but add the ways."
+   ],
+   [
+    "The limit is small, up to some ten thousands",
+    "A list with one place for each limit fits."
+   ]
+  ],
+  "other": [
+   [
+    "You may take **a part** of a thing, such as half of the rice",
+    "**Greedy**: the best value for each kilo first."
+   ],
+   [
+    "The limit is huge, but there are only 20 things",
+    "Try all groups."
+   ],
+   [
+    "The things must stand **side by side**",
+    "**Sliding window** or prefix sums."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "You have 90 minutes and a list of films with their lengths. Which films fill the time as well as possible?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Each film once, and 90 is the limit."
+   },
+   {
+    "ask": "Which part of a list, without gaps, has the sum 20?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "Without gaps means: prefix sums or a window."
+   },
+   {
+    "ask": "Can you put these weights on both sides of a scale, so that it is even?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Look for a group with exactly half of the total weight."
+   }
+  ]
+ },
+ "story": {
+  "title": "The best bag for 7 kilos",
+  "text": [
+   "Your bag can carry **7 kilos**. There are four things, and each one exists only once. **What is the largest value that you can carry?**",
+   "We use these things for the next pages."
+  ],
+  "rows": [
+   [
+    "kilos",
+    "3 4 2 5"
+   ],
+   [
+    "value",
+    "5 7 3 8"
+   ]
+  ],
+  "hand": [
+   "The most valuable thing first: 5 kilos with the value 8. Then the one with 2 kilos fits, and we have 11.",
+   "The things with 3 and 4 kilos have exactly 7 kilos, and the value 5 + 7 = 12.",
+   "More than 12 is not possible.",
+   "So the most valuable thing was the wrong beginning."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try all groups",
+   "text": [
+    "For each thing, try both: leave it and take it. Keep the better one."
+   ],
+   "code": "function best(i, room)          // things from i on\n    if i == number of things\n        return 0\n    leave = best(i + 1, room)\n    if weight[i] > room\n        return leave\n    take = best(i + 1, room - weight[i]) + value[i]\n    return max(leave, take)",
+   "after": [
+    "**It is correct.**",
+    "**It is far too slow.** Each thing doubles the work. 40 things make about a trillion groups.",
+    "**What is the waste?** The same pair \"things from i on, and this much room\" comes up in many groups. Its answer is always the same."
+   ],
+   "cost": [
+    "O(2ⁿ)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "A table with a row for each thing",
+   "text": [
+    "Write the answer for each pair: the first i things, and a bag for w kilos. Each row needs only the row above it."
+   ],
+   "code": "for i from 1 to number of things\n    for w from 0 to limit\n        table[i][w] = table[i - 1][w]\n        if weight[i - 1] <= w\n            take = table[i - 1][w - weight[i - 1]] + value[i - 1]\n            table[i][w] = max(table[i][w], take)\nreturn table[number of things][limit]",
+   "after": [
+    "**It is correct and fast.**",
+    "**It needs much memory.** 1,000 things and the limit 100,000 make 100 million fields.",
+    "**What do we notice?** We only look at the row above, and there only at the same place or further left. So one row is enough, if we go from right to left."
+   ],
+   "cost": [
+    "O(n × limit)",
+    "O(n × limit)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n × limit)",
+  "O(limit)"
+ ],
+ "idea": [
+  [
+   "What do I decide?",
+   "For each thing: yes or no."
+  ],
+  [
+   "What do I need to know about the things that I have taken?",
+   "Only how much room is left."
+  ],
+  [
+   "How do I compare yes and no?",
+   "No: the old value stays. Yes: the best value for the smaller room, plus the value of this thing."
+  ],
+  [
+   "Why do I go from large to small?",
+   "I read the places further left. They must still be from before this thing, or I would take it twice."
+  ]
+ ],
+ "code": "function fillTheBag(weight, value, limit)\n    best = list with limit + 1 zeros\n    for each thing i\n        for w from limit down to weight[i]\n            leave = best[w]\n            take = best[w - weight[i]] + value[i]\n            best[w] = max(leave, take)\n    return best[limit]",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "best[w] is the largest value in a bag that can carry w kilos. We have looked at no thing yet, so every bag is empty.",
+   "rows": [
+    [
+     "kilos",
+     "0 1 2 3 4 5 6 7"
+    ],
+    [
+     "best",
+     "0 0 0 0 0 0 0 0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "say": "Thing 1 has 3 kilos and the value 5. We go from 7 down to 3. For the bag with 7 kilos: leave it and keep 0, or take it and get 0 from the 4 kilos that are left, plus 5. That makes 5, so we write 5.",
+   "rows": [
+    [
+     "kilos",
+     "0 1 2 3 4 5 6 7"
+    ],
+    [
+     "before",
+     "~0 ~0 ~0 ~0 0 ~0 ~0 0"
+    ],
+    [
+     "best",
+     "~0 ~0 ~0 *5 *5 *5 *5 *5"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "say": "Thing 2 has 4 kilos and the value 7. We go from 7 down to 4. For the bag with 7 kilos: leave it and keep 5, or take it and get 5 from the 3 kilos that are left, plus 7. That makes 12, so we write 12.",
+   "rows": [
+    [
+     "kilos",
+     "0 1 2 3 4 5 6 7"
+    ],
+    [
+     "before",
+     "~0 ~0 ~0 5 ~5 ~5 ~5 5"
+    ],
+    [
+     "best",
+     "~0 ~0 ~0 ~5 *7 *7 *7 *12"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "say": "Thing 3 has 2 kilos and the value 3. We go from 7 down to 2. For the bag with 7 kilos: leave it and keep 12, or take it and get 7 from the 5 kilos that are left, plus 3. That makes 10, so we write 12.",
+   "rows": [
+    [
+     "kilos",
+     "0 1 2 3 4 5 6 7"
+    ],
+    [
+     "before",
+     "~0 ~0 ~0 ~5 ~7 7 ~7 12"
+    ],
+    [
+     "best",
+     "~0 ~0 *3 ~5 ~7 *8 *10 ~12"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "say": "Thing 4 has 5 kilos and the value 8. We go from 7 down to 5. For the bag with 7 kilos: leave it and keep 12, or take it and get 3 from the 2 kilos that are left, plus 8. That makes 11, so we write 12.",
+   "rows": [
+    [
+     "kilos",
+     "0 1 2 3 4 5 6 7"
+    ],
+    [
+     "before",
+     "~0 ~0 3 ~5 ~7 ~8 ~10 12"
+    ],
+    [
+     "best",
+     "~0 ~0 ~3 ~5 ~7 ~8 ~10 ~12"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    8
+   ],
+   "say": "The best value for 7 kilos is 12: the things with 3 and 4 kilos. The most valuable thing (8) is not in the bag.",
+   "rows": [
+    [
+     "kilos",
+     "0 1 2 3 4 5 6 7"
+    ],
+    [
+     "best",
+     "0 0 3 5 7 8 10 *12"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "best = list with limit + 1 zeros",
+   "One place for each limit from 0 to the full one."
+  ],
+  [
+   "for w from limit down to weight[i]",
+   "Downwards, so that each thing is used only once. Below weight[i], the thing doesn’t fit."
+  ],
+  [
+   "leave = best[w]",
+   "The value from before this thing."
+  ],
+  [
+   "take = best[w - weight[i]] + value[i]",
+   "Make room for the thing, use the best for the rest, and add its value."
+  ],
+  [
+   "return best[limit]",
+   "The bag doesn’t have to be full. The value is the best one for up to this weight."
+  ]
+ ],
+ "time": [
+  "**General rule: number of questions × work for one question.**",
+  "**Here:** for each of the n things, we go through the list once. That is **O(n × limit)**.",
+  "**In numbers:** 100 things and the limit 10,000 make 1 million steps. All groups would be a number with 31 digits.",
+  "**Be careful:** the time grows with the size of the limit. A limit of a billion is too much, even with only 10 things."
+ ],
+ "space": [
+  "One list with a place for each limit: **O(limit)**.",
+  "If you also want to know **which** things are in the bag, keep the whole table: O(n × limit)."
+ ],
+ "say": "This is a zero-one knapsack. For every item, I either skip it or take it. dp of w is the best value with capacity w. For each item, I go through the capacities from high to low, so that the item is not used twice. That is O(n times capacity) time and O(capacity) space. Greedy by value or by ratio fails, because items can’t be split.",
+ "tips": [
+  [
+   "Name the three parts",
+   "What are the things, what is the limit, and what is the goal? In \"two equal groups\", the limit is half of the total."
+  ],
+  [
+   "Down for once, up for again and again",
+   "If you forget which one it is, try one thing with the weight 1 and the limit 3."
+  ],
+  [
+   "Exact or at most?",
+   "For \"at most\", fill the list with 0. For \"exactly\", only place 0 is possible at the start."
+  ],
+  [
+   "Change the question first",
+   "With plus and minus signs, the group with plus has the sum (total + target) / 2. Then it is a normal subset sum."
+  ],
+  [
+   "Look for cases that can’t work",
+   "If the total is odd, there are no two equal groups. Then you are done at once."
+  ]
+ ],
+ "skeleton": {
+  "code": "best = list with limit + 1 places, and a start at place 0\nfor each thing\n    for w from limit down to its weight\n        best[w] = combine(best[w], best[w - weight])\nreturn best[limit]",
+  "change": [
+   [
+    "Is the exact sum possible?",
+    "Use true and false: best[w] = best[w] or best[w - number]."
+   ],
+   [
+    "Count the ways",
+    "best[0] = 1, and add: best[w] = best[w] + best[w - number]."
+   ],
+   [
+    "Use a thing again and again",
+    "The inner loop goes up."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Going up with things that exist once",
+   "With one thing of 3 kilos and the value 5, the bag for 6 kilos gets the value 10. The thing was used twice.",
+   "Go from the limit down."
+  ],
+  [
+   "The best value for each kilo first",
+   "For 3, 4, 2 and 5 kilos it works by luck. For 6 kilos with the values 6 for 4 kilos, and 4 and 4 for 3 kilos each, it gives 6 and not 8.",
+   "Things can’t be cut, so try both decisions."
+  ],
+  [
+   "ways[0] = 0",
+   "All counts stay 0.",
+   "There is 1 way to reach 0: take nothing."
+  ],
+  [
+   "Counting 1 + 5 and 5 + 1 as two ways",
+   "If the loop over the amounts is outside, each order counts.",
+   "Put the loop over the coins outside."
+  ]
+ ],
+ "more": {
+  "title": "Count the ways to pay",
+  "text": [
+   "You have the coins 1, 2 and 5, and as many of each as you like. **In how many ways can you pay 6?** The order doesn’t matter.",
+   "Two things change: we add numbers and don’t look for the largest one. And the inner loop goes **up**, because each coin can be used again."
+  ],
+  "code": "function countWays(coins, amount)\n    ways = list with amount + 1 zeros\n    ways[0] = 1\n    for each coin in coins\n        for x from coin up to amount\n            ways[x] = ways[x] + ways[x - coin]\n    return ways[amount]",
+  "run": [
+   {
+    "lines": [
+     2,
+     3
+    ],
+    "say": "There is exactly 1 way to pay 0: give nothing.",
+    "rows": [
+     [
+      "amount",
+      "0 1 2 3 4 5 6"
+     ],
+     [
+      "ways",
+      "*1 0 0 0 0 0 0"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "With the coin 1 only, there is 1 way for each amount.",
+    "rows": [
+     [
+      "amount",
+      "0 1 2 3 4 5 6"
+     ],
+     [
+      "ways",
+      "~1 *1 *1 *1 *1 *1 *1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "Now the coin 2 is allowed too. We go up, so a new value can use other new values. That means: the coin 2 can be used more than once. For 6 we get 1 + 3 = 4.",
+    "rows": [
+     [
+      "amount",
+      "0 1 2 3 4 5 6"
+     ],
+     [
+      "ways",
+      "~1 ~1 *2 *2 *3 *3 *4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4,
+     5,
+     6
+    ],
+    "say": "The coin 5 helps only for 5 and 6. For 6 we get 4 + 1 = 5.",
+    "rows": [
+     [
+      "amount",
+      "0 1 2 3 4 5 6"
+     ],
+     [
+      "ways",
+      "~1 ~1 ~2 ~2 ~3 *4 *5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "There are 5 ways: 5 + 1, 2 + 2 + 2, 2 + 2 + 1 + 1, 2 + 1 + 1 + 1 + 1, and six times 1.",
+    "rows": [
+     [
+      "amount",
+      "0 1 2 3 4 5 6"
+     ],
+     [
+      "ways",
+      "1 1 2 2 3 4 *5"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "The time is O(coins × amount), and the memory is O(amount).",
+   "Because the coins are in the outer loop, each group of coins is counted once: first all 1s, then the 2s, then the 5s."
+  ]
+ },
+ "practice": [
+  [
+   "Partition Equal Subset Sum",
+   "Can you divide the numbers into two groups with the same sum?",
+   [
+    "What must the sum of one group be? What if the total is odd?",
+    "So the question is: can some numbers have exactly half of the total?",
+    "Use a list with true and false, and go from large to small."
+   ]
+  ],
+  [
+   "Target Sum",
+   "Each number gets a plus or a minus.",
+   [
+    "Let P be the sum of the numbers with a plus. How large is it, if you know the total and the target?",
+    "P = (total + target) / 2. If this is no whole number, or if it is below 0, there is no way.",
+    "Now count the groups with the sum P. Each number is used once, so go down."
+   ]
+  ],
+  [
+   "Coin Change II",
+   "This is the question from \"One more trick\".",
+   [
+    "How many ways are there for the amount 0?",
+    "Which loop is outside, if 1 + 2 and 2 + 1 are the same way?",
+    "Each coin can be used again, so go up."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "Each thing exists once. In which direction does the inner loop go?",
+   "options": [
+    "From large to small",
+    "From small to large",
+    "It doesn’t matter"
+   ],
+   "why": "Then you read only values from before this thing."
+  },
+  {
+   "ask": "best[4] is 6 and best[1] is 2. A thing has 3 kilos and the value 5. What is best[4] now?",
+   "options": [
+    "7",
+    "6",
+    "11"
+   ],
+   "why": "Take it: best[4 - 3] + 5 = 2 + 5 = 7. That is more than 6."
+  },
+  {
+   "ask": "Can you divide 3, 5 and 7 into two groups with the same sum?",
+   "options": [
+    "No, the total is odd",
+    "Yes",
+    "Only if you sort them"
+   ],
+   "why": "The total is 15, and half of it is 7.5."
+  },
+  {
+   "ask": "You have 10 things, and the limit is a billion. What do you do?",
+   "options": [
+    "Try all 1,024 groups",
+    "Make a list with a billion places",
+    "Take the largest first"
+   ],
+   "why": "With so few things, all groups are quickly done."
+  }
+ ]
+}

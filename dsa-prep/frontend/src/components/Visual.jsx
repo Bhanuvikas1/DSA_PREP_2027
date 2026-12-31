@@ -4,6 +4,7 @@ import { RunningCode } from './Text.jsx';
 
 // A picture is a list of rows such as ['numbers', '*4^left 7 ~2']. A star marks the item we look at,
 // a ~ an item that is finished, and ^ adds a small label. Rows named tree, grid, graph and vars have their own shape.
+// Any other row with a semicolon is a grid with its name above.
 
 const cellOf = (text) => {
   const [, mark, value, label] = /^([*~]?)(.*?)(?:\^(.+))?$/.exec(text);
@@ -117,7 +118,7 @@ const Vars = ({ body }) => (
 const SHAPES = { tree: Tree, grid: Grid, graph: Graph, vars: Vars };
 
 export const Rows = ({ rows }) => rows.map(([name, body], i) => {
-  const Shape = SHAPES[name] ?? Cells;
+  const Shape = SHAPES[name] ?? (body.includes(';') ? Grid : Cells);
   return <div className="vrow" key={name + i}>{!SHAPES[name] && <p>{name}</p>}<Shape body={body} /></div>;
 });
 

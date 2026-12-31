@@ -1198,5 +1198,125 @@
   "difficulty": "Medium",
   "minutes": 40,
   "day": 68
+ },
+ "n1711": {
+  "title": "Walk or Jump",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 71
+ },
+ "n1712": {
+  "title": "Ice Cream in Two Towns",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 71
+ },
+ "n1713": {
+  "title": "Tulips in Small Groups",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 71
+ },
+ "n1714": {
+  "title": "Huts on the Trail",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 71
+ },
+ "n1721": {
+  "title": "Prices That Fit",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 72
+ },
+ "n1722": {
+  "title": "Eggs for the Cake",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 72
+ },
+ "n1723": {
+  "title": "The Shortest Telegram",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 72
+ },
+ "n1724": {
+  "title": "Paying with Change",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 72
+ },
+ "n1731": {
+  "title": "Most Money in the Shortest Time",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 73
+ },
+ "n1732": {
+  "title": "Red, White, Red",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 73
+ },
+ "n1733": {
+  "title": "Each One Fits into the Next",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 73
+ },
+ "n1734": {
+  "title": "Lanes for the Buses",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 73
+ },
+ "n1741": {
+  "title": "Coins between the Hedges",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 74
+ },
+ "n1742": {
+  "title": "The Robot That Hates Turning",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 74
+ },
+ "n1743": {
+  "title": "The Largest Staircase",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 74
+ },
+ "n1744": {
+  "title": "Don’t Run Empty",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 74
+ },
+ "n1751": {
+  "title": "Shared Pieces",
+  "difficulty": "Easy",
+  "minutes": 25,
+  "day": 75
+ },
+ "n1752": {
+  "title": "Repair the Sign",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 75
+ },
+ "n1753": {
+  "title": "Pairs for the Dance",
+  "difficulty": "Medium",
+  "minutes": 35,
+  "day": 75
+ },
+ "n1754": {
+  "title": "A Message with Gaps",
+  "difficulty": "Medium",
+  "minutes": 40,
+  "day": 75
  }
 }

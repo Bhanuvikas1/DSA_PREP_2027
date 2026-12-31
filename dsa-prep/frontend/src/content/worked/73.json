@@ -1,0 +1,704 @@
+{
+ "growth": [
+  "exp",
+  "n2",
+  "nlog"
+ ],
+ "brief": {
+  "one": "For a row that you pick from a list, ask: \"What is the best one that ends exactly here?\" Then the next number knows if it fits.",
+  "steps": [
+   "best(i) is the best answer that ends exactly with item i.",
+   "Look at all earlier items that may stand before it.",
+   "The final answer is the best of all best(i)."
+  ]
+ },
+ "short": {
+  "pattern": "Fix the last item. It decides what may come next.",
+  "best": "Keep the smallest possible end for each length, and use binary search.",
+  "cost": "O(n²) in the simple way, O(n log n) with the ends."
+ },
+ "life": [
+  [
+   "Matryoshka dolls",
+   "Each doll must be larger than the one inside it. How many of your dolls fit into each other?"
+  ],
+  [
+   "Prices of a flat",
+   "You look at the prices of ten years. What is the longest row of years in which each price is higher than the one before, if you may skip years?"
+  ],
+  [
+   "Stepping stones",
+   "You go over a river, and each next stone must be higher. You can leave out stones, but you can’t go back."
+  ],
+  [
+   "A good week in your shop",
+   "Which days in a row brought the most money together? For each day you ask: go on with the days before, or start new?"
+  ]
+ ],
+ "pattern": {
+  "title": "The best that ends here",
+  "picture": "Think of children who stand in a line and want to build a staircase: each one must be taller than the one before. Now a new child comes. Who can the child stand behind? The child doesn’t need to know the whole staircase. Only the last one counts. If the last one is smaller, it fits. So for each staircase, you remember two things: how long is it, and how tall is the last child?",
+  "text": [
+   "A **subsequence** is what is left if you cross out some items of a list. The order stays the same, but there can be gaps.",
+   "\"What is the best for the first i items?\" is **not a good question here**. We don’t know which number the best row ends with, so we don’t know if the next number fits.",
+   "The better question is: **\"What is the best row that ends exactly with item i?\"** Now we know the last item.",
+   "To answer it, look at each earlier item j that may stand before i. Take the best one, and add 1.",
+   "At the end, the best row can end anywhere. So **take the largest of all answers**, and not the last one.",
+   "If the row must not have gaps, it is even simpler: item i can only follow item i - 1. **Go on, or start new.**"
+  ],
+  "rows": [
+   [
+    "list",
+    "5 2 6 3 4 7 1"
+   ],
+   [
+    "longest row that ends here",
+    "1 1 2 2 3 *4 1"
+   ]
+  ],
+  "why": [
+   "**Why is a small end better than a large one?** You have two rows with 3 numbers. One ends with 4, and the other one with 9. Everything that fits behind the 9 also fits behind the 4. So you can forget the row with the 9.",
+   "**Why are the ends always sorted?** If you take the last number away from a row with 3 numbers, you have a row with 2 numbers and a smaller end. So the end for 2 is always smaller than the end for 3."
+  ],
+  "words": [
+   [
+    "Subsequence",
+    "Some items in the same order. Gaps are allowed."
+   ],
+   [
+    "Subarray",
+    "Items that stand side by side, without gaps."
+   ],
+   [
+    "LIS",
+    "Longest increasing subsequence: the longest rising row."
+   ],
+   [
+    "Kadane’s algorithm",
+    "The name for \"go on or start new\" with sums."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The longest **rising** row\", and you may skip items",
+    "best(i) = the longest one that ends with i."
+   ],
+   [
+    "\"The **largest sum** of items side by side\"",
+    "Go on, or start new."
+   ],
+   [
+    "\"Each one must **fit** into the next\"",
+    "Sort by one size, and then look for a rising row."
+   ],
+   [
+    "n is at most 2,000",
+    "O(n²) is fast enough. For 100,000, you need the ends and binary search."
+   ]
+  ],
+  "other": [
+   [
+    "A window with a rule that only gets worse when it grows, such as \"at most 3 different letters\"",
+    "**Sliding window**."
+   ],
+   [
+    "\"How many parts have the sum k?\"",
+    "**Prefix sums** with a hash map."
+   ],
+   [
+    "Two texts are compared",
+    "**DP with two texts**, a table."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "You have a list of boxes. Each box must be larger than the one inside it. How many fit into each other?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Sort them, and then look for the longest rising row."
+   },
+   {
+    "ask": "How long is the longest part of a text without the same letter twice?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "That is a window that moves over the text."
+   },
+   {
+    "ask": "In which days in a row did a shop earn the most, if some days have a loss?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "For each day: go on, or start new."
+   }
+  ]
+ },
+ "story": {
+  "title": "The longest rising row",
+  "text": [
+   "Here is a list: 5, 2, 6, 3, 4, 7, 1. You may cross out numbers, but you can’t change the order. **How long is the longest row in which each number is larger than the one before?**",
+   "We use this list for the next pages."
+  ],
+  "rows": [
+   [
+    "list",
+    "5 2 6 3 4 7 1"
+   ]
+  ],
+  "hand": [
+   "Begin with 5: 5, 6, 7 has 3 numbers.",
+   "Begin with 2: 2, 6, 7 has 3 numbers too.",
+   "But if we skip the 6: 2, 3, 4, 7. That makes 4.",
+   "It was good not to take the 6, although it fits. So \"take each number that fits\" is wrong."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try all choices",
+   "text": [
+    "Take each number or leave it. Check if the row is rising, and remember the longest one."
+   ],
+   "code": "function longest(i, last)\n    if i == length of list\n        return 0\n    leave = longest(i + 1, last)\n    if list[i] > last\n        take = 1 + longest(i + 1, list[i])\n        return max(leave, take)\n    return leave",
+   "after": [
+    "**It is correct.**",
+    "**It is far too slow.** With 40 numbers, there can be about a trillion choices.",
+    "**What is important?** For the future, only the last number counts, and not the whole row. So ask one question for each last number."
+   ],
+   "cost": [
+    "O(2ⁿ)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "The best row that ends here",
+   "text": [
+    "For each number, look at all numbers before it. If one of them is smaller, our number can stand behind its row."
+   ],
+   "code": "for i from 0 to n - 1\n    best[i] = 1\n    for j from 0 to i - 1\n        if list[j] < list[i]\n            best[i] = max(best[i], best[j] + 1)\nreturn the largest number in best",
+   "after": [
+    "**It is correct**, and it is easy to write. For our list, best is 1, 1, 2, 2, 3, 4, 1.",
+    "**For 2,000 numbers, it is fast.** For 100,000 numbers, it makes 5 billion comparisons.",
+    "**What is the waste?** We look at many rows with the same length. But for each length, only the one with the smallest end is interesting."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n log n)",
+  "O(n)"
+ ],
+ "idea": [
+  [
+   "What do I need to know about a row to make it longer?",
+   "Only its last number, and its length."
+  ],
+  [
+   "Two rows have the same length. Which one do I keep?",
+   "The one with the smaller last number."
+  ],
+  [
+   "So what do I write down?",
+   "For each length, the smallest possible end. These numbers are sorted."
+  ],
+  [
+   "What does a new number do?",
+   "It either stands behind all ends and makes a longer row, or it replaces the first end that is not smaller. Binary search finds the place."
+  ]
+ ],
+ "code": "function longestRising(list)\n    ends = empty list\n    for each x in list\n        place = first place in ends with a number >= x\n        if there is no such place\n            add x at the end of ends\n        else\n            ends[place] = x\n    return length of ends",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "For each length, we want to know the smallest possible last number. At the start, we know nothing.",
+   "rows": [
+    [
+     "list",
+     "5 2 6 3 4 7 1"
+    ],
+    [
+     "ends, by length",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6
+   ],
+   "say": "5: It is the first number. A row with one number can end with it.",
+   "rows": [
+    [
+     "list",
+     "*5 2 6 3 4 7 1"
+    ],
+    [
+     "ends, by length",
+     "*5^1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    8
+   ],
+   "say": "2: The first end that is not smaller is 5. So a row with 1 number can now end with 2 and not only with 5. That is better, because more numbers fit behind a small one.",
+   "rows": [
+    [
+     "list",
+     "~5 *2 6 3 4 7 1"
+    ],
+    [
+     "ends, by length",
+     "*2^1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6
+   ],
+   "say": "6: It is larger than all ends. So it can stand behind the row that ends with 2, and we get a row with 2 numbers.",
+   "rows": [
+    [
+     "list",
+     "~5 ~2 *6 3 4 7 1"
+    ],
+    [
+     "ends, by length",
+     "2^1 *6^2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    8
+   ],
+   "say": "3: The first end that is not smaller is 6. So a row with 2 numbers can now end with 3 and not only with 6. That is better, because more numbers fit behind a small one.",
+   "rows": [
+    [
+     "list",
+     "~5 ~2 ~6 *3 4 7 1"
+    ],
+    [
+     "ends, by length",
+     "2^1 *3^2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6
+   ],
+   "say": "4: It is larger than all ends. So it can stand behind the row that ends with 3, and we get a row with 3 numbers.",
+   "rows": [
+    [
+     "list",
+     "~5 ~2 ~6 ~3 *4 7 1"
+    ],
+    [
+     "ends, by length",
+     "2^1 3^2 *4^3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5,
+    6
+   ],
+   "say": "7: It is larger than all ends. So it can stand behind the row that ends with 4, and we get a row with 4 numbers.",
+   "rows": [
+    [
+     "list",
+     "~5 ~2 ~6 ~3 ~4 *7 1"
+    ],
+    [
+     "ends, by length",
+     "2^1 3^2 4^3 *7^4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    4,
+    8
+   ],
+   "say": "1: The first end that is not smaller is 2. So a row with 1 number can now end with 1 and not only with 2. That is better, because more numbers fit behind a small one.",
+   "rows": [
+    [
+     "list",
+     "~5 ~2 ~6 ~3 ~4 ~7 *1"
+    ],
+    [
+     "ends, by length",
+     "*1^1 3^2 4^3 7^4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "There are 4 ends, so the longest rising row has 4 numbers: 2, 3, 4, 7. But look: the ends are now 1, 3, 4, 7. This is not a row from the list. Only the length is right.",
+   "rows": [
+    [
+     "list",
+     "5 *2 6 *3 *4 *7 1"
+    ],
+    [
+     "ends, by length",
+     "1^1 3^2 4^3 7^4"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "ends = empty list",
+   "ends[0] is the smallest end of a row with 1 number, ends[1] with 2 numbers, and so on."
+  ],
+  [
+   "place = first place in ends with a number >= x",
+   "Binary search, because the ends are sorted. All ends before this place are smaller than x."
+  ],
+  [
+   "add x at the end of ends",
+   "x is larger than all ends. So the longest row grows by one."
+  ],
+  [
+   "ends[place] = x",
+   "The length stays the same, but the row now ends with a smaller number."
+  ],
+  [
+   "return length of ends",
+   "There is one end for each length. So their number is the longest length."
+  ]
+ ],
+ "time": [
+  "**The simple way:** for each number, look at all numbers before it. That is n × n / 2, so **O(n²)**.",
+  "**With the ends:** for each of the n numbers, one binary search over at most n ends. That is **O(n log n)**.",
+  "**In numbers:** for 100,000 numbers, that is 5 billion steps against less than 2 million.",
+  "**Without gaps** (go on or start new), it is only one step for each item: O(n)."
+ ],
+ "space": [
+  "The list \"best\" or the list \"ends\" holds at most n numbers: **O(n)**.",
+  "\"Go on or start new\" needs only one or two variables: O(1)."
+ ],
+ "say": "I define dp of i as the length of the longest increasing subsequence that ends at i. That gives an O(n squared) solution. To make it faster, I keep the smallest possible tail for every length. The tails are sorted, so for each number I use binary search: it extends the longest one, or it replaces the first tail that is not smaller. That is O(n log n) time and O(n) space.",
+ "tips": [
+  [
+   "Say \"that ends exactly here\"",
+   "These four words are the key. \"The best until here\" doesn’t tell you if the next item fits."
+  ],
+  [
+   "Look for the answer in the whole list",
+   "The best row can end in the middle. So return the largest value."
+  ],
+  [
+   "Equal numbers: allowed or not?",
+   "If each number must be larger, search for the first end >= x. If equal numbers are fine, search for the first end > x."
+  ],
+  [
+   "Start with O(n²)",
+   "Write the simple version first, and explain it. Then offer the faster one."
+  ],
+  [
+   "With products, remember the smallest one too",
+   "A negative number turns the smallest product into the largest one."
+  ]
+ ],
+ "skeleton": {
+  "code": "for each i\n    best[i] = the value of item i alone\n    for each j before i\n        if item i may stand behind item j\n            best[i] = max(best[i], best[j] + value of item i)\nreturn the largest number in best",
+  "change": [
+   [
+    "No gaps allowed",
+    "No second loop: best = max(x, best + x)."
+   ],
+   [
+    "The largest sum",
+    "The value of an item is the number itself, and not 1."
+   ],
+   [
+    "Boxes with two sizes",
+    "Sort by the first size. Then look for a rising row in the second one."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Returning the last value",
+   "For 5, 2, 6, 3, 4, 7, 1 you return 1, because the last number is small.",
+   "Return the largest of all values."
+  ],
+  [
+   "Taking each number that fits",
+   "You take 5, 6, 7 and get 3. But 2, 3, 4, 7 has 4.",
+   "Leaving out a number that fits can be better. So compare all possibilities."
+  ],
+  [
+   "Reading the row from \"ends\"",
+   "The ends are 1, 3, 4, 7. But the 1 is the last number of the list.",
+   "Only the length is right. For the row itself, remember for each number which one stood before it."
+  ],
+  [
+   "Only the largest product",
+   "For 2, -3, 4, -1 you return 4, but 24 is right.",
+   "Keep the smallest product too."
+  ]
+ ],
+ "more": {
+  "title": "The largest product without gaps",
+  "text": [
+   "Here is a list: 2, -3, 4, -1, 0, 5. **Which part of it, without gaps, has the largest product?**",
+   "For sums, it is enough to remember the best one that ends here. For products, there is a surprise: minus times minus is plus. So a very small number can become a very large one."
+  ],
+  "code": "function largestProduct(list)\n    high = 1\n    low = 1\n    best = first number of list\n    for each x in list\n        a = high * x\n        b = low * x\n        high = max(x, a, b)\n        low = min(x, a, b)\n        best = max(best, high)\n    return best",
+  "run": [
+   {
+    "lines": [
+     2,
+     3,
+     4
+    ],
+    "say": "\"high\" is the largest product that ends at the last number, and \"low\" is the smallest one.",
+    "rows": [
+     [
+      "list",
+      "2 -3 4 -1 0 5"
+     ],
+     [
+      "vars",
+      "high=1 low=1 best=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "2: The three candidates are 2 alone, 2 and 2. One number alone.",
+    "rows": [
+     [
+      "list",
+      "*2 -3 4 -1 0 5"
+     ],
+     [
+      "vars",
+      "high=2 low=2 best=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "-3: The three candidates are -3 alone, -6 and -6. The number is negative. So the largest product gets small, and the smallest one is now -6.",
+    "rows": [
+     [
+      "list",
+      "~2 *-3 4 -1 0 5"
+     ],
+     [
+      "vars",
+      "high=-3 low=-6 best=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "4: The three candidates are 4 alone, -12 and -24. The largest one starts again with 4. But we keep the very small -24 in mind.",
+    "rows": [
+     [
+      "list",
+      "~2 ~-3 *4 -1 0 5"
+     ],
+     [
+      "vars",
+      "high=4 low=-24 best=4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "-1: The three candidates are -1 alone, -4 and 24. Again a negative number. Now -24 × -1 = 24 is the largest product. That is why we needed \"low\".",
+    "rows": [
+     [
+      "list",
+      "~2 ~-3 ~4 *-1 0 5"
+     ],
+     [
+      "vars",
+      "high=24 low=-4 best=24"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "0: The three candidates are 0 alone, 0 and 0. A zero makes everything 0. Each part that goes over it has the product 0.",
+    "rows": [
+     [
+      "list",
+      "~2 ~-3 ~4 ~-1 *0 5"
+     ],
+     [
+      "vars",
+      "high=0 low=0 best=24"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "5: The three candidates are 5 alone, 0 and 0. After the zero, we start again with 5. The best stays 24.",
+    "rows": [
+     [
+      "list",
+      "~2 ~-3 ~4 ~-1 ~0 *5"
+     ],
+     [
+      "vars",
+      "high=5 low=0 best=24"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     11
+    ],
+    "say": "The answer is 24: 2 × -3 × 4 × -1.",
+    "rows": [
+     [
+      "list",
+      "*2 *-3 *4 *-1 0 5"
+     ],
+     [
+      "vars",
+      "best=24"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Each number is seen once: **O(n)** time and **O(1)** memory.",
+   "Compute both products before you change \"high\". If not, \"low\" uses the new value."
+  ]
+ },
+ "practice": [
+  [
+   "Longest Increasing Subsequence",
+   "This is the question of this lesson.",
+   [
+    "What does a new number need to know about the rows before it?",
+    "best(i) = 1 + the largest best(j) with j before i and a smaller number.",
+    "For the fast way, keep the smallest end for each length."
+   ]
+  ],
+  [
+   "Maximum Product Subarray",
+   "This is the question from \"One more trick\".",
+   [
+    "Which product can become the largest one if the next number is negative?",
+    "Keep two numbers: the largest and the smallest product that end here.",
+    "What does a zero do? The number alone is always a candidate too."
+   ]
+  ],
+  [
+   "Maximum Subarray",
+   "The same with sums. One number is enough to remember.",
+   [
+    "Look at the best sum that ends at the item before. When does it help you?",
+    "Only if it is larger than 0. If not, start new.",
+    "All numbers can be negative. So don’t start with the answer 0."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "How long is the longest rising row in 3, 1, 4, 2, 5?",
+   "options": [
+    "3",
+    "2",
+    "4"
+   ],
+   "why": "For example 3, 4, 5 or 1, 2, 5."
+  },
+  {
+   "ask": "The ends are 2, 5, 9, and the next number is 6. What happens?",
+   "options": [
+    "The 9 becomes 6",
+    "The 6 is added at the end",
+    "The 5 becomes 6"
+   ],
+   "why": "9 is the first end that is not smaller than 6."
+  },
+  {
+   "ask": "You look for the largest sum without gaps. The best sum that ends before the 4 is -3. What is the best one that ends with the 4?",
+   "options": [
+    "4",
+    "1",
+    "-3"
+   ],
+   "why": "-3 doesn’t help, so start new."
+  },
+  {
+   "ask": "Why is \"the best row in the first i items\" not a good question here?",
+   "options": [
+    "It doesn’t say which number the row ends with",
+    "It is too slow",
+    "It needs too much memory"
+   ],
+   "why": "Without the last number, you can’t know if the next one fits."
+  }
+ ]
+}

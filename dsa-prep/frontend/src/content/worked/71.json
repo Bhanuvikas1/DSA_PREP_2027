@@ -1,0 +1,623 @@
+{
+ "growth": [
+  "exp",
+  "n",
+  "n"
+ ],
+ "brief": {
+  "one": "Dynamic programming means: solve each small question once, write the answer down, and build the large answer from the small ones.",
+  "steps": [
+   "Say in one sentence what best(i) means.",
+   "Look at the last step. Which small answers do you need for it?",
+   "Begin with the smallest question, and go up."
+  ]
+ },
+ "short": {
+  "pattern": "The same small questions come again and again. So remember their answers.",
+  "best": "A loop from small to large, and only the last two answers are kept.",
+  "cost": "The number of different questions times the work for one of them."
+ },
+ "life": [
+  [
+   "The sum on the board",
+   "How much is 1 + 1 + 1 + 1? Four. Now somebody adds another + 1. You say \"five\" at once. You remember the four, and don’t count again."
+  ],
+  [
+   "Your savings",
+   "To know how much you have today, you don’t add up all payments of your life. You take the number from yesterday and change it a little."
+  ],
+  [
+   "Directions",
+   "You know the shortest way from the station to your home. If a friend comes from the airport, you only explain the way to the station. The rest is solved already."
+  ],
+  [
+   "A training plan",
+   "\"Hard training today, or a rest?\" It depends on what you did yesterday. The best plan for this week is built from the best plans for fewer days."
+  ]
+ ],
+ "pattern": {
+  "title": "Never solve the same question twice",
+  "picture": "Think of a long staircase, and on each step lies a note. The note says: \"the best result until here\". To write the next note, you don’t go back to the ground floor. You read the last one or two notes, think for a moment, and write. At the top, the last note is the answer to the whole question.",
+  "text": [
+   "Many questions can be cut into **smaller questions of the same kind**. \"The best for 6 houses\" needs \"the best for 5 houses\" and \"the best for 4 houses\".",
+   "If you do this with recursion, you ask the same small question **very often**. **Dynamic programming** (DP) is recursion with a notebook: the first time you compute, and after that you only read.",
+   "Four steps help you every time:",
+   "**1. Meaning.** Say in one sentence what best(i) is. For example: \"the most money from the first i houses\".",
+   "**2. Rule.** Look only at the **last** decision. Take the last house, or leave it? Write best(i) with smaller answers.",
+   "**3. Start.** What is the answer to the smallest question? Often it is 0.",
+   "**4. Order.** Go from small to large, so that each answer is ready when you need it."
+  ],
+  "rows": [
+   [
+    "money",
+    "3 8 5 1 9 4"
+   ],
+   [
+    "best until here",
+    "3 8 8 ~9 ~17 ~17"
+   ]
+  ],
+  "why": [
+   "**Why is it enough to look at the last decision?** Each solution has a last decision. What stands before it must be the best solution of a smaller question. If it were not, you could replace it with a better one.",
+   "**Why does this make it so fast?** With 40 houses, there are more than a hundred million choices. But there are only 40 different questions: \"the best for the first 1, 2, 3 … houses\"."
+  ],
+  "words": [
+   [
+    "Dynamic programming (DP)",
+    "Solve small questions once and remember the answers."
+   ],
+   [
+    "State",
+    "What describes one small question. Here: the number of houses."
+   ],
+   [
+    "Recurrence",
+    "The rule that makes an answer from smaller answers."
+   ],
+   [
+    "Memoization",
+    "Recursion with a notebook for the answers."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The **most**, the **least**, the **best**\" with many decisions one after the other",
+    "DP: look at the last decision."
+   ],
+   [
+    "\"**In how many ways** can you …?\"",
+    "DP: add up the ways of all last steps."
+   ],
+   [
+    "A decision today changes what you may do tomorrow",
+    "DP. What you must remember is the state."
+   ],
+   [
+    "Your recursion is right, but far too slow",
+    "Look if it asks the same questions again. Then write them down."
+   ]
+  ],
+  "other": [
+   [
+    "\"Return **all** ways\", as a list",
+    "**Backtracking**. DP only counts them."
+   ],
+   [
+    "The simple rule \"always take the largest\" can be proved",
+    "**Greedy**, which is shorter."
+   ],
+   [
+    "The fewest steps on a map",
+    "**BFS**."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "You climb a staircase with 1 or 2 steps at a time. In how many ways can you get to the top?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The last move was 1 or 2 steps. So add the ways for the two stairs before."
+   },
+   {
+    "ask": "Print all ways to climb the staircase.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "All ways must be written out. That is backtracking."
+   },
+   {
+    "ask": "You sell lemonade in the park or at the beach, and moving takes one day. How do you earn the most?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Each day has a decision, and it depends on where you were the day before."
+   }
+  ]
+ },
+ "story": {
+  "title": "Collect money, but never from two neighbours",
+  "text": [
+   "In a street, each house gives some money for the school party: 3, 8, 5, 1, 9, 4. There is one rule: if you take the money of a house, you may not take it from the house directly beside it. **What is the largest sum?**",
+   "We use this street for the next pages."
+  ],
+  "rows": [
+   [
+    "money",
+    "3 8 5 1 9 4"
+   ]
+  ],
+  "hand": [
+   "Every second house from the first one: 3 + 5 + 9 = 17.",
+   "Every second house from the second one: 8 + 1 + 4 = 13.",
+   "But you can also leave out two houses: 8 + 9 = 17.",
+   "More than 17 is not possible. But how can we be sure without trying everything?"
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try everything with recursion",
+   "text": [
+    "Ask about the last house. If we leave it, we need the best sum of all houses before it. If we take it, we need the best sum of the houses without its neighbour. Take the larger one."
+   ],
+   "code": "function best(i)                 // the first i houses\n    if i <= 0\n        return 0\n    leave = best(i - 1)\n    take = best(i - 2) + money[i - 1]\n    return max(leave, take)",
+   "after": [
+    "**It is correct**, and the rule is already the right one.",
+    "**It is terribly slow.** Each call makes two new calls. For 40 houses, that is hundreds of millions of calls.",
+    "**What is the waste?** best(6) asks for best(5) and best(4). And best(5) asks for best(4) again. The small questions are asked again and again."
+   ],
+   "cost": [
+    "O(2ⁿ)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "The same, with a notebook",
+   "text": [
+    "Before we compute, we look into a list: is the answer already there? If not, we compute it once and write it down."
+   ],
+   "code": "function best(i)\n    if i <= 0\n        return 0\n    if note[i] is empty\n        leave = best(i - 1)\n        take = best(i - 2) + money[i - 1]\n        note[i] = max(leave, take)\n    return note[i]",
+   "after": [
+    "**It is correct and fast.** There are only n different questions, and each one is solved once.",
+    "**What is not so nice?** The recursion is n calls deep. With 100,000 houses, the program can run out of memory.",
+    "**What do we notice?** best(1) is written first, then best(2), then best(3). So a simple loop can do the same. And it only needs the last two answers."
+   ],
+   "cost": [
+    "O(n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "What is the small question?",
+   "\"What is the largest sum from the first i houses?\""
+  ],
+  [
+   "What was the last decision?",
+   "I left house i, or I took it."
+  ],
+  [
+   "What do I need for both cases?",
+   "If I leave it, the answer for i - 1. If I take it, the answer for i - 2, because the neighbour is forbidden."
+  ],
+  [
+   "How many old answers do I need at the same time?",
+   "Only two. So two variables are enough, and no list."
+  ]
+ ],
+ "code": "function mostMoney(money)\n    before = 0\n    last = 0\n    for each m in money\n        leave = last\n        take = before + m\n        before = last\n        last = max(leave, take)\n    return last",
+ "run": [
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "say": "Before the first house, the best sum is 0. We need only two numbers: \"last\" is the best sum until the house before, and \"before\" is the best sum until the one before that.",
+   "rows": [
+    [
+     "money",
+     "3 8 5 1 9 4"
+    ],
+    [
+     "best until here",
+     ". . . . . ."
+    ],
+    [
+     "vars",
+     "before=0 last=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "say": "House 0 has 3. Leave it: we keep 0. Take it: 0 + 3 = 3. Taking is better, so the best sum is 3.",
+   "rows": [
+    [
+     "money",
+     "*3 8 5 1 9 4"
+    ],
+    [
+     "best until here",
+     "*3 . . . . ."
+    ],
+    [
+     "vars",
+     "before=0 last=3 leave=0 take=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "say": "House 1 has 8. Leave it: we keep 3. Take it: 0 + 8 = 8. Taking is better, so the best sum is 8.",
+   "rows": [
+    [
+     "money",
+     "~3 *8 5 1 9 4"
+    ],
+    [
+     "best until here",
+     "~3 *8 . . . ."
+    ],
+    [
+     "vars",
+     "before=3 last=8 leave=3 take=8"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "say": "House 2 has 5. Leave it: we keep 8. Take it: 3 + 5 = 8. Leaving is better, so the best sum is 8.",
+   "rows": [
+    [
+     "money",
+     "~3 ~8 *5 1 9 4"
+    ],
+    [
+     "best until here",
+     "~3 ~8 *8 . . ."
+    ],
+    [
+     "vars",
+     "before=8 last=8 leave=8 take=8"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "say": "House 3 has 1. Leave it: we keep 8. Take it: 8 + 1 = 9. Taking is better, so the best sum is 9.",
+   "rows": [
+    [
+     "money",
+     "~3 ~8 ~5 *1 9 4"
+    ],
+    [
+     "best until here",
+     "~3 ~8 ~8 *9 . ."
+    ],
+    [
+     "vars",
+     "before=8 last=9 leave=8 take=9"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "say": "House 4 has 9. Leave it: we keep 9. Take it: 8 + 9 = 17. Taking is better, so the best sum is 17.",
+   "rows": [
+    [
+     "money",
+     "~3 ~8 ~5 ~1 *9 4"
+    ],
+    [
+     "best until here",
+     "~3 ~8 ~8 ~9 *17 ."
+    ],
+    [
+     "vars",
+     "before=9 last=17 leave=9 take=17"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "say": "House 5 has 4. Leave it: we keep 17. Take it: 9 + 4 = 13. Leaving is better, so the best sum is 17.",
+   "rows": [
+    [
+     "money",
+     "~3 ~8 ~5 ~1 ~9 *4"
+    ],
+    [
+     "best until here",
+     "~3 ~8 ~8 ~9 ~17 *17"
+    ],
+    [
+     "vars",
+     "before=17 last=17 leave=17 take=13"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "All houses are done. The answer is 17: the houses with 8 and 9.",
+   "rows": [
+    [
+     "best until here",
+     "3 8 8 9 17 *17"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "before = 0",
+   "The best sum until two houses back. At the start there is no house, so it is 0."
+  ],
+  [
+   "leave = last",
+   "If we don’t take this house, the best sum doesn’t change."
+  ],
+  [
+   "take = before + m",
+   "If we take it, its neighbour is forbidden. So we add its money to the older sum."
+  ],
+  [
+   "before = last",
+   "We move on by one house. Do this before \"last\" gets its new value."
+  ],
+  [
+   "last = max(leave, take)",
+   "This is the whole rule: the better one of two decisions."
+  ]
+ ],
+ "time": [
+  "**General rule for DP: number of different questions × work for one question.**",
+  "**Here:** there are n questions, one for each house. Each one needs one addition and one comparison. So the time is **O(n)**.",
+  "**In numbers:** for 40 houses, the first try makes hundreds of millions of calls. The loop makes 40 steps."
+ ],
+ "space": [
+  "With a list of all answers, it is **O(n)**.",
+  "We look back only two houses, so two variables are enough: **O(1)**.",
+  "The recursion with a notebook needs O(n) for the notes, and O(n) for the open calls."
+ ],
+ "say": "Let dp of i be the most money from the first i houses. For the last house, I either skip it and keep dp of i minus 1, or take it and add its money to dp of i minus 2. I take the maximum. Each state depends only on the previous two, so I keep two variables. That is O(n) time and O(1) space.",
+ "tips": [
+  [
+   "Begin with the sentence",
+   "Write \"best(i) is …\" on paper before you write any code. If you can’t finish this sentence, the code can’t be right."
+  ],
+  [
+   "Look at the last decision only",
+   "Don’t think about the whole way. Ask: what was the last step, and what must be solved before it?"
+  ],
+  [
+   "First recursion, then the notebook, then the loop",
+   "Each step is small. In an interview, you can show all three."
+  ],
+  [
+   "Fill in a small table by hand",
+   "Take four or five numbers. If your table is right, the code writes itself."
+  ],
+  [
+   "Save memory at the end",
+   "First make it correct with a list. Then look how far back you go, and keep only that."
+  ]
+ ],
+ "skeleton": {
+  "code": "best[0] = the answer for nothing\nfor i from 1 to n\n    best[i] = the better one of\n        what I get if I leave item i\n        what I get if I take item i\nreturn best[n]",
+  "change": [
+   [
+    "Count the ways",
+    "Add the numbers and don’t take the larger one. The start is 1, and not 0."
+   ],
+   [
+    "The least cost",
+    "Take the smaller one. Begin with a very large number."
+   ],
+   [
+    "More to remember",
+    "If it matters what you did yesterday, keep one number for each possibility."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Wrong start when you count ways",
+   "With ways[0] = 0, all other numbers are 0 too.",
+   "There is exactly 1 way to do nothing. So ways[0] = 1."
+  ],
+  [
+   "Changing the variables in the wrong order",
+   "If \"last\" gets its new value first, \"before\" gets the same one. For 3, 8, 5 you would add up everything and get 16, but 8 is right.",
+   "Compute both values first. Then move on."
+  ],
+  [
+   "Taking every second house",
+   "For 9, 1, 1, 9, this gives 10. But 9 + 9 = 18 is allowed.",
+   "Decide for each house with the rule, and not with a fixed pattern."
+  ],
+  [
+   "Forgetting the notebook",
+   "The recursion is right, but it runs for ever with 50 houses.",
+   "Look into the notebook first, and write into it before you return."
+  ]
+ ],
+ "more": {
+  "title": "The houses stand in a circle",
+  "text": [
+   "Now the street is a circle: 6, 2, 3, 9. The first house and the last one are neighbours too. **What is the largest sum now?**",
+   "The rule for a row doesn’t know this. But we can use a trick: the first and the last house can never both be taken. So we solve two normal rows and leave out one of them each time."
+  ],
+  "code": "function mostInCircle(money)\n    if there is only one house\n        return its money\n    a = mostMoney(all houses without the last one)\n    b = mostMoney(all houses without the first one)\n    return max(a, b)",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "Now the houses stand in a circle. The first one (6) and the last one (9) are neighbours. In a row, we would take 6 and 9, but here this is forbidden.",
+    "rows": [
+     [
+      "money",
+      "*6 2 3 *9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     4
+    ],
+    "say": "First we forget the last house. Then the others stand in a normal row, and the best sum is 6 + 3 = 9.",
+    "rows": [
+     [
+      "money",
+      "6 2 3 ~9"
+     ],
+     [
+      "vars",
+      "a=9"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "Then we forget the first house. The best sum is 2 + 9 = 11.",
+    "rows": [
+     [
+      "money",
+      "~6 2 3 9"
+     ],
+     [
+      "vars",
+      "a=9 b=11"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6
+    ],
+    "say": "At least one of these two houses is never used. So one of the two rows holds the right answer, and it is the larger one: 11.",
+    "rows": [
+     [
+      "vars",
+      "a=9 b=11"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "We go through the houses two times. That is still **O(n)**, and the memory is O(1).",
+   "This trick helps often: if one thing makes a question hard, try all its possibilities, and solve the simple question for each one."
+  ]
+ },
+ "practice": [
+  [
+   "House Robber",
+   "This is the question of this lesson.",
+   [
+    "Look at the last house. What are your two possibilities?",
+    "If you take it, which earlier answer may you use?",
+    "Two variables are enough. Think about the order in which you change them."
+   ]
+  ],
+  [
+   "House Robber II",
+   "This is the question from \"One more trick\": the houses stand in a circle.",
+   [
+    "Which two houses can never be taken together, although they stand at the two ends?",
+    "Solve the row two times: without the first house, and without the last one.",
+    "What happens if there is only one house?"
+   ]
+  ],
+  [
+   "Climbing Stairs",
+   "Here you count ways, and don’t look for the largest sum.",
+   [
+    "Your last move was 1 step or 2 steps. Where did you stand before?",
+    "All ways to the stair before and to the stair before that lead here. So add them.",
+    "The numbers grow like this: 1, 2, 3, 5, 8."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "What is the first thing that you do in a DP question?",
+   "options": [
+    "Say in one sentence what best(i) means",
+    "Make a large table",
+    "Sort the numbers"
+   ],
+   "why": "Without a clear meaning, you can’t find the rule."
+  },
+  {
+   "ask": "The houses have 5, 1, 1, 5. What is the largest sum?",
+   "options": [
+    "10",
+    "6",
+    "12"
+   ],
+   "why": "Take the first and the last one. You may leave out two in a row."
+  },
+  {
+   "ask": "Why is the simple recursion so slow?",
+   "options": [
+    "It asks the same small questions again and again",
+    "It uses too much memory",
+    "Adding numbers is slow"
+   ],
+   "why": "There are only n different questions, but they are asked very often."
+  },
+  {
+   "ask": "You have 1,000 different questions, and each one looks at 50 earlier answers. How many steps is that?",
+   "options": [
+    "50,000",
+    "1,050",
+    "1,000"
+   ],
+   "why": "Questions times work: 1,000 × 50."
+  }
+ ]
+}

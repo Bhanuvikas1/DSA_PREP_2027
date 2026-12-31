@@ -1,0 +1,731 @@
+{
+ "growth": [
+  "exp",
+  "n2",
+  "nlog"
+ ],
+ "brief": {
+  "one": "If you want to choose as many intervals as possible, always take the one that ends first. It leaves the most time for the others.",
+  "steps": [
+   "Sort the intervals by their end.",
+   "Take the next one that starts after you are free.",
+   "Now you are free again at its end. Go on."
+  ]
+ },
+ "short": {
+  "pattern": "The end is important, because the end decides what is still possible.",
+  "best": "One number is enough: from when on are you free?",
+  "cost": "Sorting is the main work. After it, we look at each interval once."
+ },
+ "life": [
+  [
+   "A film festival",
+   "You want to see as many films as possible. If you always go to the one that ends first, you are soon free for the next one."
+  ],
+  [
+   "One meeting room",
+   "Ten teams want the room. Which requests do you accept, so that most teams are happy?"
+  ],
+  [
+   "A hairdresser",
+   "Short and early appointments first: then more people get a haircut on this day."
+  ],
+  [
+   "Seats in a café",
+   "How many chairs do you need? As many as there are guests at the busiest moment. This is the second question of this lesson."
+  ]
+ ],
+ "pattern": {
+  "title": "Be free again as soon as possible",
+  "picture": "You stand in front of a cinema with many films. You can see only one at a time. Which one should be the first? The longest one is bad, because then the day is over. The one that starts first can be bad too, if it takes the whole day. The film that **ends first** is the best choice. After it, you have more time left than after any other film.",
+  "text": [
+   "In the last kind of questions, you put intervals together. Now there are two new questions. **First: how many can you choose, so that no two overlap?**",
+   "For this, sort by the **end** and not by the start. Then go through the list. Take each interval that starts when you are free, and leave out the others.",
+   "Many questions hide this one. \"Remove as few as possible, so that nothing overlaps\" is the same: keep as many as possible, and remove the rest.",
+   "**Second: how many overlap at the same moment?** For this, don’t think about whole intervals. Think about **events**. At each start, one more is there. At each end, one less.",
+   "Sort all events by time, and walk through them with one counter. This is called a **sweep**: you move a line over the time from left to right.",
+   "This second number is also the number of rooms that you need, if every meeting must take place."
+  ],
+  "rows": [
+   [
+    "by end",
+    "*1-4 3-5 0-6 *5-7 6-9 *8-10"
+   ],
+   [
+    "chosen",
+    "*1-4 *5-7 *8-10"
+   ]
+  ],
+  "why": [
+   "**Why is the earliest end always right?** Imagine that somebody has a perfect plan. Now replace their first film by the one that ends first. It ends at the same time or earlier, so it doesn’t disturb any film that comes later. The new plan has just as many films. So this first choice is never a mistake. For the next film, you can say the same again.",
+   "**Why is the counter enough for the rooms?** The number of guests changes only when somebody comes or goes. Between two events, nothing happens."
+  ],
+  "words": [
+   [
+    "Greedy",
+    "To take what looks best now, and never change it later."
+   ],
+   [
+    "Event",
+    "A moment when something changes: a start or an end."
+   ],
+   [
+    "Sweep",
+    "To go through all events in the order of time."
+   ],
+   [
+    "Exchange",
+    "To replace one part of a perfect plan by your choice, and to show that the plan stays perfect."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"As **many** as possible that don’t overlap\"",
+    "Sort by the end, and take what fits."
+   ],
+   [
+    "\"**Remove** as few as possible\"",
+    "All minus the most that you can keep."
+   ],
+   [
+    "\"How many **rooms**, groups or platforms?\"",
+    "The most at the same moment: events and a counter."
+   ],
+   [
+    "\"One shot or one check for several intervals\"",
+    "Sort by the end, and set the point at the end."
+   ]
+  ],
+  "other": [
+   [
+    "\"**Merge** all that overlap\"",
+    "Sort by the **start**."
+   ],
+   [
+    "Each interval has a different **value**, and you want the largest sum",
+    "Greedy is wrong here. You need **dynamic programming**."
+   ],
+   [
+    "\"When are both free?\"",
+    "Two sorted lists, and **two pointers**."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Trains arrive and leave. How many platforms does the station need?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The most trains at the same moment. Events and a counter."
+   },
+   {
+    "ask": "Each job has a time and pays a different amount. You want to earn as much as possible.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "One long job can pay more than three short ones. So the earliest end is not always right."
+   },
+   {
+    "ask": "Many courses overlap. How many can you visit at most, one after the other?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Take the course that ends first, again and again."
+   }
+  ]
+ },
+ "story": {
+  "title": "As many films as possible",
+  "text": [
+   "Six films are shown on one day, each from one hour to another. **How many of them can you watch from the start to the end?** A film may start exactly when the last one ends.",
+   "We use these films for the next pages."
+  ],
+  "rows": [
+   [
+    "films",
+    "0-6 1-4 8-10 3-5 6-9 5-7"
+   ],
+   [
+    "one answer",
+    "1-4 5-7 8-10"
+   ]
+  ],
+  "hand": [
+   "Which film ends first? 1-4. Watch it.",
+   "You are free at 4. Of all films that start at 4 or later, which one ends first? 5-7.",
+   "You are free at 7. Only 8-10 is left. Watch it.",
+   "That makes 3 films. With 0-6 as the first one, you could watch only two."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try every choice",
+   "text": [
+    "For each film, there are two possibilities: watch it or not. So try all combinations. Throw away those where two films overlap, and take the largest one."
+   ],
+   "code": "best = 0\nfor each choice of films\n    if no two films of the choice overlap\n        best = max(best, size of the choice)\nreturn best",
+   "after": [
+    "**It is correct**, because it really looks at everything.",
+    "**It is much too slow.** 6 films make 64 choices. 50 films already make a number with 16 digits.",
+    "**What is the waste?** Many choices begin with a film that is worse than another one in every way."
+   ],
+   "cost": [
+    "O(2ⁿ × n)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "The best plan for each last film",
+   "text": [
+    "Sort by the end. For each film, ask: how many films can I watch, if this one is the last? Look at all films before it that end early enough, and take the best one plus 1."
+   ],
+   "code": "sort films by end\nfor i from 0 to length(films) - 1\n    plan[i] = 1\n    for j from 0 to i - 1\n        if films[j].end <= films[i].start\n            plan[i] = max(plan[i], plan[j] + 1)\nreturn the largest number in plan",
+   "after": [
+    "**Much better.** 1,000 films need about 500,000 small steps.",
+    "**What is the waste?** We compare many plans. But of two plans with the same number of films, the one that ends earlier is always better. So one plan is enough."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n log n)",
+  "O(1) + sorting"
+ ],
+ "idea": [
+  [
+   "What does a film take away from me?",
+   "All the time until its end. After this, nothing else about the film matters."
+  ],
+  [
+   "So which film should be the first one?",
+   "The one with the earliest end. No other film leaves more time."
+  ],
+  [
+   "Could a perfect plan begin with another film?",
+   "Yes, but I can replace its first film by mine, and nothing gets worse."
+  ],
+  [
+   "What must I remember?",
+   "Only when I am free again."
+  ]
+ ],
+ "code": "function mostFilms(films)\n    sort films by end\n    free = 0          // from here on, we have time\n    count = 0\n    for each (start, end) in films\n        if start >= free\n            count = count + 1\n            free = end\n    return count",
+ "run": [
+  {
+   "lines": [
+    2,
+    3,
+    4
+   ],
+   "say": "We sort the films by their end. The film that ends first stands at the front. We have time from hour 0 on.",
+   "rows": [
+    [
+     "sorted by end",
+     "1-4 3-5 0-6 5-7 6-9 8-10"
+    ],
+    [
+     "we watch",
+     "_"
+    ],
+    [
+     "vars",
+     "free=0 count=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The film 1-4 starts at 1, and we have time from 0 on. So we watch it. After it, we have time from 4 on.",
+   "rows": [
+    [
+     "sorted by end",
+     "*1-4 3-5 0-6 5-7 6-9 8-10"
+    ],
+    [
+     "we watch",
+     "1-4"
+    ],
+    [
+     "vars",
+     "free=4 count=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "The film 3-5 starts at 3, but we only have time from 4 on. So we leave it out.",
+   "rows": [
+    [
+     "sorted by end",
+     "~1-4 *3-5 0-6 5-7 6-9 8-10"
+    ],
+    [
+     "we watch",
+     "1-4"
+    ],
+    [
+     "vars",
+     "free=4 count=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "The film 0-6 starts at 0, but we only have time from 4 on. So we leave it out.",
+   "rows": [
+    [
+     "sorted by end",
+     "~1-4 ~3-5 *0-6 5-7 6-9 8-10"
+    ],
+    [
+     "we watch",
+     "1-4"
+    ],
+    [
+     "vars",
+     "free=4 count=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The film 5-7 starts at 5, and we have time from 4 on. So we watch it. After it, we have time from 7 on.",
+   "rows": [
+    [
+     "sorted by end",
+     "~1-4 ~3-5 ~0-6 *5-7 6-9 8-10"
+    ],
+    [
+     "we watch",
+     "1-4 5-7"
+    ],
+    [
+     "vars",
+     "free=7 count=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "The film 6-9 starts at 6, but we only have time from 7 on. So we leave it out.",
+   "rows": [
+    [
+     "sorted by end",
+     "~1-4 ~3-5 ~0-6 ~5-7 *6-9 8-10"
+    ],
+    [
+     "we watch",
+     "1-4 5-7"
+    ],
+    [
+     "vars",
+     "free=7 count=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The film 8-10 starts at 8, and we have time from 7 on. So we watch it. After it, we have time from 10 on.",
+   "rows": [
+    [
+     "sorted by end",
+     "~1-4 ~3-5 ~0-6 ~5-7 ~6-9 *8-10"
+    ],
+    [
+     "we watch",
+     "1-4 5-7 8-10"
+    ],
+    [
+     "vars",
+     "free=10 count=3"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "sort films by end",
+   "By the end! With the start, the film 0-6 would come first and take half of the day."
+  ],
+  [
+   "if start >= free",
+   "With >=, a film may start exactly when the last one ends. If you need a break, use > or add the break."
+  ],
+  [
+   "free = end",
+   "The start of the film doesn’t matter any more."
+  ],
+  [
+   "return count",
+   "If the question is \"remove as few as possible\", return the number of films minus count."
+  ]
+ ],
+ "time": [
+  "**Sorting** n intervals costs **O(n log n)**. It is the largest part.",
+  "**The walk** looks at each interval once and makes one comparison: O(n).",
+  "**Together: O(n log n).** For 100,000 films, that is about 2 million small steps. All choices would never end.",
+  "**The sweep** has 2n events. Sorting them is O(n log n) too."
+ ],
+ "space": [
+  "For choosing, we need only two numbers: **O(1)**, besides the memory of the sorting.",
+  "For the sweep, we make a list of events: **O(n)**."
+ ],
+ "say": "I sort the intervals by end time and always take the next one that starts after the last chosen end. The interval that ends first can replace the first one of any optimal solution, so the choice is safe. Sorting dominates, so it is O(n log n) time and O(1) extra space.",
+ "tips": [
+  [
+   "Ask: put together, choose or count?",
+   "Put together: sort by the start. Choose as many as possible: sort by the end. Count at the same time: events."
+  ],
+  [
+   "Ask what happens at equal times",
+   "One ends at 5, and one starts at 5. Do they overlap? This decides between > and >=, and which event comes first."
+  ],
+  [
+   "Turn the question around",
+   "\"Remove the fewest\" becomes \"keep the most\". The second one is easier."
+  ],
+  [
+   "Try to break your own rule",
+   "Before you trust a greedy idea, look for a small example where it fails. For \"the shortest first\", try 1-5, 4-6, 5-9."
+  ],
+  [
+   "Rooms without a list of events",
+   "Sort all starts and all ends on their own, and use two pointers. It gives the same result."
+  ]
+ ],
+ "skeleton": {
+  "code": "// 1. choose as many as possible\nsort by end\nfree = the smallest possible time\nfor each (start, end)\n    if start >= free\n        take it\n        free = end\n\n// 2. how many at the same moment?\nevents = (start, +1) and (end, -1) for each interval\nsort events by time, -1 first\nadd up the changes, and remember the largest sum",
+  "change": [
+   [
+    "Fewest to remove",
+    "The number of all minus the number that you took."
+   ],
+   [
+    "One arrow for several balloons",
+    "Shoot at the end of the first balloon. All that start before it or at it are hit."
+   ],
+   [
+    "Total time with somebody inside",
+    "In the sweep, add the time to the next event if the counter is larger than 0."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Sorting by the start",
+   "For 0-6, 1-4, 5-7 you take 0-6 first. Then nothing else fits, and you get 1 instead of 2.",
+   "Sort by the end."
+  ],
+  [
+   "Taking the shortest first",
+   "For 1-5, 4-6, 5-9 the shortest one is 4-6. It overlaps with both others, so you get 1 instead of 2.",
+   "The length doesn’t matter. Only the end does."
+  ],
+  [
+   "Wrong order of events at the same time",
+   "One guest goes at 5, and one comes at 5. If +1 comes first, you count one guest too many.",
+   "Put -1 first, if the place is free at once."
+  ],
+  [
+   "Moving the end without taking the interval",
+   "You write free = end also for films that you leave out. Then you miss films that would fit.",
+   "Change free only when you take one."
+  ]
+ ],
+ "more": {
+  "title": "How many at the same moment?",
+  "text": [
+   "Guests come to a small café: 0-5, 2-6, 5-9 and 3-8. **How many chairs do you need?** That is the largest number of guests at the same moment.",
+   "Forget who is who. At each start, one more guest is inside, and at each end, one less. A guest who goes at 5 frees the chair for a guest who comes at 5."
+  ],
+  "code": "events = []\nfor each (start, end) in guests\n    add (start, +1) to events\n    add (end, -1) to events\nsort events by time          // at the same time, -1 comes first\nnow = 0\nbest = 0\nfor each (time, change) in events\n    now = now + change\n    best = max(best, now)\nreturn best",
+  "run": [
+   {
+    "lines": [
+     3,
+     4,
+     5
+    ],
+    "say": "Each guest makes two events: +1 when the guest comes, and -1 when the guest goes. We sort all events by time. The time stands below each one.",
+    "rows": [
+     [
+      "events",
+      "+1^0 +1^2 +1^3 -1^5 +1^5 -1^6 -1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "_"
+     ],
+     [
+      "vars",
+      "now=0 best=0"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 0: a guest comes. Now one guest is inside. That is the most so far.",
+    "rows": [
+     [
+      "events",
+      "*+1^0 +1^2 +1^3 -1^5 +1^5 -1^6 -1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "*1"
+     ],
+     [
+      "vars",
+      "now=1 best=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 2: a guest comes. Now 2 guests are inside. That is the most so far.",
+    "rows": [
+     [
+      "events",
+      "~+1^0 *+1^2 +1^3 -1^5 +1^5 -1^6 -1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "1 *2"
+     ],
+     [
+      "vars",
+      "now=2 best=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 3: a guest comes. Now 3 guests are inside. That is the most so far.",
+    "rows": [
+     [
+      "events",
+      "~+1^0 ~+1^2 *+1^3 -1^5 +1^5 -1^6 -1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "1 2 *3"
+     ],
+     [
+      "vars",
+      "now=3 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 5: a guest goes. Now 2 guests are inside.",
+    "rows": [
+     [
+      "events",
+      "~+1^0 ~+1^2 ~+1^3 *-1^5 +1^5 -1^6 -1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "1 2 3 *2"
+     ],
+     [
+      "vars",
+      "now=2 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 5: a guest comes. Now 3 guests are inside.",
+    "rows": [
+     [
+      "events",
+      "~+1^0 ~+1^2 ~+1^3 ~-1^5 *+1^5 -1^6 -1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "1 2 3 2 *3"
+     ],
+     [
+      "vars",
+      "now=3 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 6: a guest goes. Now 2 guests are inside.",
+    "rows": [
+     [
+      "events",
+      "~+1^0 ~+1^2 ~+1^3 ~-1^5 ~+1^5 *-1^6 -1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "1 2 3 2 3 *2"
+     ],
+     [
+      "vars",
+      "now=2 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 8: a guest goes. Now one guest is inside.",
+    "rows": [
+     [
+      "events",
+      "~+1^0 ~+1^2 ~+1^3 ~-1^5 ~+1^5 ~-1^6 *-1^8 -1^9"
+     ],
+     [
+      "guests inside",
+      "1 2 3 2 3 2 *1"
+     ],
+     [
+      "vars",
+      "now=1 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9,
+     10
+    ],
+    "say": "Hour 9: a guest goes. Now no guest is inside.",
+    "rows": [
+     [
+      "events",
+      "~+1^0 ~+1^2 ~+1^3 ~-1^5 ~+1^5 ~-1^6 ~-1^8 *-1^9"
+     ],
+     [
+      "guests inside",
+      "1 2 3 2 3 2 1 *0"
+     ],
+     [
+      "vars",
+      "now=0 best=3"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "With n guests there are 2n events. Sorting them costs O(n log n), and the walk O(n). Memory O(n)."
+  ]
+ },
+ "practice": [
+  [
+   "Non-overlapping Intervals",
+   "This is the question of this lesson, turned around.",
+   [
+    "Removing as few as possible means keeping as many as possible.",
+    "How do you keep as many as possible? Sort by the end.",
+    "The answer is the number of all intervals minus the number that you keep."
+   ]
+  ],
+  [
+   "Divide Intervals Into Minimum Number of Groups",
+   "This is the question from \"One more trick\".",
+   [
+    "In one group, no two may overlap. So how many groups does the busiest moment need?",
+    "Make events, or sort the starts and the ends on their own.",
+    "Look carefully: here, two intervals that touch do overlap. So at the same time, the start comes first."
+   ]
+  ],
+  [
+   "Minimum Number of Arrows to Burst Balloons",
+   "One arrow can hit all balloons that lie over the same point.",
+   [
+    "Look at the balloon that ends first. Some arrow must hit it. Where is the best place?",
+    "Shoot at its end. There you hit the most of the others.",
+    "Leave out all balloons that start at or before this point. Then shoot again at the next one that is left."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "You want to watch as many films as possible. How do you sort them?",
+   "options": [
+    "By the end",
+    "By the start",
+    "By the length"
+   ],
+   "why": "The film that ends first leaves the most time."
+  },
+  {
+   "ask": "You are free at 6. The next films, sorted by the end, are 5-8, 6-9 and 7-10. Which one do you take?",
+   "options": [
+    "6-9",
+    "5-8",
+    "7-10"
+   ],
+   "why": "5-8 starts too early. 6-9 is the first one that starts when you are free."
+  },
+  {
+   "ask": "Guests are there from 1-4, 2-5 and 4-6. How many chairs do you need?",
+   "options": [
+    "2",
+    "3",
+    "1"
+   ],
+   "why": "At 4, one goes and one comes. So there are never more than two."
+  },
+  {
+   "ask": "You have 10 intervals and can keep at most 7 without overlaps. How many must you remove?",
+   "options": [
+    "3",
+    "7",
+    "4"
+   ],
+   "why": "All minus those that you keep: 10 - 7 = 3."
+  }
+ ]
+}

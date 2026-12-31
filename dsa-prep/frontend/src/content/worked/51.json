@@ -1,0 +1,579 @@
+{
+ "growth": [
+  "exp",
+  "n2",
+  "n"
+ ],
+ "brief": {
+  "one": "Don’t ask which jump you should take. Ask only how far you can come at all.",
+  "steps": [
+   "Walk from left to right.",
+   "For each place that you can reach, ask how far you come from there.",
+   "Remember the farthest place. If you stand behind it, you are stuck."
+  ]
+ },
+ "short": {
+  "pattern": "All places that you can reach are one block without holes. So one number describes them.",
+  "best": "The number \"reach\" can only grow. We never have to go back.",
+  "cost": "One walk over the list, with two small steps for each place."
+ },
+ "life": [
+  [
+   "Petrol stations",
+   "At each station you can fill up for some more kilometres. The question is never \"which station?\", but \"how far can I come?\""
+  ],
+  [
+   "The light of street lamps",
+   "You walk only where it is bright. As long as the light of some lamp reaches farther, you can go on."
+  ],
+  [
+   "A phone with power banks",
+   "You find power banks on your way. If you come to the next one before the phone is off, you go on."
+  ],
+  [
+   "Climbing a wall",
+   "From each grip, your arm reaches some grips above you. You are stuck only if nothing above can be reached."
+  ]
+ ],
+ "pattern": {
+  "title": "How far can I come?",
+  "picture": "You cross a river on stones. On each stone stands a number: so many stones you may jump forward, or fewer. A friend walks next to you with a flag. Whenever you see that you could come farther, the friend moves the flag to this stone. If you look at each stone up to the flag, and the flag stops in front of you, there is no way across. If the flag reaches the other side, you can cross.",
+  "text": [
+   "At each place there are many possible jumps. If you follow each of them, you drown in possibilities.",
+   "But look at the question again: **can you reach the end?** Nobody asks which way you take.",
+   "You may always jump shorter than the number says. So if you can reach stone 7, you can also reach **all stones before it**. The places that you can reach have no holes.",
+   "That is why **one number is enough: the farthest place, called reach**. Go through all stones up to reach. Stone i can move reach to i + jump[i].",
+   "If you come to a stone behind reach, nobody can help you: all earlier stones were already looked at.",
+   "For the **fewest jumps**, the same idea works in rounds. With one jump you reach a first block of stones. With two jumps, you reach a larger block. Count how many rounds you need until the end is inside."
+  ],
+  "rows": [
+   [
+    "stones",
+    "*2^0 3^1 0^2,reach ~1^3 ~2^4 ~0^5 ~1^6"
+   ]
+  ],
+  "why": [
+   "**Why are there no holes?** To come to stone 7, you jumped over or onto each stone before it. The jump that went over a stone could also stop on it, because shorter jumps are allowed.",
+   "**Why is the greedy choice safe?** A larger reach contains everything that a smaller reach contains. So more is never worse."
+  ],
+  "words": [
+   [
+    "Reach",
+    "The farthest place that you can come to with all that you have seen."
+   ],
+   [
+    "Greedy",
+    "To take the best that you see now, and never go back."
+   ],
+   [
+    "Round",
+    "All places that need the same number of jumps."
+   ],
+   [
+    "Stuck",
+    "The next place is behind the reach."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"Can you **reach the end**?\" with jumps up to a number",
+    "One number: the reach."
+   ],
+   [
+    "\"The **fewest jumps** or steps to the end\"",
+    "Rounds: the end of the round, and the reach of the next one."
+   ],
+   [
+    "\"The fewest lamps or taps that **cover** a line\"",
+    "The same rounds. Each lamp covers a part from left to right."
+   ],
+   [
+    "Only \"how far\" matters, and shorter is always allowed",
+    "There are no holes, so this pattern fits."
+   ]
+  ],
+  "other": [
+   [
+    "You must jump **exactly** this number",
+    "There can be holes. Use a search such as **BFS**."
+   ],
+   [
+    "Each jump has a **price**, and you want the cheapest way",
+    "**Dynamic programming**, or a shortest way."
+   ],
+   [
+    "\"**In how many ways** can you reach the end?\"",
+    "**Dynamic programming**. Reach alone can’t count."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Each frog on a line can throw a ball up to some frogs forward. Can the ball reach the last frog?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Shorter throws are allowed. So only the farthest frog matters."
+   },
+   {
+    "ask": "From each field you must move exactly as many fields as its number says, to the left or to the right. Can you reach a field with 0?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "\"Exactly\" makes holes, and you can go back. This is a search in a graph."
+   },
+   {
+    "ask": "Lamps shine on parts of a street. What is the smallest number of lamps, so that all of it is bright?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "In each round, take the lamp that shines farthest to the right and leaves no dark hole."
+   }
+  ]
+ },
+ "story": {
+  "title": "Can you cross the river?",
+  "text": [
+   "Seven stones lie in a river. The number on a stone says how many stones you can jump forward **at most**. You start on the first stone. **Can you reach the last one?**",
+   "We use these stones for the next pages. The small number below each stone is its position."
+  ],
+  "rows": [
+   [
+    "stones",
+    "*2^0 3^1 0^2 1^3 2^4 0^5 1^6"
+   ]
+  ],
+  "hand": [
+   "From stone 0 you come to stone 1 or 2.",
+   "Stone 2 has a 0. If you go there, you are stuck.",
+   "But from stone 1 you come up to stone 4, and from stone 4 up to stone 6.",
+   "So the answer is yes: 0, 1, 4, 6."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Try every jump",
+   "text": [
+    "Stand on a stone, and try each jump that is allowed. For each of them, ask the same question again."
+   ],
+   "code": "function can(i)\n    if i >= length(jump) - 1\n        return true\n    for step from 1 to jump[i]\n        if can(i + step)\n            return true\n    return false",
+   "after": [
+    "**It is correct**, and it is easy to understand.",
+    "**It is very slow.** With 40 stones, there can be billions of ways.",
+    "**What is the waste?** Many ways come to the same stone. Then we ask the same question again and again."
+   ],
+   "cost": [
+    "O(2ⁿ)",
+    "O(n)"
+   ]
+  },
+  {
+   "title": "Remember which stones can be reached",
+   "text": [
+    "Make a list with yes or no for each stone. Go from left to right. From each stone with a yes, write a yes on all stones that you can jump to."
+   ],
+   "code": "ok = an array of no, only ok[0] = yes\nfor i from 0 to length(jump) - 1\n    if ok[i]\n        for step from 1 to jump[i]\n            if i + step < length(jump)\n                ok[i + step] = yes\nreturn ok[length(jump) - 1]",
+   "after": [
+    "**Much better.** Each stone is asked only once.",
+    "**But we write many yes several times.** If all numbers are large, each stone writes on all others.",
+    "**What do we see?** The list always looks like this: yes, yes, yes, no, no. So only the last yes is interesting."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "What does the list of yes and no look like?",
+   "First only yes, then only no. There are no holes, because shorter jumps are allowed."
+  ],
+  [
+   "How can I store such a list in one number?",
+   "I remember the position of the last yes."
+  ],
+  [
+   "What does stone i change?",
+   "It can move this position to i + jump[i], if that is farther."
+  ],
+  [
+   "When do I know that there is no way?",
+   "When I come to a stone behind the last yes."
+  ]
+ ],
+ "code": "function canReachEnd(jump)\n    reach = 0\n    for i from 0 to length(jump) - 1\n        if i > reach\n            return false       // nobody can come here\n        reach = max(reach, i + jump[i])\n        if reach >= length(jump) - 1\n            return true\n    return true",
+ "run": [
+  {
+   "lines": [
+    2
+   ],
+   "say": "We stand on stone 0. At the start, this is the only stone that we can reach. The grey stones are still too far away.",
+   "rows": [
+    [
+     "stones",
+     "2^0,reach ~3^1 ~0^2 ~1^3 ~2^4 ~0^5 ~1^6"
+    ],
+    [
+     "vars",
+     "reach=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Stone 0 can be reached. From it, we can jump up to 2 stones forward, so up to stone 2. That is farther than 0, so reach is 2 now.",
+   "rows": [
+    [
+     "stones",
+     "*2^0 3^1 0^2,reach ~1^3 ~2^4 ~0^5 ~1^6"
+    ],
+    [
+     "vars",
+     "i=0 reach=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Stone 1 can be reached. From it, we can jump up to 3 stones forward, so up to stone 4. That is farther than 2, so reach is 4 now.",
+   "rows": [
+    [
+     "stones",
+     "2^0 *3^1 0^2 1^3 2^4,reach ~0^5 ~1^6"
+    ],
+    [
+     "vars",
+     "i=1 reach=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Stone 2 can be reached. It has a 0, so we can’t jump on from here. Our reach is already 4, so nothing changes.",
+   "rows": [
+    [
+     "stones",
+     "2^0 3^1 *0^2 1^3 2^4,reach ~0^5 ~1^6"
+    ],
+    [
+     "vars",
+     "i=2 reach=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "say": "Stone 3 can be reached. From it, we can jump up to 1 stone forward, so up to stone 4. Our reach is already 4, so nothing changes.",
+   "rows": [
+    [
+     "stones",
+     "2^0 3^1 0^2 *1^3 2^4,reach ~0^5 ~1^6"
+    ],
+    [
+     "vars",
+     "i=3 reach=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "Stone 4 can be reached. From it, we can jump up to 2 stones forward, so up to stone 6. That is farther than 4, so reach is 6 now. Stone 6 is the last one. So the answer is yes.",
+   "rows": [
+    [
+     "stones",
+     "2^0 3^1 0^2 1^3 *2^4 0^5 1^6,reach"
+    ],
+    [
+     "vars",
+     "i=4 reach=6"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if i > reach",
+   "All stones before i were looked at, and none of them comes here. So it is over."
+  ],
+  [
+   "reach = max(reach, i + jump[i])",
+   "i + jump[i] is the farthest stone from here. Take the max, because an earlier stone may reach farther."
+  ],
+  [
+   "if reach >= length(jump) - 1",
+   "We can stop early. Without these two lines, the result is the same."
+  ],
+  [
+   "return true",
+   "If there is only one stone, you are at the end already."
+  ]
+ ],
+ "time": [
+  "**One walk from left to right.** For each stone we make one addition and one comparison: **O(n)**.",
+  "**In numbers:** for 100,000 stones, that is 100,000 steps. The second try could need 5 billion.",
+  "**The fewest jumps** are O(n) too. There is no second loop: the round ends inside of the same walk."
+ ],
+ "space": [
+  "Only one number, the reach: **O(1)**. For the fewest jumps, three numbers.",
+  "The second try needed a list with n items. We threw it away, because the list had no holes."
+ ],
+ "say": "I keep the farthest index that is reachable so far. I go from left to right. If the current index is beyond that, I return false. Otherwise I update it with i plus nums[i]. Every index before the farthest one is reachable too, so one number is enough. O(n) time, O(1) space.",
+ "tips": [
+  [
+   "Look for \"at most\"",
+   "If you may also jump shorter, there are no holes, and one number is enough. If you must jump exactly, there are."
+  ],
+  [
+   "Ask what you really need to know",
+   "Nobody asked for the way. If you don’t need it, don’t compute it."
+  ],
+  [
+   "For the fewest jumps, think in rounds",
+   "Round 1 is all that you reach with one jump. The end of a round is the reach that you knew when it began."
+  ],
+  [
+   "Stop one before the last",
+   "For the fewest jumps, don’t look at the last stone. You are there already, and you would count one jump too many."
+  ],
+  [
+   "Test with a 0",
+   "Zeros are the only danger. Test 1, 0, 2 and also the list with only one 0."
+  ]
+ ],
+ "skeleton": {
+  "code": "reach = 0\nfor i from 0 to n - 1\n    if i > reach\n        stop, there is no way\n    reach = max(reach, how far I come from i)\n\n// the fewest steps: two numbers\nif i == end          // this round is over\n    steps = steps + 1\n    end = reach",
+  "change": [
+   [
+    "Lamps that cover a street",
+    "First, write for each start how far its best lamp shines. Then make the same rounds."
+   ],
+   [
+    "Fuel or food on the way",
+    "reach is the place where the fuel is empty. Each find moves it."
+   ],
+   [
+    "Videos that cover a time",
+    "Sort by the start, or store the farthest end for each start."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Always taking the longest jump",
+   "For 2, 3, 0, 1, 2 you jump from stone 0 to stone 2. There is a 0, and you are stuck. But over stone 1 there is a way.",
+   "Don’t choose a jump. Only remember the reach."
+  ],
+  [
+   "Forgetting max",
+   "You write reach = i + jump[i]. After stone 1 it is 4, but stone 2 makes it 2 again.",
+   "reach never becomes smaller."
+  ],
+  [
+   "Walking behind the reach",
+   "For 1, 0, 5 you also use the 5, but nobody can come to this stone. You get yes instead of no.",
+   "Check i > reach first."
+  ],
+  [
+   "Counting one jump too many",
+   "For the fewest jumps, your loop also looks at the last stone. If the round ends exactly there, you count one more.",
+   "Let the loop end at the stone before the last one."
+  ]
+ ],
+ "more": {
+  "title": "The fewest jumps",
+  "text": [
+   "The same stones, but now the question is: **how many jumps do you need at least?** You can be sure that there is a way.",
+   "Think in rounds. With one jump, you reach all stones up to 2. While you walk over them, you see how far a second jump could bring you. When the round is over, you jump. You never decide where exactly you landed."
+  ],
+  "code": "jumps = 0\nend = 0          // the last stone of the current round\nreach = 0\nfor i from 0 to length(jump) - 2\n    reach = max(reach, i + jump[i])\n    if i == end\n        jumps = jumps + 1\n        end = reach\nreturn jumps",
+  "run": [
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "Stone 0: from here we come up to stone 2. The best reach is 2. Stone 0 is the last stone of this round. So we need jump number 1, and with it we can reach all stones up to 2.",
+    "rows": [
+     [
+      "stones",
+      "*2^0 3^1 0^2,end ~1^3 ~2^4 ~0^5 ~1^6"
+     ],
+     [
+      "vars",
+      "i=0 reach=2 end=2 jumps=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "Stone 1: from here we come up to stone 4. The best reach is 4. The round is not over yet, so we don’t jump.",
+    "rows": [
+     [
+      "stones",
+      "2^0 *3^1 0^2,end ~1^3 ~2^4 ~0^5 ~1^6"
+     ],
+     [
+      "vars",
+      "i=1 reach=4 end=2 jumps=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "Stone 2: it has a 0, so nothing goes on from here. The best reach is 4. Stone 2 is the last stone of this round. So we need jump number 2, and with it we can reach all stones up to 4.",
+    "rows": [
+     [
+      "stones",
+      "2^0 3^1 *0^2 1^3 2^4,end ~0^5 ~1^6"
+     ],
+     [
+      "vars",
+      "i=2 reach=4 end=4 jumps=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "Stone 3: from here we come up to stone 4. The best reach is 4. The round is not over yet, so we don’t jump.",
+    "rows": [
+     [
+      "stones",
+      "2^0 3^1 0^2 *1^3 2^4,end ~0^5 ~1^6"
+     ],
+     [
+      "vars",
+      "i=3 reach=4 end=4 jumps=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "say": "Stone 4: from here we come up to stone 6. The best reach is 6. Stone 4 is the last stone of this round. So we need jump number 3, and with it we can reach all stones up to 6.",
+    "rows": [
+     [
+      "stones",
+      "2^0 3^1 0^2 1^3 *2^4 0^5 1^6,end"
+     ],
+     [
+      "vars",
+      "i=4 reach=6 end=6 jumps=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "Stone 5: it has a 0, so nothing goes on from here. The best reach is 6. The round is not over yet, so we don’t jump.",
+    "rows": [
+     [
+      "stones",
+      "2^0 3^1 0^2 1^3 2^4 *0^5 1^6,end"
+     ],
+     [
+      "vars",
+      "i=5 reach=6 end=6 jumps=3"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "The way with 3 jumps is 0, 1, 4, 6. We didn’t need to know it for the count. Time O(n), memory O(1). It is like a search in rounds, but without a queue."
+  ]
+ },
+ "practice": [
+  [
+   "Jump Game",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "Do you need the way, or only yes or no?",
+    "Which single number tells you all places that you can reach?",
+    "If you stand behind this number, the answer is no."
+   ]
+  ],
+  [
+   "Jump Game II",
+   "This is the question from \"One more trick\".",
+   [
+    "All stones that you reach with one jump are one block. Which stones can you reach with two?",
+    "Remember the end of the current block, and the farthest stone of the next one.",
+    "Count a jump when you come to the end of the block. Don’t look at the last stone."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "The stones are 1, 2, 0, 0, 3. Can you reach the last one?",
+   "options": [
+    "No",
+    "Yes",
+    "It depends on the way"
+   ],
+   "why": "From stone 1 you come up to stone 3, and there is a 0. So reach stays 3, and the last stone is number 4."
+  },
+  {
+   "ask": "reach is 6, and you stand on stone 4 with the number 1. What is reach now?",
+   "options": [
+    "6",
+    "5",
+    "7"
+   ],
+   "why": "From here you come only to 5. An earlier stone comes to 6, so 6 stays."
+  },
+  {
+   "ask": "Why is one number enough?",
+   "options": [
+    "Shorter jumps are allowed, so there are no holes",
+    "There is only one way",
+    "The numbers are sorted"
+   ],
+   "why": "If you can reach stone 6, you can reach all stones before it."
+  },
+  {
+   "ask": "You must jump exactly as far as the number says. Does the pattern still fit?",
+   "options": [
+    "No, there can be holes",
+    "Yes, nothing changes",
+    "Yes, but only with sorting"
+   ],
+   "why": "With 2, 0, 1 you come to stone 2, but never to stone 1."
+  }
+ ]
+}

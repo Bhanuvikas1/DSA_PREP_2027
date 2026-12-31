@@ -838,5 +838,125 @@
   "difficulty": "Medium",
   "minutes": 25,
   "day": 47
+ },
+ "n1501": {
+  "title": "Lockers That Need Cleaning",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 50
+ },
+ "n1502": {
+  "title": "Concerts with a Way Between",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 50
+ },
+ "n1503": {
+  "title": "Two Rooms, Many Talks",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 50
+ },
+ "n1504": {
+  "title": "Too Few at the Counter",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 50
+ },
+ "n1511": {
+  "title": "News on a Long Street",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 51
+ },
+ "n1512": {
+  "title": "Push the Dominoes",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 51
+ },
+ "n1513": {
+  "title": "Dry Feet",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 51
+ },
+ "n1514": {
+  "title": "The Letter for All Villages",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 51
+ },
+ "n1521": {
+  "title": "Which Shop for Which List",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 52
+ },
+ "n1522": {
+  "title": "As Little Late as Possible",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 52
+ },
+ "n1523": {
+  "title": "Milk That Turns Sour",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 52
+ },
+ "n1524": {
+  "title": "The Smudged Door List",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 52
+ },
+ "n1531": {
+  "title": "What Fits into the Budget?",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 53
+ },
+ "n1532": {
+  "title": "A Rest After Each Hill",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 53
+ },
+ "n1533": {
+  "title": "The Smallest Crew",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 53
+ },
+ "n1534": {
+  "title": "Cross Out Digits",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 53
+ },
+ "n1541": {
+  "title": "A Chair That Everybody Likes",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 54
+ },
+ "n1542": {
+  "title": "Stamps on a Small Envelope",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 54
+ },
+ "n1543": {
+  "title": "The Shortest Way to See All",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 54
+ },
+ "n1544": {
+  "title": "Numbers That Never Fall",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 54
  }
 }

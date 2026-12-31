@@ -287,6 +287,30 @@
   "minutes": 35,
   "day": 16
  },
+ "n1171": {
+  "title": "Trays in the Canteen",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 17
+ },
+ "n1172": {
+  "title": "The Guard Closes the Rooms",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 17
+ },
+ "n1173": {
+  "title": "Heaviest and Lightest on the Pile",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 17
+ },
+ "n1174": {
+  "title": "A Thief in Every Box",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 17
+ },
  "n1181": {
   "title": "The Patient Buyers",
   "difficulty": "Easy",
@@ -310,5 +334,77 @@
   "difficulty": "Medium",
   "minutes": 28,
   "day": 18
+ },
+ "n1191": {
+  "title": "The Longest Ribbon",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 19
+ },
+ "n1192": {
+  "title": "The Widest View",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 19
+ },
+ "n1193": {
+  "title": "The Captain at the Edge",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 19
+ },
+ "n1194": {
+  "title": "A Poster Around the Tower",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 19
+ },
+ "n1221": {
+  "title": "Drops on the Window",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 22
+ },
+ "n1222": {
+  "title": "The Ticket Is Valid for k Days",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 22
+ },
+ "n1223": {
+  "title": "Bumper Cars",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 22
+ },
+ "n1224": {
+  "title": "Calm Weeks",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 22
+ },
+ "n1231": {
+  "title": "Guests Between Two Times",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 23
+ },
+ "n1232": {
+  "title": "The Day of the Overtaking",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 23
+ },
+ "n1233": {
+  "title": "The Dearest Thing You Can Buy",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 23
+ },
+ "n1234": {
+  "title": "Dance Partners",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 23
  }
 }

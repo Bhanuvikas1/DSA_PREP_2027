@@ -1,0 +1,685 @@
+{
+ "growth": [
+  "n",
+  "n",
+  "log"
+ ],
+ "brief": {
+  "one": "Ask one question in the middle, and throw away half of the places.",
+  "steps": [
+   "Keep a range from lo to hi in which the answer must be.",
+   "Ask the middle: yes or no?",
+   "Yes: the answer is here or further left. No: it is further right. Go on until one place is left."
+  ]
+ },
+ "short": {
+  "pattern": "The answers are no, no, no, yes, yes. Find the first yes.",
+  "best": "Yes: hi = mid. No: lo = mid + 1. Stop when they meet.",
+  "cost": "Half of the places are gone in each step. A million places need only 20 steps."
+ },
+ "life": [
+  [
+   "A word in a paper dictionary",
+   "You open it in the middle. Your word comes earlier in the alphabet, so the second half is out. You do it again with the rest."
+  ],
+  [
+   "Guess my number",
+   "I think of a number from 1 to 100, and I say \"higher\" or \"lower\". If you always ask for the middle, you need at most 7 questions."
+  ],
+  [
+   "When did the milk go bad?",
+   "You have a photo of each day. On each photo you can see if the milk was fine. Look at the photo in the middle. Once it is bad, it stays bad."
+  ],
+  [
+   "Which change broke the program?",
+   "The program worked on Monday, and today it doesn’t. There were 500 changes. Test the one in the middle, then half of the rest. After 9 tests you know the change."
+  ]
+ ],
+ "pattern": {
+  "title": "Find the place where no turns into yes",
+  "picture": "You walk along a street, and somewhere the street lights begin. All lights before this place are off, and all lights after it are on. Where is the first light that is on? Look at the middle. If it is on, the first one is there or before. If it is off, it is after. One look, and half of the street is done.",
+  "text": [
+   "A list is sorted. We look for the first number that is at least 4.",
+   "Ask each number: **\"Are you at least 4?\"** The small ones say no, and the large ones say yes. In a sorted list, all the \"no\" come first, and then all the \"yes\".",
+   "So we don’t search for a number. We search for the **border** between no and yes.",
+   "This is the best way to think about binary search. It works for sorted numbers, and also for each question whose answer changes only once."
+  ],
+  "rows": [
+   [
+    "numbers",
+    "1 2 *4 4 4 6 8 9"
+   ],
+   [
+    "at least 4?",
+    "~no ~no *yes yes yes yes yes yes"
+   ]
+  ],
+  "why": [
+   "**If the middle says yes**, everything on its right says yes too. So the first yes is not there. It is the middle itself, or something on the left.",
+   "**If the middle says no**, everything on its left says no too. So the first yes is on the right.",
+   "We never throw away the answer. And the range gets smaller each time, so we must end at one place. This place is the answer."
+  ],
+  "words": [
+   [
+    "Binary search",
+    "\"Binary\" means two parts. You cut the range into two parts each time."
+   ],
+   [
+    "lo and hi",
+    "Low and high: the first and the last place that are still possible."
+   ],
+   [
+    "Invariant",
+    "Something that is always true in the loop. Here: the answer is between lo and hi."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The list is **sorted**\"",
+    "This word is a present. Always think about binary search first."
+   ],
+   [
+    "\"Find it in O(log n)\"",
+    "Only cutting in half is this fast."
+   ],
+   [
+    "\"The first ... that\", \"the last ... that\"",
+    "You look for a border between no and yes."
+   ],
+   [
+    "A yes-or-no question that changes only once",
+    "It works even without a sorted list."
+   ]
+  ],
+  "other": [
+   [
+    "\"The list is not sorted\", and you search only once",
+    "Sorting costs more than one walk. Just walk, or use a **set**."
+   ],
+   [
+    "\"Two numbers in a sorted list with the sum X\"",
+    "**Two pointers** from both ends need only one walk."
+   ],
+   [
+    "\"Is this exact value there?\", and you ask many times",
+    "A **set** answers in one step. But it can’t tell you the next larger one."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "A sorted list has the birthdays of 1 million people. How many were born before 1990?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Find the first person born in 1990 or later. The position is the number of people before."
+   },
+   {
+    "ask": "Find the largest number in a list without any order.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "The middle tells you nothing about the other places. You must look at all of them."
+   },
+   {
+    "ask": "From some version on, a program is broken. Which is the first broken version?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "Fine, fine, fine, broken, broken. The answer changes only once."
+   }
+  ]
+ },
+ "story": {
+  "title": "The first number that is large enough",
+  "text": [
+   "Here is a sorted list. **At which position is the first number that is at least 4?**",
+   "The 4 is there three times, so we want the first one. We use this list for the next pages."
+  ],
+  "rows": [
+   [
+    "numbers",
+    "1^0 2^1 *4^2 4^3 4^4 6^5 8^6 9^7"
+   ],
+   [
+    "the answer",
+    "2"
+   ]
+  ],
+  "hand": [
+   "Look at the middle, position 4. There is a 4. That is large enough. But is it the first one? Maybe there is one on the left.",
+   "So look at the left half. Its middle is position 2. Again a 4. It could be the first one.",
+   "Look at position 1. There is a 2. That is too small.",
+   "So the first one is at position 2. We looked at 3 of 8 places."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Walk from the beginning",
+   "text": [
+    "Look at each number until one is large enough."
+   ],
+   "code": "for i from 0 to length(a) - 1\n    if a[i] >= x\n        return i\nreturn length(a)",
+   "after": [
+    "**It is correct**, and it works for each list, also for one without order.",
+    "**It is slow for a large list.** With a billion numbers, you may have to look at all of them.",
+    "**What is the waste?** We don’t use the word \"sorted\". If the 2 at position 1 is too small, position 0 must be too small as well. There is no need to look."
+   ],
+   "cost": [
+    "O(n)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Jump to any 4, then walk to the left",
+   "text": [
+    "Many people learn it like this: cut in half until you hit a 4. Then walk to the left until the first one."
+   ],
+   "code": "lo = 0\nhi = length(a) - 1\nwhile lo <= hi\n    mid = lo + floor((hi - lo) / 2)\n    if a[mid] == x\n        while mid > 0 and a[mid - 1] == x\n            mid = mid - 1\n        return mid\n    if a[mid] < x\n        lo = mid + 1\n    else\n        hi = mid - 1\nreturn lo",
+   "after": [
+    "**It is fast if all numbers are different.**",
+    "**It is slow if many are equal.** In a list with a million times the 4, you walk over half a million places.",
+    "**What is the waste?** At the moment when we hit a 4, we stop cutting. But the left half is sorted too. So why not go on?"
+   ],
+   "cost": [
+    "O(n) in the worst case",
+    "O(1)"
+   ]
+  }
+ ],
+ "best": [
+  "O(log n)",
+  "O(1)"
+ ],
+ "idea": [
+  [
+   "I look at the middle and see a 4. Am I done?",
+   "No. There can be another 4 on the left. But I know that nothing on the right can be the first one."
+  ],
+  [
+   "So what do I do with this place?",
+   "I keep it as the best place so far: hi = mid. I don’t throw it away."
+  ],
+  [
+   "And if the middle is too small?",
+   "Then it is not the answer, and nothing on its left is. So lo = mid + 1."
+  ],
+  [
+   "When do I stop?",
+   "When lo and hi are the same place. Only one place is left, so it must be the answer."
+  ],
+  [
+   "What if every number is too small?",
+   "Then the answer is \"after the end\". So hi starts at length(a), and not at the last position."
+  ]
+ ],
+ "code": "function firstAtLeast(a, x)\n    lo = 0\n    hi = length(a)\n    while lo < hi\n        mid = lo + floor((hi - lo) / 2)\n        if a[mid] >= x\n            hi = mid\n        else\n            lo = mid + 1\n    return lo",
+ "run": [
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "say": "We look for the first number that is at least 4. It can be anywhere. It can even be at the end, if every number is too small.",
+   "rows": [
+    [
+     "numbers",
+     "1^lo 2 4 4 4 6 8 9 end^hi"
+    ],
+    [
+     "vars",
+     "lo=0 hi=8"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "The middle is position 4. There is a 4. Is it at least 4? Yes. So the answer is here, or further left.",
+   "rows": [
+    [
+     "numbers",
+     "1^lo 2 4 4 *4^mid 6 8 9 end^hi"
+    ],
+    [
+     "vars",
+     "lo=0 hi=8 mid=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "say": "We set hi to 4. We keep this place, because it can be the answer. Now 5 places are left.",
+   "rows": [
+    [
+     "numbers",
+     "1^lo 2 4 4 4^hi ~6 ~8 ~9 ~end"
+    ],
+    [
+     "vars",
+     "lo=0 hi=4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "say": "The middle is position 2. There is a 4. Is it at least 4? Yes. So the answer is here, or further left.",
+   "rows": [
+    [
+     "numbers",
+     "1^lo 2 *4^mid 4 4^hi ~6 ~8 ~9 ~end"
+    ],
+    [
+     "vars",
+     "lo=0 hi=4 mid=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "say": "We set hi to 2. We keep this place, because it can be the answer. Now 3 places are left.",
+   "rows": [
+    [
+     "numbers",
+     "1^lo 2 4^hi ~4 ~4 ~6 ~8 ~9 ~end"
+    ],
+    [
+     "vars",
+     "lo=0 hi=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    8
+   ],
+   "say": "The middle is position 1. There is a 2. Is it at least 4? No. So the answer is further right.",
+   "rows": [
+    [
+     "numbers",
+     "1^lo *2^mid 4^hi ~4 ~4 ~6 ~8 ~9 ~end"
+    ],
+    [
+     "vars",
+     "lo=0 hi=2 mid=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "We set lo to 2. Position 1 is too small, so it is out. Only one place is left.",
+   "rows": [
+    [
+     "numbers",
+     "~1 ~2 *4^lo/hi ~4 ~4 ~6 ~8 ~9 ~end"
+    ],
+    [
+     "vars",
+     "lo=2 hi=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    10
+   ],
+   "say": "lo and hi have met at position 2. There is the first number that is at least 4: a 4.",
+   "rows": [
+    [
+     "numbers",
+     "~1 ~2 *4^lo/hi ~4 ~4 ~6 ~8 ~9 ~end"
+    ],
+    [
+     "vars",
+     "lo=2 hi=2"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "hi = length(a)",
+   "One place after the last number. This is the answer if every number is too small."
+  ],
+  [
+   "while lo < hi",
+   "More than one place is left. When they are equal, we are done."
+  ],
+  [
+   "mid = lo + floor((hi - lo) / 2)",
+   "The middle, rounded down. (lo + hi) / 2 is the same, but in some languages the sum gets too large for the number type."
+  ],
+  [
+   "hi = mid",
+   "Without - 1, because mid said yes and can be the answer."
+  ],
+  [
+   "lo = mid + 1",
+   "With + 1, because mid said no and can’t be the answer. Without the + 1, the loop could run forever."
+  ]
+ ],
+ "time": [
+  "**How often can you cut a list in half?** 8 places become 4, then 2, then 1. That is 3 cuts. The number of cuts is called **log n**.",
+  "**It grows very slowly.** 1,000 places need about 10 cuts, a million about 20, and a billion about 30. If the list is twice as long, you need only one more cut.",
+  "Each cut is one comparison. So the time is O(log n)."
+ ],
+ "space": [
+  "We keep three positions: lo, hi and mid. That is O(1).",
+  "If the function calls itself for each half, it needs O(log n) memory for the calls. The loop doesn’t."
+ ],
+ "say": "The array is sorted, so the condition a[mid] >= x is false first and then true. I search for the first true. The answer always stays within lo and hi, and the range halves each time. That is O(log n) time and O(1) space.",
+ "tips": [
+  [
+   "First write down the yes-or-no question",
+   "\"Is a[mid] at least x?\" All the \"no\" must come first, and then all the \"yes\"."
+  ],
+  [
+   "Learn one form, and use only this one",
+   "while lo < hi, hi = mid, lo = mid + 1. Mixing two forms is where most mistakes come from."
+  ],
+  [
+   "Turn other questions into \"the first yes\"",
+   "\"The last number below 5\" is the place just before \"the first number of at least 5\"."
+  ],
+  [
+   "Check the result",
+   "The place can be after the end, or it can hold a larger number. Is it really the number you want?"
+  ],
+  [
+   "Test with 0, 1 and 2 numbers",
+   "If it works for two numbers, it almost always works for all."
+  ]
+ ],
+ "skeleton": {
+  "code": "lo = first possible answer\nhi = last possible answer\nwhile lo < hi\n    mid = lo + floor((hi - lo) / 2)\n    if isYes(mid)\n        hi = mid\n    else\n        lo = mid + 1\nreturn lo",
+  "change": [
+   [
+    "The question isYes",
+    "\"a[mid] >= x\", \"version mid is broken\", or \"Mia has more than Tom on day mid\"."
+   ],
+   [
+    "The range",
+    "If \"nobody says yes\" is possible, hi must be one place after the end."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Writing lo = mid",
+   "With lo = 3 and hi = 4, mid is 3. If the answer is no, nothing changes, and the loop never ends.",
+   "Write lo = mid + 1. mid said no, so it is out."
+  ],
+  [
+   "Writing hi = mid - 1 in this form",
+   "You throw away the answer. If you look for 8 in our list, you get position 5. But there is a 6. The right answer is position 6.",
+   "Write hi = mid. mid said yes, so it can be the answer."
+  ],
+  [
+   "Starting with hi = length(a) - 1",
+   "If you look for 20 in our list, you get position 7. But there is a 9, and that is not enough.",
+   "Start with hi = length(a) if the answer can be \"nobody\"."
+  ],
+  [
+   "Using it on a list without order",
+   "The middle tells you nothing, and you throw away the wrong half.",
+   "Check if the list is sorted, or if the yes-or-no question changes only once."
+  ]
+ ],
+ "more": {
+  "title": "The first and the last one",
+  "text": [
+   "Now the question is: **where is the first 4, and where is the last 4?**",
+   "You don’t need a second kind of search. The last 4 stands just before the first number that is **at least 5**. So use the same function twice: once with 4, and once with 5."
+  ],
+  "code": "function firstAndLast(a, x)\n    start = firstAtLeast(a, x)\n    if start == length(a) or a[start] != x\n        return (-1, -1)\n    end = firstAtLeast(a, x + 1) - 1\n    return (start, end)",
+  "run": [
+   {
+    "lines": [
+     2
+    ],
+    "say": "The first number that is at least 4 is at position 2. We know this from the pages before.",
+    "rows": [
+     [
+      "numbers",
+      "~1 ~2 *4^lo/hi ~4 ~4 ~6 ~8 ~9 ~end"
+     ],
+     [
+      "vars",
+      "start=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     3
+    ],
+    "say": "Is it really a 4, and not a larger number? Yes. So the 4 is in the list, and we go on.",
+    "rows": [
+     [
+      "numbers",
+      "~1 ~2 *4^lo/hi ~4 ~4 ~6 ~8 ~9 ~end"
+     ],
+     [
+      "vars",
+      "start=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "We look for the first number that is at least 5. It can be anywhere. It can even be at the end, if every number is too small.",
+    "rows": [
+     [
+      "numbers",
+      "1^lo 2 4 4 4 6 8 9 end^hi"
+     ],
+     [
+      "vars",
+      "lo=0 hi=8"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "The middle is position 4. There is a 4. Is it at least 5? No. So the answer is further right.",
+    "rows": [
+     [
+      "numbers",
+      "1^lo 2 4 4 *4^mid 6 8 9 end^hi"
+     ],
+     [
+      "vars",
+      "lo=0 hi=8 mid=4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "We set lo to 5. Position 4 is too small, so it is out. Now 4 places are left.",
+    "rows": [
+     [
+      "numbers",
+      "~1 ~2 ~4 ~4 ~4 6^lo 8 9 end^hi"
+     ],
+     [
+      "vars",
+      "lo=5 hi=8"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "The middle is position 6. There is an 8. Is it at least 5? Yes. So the answer is here, or further left.",
+    "rows": [
+     [
+      "numbers",
+      "~1 ~2 ~4 ~4 ~4 6^lo *8^mid 9 end^hi"
+     ],
+     [
+      "vars",
+      "lo=5 hi=8 mid=6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "We set hi to 6. We keep this place, because it can be the answer. Now 2 places are left.",
+    "rows": [
+     [
+      "numbers",
+      "~1 ~2 ~4 ~4 ~4 6^lo 8^hi ~9 ~end"
+     ],
+     [
+      "vars",
+      "lo=5 hi=6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "The middle is position 5. There is a 6. Is it at least 5? Yes. So the answer is here, or further left.",
+    "rows": [
+     [
+      "numbers",
+      "~1 ~2 ~4 ~4 ~4 *6^lo/mid 8^hi ~9 ~end"
+     ],
+     [
+      "vars",
+      "lo=5 hi=6 mid=5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5
+    ],
+    "say": "We set hi to 5. We keep this place, because it can be the answer. Only one place is left.",
+    "rows": [
+     [
+      "numbers",
+      "~1 ~2 ~4 ~4 ~4 *6^lo/hi ~8 ~9 ~end"
+     ],
+     [
+      "vars",
+      "lo=5 hi=5"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     5,
+     6
+    ],
+    "say": "The first number that is at least 5 is at position 5. So the last 4 is just before it, at position 4. The answer is 2 and 4.",
+    "rows": [
+     [
+      "numbers",
+      "1^0 2^1 *4^2 *4^3 *4^4 6^5 8^6 9^7"
+     ],
+     [
+      "vars",
+      "start=2 end=4"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Two searches need 2 × log n steps, and that is still O(log n). The number of 4s is end - start + 1. So you can also **count** equal numbers without walking over them."
+  ]
+ },
+ "practice": [
+  [
+   "Binary Search",
+   "Find the first place with at least x. Then check if x is really there.",
+   [
+    "Write the function from this lesson from memory.",
+    "What can stand at the place that you get? The number, a larger one, or nothing.",
+    "Return the place only if it is inside the list and holds the number. If not, return -1."
+   ]
+  ],
+  [
+   "Search Insert Position",
+   "This is exactly the function of this lesson.",
+   [
+    "Where must a new number stand so that the list stays sorted?",
+    "Before the first number that is at least as large.",
+    "If all numbers are smaller, the answer is the length of the list. Does your hi allow this?"
+   ]
+  ],
+  [
+   "Find First and Last Position of Element in Sorted Array",
+   "This is the question from \"One more trick\".",
+   [
+    "The first position is the function of this lesson.",
+    "How can you find the last one with the same function?",
+    "Search for the first place with at least x + 1, and go one place back."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "lo is 4 and hi is 9. What is mid?",
+   "options": [
+    "6",
+    "7",
+    "5"
+   ],
+   "why": "(9 - 4) / 2 is 2.5, and rounded down that is 2. 4 + 2 = 6."
+  },
+  {
+   "ask": "The middle says yes. What do you do?",
+   "options": [
+    "hi = mid",
+    "hi = mid - 1",
+    "lo = mid + 1"
+   ],
+   "why": "The middle can be the first yes, so you must keep it."
+  },
+  {
+   "ask": "A list has 1,000,000 numbers. About how many steps does binary search need?",
+   "options": [
+    "20",
+    "1,000",
+    "500,000"
+   ],
+   "why": "After 20 cuts in half, only one of about a million places is left."
+  },
+  {
+   "ask": "You look for the first number of at least 10 in 3 5 8. What does the function return?",
+   "options": [
+    "3",
+    "2",
+    "-1"
+   ],
+   "why": "Every number is too small. The answer is the place after the end, and that is position 3."
+  }
+ ]
+}

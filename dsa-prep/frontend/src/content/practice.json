@@ -95,6 +95,222 @@
   "minutes": 28,
   "day": 4
  },
+ "n1051": {
+  "title": "The Angry Neighbour",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 5
+ },
+ "n1052": {
+  "title": "Cats, Dogs and One Bird",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 5
+ },
+ "n1053": {
+  "title": "One Empty Seat",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 5
+ },
+ "n1054": {
+  "title": "Which Lamp Can Go?",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 5
+ },
+ "n1081": {
+  "title": "The Folded Strip",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 8
+ },
+ "n1082": {
+  "title": "The Shrinking Necklace",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 8
+ },
+ "n1083": {
+  "title": "Two Candles for the Night",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 8
+ },
+ "n1084": {
+  "title": "The Highest Hammock",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 8
+ },
+ "n1091": {
+  "title": "The Child in the Middle",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 9
+ },
+ "n1092": {
+  "title": "Three Gifts, One Voucher",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 9
+ },
+ "n1093": {
+  "title": "Two Against One",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 9
+ },
+ "n1094": {
+  "title": "One from Each Shop",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 9
+ },
+ "n1101": {
+  "title": "Tidy Shelf, Either Way",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 10
+ },
+ "n1102": {
+  "title": "The Sorting Robot",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 10
+ },
+ "n1103": {
+  "title": "The Deepest Puddle",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 10
+ },
+ "n1104": {
+  "title": "Two Hills and a Lake",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 10
+ },
+ "n1111": {
+  "title": "The Quietest Nap",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 11
+ },
+ "n1112": {
+  "title": "Tasting Tour",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 11
+ },
+ "n1113": {
+  "title": "The Colourful Shop Window",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 11
+ },
+ "n1114": {
+  "title": "Swap at the Bus Stop",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 11
+ },
+ "n1121": {
+  "title": "The Patient Hiker",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 12
+ },
+ "n1122": {
+  "title": "One Popular Breed",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 12
+ },
+ "n1123": {
+  "title": "The Borrowed Umbrella",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 12
+ },
+ "n1124": {
+  "title": "Friends in the Lift",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 12
+ },
+ "n1151": {
+  "title": "A Full Basket Fast",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 15
+ },
+ "n1152": {
+  "title": "All Four Seasons",
+  "difficulty": "Medium",
+  "minutes": 22,
+  "day": 15
+ },
+ "n1153": {
+  "title": "The Short Playlist",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 15
+ },
+ "n1154": {
+  "title": "The Thief and the Cameras",
+  "difficulty": "Medium",
+  "minutes": 30,
+  "day": 15
+ },
+ "n1161": {
+  "title": "Cheap Bus Rides",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 16
+ },
+ "n1162": {
+  "title": "Exactly k Red Cars",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 16
+ },
+ "n1163": {
+  "title": "Loud Stretches",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 16
+ },
+ "n1164": {
+  "title": "Two Kinds, Both Needed",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 16
+ },
+ "n1171": {
+  "title": "Trays in the Canteen",
+  "difficulty": "Easy",
+  "minutes": 15,
+  "day": 17
+ },
+ "n1172": {
+  "title": "The Guard Closes the Rooms",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 17
+ },
+ "n1173": {
+  "title": "Heaviest and Lightest on the Pile",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 17
+ },
+ "n1174": {
+  "title": "A Thief in Every Box",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 17
+ },
  "n1181": {
   "title": "The Patient Buyers",
   "difficulty": "Easy",
@@ -118,5 +334,77 @@
   "difficulty": "Medium",
   "minutes": 28,
   "day": 18
+ },
+ "n1191": {
+  "title": "The Longest Ribbon",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 19
+ },
+ "n1192": {
+  "title": "The Widest View",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 19
+ },
+ "n1193": {
+  "title": "The Captain at the Edge",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 19
+ },
+ "n1194": {
+  "title": "A Poster Around the Tower",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 19
+ },
+ "n1221": {
+  "title": "Drops on the Window",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 22
+ },
+ "n1222": {
+  "title": "The Ticket Is Valid for k Days",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 22
+ },
+ "n1223": {
+  "title": "Bumper Cars",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 22
+ },
+ "n1224": {
+  "title": "Calm Weeks",
+  "difficulty": "Hard",
+  "minutes": 35,
+  "day": 22
+ },
+ "n1231": {
+  "title": "Guests Between Two Times",
+  "difficulty": "Easy",
+  "minutes": 20,
+  "day": 23
+ },
+ "n1232": {
+  "title": "The Day of the Overtaking",
+  "difficulty": "Easy",
+  "minutes": 18,
+  "day": 23
+ },
+ "n1233": {
+  "title": "The Dearest Thing You Can Buy",
+  "difficulty": "Medium",
+  "minutes": 25,
+  "day": 23
+ },
+ "n1234": {
+  "title": "Dance Partners",
+  "difficulty": "Medium",
+  "minutes": 28,
+  "day": 23
  }
 }

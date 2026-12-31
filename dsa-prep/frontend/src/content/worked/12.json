@@ -1,0 +1,727 @@
+{
+ "growth": [
+  "n3",
+  "n2",
+  "n"
+ ],
+ "brief": {
+  "one": "Let items in on the right. If a rule is broken, let items out on the left.",
+  "steps": [
+   "Add the next item on the right.",
+   "While the window breaks the rule, take items away on the left.",
+   "Now the window is allowed. Compare its length with the best."
+  ]
+ },
+ "short": {
+  "pattern": "A bad window doesn’t get better if it grows. So make it smaller from the left.",
+  "best": "Grow by one, repair on the left, compare.",
+  "cost": "Each item comes in once and goes out at most once."
+ },
+ "life": [
+  [
+   "A shopping bag with a weight limit",
+   "You put in one thing after another. If the bag is too heavy, you take out the oldest things until it is fine again. Then you go on."
+  ],
+  [
+   "Photos on a full phone",
+   "The camera always saves new pictures. When the memory is full, the phone deletes the oldest ones until the new one fits."
+  ],
+  [
+   "Holding a cloth with two hands",
+   "You measure a long cloth. The right hand moves on. If the cloth is too tight, the left hand follows."
+  ],
+  [
+   "Watching a series",
+   "You want the longest time without a boring episode. A boring one comes? Then your row starts again after it. You don’t watch everything again from episode 1."
+  ]
+ ],
+ "pattern": {
+  "title": "A window that grows and shrinks",
+  "picture": "Guests get into a lift, one after another. But two guests with the same name must never ride together. The next guest is Ben, and there is already a Ben inside. So the guests who got on first get off, one by one, until the other Ben is out. Then the new one gets on.",
+  "text": [
+   "In the last lesson the window had a fixed size. Now we look for the **longest** part that follows a rule. Here the rule is: no letter twice.",
+   "The window has a left side and a right side. The right side always moves on, one letter at a time.",
+   "If the new letter breaks the rule, we take letters away **on the left** until the rule is true again.",
+   "In the picture, the window is a b c, and the next letter is b. So a and b go out. Now b can come in: c b."
+  ],
+  "rows": [
+   [
+    "before",
+    "*a *b *c b d a"
+   ],
+   [
+    "after",
+    "~a ~b *c *b d a"
+   ]
+  ],
+  "why": [
+   "If a window has a letter twice, then every **larger** window around it has this letter twice as well. So it never helps to grow a bad window. The only way out is to shrink it.",
+   "And why don’t we miss the best start? For each right end, the left side stops at the first place where the rule is true. That is the longest allowed window with this end. We compare them all, so the best one is among them."
+  ],
+  "words": [
+   [
+    "Substring",
+    "A part of a text without gaps. \"bcb\" is a substring of \"abcbda\"."
+   ],
+   [
+    "Rule or condition",
+    "What must be true in the window."
+   ],
+   [
+    "Valid",
+    "The window follows the rule."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The longest part without...\"",
+    "Grow on the right, and shrink while the forbidden thing is inside."
+   ],
+   [
+    "\"The longest part with at most k...\"",
+    "Count it. Shrink while the count is larger than k."
+   ],
+   [
+    "\"You may change at most k letters\"",
+    "Count the letters that need a change. This is again \"at most k\"."
+   ],
+   [
+    "\"Neighbours\", and a smaller window is never worse for the rule",
+    "This is the condition for the pattern. Check it before you start."
+   ]
+  ],
+  "other": [
+   [
+    "\"The longest part with the sum k\", and there are **negative** numbers",
+    "A larger window can have a smaller sum. So the rule doesn’t work. Use **prefix sums** and a map."
+   ],
+   [
+    "\"The **shortest** part that has everything\"",
+    "Here you shrink while the window is **good**. The lesson about the shortest window explains it."
+   ],
+   [
+    "\"Letters may be left out\"",
+    "Then it is not a window, because there are gaps. Often this is **dynamic programming**."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "Find the longest part of a song list with at most 3 different singers.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "\"Longest\" and \"at most 3\". Count the singers in the window."
+   },
+   {
+    "ask": "Find the longest time in a row in which you spent at most 100 euros. All prices are positive.",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "A larger window never costs less. So shrink when it is too expensive."
+   },
+   {
+    "ask": "Find the longest rising row of numbers. You may leave out numbers in between.",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "With gaps, this is not a window. It is a question for dynamic programming."
+   }
+  ]
+ },
+ "story": {
+  "title": "The longest ride with different guests",
+  "text": [
+   "The guests a b c b d a wait for a lift. **What is the largest number of neighbours in this queue who are all different?**",
+   "We use this queue for the next pages."
+  ],
+  "rows": [
+   [
+    "guests",
+    "a^0 b^1 ~c^2 ~b^3 ~d^4 ~a^5"
+   ],
+   [
+    "the answer (c b d a)",
+    "4"
+   ]
+  ],
+  "hand": [
+   "Begin with a b c. All are different. That is 3.",
+   "The next guest is b. There is a b already, so this row ends here.",
+   "Which row can go on with the new b? Only one that starts after the first b: c b.",
+   "Go on: c b d, and then c b d a. That is 4, and it is the best."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Check every part",
+   "text": [
+    "Take each start and each end, and check if all letters in between are different."
+   ],
+   "code": "best = 0\nfor l from 0 to length(text) - 1\n    for r from l to length(text) - 1\n        if text[l..r] has no letter twice\n            best = max(best, r - l + 1)",
+   "after": [
+    "**It is correct**, because it looks at each part.",
+    "**It is very slow.** There are about n² / 2 parts, and each check walks through the part.",
+    "**What is the waste?** If \"abcb\" has a letter twice, \"abcbd\" and \"abcbda\" have it too. But we check them anyway."
+   ],
+   "cost": [
+    "O(n³)",
+    "O(number of different letters)"
+   ]
+  },
+  {
+   "title": "Stop at the first double letter",
+   "text": [
+    "For each start, go to the right and remember the letters in a set. Stop when a letter comes for the second time."
+   ],
+   "code": "best = 0\nfor l from 0 to length(text) - 1\n    seen = new set\n    for r from l to length(text) - 1\n        if text[r] is in seen\n            stop the inner loop\n        add text[r] to seen\n        best = max(best, r - l + 1)",
+   "after": [
+    "**Much better.** Bad parts don’t grow any more, and the set makes the check quick.",
+    "**It is still slow** for long parts without a double. Each start begins again with an empty set.",
+    "**What is the waste?** From a we saw that b c is fine. Then we start at b, and check b c again."
+   ],
+   "cost": [
+    "O(n²)",
+    "O(number of different letters)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(number of different letters)"
+ ],
+ "idea": [
+  [
+   "We stop at a double letter. What do we already know at this moment?",
+   "All letters between the start and the double are different. We should keep this, and not throw it away."
+  ],
+  [
+   "Which starts are now useless?",
+   "All starts up to the first one of the two equal letters. Each of them still has the double inside."
+  ],
+  [
+   "So what do I do?",
+   "Move the left side just past this letter, and keep the set. Take the letters that go out from the set."
+  ],
+  [
+   "Does the right side ever go back?",
+   "No. And the left side doesn’t either. Both only walk forward, so together they make at most 2n steps."
+  ]
+ ],
+ "code": "function longestDifferent(text)\n    inside = new set\n    left = 0\n    best = 0\n    for right from 0 to length(text) - 1\n        while text[right] is in inside\n            remove text[left] from inside\n            left = left + 1\n        add text[right] to inside\n        best = max(best, right - left + 1)\n    return best",
+ "run": [
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "say": "The lift is empty. Two guests with the same letter don’t like each other.",
+   "rows": [
+    [
+     "guests",
+     "a b c b d a"
+    ],
+    [
+     "in the lift",
+     "_"
+    ],
+    [
+     "vars",
+     "best=0"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "a gets on. The lift holds 1 guest. This is a new best.",
+   "rows": [
+    [
+     "guests",
+     "*a^left/right b c b d a"
+    ],
+    [
+     "in the lift",
+     "a"
+    ],
+    [
+     "vars",
+     "best=1"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "b gets on. The lift holds 2 different guests. This is a new best.",
+   "rows": [
+    [
+     "guests",
+     "*a^left *b^right c b d a"
+    ],
+    [
+     "in the lift",
+     "a b"
+    ],
+    [
+     "vars",
+     "best=2"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "c gets on. The lift holds 3 different guests. This is a new best.",
+   "rows": [
+    [
+     "guests",
+     "*a^left *b *c^right b d a"
+    ],
+    [
+     "in the lift",
+     "a b c"
+    ],
+    [
+     "vars",
+     "best=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The next guest is b, but there is a b inside already. So the guest on the left gets off: a. The b is still inside, so we go on.",
+   "rows": [
+    [
+     "guests",
+     "~a *b^left *c^right b d a"
+    ],
+    [
+     "in the lift",
+     "b c"
+    ],
+    [
+     "vars",
+     "best=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    6,
+    7,
+    8
+   ],
+   "say": "The next guest is b, but there is a b inside already. So the guest on the left gets off: b. Now there is no b inside.",
+   "rows": [
+    [
+     "guests",
+     "~a ~b *c^left/right b d a"
+    ],
+    [
+     "in the lift",
+     "c"
+    ],
+    [
+     "vars",
+     "best=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "b gets on. The lift holds 2 different guests. The best is still 3.",
+   "rows": [
+    [
+     "guests",
+     "~a ~b *c^left *b^right d a"
+    ],
+    [
+     "in the lift",
+     "c b"
+    ],
+    [
+     "vars",
+     "best=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "d gets on. The lift holds 3 different guests. The best is still 3.",
+   "rows": [
+    [
+     "guests",
+     "~a ~b *c^left *b *d^right a"
+    ],
+    [
+     "in the lift",
+     "c b d"
+    ],
+    [
+     "vars",
+     "best=3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10
+   ],
+   "say": "a gets on. The lift holds 4 different guests. This is a new best.",
+   "rows": [
+    [
+     "guests",
+     "~a ~b *c^left *b *d *a^right"
+    ],
+    [
+     "in the lift",
+     "c b d a"
+    ],
+    [
+     "vars",
+     "best=4"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "while text[right] is in inside",
+   "Not \"if\". The double can stand in the middle of the window, so several letters may have to go out."
+  ],
+  [
+   "remove text[left] from inside",
+   "The set must always show exactly the window. So everything that goes out must also leave the set."
+  ],
+  [
+   "add text[right] to inside",
+   "Only after the repair. If you add it before, the loop finds the new letter itself."
+  ],
+  [
+   "best = max(best, right - left + 1)",
+   "Compare after the repair, because only now the window is allowed. From left to right there are right - left + 1 letters."
+  ]
+ ],
+ "time": [
+  "**There is a loop inside a loop. Is it O(n²)?** No. Don’t count the loops, count the letters. Each letter comes in once, and it goes out at most once. So all rounds of the inner loop **together** are at most n. In total that is at most 2n steps: O(n).",
+  "Sometimes the inner loop runs many times, for example when 1,000 letters go out. But these letters are gone then. They can’t cost anything a second time.",
+  "For a text with 100,000 letters, the second way can need 5 billion steps, and this one at most 200,000."
+ ],
+ "space": [
+  "The set holds the letters of the window, and all of them are different. So it can’t have more entries than there are different letters. For small English letters that is 26, so you can say O(1).",
+  "If the items can be anything, for example large numbers, it is O(n) in the worst case."
+ ],
+ "say": "I use a sliding window. The right pointer adds a character, and while there is a duplicate, the left pointer removes characters. Each character enters and leaves at most once, so it is O(n) time, and the set takes O(size of the alphabet) space.",
+ "tips": [
+  [
+   "Write down the rule in one sentence",
+   "\"The window is allowed if ...\" If you can’t say it, don’t start with the code."
+  ],
+  [
+   "Check if the rule fits",
+   "Ask: if a window is allowed, is each smaller window inside it allowed too? If yes, this pattern works."
+  ],
+  [
+   "Choose what you must keep to check the rule quickly",
+   "A set for \"no doubles\", counters for \"at most k\", or a sum for \"not more than\"."
+  ],
+  [
+   "Longest: compare after the shrinking",
+   "First repair the window, and then use its length."
+  ],
+  [
+   "Test three cases",
+   "All items equal, all items different, and an empty list."
+  ]
+ ],
+ "skeleton": {
+  "code": "left = 0\nbest = 0\nfor right from 0 to length(a) - 1\n    put a[right] into state\n    while state breaks the rule\n        take a[left] out of state\n        left = left + 1\n    best = max(best, right - left + 1)",
+  "change": [
+   [
+    "The state",
+    "A set, a map with counters, or a sum."
+   ],
+   [
+    "The rule",
+    "\"A counter is larger than 1\", \"more than k different items\", \"the sum is too large\"."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Writing if instead of while",
+   "In a b c b, only the a goes out. The window b c b still has two b, and you count 3 letters that are not all different.",
+   "Use while. Repair until the rule is true."
+  ],
+  [
+   "Forgetting to take the letter out of the state",
+   "The set still says that a is inside, although it is gone. Then the window shrinks too much, and the answer is too small.",
+   "Everything that goes out on the left must also leave the set or the counter."
+  ],
+  [
+   "Setting the left side back",
+   "Some solutions jump with a map of the last positions. If the old position is **before** the window, left would go back.",
+   "Use left = max(left, old position + 1)."
+  ],
+  [
+   "Using it with negative numbers and sums",
+   "If the sum is too large, a negative number later could repair it. The window gives up too early.",
+   "Use prefix sums for such lists."
+  ]
+ ],
+ "more": {
+  "title": "With a few changes allowed",
+  "text": [
+   "Now a new rule: you may **change one letter**. What is the longest part of \"abaccac\" in which all letters can be equal?",
+   "Which letters would you change? Everything except the most common letter. So the number of changes is **length of the window minus the largest counter**. The window is allowed if this is at most k."
+  ],
+  "code": "function longestAfterChanges(text, k)\n    count = new map\n    left = 0\n    best = 0\n    for right from 0 to length(text) - 1\n        count[text[right]] = (count[text[right]] or 0) + 1\n        while right - left + 1 - largest counter > k\n            count[text[left]] = count[text[left]] - 1\n            left = left + 1\n        best = max(best, right - left + 1)\n    return best",
+  "run": [
+   {
+    "lines": [
+     6,
+     10
+    ],
+    "say": "a comes in. The window has 1 letter, and the most common one is there 1×. No change is needed, so it is allowed.",
+    "rows": [
+     [
+      "letters",
+      "*a^left/right b a c c a c"
+     ],
+     [
+      "counters",
+      "a→1 b→0 c→0"
+     ],
+     [
+      "vars",
+      "k=1 best=1"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     10
+    ],
+    "say": "b comes in. The window has 2 letters, and the most common one is there 1×. One change is enough, so it is allowed.",
+    "rows": [
+     [
+      "letters",
+      "*a^left *b^right a c c a c"
+     ],
+     [
+      "counters",
+      "a→1 b→1 c→0"
+     ],
+     [
+      "vars",
+      "k=1 best=2"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     10
+    ],
+    "say": "a comes in. The window has 3 letters, and the most common one is there 2×. One change is enough, so it is allowed.",
+    "rows": [
+     [
+      "letters",
+      "*a^left *b *a^right c c a c"
+     ],
+     [
+      "counters",
+      "a→2 b→1 c→0"
+     ],
+     [
+      "vars",
+      "k=1 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "c comes in. 2 letters would have to change, but only 1 is allowed. So a goes out. 2 letters would have to change, but only 1 is allowed. So b goes out. The window has 2 letters, and the most common one is there 1×. One change is enough, so it is allowed.",
+    "rows": [
+     [
+      "letters",
+      "~a ~b *a^left *c^right c a c"
+     ],
+     [
+      "counters",
+      "a→1 b→0 c→1"
+     ],
+     [
+      "vars",
+      "k=1 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     10
+    ],
+    "say": "c comes in. The window has 3 letters, and the most common one is there 2×. One change is enough, so it is allowed.",
+    "rows": [
+     [
+      "letters",
+      "~a ~b *a^left *c *c^right a c"
+     ],
+     [
+      "counters",
+      "a→1 b→0 c→2"
+     ],
+     [
+      "vars",
+      "k=1 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "say": "a comes in. 2 letters would have to change, but only 1 is allowed. So a goes out. The window has 3 letters, and the most common one is there 2×. One change is enough, so it is allowed.",
+    "rows": [
+     [
+      "letters",
+      "~a ~b ~a *c^left *c *a^right c"
+     ],
+     [
+      "counters",
+      "a→1 b→0 c→2"
+     ],
+     [
+      "vars",
+      "k=1 best=3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     6,
+     10
+    ],
+    "say": "c comes in. The window has 4 letters, and the most common one is there 3×. One change is enough, so it is allowed.",
+    "rows": [
+     [
+      "letters",
+      "~a ~b ~a *c^left *c *a *c^right"
+     ],
+     [
+      "counters",
+      "a→1 b→0 c→3"
+     ],
+     [
+      "vars",
+      "k=1 best=4"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "To find the largest counter, we look at up to 26 counters in each step. That is at most 26 × 2n steps, so the time is still O(n). The memory is O(1), because there are only 26 counters."
+  ]
+ },
+ "practice": [
+  [
+   "Longest Substring Without Repeating Characters",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "What do you have to know about the window to see a double at once?",
+    "If the new letter is already inside, who must go out, and until when?",
+    "Shrink with while, then add the letter, then compare the length."
+   ]
+  ],
+  [
+   "Longest Repeating Character Replacement",
+   "This is the question from \"One more trick\".",
+   [
+    "Which letters in the window would you change?",
+    "The number of changes is the length minus the largest counter.",
+    "Shrink while more than k changes are needed."
+   ]
+  ],
+  [
+   "Fruit Into Baskets",
+   "The story is long, but the rule is short: at most two different numbers.",
+   [
+    "Say the question in one sentence, without baskets and trees.",
+    "Which data tells you how many different kinds are in the window?",
+    "Count each kind in a map. If a counter becomes 0, delete it. Shrink while the map has more than 2 entries."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "The window is d a c, and the next letter is a. Which letters go out?",
+   "options": [
+    "d and a",
+    "Only a",
+    "All three"
+   ],
+   "why": "We take away from the left until the old a is gone. First d, then a. The new window is c a."
+  },
+  {
+   "ask": "Why is the time O(n), although there is a loop inside a loop?",
+   "options": [
+    "Each letter goes out at most once",
+    "The inner loop is always short",
+    "There are only 26 letters"
+   ],
+   "why": "All rounds of the inner loop together are at most n, because a letter can’t leave twice."
+  },
+  {
+   "ask": "When do you compare the length with the best?",
+   "options": [
+    "After the window is repaired",
+    "Before the window is repaired",
+    "Only at the end"
+   ],
+   "why": "Before the repair, the window can break the rule. It must not count then."
+  },
+  {
+   "ask": "A window has 9 letters. The most common one is there 6 times. How many changes make all letters equal?",
+   "options": [
+    "3",
+    "6",
+    "9"
+   ],
+   "why": "9 - 6 = 3. You change all letters except the most common one."
+  }
+ ]
+}

@@ -1,0 +1,643 @@
+{
+ "growth": [
+  "nk",
+  "nlog",
+  "n"
+ ],
+ "brief": {
+  "one": "Who is older and weaker than a newcomer can never win again. So forget them.",
+  "steps": [
+   "If the front of the line is too old, remove it.",
+   "The new item sends away all smaller ones at the back. Then it joins the line.",
+   "The front of the line is the largest one now."
+  ]
+ },
+ "short": {
+  "pattern": "Keep only those who can still become the largest.",
+  "best": "Old ones leave at the front, weak ones leave at the back.",
+  "cost": "Each item joins the line once and leaves it at most once."
+ },
+ "life": [
+  [
+   "The best player of the last 3 months",
+   "A new player comes who is better than Tom. Tom will also leave the list earlier. So Tom will never be the best of the last 3 months again. You can cross out his name today."
+  ],
+  [
+   "Milk in the fridge",
+   "You have two bottles. The new one is larger and also stays fresh longer. When you ask for the largest fresh bottle, the old small one is never the answer."
+  ],
+  [
+   "A waiting line with two doors",
+   "People leave at the front because their time is over. Others leave at the back because they see that they have no chance."
+  ],
+  [
+   "Two trains on one track",
+   "They drive towards each other, and one must give way. Only neighbours can meet. This is the idea of the extra question."
+  ]
+ ],
+ "pattern": {
+  "title": "A line of candidates",
+  "picture": "A club shows a photo of its best player of the last 3 months. Behind this player stands a line of candidates who could be next. A new, stronger player arrives. All weaker ones before them in the line go home: they are weaker, and their 3 months end earlier. They will never be on the photo.",
+  "text": [
+   "We want the **largest number in each window** of k neighbours. For a sum it was easy: one comes in, one goes out. But if the largest one goes out, who is next?",
+   "So we keep a line with everybody who can **still** become the largest. The largest one stands at the front, and behind it the numbers get smaller.",
+   "We need a line that is open on both sides. This is called a **deque**. You say \"deck\".",
+   "In the picture, the window is 4 2 3. The 3 came after the 2 and is larger, so the 2 is not in the line any more. The 4 is the largest now. When it is too old, the 3 is next."
+  ],
+  "rows": [
+   [
+    "numbers",
+    "*4 *2 *3 1 5 2"
+   ],
+   [
+    "line",
+    "*4^front 3"
+   ]
+  ],
+  "why": [
+   "**Why may we forget the 2?** The 3 is larger, and it came later. In each window that still comes, the 3 is there as long as the 2. So the 2 can never be the largest again.",
+   "**Why is the front the largest?** Everybody in the line is smaller than the one before. So the first one is the largest of all.",
+   "**Why is it enough to check only the front for age?** The line is in the order of arrival. So the front is always the oldest one."
+  ],
+  "words": [
+   [
+    "Deque",
+    "A line that is open on both ends. You can add and remove at the front and at the back."
+   ],
+   [
+    "Candidate",
+    "Somebody who can still win."
+   ],
+   [
+    "Monotonic",
+    "Always in one direction. Here the numbers fall from front to back."
+   ]
+  ]
+ },
+ "spot": {
+  "signals": [
+   [
+    "\"The largest (or smallest) number in **each** window of size k\"",
+    "This is the pattern itself."
+   ],
+   [
+    "\"The best value among the last k steps\"",
+    "The same window, often inside a larger question."
+   ],
+   [
+    "\"The longest part in which largest and smallest differ by at most d\"",
+    "A growing window with two lines: one for the largest, one for the smallest."
+   ],
+   [
+    "\"Things move towards each other and destroy each other\"",
+    "Only neighbours can meet. Use a normal stack."
+   ]
+  ],
+  "other": [
+   [
+    "\"The **sum** of each window\"",
+    "A sum can be repaired: add the new number and subtract the old one. You need no line."
+   ],
+   [
+    "\"The next larger number for each item\"",
+    "There is no window, so nobody gets too old. A **monotonic stack** is enough."
+   ],
+   [
+    "\"The **middle** number of each window\"",
+    "You need the order of all numbers in the window. Use two **heaps** or a sorted list."
+   ]
+  ],
+  "game": [
+   {
+    "ask": "For each day, what was the highest price of the last 30 days?",
+    "options": [
+     "Yes, this pattern",
+     "No, another one"
+    ],
+    "why": "The largest number in a window of 30 days."
+   },
+   {
+    "ask": "For each day, what was the average price of the last 30 days?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "An average only needs the sum. One comes in, and one goes out."
+   },
+   {
+    "ask": "What is the highest price of the whole year?",
+    "options": [
+     "No, another one",
+     "Yes, this pattern"
+    ],
+    "why": "There is only one window. One walk with \"best so far\" is enough."
+   }
+  ]
+ },
+ "story": {
+  "title": "The best of the last three",
+  "text": [
+   "You have a list of numbers, and you move a window of 3 over it. **What is the largest number in each window?**",
+   "We use these six numbers for the next pages. There are four windows."
+  ],
+  "rows": [
+   [
+    "numbers",
+    "*4^0 *2^1 *3^2 1^3 5^4 2^5"
+   ],
+   [
+    "the answers",
+    "4 3 5 5"
+   ]
+  ],
+  "hand": [
+   "Window 4 2 3: the largest is 4.",
+   "Window 2 3 1: the 4 is gone. Now the largest is 3.",
+   "Window 3 1 5: the 5 is new and larger than all. So 5.",
+   "Window 1 5 2: still 5."
+  ]
+ },
+ "tries": [
+  {
+   "title": "Search in each window",
+   "text": [
+    "For each window, look at all k numbers and take the largest."
+   ],
+   "code": "result = empty list\nfor l from 0 to length(a) - k\n    best = a[l]\n    for i from l + 1 to l + k - 1\n        best = max(best, a[i])\n    result.add(best)",
+   "after": [
+    "**It is correct**, and fine for a small k.",
+    "**It is slow for a large k.** With 100,000 numbers and k = 50,000, that is 2.5 billion steps.",
+    "**What is the waste?** Two windows next to each other share almost all numbers. But we forget everything and search again."
+   ],
+   "cost": [
+    "O(n × k)",
+    "O(1)"
+   ]
+  },
+  {
+   "title": "Let a heap find the largest",
+   "text": [
+    "A **heap** is a box that always gives you its largest item quickly. It has its own lesson. Put each number into the heap together with its position. If the largest one is too old, throw it away and look at the next one."
+   ],
+   "code": "heap = new max heap\nfor i from 0 to length(a) - 1\n    heap.push((a[i], i))\n    while the position of heap.top() <= i - k\n        heap.pop()\n    if i >= k - 1\n        result.add(the number of heap.top())",
+   "after": [
+    "**This is fast enough** for most cases, and it is a good answer in an interview.",
+    "**It is not the best.** Each push costs log n steps, because the heap keeps an order.",
+    "**What is the waste?** The heap also keeps numbers that can never win again, such as the 2 before the 3."
+   ],
+   "cost": [
+    "O(n log n)",
+    "O(n)"
+   ]
+  }
+ ],
+ "best": [
+  "O(n)",
+  "O(k)"
+ ],
+ "idea": [
+  [
+   "The largest number leaves the window. Who can be the next largest?",
+   "Only somebody who came after it. I should have these candidates ready."
+  ],
+  [
+   "Who is certainly not a candidate?",
+   "Everybody who has a larger **and** newer number behind them. They leave earlier, and they are weaker."
+  ],
+  [
+   "So what do I do when a new number comes?",
+   "I remove all smaller ones at the back, and then I add the new one."
+  ],
+  [
+   "What does the line look like then?",
+   "The numbers fall from front to back. So the largest one is always at the front."
+  ],
+  [
+   "When does the front leave?",
+   "When it is k places behind the new number. I store positions so that I can see this."
+  ]
+ ],
+ "code": "function largestInWindows(a, k)\n    line = new deque\n    result = empty list\n    for i from 0 to length(a) - 1\n        if line is not empty and line.first() == i - k\n            line.removeFirst()\n        while line is not empty and a[line.last()] <= a[i]\n            line.removeLast()\n        line.addLast(i)\n        if i >= k - 1\n            result.add(a[line.first()])\n    return result",
+ "run": [
+  {
+   "lines": [
+    9
+   ],
+   "say": "4 comes in. The window is not full yet.",
+   "rows": [
+    [
+     "numbers",
+     "*4^new 2^1 3^2 1^3 5^4 2^5"
+    ],
+    [
+     "line",
+     "*4^front"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9
+   ],
+   "say": "2 comes in. The last one in line is 4, and that is larger. So the 2 stands behind it. The window is not full yet.",
+   "rows": [
+    [
+     "numbers",
+     "*4^0 *2^new 3^2 1^3 5^4 2^5"
+    ],
+    [
+     "line",
+     "*4^front 2^1"
+    ],
+    [
+     "result",
+     "_"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9,
+    11
+   ],
+   "say": "3 comes in. It is larger than 2 at the back. That one leaves, because it can never win again. The front says: the largest in this window is 4.",
+   "rows": [
+    [
+     "numbers",
+     "*4^0 *2^1 *3^new 1^3 5^4 2^5"
+    ],
+    [
+     "line",
+     "*4^front 3^2"
+    ],
+    [
+     "result",
+     "4"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6,
+    9,
+    11
+   ],
+   "say": "1 comes in. The 4 at the front is too old, so it leaves. The last one in line is 3, and that is larger. So the 1 stands behind it. The front says: the largest in this window is 3.",
+   "rows": [
+    [
+     "numbers",
+     "~4^0 *2^1 *3^2 *1^new 5^4 2^5"
+    ],
+    [
+     "line",
+     "*3^front 1^3"
+    ],
+    [
+     "result",
+     "4 3"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9,
+    11
+   ],
+   "say": "5 comes in. It is larger than 1 and 3 at the back. They leave, because they can never win again. The front says: the largest in this window is 5.",
+   "rows": [
+    [
+     "numbers",
+     "~4^0 ~2^1 *3^2 *1^3 *5^new 2^5"
+    ],
+    [
+     "line",
+     "*5^front"
+    ],
+    [
+     "result",
+     "4 3 5"
+    ]
+   ]
+  },
+  {
+   "lines": [
+    9,
+    11
+   ],
+   "say": "2 comes in. The last one in line is 5, and that is larger. So the 2 stands behind it. The front says: the largest in this window is 5.",
+   "rows": [
+    [
+     "numbers",
+     "~4^0 ~2^1 ~3^2 *1^3 *5^4 *2^new"
+    ],
+    [
+     "line",
+     "*5^front 2^5"
+    ],
+    [
+     "result",
+     "4 3 5 5"
+    ]
+   ]
+  }
+ ],
+ "lines": [
+  [
+   "if line is not empty and line.first() == i - k",
+   "The window goes from i - k + 1 to i. So the position i - k has just left it. Only one can become too old in each step, and it can only be the front."
+  ],
+  [
+   "while line is not empty and a[line.last()] <= a[i]",
+   "One new number can send many away. Equal numbers can leave too, because the new one stays longer."
+  ],
+  [
+   "line.addLast(i)",
+   "Always add the new number, even if it is small. It can become the largest when the others are too old."
+  ],
+  [
+   "if i >= k - 1",
+   "Before that, the first window is not full."
+  ]
+ ],
+ "time": [
+  "**A single step can remove many numbers. Is this slow?** No. Count for each number: it joins the line once, and it leaves at most once. So n numbers make at most 2n such steps: O(n).",
+  "Think of money. Each number pays 2 coins when it comes: one for joining and one for leaving. Nobody ever has to pay again.",
+  "For 100,000 numbers and k = 50,000: 2.5 billion steps with the search, about 1.7 million with the heap, and at most 200,000 with the line."
+ ],
+ "space": [
+  "The line holds only numbers of the current window. So it never has more than k entries: O(k).",
+  "The list with the results is not counted, because you must return it anyway."
+ ],
+ "say": "I keep a deque of indices with decreasing values. A new element removes smaller ones from the back, because they are older and can never be the maximum again. The front is removed when it leaves the window. Each index enters and leaves once, so O(n) time and O(k) space.",
+ "tips": [
+  [
+   "Say who can’t win any more",
+   "The whole pattern is this one sentence: older **and** weaker means no chance."
+  ],
+  [
+   "Store positions",
+   "With the number alone, you can’t see if it is too old."
+  ],
+  [
+   "Keep the order of the steps",
+   "Remove the old one in front, remove the weak ones at the back, add the new one, read the front."
+  ],
+  [
+   "For the smallest number, only turn the comparison",
+   "Use >= instead of <=. Then the numbers rise from front to back."
+  ],
+  [
+   "Test falling and rising lists",
+   "With 5 4 3 2 1 the line gets long. With 1 2 3 4 5 it always has one entry."
+  ]
+ ],
+ "skeleton": {
+  "code": "line = new deque\nfor i from 0 to length(a) - 1\n    if line is not empty and line.first() is too old\n        line.removeFirst()\n    while line is not empty and a[line.last()] is not better than a[i]\n        line.removeLast()\n    line.addLast(i)\n    // a[line.first()] is the best now",
+  "change": [
+   [
+    "Too old",
+    "For a fixed window: i - k. For a growing window: before left."
+   ],
+   [
+    "Better",
+    "Larger or smaller."
+   ],
+   [
+    "When you read the front",
+    "Before or after adding the new item. It depends on whether the item itself may count."
+   ]
+  ]
+ },
+ "mistakes": [
+  [
+   "Storing numbers instead of positions",
+   "With 3 3 1, you can’t tell which 3 has left the window.",
+   "Store positions, and read the number with a[position]."
+  ],
+  [
+   "Not adding small numbers",
+   "For 4 2 1 and k = 1, you need the 2 when the 4 is gone. But the line is empty.",
+   "Always add the new item."
+  ],
+  [
+   "Removing the front because it is smaller",
+   "The front leaves only because of its age. Weak ones leave at the back.",
+   "Remember: front means age, back means strength."
+  ],
+  [
+   "Using one variable for the largest",
+   "When the largest one leaves, you must search again. For a falling list, that happens in each step.",
+   "Keep the whole line of candidates."
+  ]
+ ],
+ "more": {
+  "title": "Stones that crash",
+  "text": [
+   "Stones fly in a row. A positive number flies to the right, and a negative one to the left. All have the same speed. **When two meet, the smaller one is gone. If they have the same size, both are gone.** Which stones are left?",
+   "Only two neighbours can meet: the left one flies to the right, and the right one to the left. A stone that flies to the left meets the newest one first, and then the one before it. So we use a normal stack."
+  ],
+  "code": "function afterCrashes(a)\n    st = new stack\n    for each x in a\n        alive = true\n        while alive and x < 0 and st is not empty and st.top() > 0\n            if st.top() >= -x\n                alive = false\n            if st.top() <= -x\n                st.pop()\n        if alive\n            st.push(x)\n    return st",
+  "run": [
+   {
+    "lines": [
+     11
+    ],
+    "say": "6 flies to the right. It can’t crash with anything on its left. We put it on the pile.",
+    "rows": [
+     [
+      "stones",
+      "*6 3 -5 4 -4 -8"
+     ],
+     [
+      "still there",
+      "6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     11
+    ],
+    "say": "3 flies to the right. It can’t crash with anything on its left. We put it on the pile.",
+    "rows": [
+     [
+      "stones",
+      "~6 *3 -5 4 -4 -8"
+     ],
+     [
+      "still there",
+      "6 3"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "-5 flies to the left, and it meets the 3. The 3 is smaller, so it is gone. The -5 flies on.",
+    "rows": [
+     [
+      "stones",
+      "~6 ~3 *-5 4 -4 -8"
+     ],
+     [
+      "still there",
+      "6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7
+    ],
+    "say": "-5 flies to the left, and it meets the 6. The 6 is larger, so the -5 is gone.",
+    "rows": [
+     [
+      "stones",
+      "~6 ~3 *-5 4 -4 -8"
+     ],
+     [
+      "still there",
+      "6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     11
+    ],
+    "say": "4 flies to the right. It can’t crash with anything on its left. We put it on the pile.",
+    "rows": [
+     [
+      "stones",
+      "~6 ~3 ~-5 *4 -4 -8"
+     ],
+     [
+      "still there",
+      "6 4"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     7,
+     9
+    ],
+    "say": "-4 flies to the left, and it meets the 4. Both have the same size, so both are gone.",
+    "rows": [
+     [
+      "stones",
+      "~6 ~3 ~-5 ~4 *-4 -8"
+     ],
+     [
+      "still there",
+      "6"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     9
+    ],
+    "say": "-8 flies to the left, and it meets the 6. The 6 is smaller, so it is gone. The -8 flies on.",
+    "rows": [
+     [
+      "stones",
+      "~6 ~3 ~-5 ~4 ~-4 *-8"
+     ],
+     [
+      "still there",
+      "_"
+     ]
+    ]
+   },
+   {
+    "lines": [
+     10,
+     11
+    ],
+    "say": "Nothing is in its way any more. The -8 stays.",
+    "rows": [
+     [
+      "stones",
+      "~6 ~3 ~-5 ~4 ~-4 *-8"
+     ],
+     [
+      "still there",
+      "-8"
+     ]
+    ]
+   }
+  ],
+  "after": [
+   "Each stone joins the pile at most once and leaves it at most once. The time is O(n), and the memory is O(n)."
+  ]
+ },
+ "practice": [
+  [
+   "Sliding Window Maximum",
+   "This is the question of this lesson. Close the page and write it from memory.",
+   [
+    "Which numbers in the window can never be the largest again?",
+    "Those with a larger or equal number behind them. Remove them at the back.",
+    "Store positions. Remove the front when it is i - k. Read the front when the window is full."
+   ]
+  ],
+  [
+   "Asteroid Collision",
+   "This is the question from \"One more trick\".",
+   [
+    "Which two neighbours can crash? Say it with their signs.",
+    "A stone that flies to the left can crash many times. What stops it?",
+    "Three cases: the top is smaller, equal, or larger. Write them down one by one."
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "ask": "The line has the numbers 9 6 2, and a 7 comes. What does the line look like?",
+   "options": [
+    "9 7",
+    "9 6 2 7",
+    "7"
+   ],
+   "why": "2 and 6 are smaller and older, so they leave. The 9 is larger and stays at the front."
+  },
+  {
+   "ask": "k is 4, and position 10 comes in. Which position is too old now?",
+   "options": [
+    "6",
+    "7",
+    "5"
+   ],
+   "why": "The window goes from 7 to 10. So position 6 has just left it."
+  },
+  {
+   "ask": "Why may a smaller and older number leave the line?",
+   "options": [
+    "The new one is larger and stays longer",
+    "Small numbers never count",
+    "The line has only k places"
+   ],
+   "why": "In each later window with the old number, the new and larger one is there too."
+  },
+  {
+   "ask": "The list always falls, as in 9 8 7 6. How many entries does the line have for k = 3?",
+   "options": [
+    "3",
+    "1",
+    "4"
+   ],
+   "why": "Nobody sends anybody away. Numbers leave only because of their age, so 3 are there."
+  }
+ ]
+}

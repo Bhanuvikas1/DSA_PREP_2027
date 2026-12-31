@@ -100,11 +100,11 @@
    ],
    [
     "\"The largest number in each window of size k\"",
-    "Old items must leave at the other end too. Use a **deque**, on day 22."
+    "Old items must leave at the other end too. Use a **deque**. It has its own lesson."
    ],
    [
     "\"Are the brackets closed in the right order?\"",
-    "This needs a normal stack, as on day 17. Nothing is larger or smaller here."
+    "This needs a normal stack, as in the lesson about stacks. Nothing is larger or smaller here."
    ]
   ],
   "game": [
@@ -130,7 +130,7 @@
      "Yes, this pattern",
      "No, another one"
     ],
-    "why": "You look for the last higher price on the left. It is the same pattern, in the other direction. You will solve it tomorrow."
+    "why": "You look for the last higher price on the left. It is the same pattern, in the other direction. It has its own lesson."
    }
   ]
  },
